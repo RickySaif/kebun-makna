@@ -1,0 +1,27 @@
+# Mirror of the live game on Firebase Hosting (https://hikma.web.app).
+# GitHub Pages stays the main host (km.generasimerdeka.com); every push to main also deploys here.
+# Needs the repo secret FIREBASE_SERVICE_ACCOUNT_HIKMA (a service-account JSON key of project hikma-c04f7
+# with the "Firebase Hosting Admin" role). Without the secret the job is skipped, so pushes never fail on it.
+name: Firebase mirror
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check secret
+        id: s
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HIKMA }}
+        run: if [ -n "$SA" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "No FIREBASE_SERVICE_ACCOUNT_HIKMA secret, skipping"; fi
+      - uses: actions/checkout@v4
+        if: steps.s.outputs.ok == '1'
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: steps.s.outputs.ok == '1'
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HIKMA }}
+          projectId: hikma-c04f7
+          channelId: live
