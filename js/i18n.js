@@ -14,13 +14,15 @@ const LS = 'hikma-lang';
 // Indonesian unless the player picks another language. Only on the Hikma platform addresses does a browser that
 // asks for English (and not Indonesian or Malay) start in English.
 export const PLATFORM_HOSTS = ['hikma.web.app', 'hikma.firebaseapp.com', 'hikma-c04f7.web.app', 'hikma-c04f7.firebaseapp.com'];
+/** The Hikma addresses, including Firebase preview channels (hikma--<channel>-<hash>.web.app). */
+export const isPlatformHost = (h = location.hostname) => PLATFORM_HOSTS.includes(h) || /^hikma(-c04f7)?--[a-z0-9-]+\.web\.app$/.test(h);
 let current = null;
 export function lang() {
   if (current) return current;
   let v = null; try { v = localStorage.getItem(LS); } catch (e) {}
   if (!LANGS[v]) {
     const nav = (navigator.languages || [navigator.language || 'id']).map(x => String(x).toLowerCase());
-    v = PLATFORM_HOSTS.includes(location.hostname) && !nav.some(x => /^(id|ms|jv|su)\b/.test(x)) && nav.some(x => /^en\b/.test(x)) ? 'en' : 'id';
+    v = isPlatformHost() && !nav.some(x => /^(id|ms|jv|su)\b/.test(x)) && nav.some(x => /^en\b/.test(x)) ? 'en' : 'id';
   }
   return (current = v);
 }

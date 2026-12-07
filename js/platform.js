@@ -3,7 +3,7 @@
 // opens with ?g=<id> so its own links and reloads stay inside it. Kebun Makna's own address (km.generasimerdeka.com)
 // opens the game straight away, as before. On localhost the hub is at /?hub.
 import { $, esc, root } from './ui.js';
-import { t, langSwitch, PLATFORM_HOSTS, lang } from './i18n.js';
+import { t, langSwitch, isPlatformHost } from './i18n.js';
 
 /** The games. name/tagline: Indonesian source text (translated by t()). status: 'live' | 'soon'. */
 export const GAMES = [
@@ -12,11 +12,11 @@ export const GAMES = [
   { id: 'soon', icon: '✨', name: 'Permainan berikutnya', status: 'soon', tagline: 'Permainan baru sedang disiapkan. InsyaAllah segera.' },
 ];
 const q = new URLSearchParams(location.search);
-export const onPlatform = () => PLATFORM_HOSTS.includes(location.hostname) || q.has('hub') || q.has('g');
+export const onPlatform = () => isPlatformHost() || q.has('hub') || q.has('g');
 /** Show the hub instead of a game: on the platform, with no game chosen and no in-game route. */
-export const wantsHub = () => (PLATFORM_HOSTS.includes(location.hostname) || q.has('hub')) && !q.has('g') && (!location.hash || location.hash === '#');
+export const wantsHub = () => (isPlatformHost() || q.has('hub')) && !q.has('g') && (!location.hash || location.hash === '#');
 export const gameUrl = id => location.pathname + '?g=' + encodeURIComponent(id);
-export const hubUrl = () => location.pathname + (PLATFORM_HOSTS.includes(location.hostname) ? '' : '?hub');
+export const hubUrl = () => location.pathname + (isPlatformHost() ? '' : '?hub');
 
 /** The hub page. profile: the signed-in profile or null. */
 export function hubPage(profile) {

@@ -43,3 +43,117 @@ Bab ini terbuka bersamaan dengan Akhlak (setelah 10 surat dan boss ke-4). Amtar 
 | Persimpangan Tiga Jalan: Pak Ustaz, Pak Soleh | Al-Fatihah (1–4, 5–7) | `quran:1:1`–`1:7`; hadis `muslim:598` | Pak Ustaz: Rasulullah ﷺ menyampaikan firman Allah tentang pembagian salat antara Allah dan hamba-Nya (kartu hadis dibuka) |
 
 Pembeli di jalan (Bu Sinta, Pak Jajang, Pak Anto, Bu Ratna) hanya menguji arti kata dan ayat dari surat yang sudah dipelajari pemain (soal yang sama dengan penyiraman dan boss), tanpa sumber baru.
+
+## Versi bahasa Inggris (English, beta) — 2026-12-07
+Permainan sekarang bisa dimainkan dalam bahasa Inggris (pilih **EN** di layar awal atau di ⚙ Pengaturan). Bahasa Indonesia tetap bahasa utama dan tidak berubah.
+- **Arti per kata (bahasa Inggris):** terjemah per kata Quran.com (`api.quran.com`, `words.translation`, bahasa `en`), dicocokkan per posisi kata. Semua 381 kata di 16 surat cocok jumlahnya dengan data game. File: `js/i18n/quran-en.js` (dibuat oleh `content/tools/quran-en.mjs`, tidak diketik tangan).
+- **Terjemahan ayat (bahasa Inggris):** Saheeh International (Quran.com, id 20). Nama arti surat: `translated_name` dari Quran.com.
+- **Teks sumber hadis/ayat di kartu sumber** (Akhlak, Perjalanan Dagang, Beranda) **tidak diterjemahkan**: kartu tetap menampilkan teks Indonesia dari pustaka `sources`, dengan catatan bahwa terjemahan Inggrisnya belum ada.
+- **Kalimat cerita dan dialog** diterjemahkan oleh Claude dari teks Indonesia yang sudah ada (file `js/i18n/en.js`). Kalimat yang merangkum ayat atau hadis ada di tabel di bawah: **mohon dicek** apakah terjemahan Inggrisnya tetap setia pada sumber. Untuk ayat, terjemahan mengikuti kata-kata Saheeh International.
+
+| # | sumber | kalimat Indonesia (sudah ada di game) | terjemahan Inggris (baru) |
+|---|---|---|---|
+| 1 | quran:7:31 | Allah berfirman: makan dan minumlah, tetapi jangan berlebihan. Allah tidak menyukai orang yang berlebih-lebihan. | Allah says: eat and drink, but do not be excessive. Indeed, He does not like those who commit excess. |
+| 2 | hadith bukhari:194 | Anas meriwayatkan bahwa Nabi ﷺ berwudu dengan satu mud, takaran yang kecil. | Anas reported that the Prophet ﷺ made wudu with one mudd, a small measure. |
+| 3 | hadith bukhari:194 | Kalau Nabi ﷺ saja berwudu dengan air sedikit, kita juga bisa. Aku akan menulis pengumuman di dekat sumur. | If even the Prophet ﷺ made wudu with a little water, we can too. I'll write a notice by the well. |
+| 4 | hadith bukhari:5514 | Seseorang bertanya kepada Rasulullah ﷺ siapa yang paling berhak ia perlakukan dengan baik. | A man asked the Messenger of Allah ﷺ who most deserved his good treatment. |
+| 5 | hadith bukhari:5514 | Beliau menjawab: ibumu, ibumu, ibumu, kemudian ayahmu. | He answered: your mother, your mother, your mother, then your father. |
+| 6 | hadith bukhari:5514 | Ibu disebut sampai tiga kali… Ibu juga capek mengurus rumah. Aku bantu Ibu dulu, mainnya nanti. | Mother is mentioned three times… Mom gets tired looking after the house too. I'll help Mom first and play later. |
+| 7 | hadith bukhari:2292 | Rasulullah ﷺ menceritakan seorang laki-laki yang menemukan potongan duri di jalan, lalu mengambilnya. | The Messenger of Allah ﷺ told of a man who found a thorny branch on the road and moved it away. |
+| 8 | hadith bukhari:2292 | Allah bersyukur kepadanya dan mengampuninya. | Allah thanked him and forgave him. |
+| 9 | hadith muslim:4719 | Kejujuran membimbing kepada kebaikan, dan kebaikan membimbing ke surga… | Honesty leads to goodness, and goodness leads to Paradise… |
+| 10 | hadith muslim:4719 | Kalau aku menyalahkan kucing, berarti aku berdusta. Dusta mengantarkan kepada kejahatan. | If I blame the cat, that means I'm lying. Lying leads to wrongdoing. |
+| 11 | hadith bukhari:5649 | Rasulullah ﷺ bersabda: orang yang kuat bukanlah yang pandai bergulat… | The Messenger of Allah ﷺ said: the strong person is not the one who is good at wrestling… |
+| 12 | hadith bukhari:5649 | …tetapi orang yang dapat menahan dirinya ketika marah. | …but the one who can control himself when he is angry. |
+| 13 | hadith muslim:81 | Rasulullah ﷺ bersabda bahwa kita tidak beriman sampai saling menyayangi… | The Messenger of Allah ﷺ said that we do not truly believe until we love one another… |
+| 14 | hadith muslim:81 | …dan beliau menunjukkan caranya: sebarkanlah salam di antara kalian. | …and he showed us how: spread salam among yourselves. |
+| 15 | hadith muslim:4758 | Rasulullah ﷺ berpesan kepada Abu Dzar: kalau memasak kuah sayur, perbanyaklah airnya… | The Messenger of Allah ﷺ advised Abu Dharr: when you cook a broth, add more water… |
+| 16 | hadith muslim:4758 | …dan berikan sebagiannya kepada tetanggamu. | …and give some of it to your neighbors. |
+| 17 | hadith muslim:4760 | Nabi ﷺ berpesan: jangan menganggap remeh kebaikan sedikit pun… | The Prophet ﷺ advised: do not look down on any good deed, however small… |
+| 18 | hadith muslim:4760 | …walaupun hanya bermanis muka kepada saudaramu ketika bertemu. | …even meeting your brother with a cheerful face. |
+| 19 | quran:104:1 | Ayat mana yang menyebut orang yang suka mengumpat dan mencela? | Which ayah talks about people who mock and say mean things? |
+| 20 | hadith muslim:4690 | Jadi menyebut yang benar pun, kalau saudara kita tidak suka dibicarakan, itu ghibah. Dan kalau tidak benar, itu dusta… | So even saying something true is ghibah (backbiting) if our brother doesn't like being talked about. And if it isn't true, that's a lie… |
+| 21 | quran:104:4-5 | Tunggu! Jangan mau dinasihati anak kecil, Pak! Harta kita yang membuat kita aman dan dihormati. Neraka apa? Memangnya Huthamah itu apa? | Wait! Don't let a little kid tell you what to do! Our wealth keeps us safe and respected. What Hellfire? What is this Huthamah anyway? |
+| 22 | quran:104:3 | Ayat mana yang menunjukkan bahwa harta tidak bisa mengekalkan manusia? | Which ayah shows that wealth cannot make a person live forever? |
+| 23 | quran:104:3-4 | Benar. Dia mengira hartanya dapat mengekalkannya, tetapi Allah berfirman: sekali-kali tidak! | Right. He thinks his wealth will make him immortal, but Allah says: No! |
+| 24 | quran:104:5-6 | Bu Lastri bertanya: apakah Huthamah itu? Ayat mana yang menjawabnya? | Mrs. Lastri asks: what is Huthamah? Which ayah answers it? |
+| 25 | quran:104:7-9 | …Api yang membakar sampai ke hati. Ditutup rapat, diikat pada tiang-tiang panjang. Ya Allah… | …A fire that rises up to the hearts. Closed in over them, in long columns. Ya Allah… |
+| 26 | quran:103:3 | Ayat mana yang menyebut siapa yang tidak rugi? | Which ayah tells us who is not at a loss? |
+| 27 | quran:103:3 | Betul. Orang yang beriman, mengerjakan kebajikan, dan saling menasihati. | Right. Those who believe, do good deeds, and advise each other. |
+| 28 | quran:103:2 | Ayat mana yang menunjukkan bahwa manusia benar-benar berada dalam kerugian? | Which ayah shows that people are truly at a loss? |
+| 29 | quran:103:2 | Hah? Rugi? Aku? Memangnya hari-hariku sia-sia? | Huh? Losing? Me? Are you saying my days are wasted? |
+| 30 | hadith bukhari:5933 | Kesehatan dan waktu luang… Kami punya dua-duanya, dan kami pakai untuk mengganggu orang. | Health and free time… We have both, and we use them to bother people. |
+| 31 | quran:102:1 | Surat At-Takatsur mengingatkan kita saat kita sibuk bermegah-megahan: siapa yang hartanya paling banyak, siapa yang pengikutnya paling banyak. | Surah At-Takathur reminds us when we are busy competing for more: who has the most wealth, who has the most followers. |
+| 32 | quran:102:1 | Ayat mana yang menyebut bahwa bermegah-megahan telah melalaikan? | Which ayah says that competing for more has distracted us? |
+| 33 | quran:102:5 | Ayat mana yang berbunyi: sekiranya kamu mengetahui dengan pasti? | Which ayah says: if you only knew with certainty? |
+| 34 | quran:102:5 | Benar. Kalau kita tahu dengan pasti, kita tidak akan lalai. | Right. If we knew for certain, we would not be careless. |
+| 35 | quran:102:8 | Ayat mana yang menyebut bahwa pada hari itu kita akan ditanya tentang kenikmatan? | Which ayah says that on that Day we will be asked about the pleasures we were given? |
+| 36 | quran:102:8 | …Ditanya tentang kenikmatan. Kami tidak pernah berpikir sejauh itu. | …Asked about the pleasures. We never thought that far ahead. |
+| 37 | hadith muslim:5258 | Yang benar-benar menjadi hartaku hanyalah yang kumakan, kukenakan, dan kusedekahkan. Selebihnya kutinggalkan. Lalu buat apa kami saling pamer? | What is truly my wealth is only what I eat, what I wear, and what I give in charity. The rest I leave behind. So why do we show off to each other? |
+| 38 | quran:101:4 | Ayat mana yang menggambarkan keadaan manusia pada hari Kiamat? | Which ayah describes how people will be on the Day of Judgment? |
+| 39 | quran:101:4 | Betul. Seperti laron yang beterbangan. | Right. Like moths scattered about. |
+| 40 | quran:101:5 | …Gunung-gunung seperti bulu yang dihambur-hamburkan. Menakutkan sekali. | …The mountains like fluffed-up wool. That's so scary. |
+| 41 | quran:101:6-9 | Tapi kalau hari itu sebesar itu, apa gunanya amal kecilku? Memangnya apa yang diperhitungkan pada hari itu? | But if that Day is so huge, what good are my small deeds? What is counted on that Day, anyway? |
+| 42 | quran:101:8 | Ayat mana yang menyebut orang yang ringan timbangan (kebaikan)nya? | Which ayah talks about the one whose scales (of good deeds) are light? |
+| 43 | quran:101:6-7 | Ayat mana yang menyebut kehidupan yang memuaskan bagi orang yang berat timbangannya? | Which ayah talks about a pleasant life for the one whose scales are heavy? |
+| 44 | quran:101:6-7 | Betul. Berat timbangan kebaikannya, hidupnya memuaskan. | Right. The one whose scales of good deeds are heavy will have a pleasant life. |
+| 45 | quran:101:6-7 | Timbangan kebaikan… Aku selalu bilang kebaikan kecil tak ada artinya. Padahal itu yang ditimbang? | Good deeds on the scales… I always said small kind deeds don't mean anything. But those are what get weighed? |
+| 46 | hadith bukhari:6188 | Kata Pak Timbang, Nabi ﷺ pernah menyebut dua kalimat yang ringan diucapkan, tetapi berat di timbangan: | Mr. Timbang said the Prophet ﷺ once mentioned two phrases that are light on the tongue but heavy on the scales: |
+| 47 | hadith bukhari:6188 | Ringan di lisan, berat di timbangan. Aku bisa mengucapkannya sambil melayani pembeli! Mulai hari ini aku tidak meremehkan kebaikan kecil lagi. | Light on the tongue, heavy on the scales. I can say them while I serve customers! From today I won't look down on small kind deeds anymore. |
+| 48 | hadith bukhari:6188 | Kabar baik dari Lembah Timbangan sampai ke desa, {n}. Bu Marni sekarang suka bertasbih sambil menimbang kain. | Good news from Scales Valley has reached the village, {n}. Mrs. Marni now loves saying SubhanAllah while she weighs cloth. |
+| 49 | quran:100:4 | Ayat mana yang menyebut kuda yang menerbangkan debu? | Which ayah mentions horses stirring up dust? |
+| 50 | quran:100:1-3 | Kuda yang berlari kencang terengah-engah, memercikkan api, menyerang waktu pagi… Itu seperti kudaku! Tapi kenapa surat itu membahas kuda? | Horses racing fast and panting, striking sparks, charging at dawn… That's like my horses! But why does the surah talk about horses? |
+| 51 | quran:100:8 | Ayat mana yang menyebut cinta kepada harta yang berlebihan? | Which ayah mentions loving wealth too much? |
+| 52 | quran:100:6 | Ayat mana yang menyebut bahwa manusia sangat ingkar kepada Tuhannya? | Which ayah says that mankind is very ungrateful to his Lord? |
+| 53 | quran:100:6-10 | …Sangat ingkar kepada Tuhannya. Cintanya kepada harta berlebihan. Apa yang tersimpan di dalam dada dikeluarkan… | …Very ungrateful to his Lord. His love of wealth is too strong. What is hidden in the chests is brought out… |
+| 54 | quran:14:7 | Allah berfirman tentang bersyukur dalam ayat ini, Pak: | Allah speaks about being grateful in this ayah, sir: |
+| 55 | quran:1 | {n}, kali ini Kakek mau kamu belajar satu surat yang paling penting. Kamu membacanya di setiap rakaat salat. | {n}, this time Grandpa wants you to learn one very important surah. You read it in every rak'ah of your prayer. |
+| 56 | quran:1:4 | Ayat mana yang menyebut Allah sebagai Pemilik hari pembalasan? | Which ayah calls Allah the Sovereign of the Day of Recompense? |
+| 57 | quran:1:4 | Betul. Allah Pemilik hari pembalasan. | Right. Allah is the Sovereign of the Day of Recompense. |
+| 58 | quran:1:5 | Ayat mana yang berbunyi: hanya kepada Engkaulah kami menyembah dan memohon pertolongan? | Which ayah says: It is You we worship and You we ask for help? |
+| 59 | quran:1:6 | Ayat mana yang berisi permohonan: tunjukilah kami jalan yang lurus? | Which ayah has the request: Guide us to the straight path? |
+| 60 | quran:1:6 | Tunjukilah kami jalan yang lurus… Itulah yang kami butuhkan. Mari kita berdoa bersama. | Guide us to the straight path… That's what we need. Let's make dua together. |
+| 61 | hadith muslim:598 | Rasulullah ﷺ bersabda tentang salat tanpa Al-Fatihah, lalu menyampaikan firman Allah tentang pembagian salat antara Allah dan hamba-Nya. Ketuk 'Lihat lengkap' untuk membaca seluruhnya: | The Messenger of Allah ﷺ spoke about a prayer without Al-Fatihah, then told us what Allah said about dividing the prayer between Allah and His servant. Tap 'See full text' to read all of it: |
+| 62 | quran:113:1-2 | Ingat Al-Falaq: kita berlindung kepada Allah dari kejahatan. Sekarang Juragan Tono sedang mencarimu! | Remember Al-Falaq: we seek refuge in Allah from evil. Now Boss Tono is looking for you! |
+| 63 | quran:110:3 | Hebat! Ingat An-Nasr: saat menang, kita bertasbih memuji Allah dan memohon ampun. Jangan sombong, ya! | Great job! Remember An-Nasr: when we win, we glorify Allah with praise and ask Him for forgiveness. Don't be proud, okay? |
+| 64 | quran:107:2-3 | Ingat Al-Ma'un: jangan menghardik anak yatim, dan ajak orang memberi makan orang miskin. | Remember Al-Ma'un: don't push orphans away, and encourage people to feed the poor. |
+| 65 | quran:114:1-3 | Jadi kita berlindung kepada Tuhan manusia, Raja manusia, sembahan manusia… | So we seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind… |
+| 66 | quran:114:4-6 | …dari kejahatan bisikan setan yang bersembunyi, yang membisikkan ke dalam dada manusia, dari golongan jin dan manusia! | …from the evil of the whispering of Satan who hides away, who whispers into the chests of mankind, from among the jinn and mankind! |
+| 67 | quran:113:1 | MasyaAllah. Kita berlindung kepada Tuhan yang menguasai waktu subuh… | MashaAllah. We seek refuge in the Lord of daybreak… |
+| 68 | quran:113:2-5 | …dari kejahatan makhluk-Nya, dari malam yang gelap gulita, dari penyihir yang meniup buhul-buhul, dan dari orang yang dengki. | …from the evil of what He created, from the night when it is pitch dark, from the witches who blow on knots, and from the one who envies. |
+| 69 | quran:112:1-2 | Sekarang aku tahu! Allah itu Esa, tempat bergantung segala sesuatu. | Now I know! Allah is One, the Eternal Refuge that everything depends on. |
+| 70 | quran:112:3-4 | Allah tidak beranak dan tidak diperanakkan, dan tidak ada seorang pun yang setara dengan-Nya. | Allah has no child and was not born, and there is no one equal to Him. |
+| 71 | quran:111:1-2 | Abu Lahab memusuhi Nabi yang mengajak kepada kebaikan. Hartanya dan apa yang ia usahakan tidak berguna baginya. | Abu Lahab was an enemy of the Prophet, who called people to goodness. His wealth and what he earned will not help him. |
+| 72 | quran:111:3-4 | Kelak ia masuk ke dalam api yang bergejolak. Begitu pula istrinya, si pembawa kayu bakar, yaitu penyebar fitnah. | He will enter a blazing Fire. So will his wife, the carrier of firewood, meaning the one who spread slander. |
+| 73 | none | Sekarang aku ikut mengaji bersama Pak Ustaz setiap malam Jumat. | Now I join the Qur'an study with the Ustaz every Thursday night (the eve of Friday). |
+| 74 | quran:110:1-2 | Saat datang pertolongan Allah dan kemenangan, dan orang-orang berbondong-bondong masuk agama Allah… | When the victory of Allah and the conquest come, and people enter the religion of Allah in crowds… |
+| 75 | quran:110:3 | …kita bertasbih dengan memuji Tuhan dan memohon ampun kepada-Nya. Dia Maha Penerima tobat. | …we exalt Him with praise of our Lord and ask His forgiveness. Indeed, He is ever Accepting of repentance. |
+| 76 | quran:110:3 | Ingat ya, saat menang kita bertasbih dan beristighfar. | Remember, when we win, we glorify Allah and ask His forgiveness. |
+| 77 | quran:110:3 | Benar! Bertasbih, memuji Allah, dan memohon ampun. | Right! Exalt Allah, praise Him, and ask His forgiveness. |
+| 78 | quran:109:2-5 | Jadi kita katakan: aku tidak akan menyembah apa yang kamu sembah, dan kamu bukan penyembah apa yang aku sembah. | So we say: I will not worship what you worship, and you are not worshippers of what I worship. |
+| 79 | quran:109:6 | Untukmu agamamu, dan untukku agamaku. Kita tetap bersikap baik kepada semua orang, tapi ibadah kita hanya untuk Allah. | For you is your religion, and for me is my religion. We are still kind to everyone, but our worship is only for Allah. |
+| 80 | quran:109:6 | Untukmu agamamu, untukku agamaku. Tapi kita tetap berteman baik! | For you is your religion, and for me is my religion. But we're still good friends! |
+| 81 | quran:109:6 | Iya: untukmu agamamu, untukku agamaku. | Yes: for you is your religion, and for me is my religion. |
+| 82 | quran:108:1 | Sesungguhnya Allah telah memberi nikmat yang banyak! | Indeed, Allah has given so many blessings (al-Kawthar)! |
+| 83 | quran:108:1 | Benar! Allah sudah memberi nikmat yang banyak. | Right! Allah has given so many blessings. |
+| 84 | quran:108:1 | Ayat mana yang mengingatkanku bahwa Allah sudah memberi banyak nikmat? | Which ayah reminds me that Allah has already given so many blessings? |
+| 85 | quran:108:2-3 | Maka kita laksanakan salat karena Allah dan berkurban. Dan orang yang membenci Nabi, dialah yang terputus. | So we pray to our Lord for Allah alone and offer a sacrifice. And the one who hates the Prophet, he is the one cut off. |
+| 86 | quran:108:1-2 | Nikmat Allah itu banyak sekali. Aku bersyukur dengan salat. | Allah's blessings are so many. I give thanks by praying. |
+| 87 | quran:107:1-3 | Hmm… jadi orang yang mendustakan agama itu adalah yang menghardik anak yatim, dan tidak mengajak memberi makan orang miskin. | Hmm… so the one who denies the Recompense is the one who drives away the orphan, and does not encourage feeding the poor. |
+| 88 | quran:107:4-7 | Dan celakalah orang yang salat tapi lalai terhadap salatnya, yang berbuat riya, dan enggan memberi bantuan. | And woe to those who pray but are heedless of their prayer, who show off, and who hold back simple help. |
+| 89 | quran:107:2 | Ayat mana yang membahas orang yang menghardik anak yatim, seperti yang kulakukan? | Which ayah talks about people who drive away orphans, like I did? |
+| 90 | quran:107:7 | Satu lagi, {n}. Ayo kita jangan enggan membantu sesama. Mulai sekarang kamu bisa membantu memperbaiki rumah warga di kampung, kalau kamu sudah paham surat mereka. Cari tanda BANTU di atas rumah! | One more thing, {n}. Let's never hold back from helping others. From now on you can help fix up villagers' houses, once you understand their surah. Look for the HELP sign above the houses! |
+| 91 | quran:106:1-2 | Dulu suku Quraisy biasa berdagang dengan perjalanan di musim dingin dan musim panas. | Long ago, the Quraysh tribe used to trade on journeys in winter and summer. |
+| 92 | quran:106:3-4 | Maka hendaklah mereka menyembah Tuhan pemilik rumah ini, Ka'bah: Dia yang memberi mereka makan dari kelaparan dan mengamankan mereka dari ketakutan. | So let them worship the Lord of this House, the Ka'bah: He who fed them, saving them from hunger, and made them safe, saving them from fear. |
+| 93 | quran:106:4 | Benar. Allah yang memberi makan dari kelaparan dan rasa aman dari ketakutan. | Right. Allah feeds us, saving us from hunger, and makes us safe from fear. |
+| 94 | quran:105:1-2 | Dulu pasukan bergajah datang untuk menghancurkan Ka'bah. Tapi Allah menjadikan tipu daya mereka sia-sia. | Long ago, an army with elephants came to destroy the Ka'bah. But Allah made their plan come to nothing. |
+| 95 | quran:105:2 | Ya! Allah menjadikan tipu daya mereka sia-sia. | Yes! Allah made their plan come to nothing. |
+| 96 | quran:105:3-5 | Allah mengirim burung yang berbondong-bondong, melempari mereka dengan batu dari tanah liat yang dibakar, sampai mereka seperti daun yang dimakan ulat. | Allah sent birds in flocks, striking them with stones of hard baked clay, until they were like eaten straw. |
+| 97 | quran:105:5 | Daun-daun bisa habis seperti daun yang dimakan ulat, persis di akhir Surat Al-Fil. | Our leaves could end up like eaten straw, just like at the end of Surah Al-Fil! |
+| 98 | quran:114:4 | Iya! Bisikan itu dari setan yang bersembunyi. Aku berlindung kepada Allah darinya. | Yes! That whisper comes from the whisperer who hides away, the devil. I seek refuge in Allah from it. |
+| 99 | quran:113:3 | Benar. Kita berlindung kepada Allah dari kejahatan malam yang gelap gulita. | Right. We seek refuge in Allah from the evil of the darkness when it settles. |
+| 100 | quran:112:3 | Tepat! Allah tidak beranak dan tidak diperanakkan. | Exactly! Allah neither begets nor is born. |
+| 101 | quran:111:2 | Ya… harta dan usaha Abu Lahab tidak berguna baginya. | Yes… Abu Lahab's wealth and what he gained did not help him. |
+| 102 | quran:108 | Kata Ibu, Allah menghibur Nabi Muhammad saat beliau diejek, dengan Surat Al-Kautsar. Ayo kita pelajari! | Mom says that when Prophet Muhammad was mocked, Allah comforted him with Surah Al-Kautsar. Let's learn it! |
+| 103 | sources | terjemah per kata Bahasa Indonesia dari Quran.com (dataset ihzaa/quran-json-indopak-tajweed), dicek silang dengan basis data quranterjemah.com. Pada 109:5 dan 107:3 pemenggalan kata di sumber bergeser, sudah diperbaiki manual. Kata yang dirapikan ditandai di tab Cek arti. | Indonesian word-by-word translation from Quran.com (dataset ihzaa/quran-json-indopak-tajweed), cross-checked with the quranterjemah.com database. At 109:5 and 107:3 the word split in the source was shifted; we fixed it by hand. Tidied words are marked in the Check meanings tab. |
+| 104 | sources | Kementerian Agama RI, melalui Quran.com. | Ministry of Religious Affairs of the Republic of Indonesia, via Quran.com. |
