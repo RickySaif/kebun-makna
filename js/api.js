@@ -121,6 +121,17 @@ export async function logActivity(kind, detail = {}) {
   } catch (e) { /* keep queued */ }
 }
 
+// The public name (feed, visits, race, groups). The in-game name S.name is synced here when the player renames.
+// A server trigger (migration 20261129090000) trims it, limits it to 1-16 chars and runs the word filter.
+export async function updateMyName(name) {
+  if (!session.user || !session.profile) return { skipped: true };
+  const n = String(name || '').trim().slice(0, 16);
+  if (!n) return { error: { message: 'Tulis namamu dulu, ya.' } };
+  const c = await sb(); const { error } = await c.from('profiles').update({ display_name: n }).eq('id', session.user.id);
+  if (!error) session.profile.display_name = n;
+  return { error, name: n };
+}
+
 // v3: the player's own look (packed integer). The column grant already lets a user update their own avatar.
 export async function updateMyAvatar(avatar) {
   if (!session.user || !session.profile) return;

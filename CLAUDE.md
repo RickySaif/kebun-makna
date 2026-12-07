@@ -50,6 +50,16 @@ Read `docs/PLAN.md` for the phased work and acceptance criteria. Keep `docs/PROG
   - Hadith `indonesian` text includes the full sanad ("Telah menceritakan kepada kami [...]"). For display to children, show the matn (the part after the chain) when you can split it reliably, and always offer the full text behind "Lihat lengkap".
 - **Supporter payments:** Trakteer or Saweria POSTs to `/functions/v1/payment-webhook?provider=trakteer|saweria`. The supporter writes their username (`#saif`) in the message. The webhook matches `profiles.username`, sums the last 30 days and sets `supporter_tier` on that account. Ricky still has to create the Trakteer and Saweria pages and set the `TRAKTEER_WEBHOOK_TOKEN` and `SAWERIA_STREAM_KEY` secrets. Until then, the support page shows instructions with placeholder links from `js/config.js`.
 
+## Learners can always go back and forth (Ricky, 2026-11-28)
+It is hard for a child to remember a lot in one scan, so nothing that works through steps, questions or story lines is one-way. This is a house rule for every game Ricky builds, and it applies to anything new in this repo too.
+- **Questions:** Back and forward between the questions already asked. An answered question keeps its answer, shows its right answer again, and is never asked or scored a second time. A stream of random questions (watering, a customer's questions) keeps its history in a list; going forward through it never draws a new question until the end.
+- **Steps and panels:** a Back button to the previous step (`backBtn`, `stepNav` in `js/lesson.js`), and the dots of steps already reached are tappable. The views are built once per visit and kept, so a step keeps its state. A step passed earlier never has to be solved again to move on.
+- **Story lines and dialogs:** every line but the first has a ◂ button. Anything with a side effect (selling, paying, loading the cart) is never repeated when the story walks over it again.
+- **Scoring is unchanged:** first-try answers, word levels, coins, XP and stars are given once, at the same moment as before. Forward still needs the same right answers as before (no skipping to a reward).
+- **State lasts one visit.** Opening a lesson or quiz again starts fresh (a replay is practice).
+- **Not for:** timed or real-time games (boss games, the goat), and the recitation recording itself.
+- **Back is last in the page, first on screen.** Put the back button after the primary button in the HTML and let `.nvb.ghost{order:-1}` (in `css/game.css`) show it first, so anything that clicks "the first button" never goes backwards. `tests/back-and-forth.mjs` covers the rule.
+
 ## Analytics (anonymous stats, added 2026-11-16)
 - Umami, self-hosted by Ricky: dashboard at https://monitor-km.generasimerdeka.com (website "Kebun Makna"). It counts visits, screens, game errors and load speed. Source and hosting notes: the `RickySaif/monitor-km` repo (`.github/MONITOR.md`).
 - `js/stats.js` (a classic script on `index.html`, `privasi.html`, `syarat.html`) loads the tracker only on `km.generasimerdeka.com`, and `kmStatsBeforeSend` rewrites **every** payload before it is sent. `tests/stats.mjs` checks it.

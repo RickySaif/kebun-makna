@@ -8,6 +8,16 @@ import { SPOT, portrait, px } from './render.js';
 import { S, bump, fill, lv, save, surahDone } from './state.js';
 import { $, closePanel, esc, panel, pick, praiseLine, shuffle } from './ui.js';
 
+/* ---------- going back and forth ----------
+   House rule: wherever a learner works through steps or questions, they can step back and forward again (it is hard to
+   remember a lot in one scan). Views are built once per session and kept, so a step keeps its state (cards turned,
+   pairs matched, answers given) and going back never re-scores anything. Leaving and reopening starts fresh. */
+export const backBtn=(onclick,label='◂ Kembali')=>{ const b=$(`<button class="btn ghost nvb" type="button">${label}</button>`); b.onclick=onclick; return b; };
+export const fwdBtn=(onclick,label='Lanjut ▸')=>{ const b=$(`<button class="btn green nvb" type="button">${label}</button>`); b.onclick=onclick; return b; };
+export const stepNav=(...btns)=>{ const r=$(`<div class="stepnav"></div>`); btns.filter(Boolean).forEach(b=>r.append(b)); return r; };
+/** Make the dots of a steps bar tappable for the steps already reached. */
+function dotsNav(bar,go,state){ bar.classList.add('nav'); [...bar.children].forEach((x,k)=>{ x.onclick=()=>{ if(state.locked||k>state.furthest||k===state.cur) return; go(k); }; }); }
+
 /* ---------- lesson ---------- */
 export function lessonStart(no){ if(surahDone(no)&&!S.solved[no]) return suratUtuh(no,false); // every ayah done: go on to Surat Utuh, not back to ayah 1
   const j=BY[no].ayat.findIndex(a=>!S.ay[a.a]); lesson(no,j<0?0:j,false); }
@@ -19,8 +29,13 @@ export function lesson(no,j,review,ctx){
   const body=p.querySelector('.pbody');
   const bar=$(`<div class="steps">${steps.map(()=>'<i></i>').join('')}</div>`); body.before(bar);
   const mist={match:0,arrange:0};
-  function go(n){ stopAudio(); [...bar.children].forEach((x,k)=>x.className=k<n?'past':k===n?'on':'');
-    body.replaceChildren([dengar,kenali,cocokkan,susun][n](s,a,()=>n<3?go(n+1):(hooks.afterAyah?hooks.afterAyah({body,bar,s,a,review,next:finish}):finish()),mist)); p.scrollTop=0; }
+  const views=[], passed=new Set(), st={cur:0,furthest:0,locked:false};
+  function go(n){ stopAudio(); st.cur=n; st.furthest=Math.max(st.furthest,n);
+    [...bar.children].forEach((x,k)=>x.className=k===n?'on':k<=st.furthest?'past':'');
+    const v=views[n]||(views[n]=[dengar,kenali,cocokkan,susun][n](s,a,()=>{ passed.add(n); if(n<3) go(n+1); else { st.locked=true; bar.classList.add('locked'); hooks.afterAyah?hooks.afterAyah({body,bar,s,a,review,next:finish}):finish(); } },mist));
+    if(passed.has(n)){ const x=v.querySelector('#nx'); if(x) x.disabled=false; }     // a step passed earlier never blocks the way forward
+    body.replaceChildren(v,stepNav(n>0&&backBtn(()=>go(n-1)))); p.scrollTop=0; }
+  dotsNav(bar,go,st);
   function finish(){
     const first=!S.ay[a.a]; S.ay[a.a]=true; a.w.forEach(w=>bump(w.a,2));
     const stars=1+(mist.match===0?1:0)+(mist.arrange===0?1:0); S.stars[a.a]=Math.max(S.stars[a.a]||0,stars);
@@ -119,13 +134,18 @@ export function makeQ(nos,types){
   const opts=shuffle([w,...shuffle(allW.filter(x=>x.id!==w.id&&x.ar!==w.ar)).slice(0,2)]);
   return {w,html:`<div class="lead">Apa artinya?</div><div class="ar" lang="ar">${esc(w.ar)}</div>`,opts:opts.map(o=>({label:o.id,ok:o===w})),audio:AW(w.a)};
 }
-export function renderQ(host,q,onAnswer){
+export function renderQ(host,q,onAnswer,shown){
   const v=$(`<div><div class="qprompt">${q.html}</div><div class="opts">${q.opts.map((o,n)=>`<button class="opt${o.ar?' ar':''}" ${o.ar?'lang="ar"':''} data-n="${n}">${esc(o.label)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`);
-  if(q.audio) play(q.audio); const rp=v.querySelector('[data-replay]'); if(rp) rp.onclick=()=>play(q.audio);
+  const rp=v.querySelector('[data-replay]'); if(rp) rp.onclick=()=>play(q.audio);
+  if(shown){   // going back to a question that was already answered: show it as it was left, no sound, no scoring
+    const bs=v.querySelectorAll('.opt'); bs[q.opts.findIndex(x=>x.ok)].classList.add('good'); if(!q.opts[shown.n].ok) bs[shown.n].classList.add('bad');
+    const fb=v.querySelector('.fb'); fb.className=shown.cls||'fb'; fb.textContent=shown.text||'';
+    bs.forEach(b=>b.onclick=()=>{}); host.replaceChildren(v); return v; }
+  if(q.audio) play(q.audio);
   const t0=performance.now(); let ans=false;
   v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(ans) return; ans=true; const o=q.opts[+b.dataset.n]; const ms=performance.now()-t0;
     if(o.ok){b.classList.add('good');} else {b.classList.add('bad');v.querySelectorAll('.opt')[q.opts.findIndex(x=>x.ok)].classList.add('good');}
-    onAnswer(o.ok,ms,v.querySelector('.fb')); });
+    onAnswer(o.ok,ms,v.querySelector('.fb'),+b.dataset.n); });
   host.replaceChildren(v);
 }
 
@@ -137,7 +157,13 @@ export function suratUtuh(no,review,ctx){
   const body=pn.querySelector('.pbody');
   const bar=$(`<div class="steps"><i></i><i></i><i></i></div>`); body.before(bar);
   let mist=0;
-  const go=n=>{ stopAudio(); [...bar.children].forEach((x,k)=>x.className=k<n?'past':k===n?'on':''); body.replaceChildren([cerita,urutan,jelaskan][n](()=>n<2?go(n+1):(hooks.afterWhole?hooks.afterWhole({body,bar,s,review,next:finish}):finish()))); pn.scrollTop=0; };
+  const views=[], passed=new Set(), st={cur:0,furthest:0,locked:false};
+  const go=n=>{ stopAudio(); st.cur=n; st.furthest=Math.max(st.furthest,n);
+    [...bar.children].forEach((x,k)=>x.className=k===n?'on':k<=st.furthest?'past':'');
+    const v=views[n]||(views[n]=[cerita,urutan,jelaskan][n](()=>{ passed.add(n); if(n<2) go(n+1); else { st.locked=true; bar.classList.add('locked'); hooks.afterWhole?hooks.afterWhole({body,bar,s,review,next:finish}):finish(); } }));
+    if(passed.has(n)){ const x=v.querySelector('#nx'); if(x){ x.hidden=false; x.disabled=false; } }
+    body.replaceChildren(v,stepNav(n>0&&backBtn(()=>go(n-1)))); pn.scrollTop=0; };
+  dotsNav(bar,go,st);
   function cerita(next){
     const v=$(`<div class="frame"><h2>Cerita Surat ${esc(s.name)}</h2><p class="lead">Dengarkan surat utuh. Arti tiap ayat muncul seperti cerita. Nanti ada jeda pertanyaan.</p><div class="story"></div><div class="qh"></div><button class="btn green block" id="nx" style="margin-top:12px" hidden>Lanjut ▸</button></div>`);
     const story=v.querySelector('.story'), qh=v.querySelector('.qh');

@@ -309,12 +309,18 @@ function finishStop(st) {
 
 /* ---------- scenes ---------- */
 function scene(lines, then) {
-  let i = 0;
+  // House rule (back and forth): Back returns to the previous spoken line or source card. hi is how far the story has really run:
+  // load, sell and coin steps are skipped when the story walks over them again, so nothing is ever sold or paid twice.
+  let i = 0, hi = 0;
+  const readable = k => Array.isArray(lines[k]) || !!(lines[k] && lines[k].card);
+  const prevOf = k => { for (let j = k - 1; j >= 0; j--) if (readable(j)) return j; return -1; };
   const step = () => {
     if (i >= lines.length) return then();
-    const L = lines[i++];
-    if (Array.isArray(L)) return say(cast(L[0]), txt(L[1]), [['Lanjut ▸', step, 'green']]);
-    if (L.card) return card(L.card, step);
+    const k = i++, L = lines[k], fresh = k >= hi; hi = Math.max(hi, i);
+    const back = prevOf(k) >= 0 ? ['◂', () => { i = prevOf(k); step(); }, 'ghost nvb'] : null;
+    if (Array.isArray(L)) return say(cast(L[0]), txt(L[1]), [['Lanjut ▸', step, 'green'], back].filter(Boolean));
+    if (L.card) return card(L.card, step, back);
+    if (!fresh) return step();
     if (L.sell) return sellStep(L.sell, step);
     if (L.coins) return coinStep(L.coins, step);
     if (L.load) return loadStep(L.load, step);
@@ -322,11 +328,13 @@ function scene(lines, then) {
   };
   step();
 }
-function card(id, next) {
+function card(id, next, back) {
   const r = rowsOf(id); if (!r) return next();
   const el = $(`<div style="flex:1;min-width:0"><div class="small" style="font-weight:700;color:var(--red);margin-bottom:4px">📖 Buka kitab</div><div class="cards"></div><button class="btn green block" style="margin-top:8px">Lanjut ▸</button></div>`);
   el.querySelector('.cards').append(sourceCard({ ...r, kind: r.id.split(':')[0] }));
-  el.querySelector('button').onclick = next; V.dlg.replaceChildren(el); sfx.good();
+  const nb = el.querySelector('button'); nb.onclick = next;
+  if (back) { const bk = $(`<button class="btn ghost nvb" style="margin-top:8px">◂ Kembali</button>`); bk.onclick = back[1]; nb.after(bk); }
+  V.dlg.replaceChildren(el); sfx.good();
 }
 function loadStep(n, next) {
   const topped = loadCart(n); sfx.coin(); chips(); animLoad();
@@ -341,17 +349,34 @@ function coinStep(n, next) { S.coins += n; save(); sfx.coin(); chips(); if (V &&
 /* ---------- a customer asks about earlier surahs ---------- */
 function customer(st, done) {
   scene(st.ask, () => {
-    const pool = [...ORDER, ...ST.surahs]; let ok = 0, tried = 0;
+    const pool = [...ORDER, ...ST.surahs]; let ok = 0, tried = 0, pos = -1, ended = false;
+    // House rule (back and forth): every question of this customer is kept in H with its answer; Back shows an earlier one
+    // as it was left (no sound, no scoring), forward goes on through H, and only at the end is a new question drawn.
+    const H = [];
+    const finish = () => { if (ended) return; ended = true; scene(st.yes, () => sellStep(st.sell, done)); };
     const next = () => {
-      if (ok >= st.qn || tried >= 8) return scene(st.yes, () => sellStep(st.sell, done));
+      if (ok >= st.qn || tried >= 8) return finish();
       const q = makeQ(pool); if (!q) { ok = st.qn; return next(); }
-      tried++;
-      const host = $(`<div style="flex:1;min-width:0"><div class="small" style="font-weight:700;color:var(--red);margin-bottom:4px">Pertanyaan ${ok + 1} dari ${st.qn}</div><div class="qh"></div></div>`);
+      tried++; H.push({ q, n: ok + 1 }); show(H.length - 1);
+    };
+    const show = i => {
+      pos = i; const e = H[i];
+      const host = $(`<div style="flex:1;min-width:0"><div class="small" style="font-weight:700;color:var(--red);margin-bottom:4px">Pertanyaan ${e.n} dari ${st.qn}</div><div class="qh"></div><div class="row act" style="margin-top:6px"></div></div>`);
       V.dlg.replaceChildren(host);
-      renderQ(host.querySelector('.qh'), q, (good, ms, fb) => {
+      const nav = () => {
+        const bs = [], mk = (label, fn, cls) => { const b = $(`<button class="btn ${cls || ''}">${label}</button>`); b.onclick = fn; return b; };
+        if (i < H.length - 1) bs.push(mk('Lanjut ▸', () => show(i + 1), 'green'));
+        else if (e.ans) bs.push(mk(ok >= st.qn || tried >= 8 ? 'Selesai ▸' : 'Soal berikutnya ▸', next, 'green'));
+        if (i > 0) bs.push(mk('◂', () => show(i - 1), 'ghost nvb'));
+        host.querySelector('.act').replaceChildren(...bs);
+      };
+      if (e.ans) { renderQ(host.querySelector('.qh'), e.q, null, e.ans); nav(); return; }
+      renderQ(host.querySelector('.qh'), e.q, (good, ms, fb, n) => {
         if (good) { ok++; sfx.good(); fb.className = 'fb good'; fb.textContent = 'Benar!'; } else { sfx.bad(); fb.className = 'fb bad'; fb.textContent = 'Hampir! Yang benar yang hijau. Kita coba pertanyaan lain.'; }
-        setTimeout(next, good ? 900 : 1500);
+        e.ans = { n, text: fb.textContent, cls: fb.className }; nav();
+        setTimeout(() => { if (pos === i && i === H.length - 1) next(); }, good ? 900 : 1500);
       });
+      nav();
     };
     next();
   });

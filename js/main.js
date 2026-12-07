@@ -6,7 +6,7 @@ import { $, esc, root, toast } from './ui.js';
 import { hooks } from './hooks.js';
 import { loadLang, langSwitch, LANGS, lang, quranSource, t as L10 } from './i18n.js';
 import { wantsHub, hubPage, onPlatform, hubUrl } from './platform.js';
-import { sb, session, loadProfile, signOut, updateMyAvatar } from './api.js';
+import { sb, session, loadProfile, signOut, updateMyAvatar, updateMyName, friendly } from './api.js';
 import { eyesOff, eyesChosen, setEyesOff, gfxLite, setGfxLite } from './art.js';
 import { eyesToggle } from './avatar.js';
 import { startScreen, hasLocalSave, newPasswordScreen, rememberGuest, isRememberedGuest } from './account.js';
@@ -57,6 +57,14 @@ function displayBox() {
 const inGame = () => mode === 'guest' || mode === 'local' || mode === 'player';
 window.addEventListener('km-eyes', () => { if (inGame() && S.name && S.noEyes !== eyesOff()) { S.noEyes = eyesOff(); save(); } });
 window.addEventListener('km-avatar', () => { if (eyesChosen() && S.noEyes !== eyesOff()) { S.noEyes = eyesOff(); save(); } if (mode === 'player') updateMyAvatar(S.avatar | 0).catch(() => {}); });
+// Renaming in the game also renames the public profile. If the server refuses (word filter), the old name stays.
+window.addEventListener('km-name', async () => {
+  if (mode !== 'player' || !session.profile || !S.name || S.name === session.profile.display_name) return;
+  const old = session.profile.display_name, { error, name } = await updateMyName(S.name).catch(e => ({ error: e }));
+  if (!error) { cacheProfile(session.profile); toast('Nama diganti jadi ' + name); return; }
+  S.name = String(old || '').slice(0, 16); save();
+  toast(friendly(error));
+});
 // Language (Bahasa / English): one switch for every Hikma game on this device
 function langBox() {
   const b = $(`<div class="box" translate="no"><h3>Bahasa · Language</h3><p class="small" style="margin:0 0 8px">Pilih bahasa permainan. Choose the game's language.</p><div class="lsw"></div><p class="small qsrc" style="margin:8px 0 0"></p></div>`);

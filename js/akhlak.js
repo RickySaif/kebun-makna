@@ -66,31 +66,41 @@ function story(s, list) {
   const who = { npc: s.npc, look: s.look };
   const p = panel(s.title, `Kisah Akhlak · ${s.npc}`, () => {}, chapterView);
   const body = p.querySelector('.pbody');
-  const say = (lines, then, btn = 'Lanjut ▸') => {
-    let i = 0;
+  // House rule (back and forth): the story is four stages (the problem, the "Buka kitab" question, the source cards, the
+  // thanks) and the learner can step back and forward through them and through each stage's lines. The question keeps
+  // its answer, so going back never asks again. Forward past the question needs the right answer, as before.
+  let stage = 0, solved = false, shown = null, wrong = new Set();
+  const goStage = (k, fromEnd) => { stage = k; if (k > 3) return finish(); [() => say(s.ask, 0, fromEnd, '📖 Buka kitab'), quiz, reveal, () => say(s.done, 3, fromEnd, 'Selesai ▸')][k](); };
+  const say = (lines, stg, fromEnd, btn = 'Lanjut ▸') => {
+    let i = fromEnd ? lines.length - 1 : 0;
     const show = () => {
-      const v = $(`<div class="frame"><div style="display:flex;gap:10px;align-items:flex-start"><img alt="" src="${portrait(s.look)}" style="width:56px;height:56px;border:3px solid var(--ink);border-radius:4px;image-rendering:pixelated;flex:none"><div><b style="color:var(--red)">${esc(s.npc)}</b><p style="margin:4px 0 0" class="tx"></p></div></div><button class="btn green block" style="margin-top:12px">${i < lines.length - 1 ? 'Lanjut ▸' : btn}</button></div>`);
+      const v = $(`<div class="frame"><div style="display:flex;gap:10px;align-items:flex-start"><img alt="" src="${portrait(s.look)}" style="width:56px;height:56px;border:3px solid var(--ink);border-radius:4px;image-rendering:pixelated;flex:none"><div><b style="color:var(--red)">${esc(s.npc)}</b><p style="margin:4px 0 0" class="tx"></p></div></div><div class="stepnav"><button class="btn green nvb" type="button">${i < lines.length - 1 ? 'Lanjut ▸' : btn}</button><button class="btn ghost nvb" type="button" hidden>◂ Kembali</button></div></div>`);
       v.querySelector('.tx').textContent = fill(lines[i]);
-      v.querySelector('button').onclick = () => { i++; if (i < lines.length) show(); else then(); };
+      const [nx, bk] = v.querySelectorAll('button');
+      if (i > 0 || stg > 0) { bk.hidden = false; bk.onclick = () => { if (i > 0) { i--; show(); } else goStage(stg - 1, true); }; }
+      nx.onclick = () => { i++; if (i < lines.length) show(); else goStage(stg + 1); };
       body.replaceChildren(v); p.scrollTop = 0;
     };
     show();
   };
   const quiz = () => {
     const right = s.source_rows[0];
-    const others = list.filter(x => x.id !== s.id).map(x => x.source_rows[0]);
-    const opts = [right, ...shuffle(others).slice(0, 2)];
-    const shown = shuffle(opts);
-    const v = $(`<div class="frame"><h2 style="margin:0 0 4px">📖 Buka kitab</h2><p class="lead">${esc(s.pick)}</p><div class="opts"></div><div class="fb" aria-live="polite"></div></div>`);
-    const box = v.querySelector('.opts'), fb = v.querySelector('.fb');
+    if (!shown) { const others = list.filter(x => x.id !== s.id).map(x => x.source_rows[0]); shown = shuffle([right, ...shuffle(others).slice(0, 2)]); }
+    const v = $(`<div class="frame"><h2 style="margin:0 0 4px">📖 Buka kitab</h2><p class="lead">${esc(s.pick)}</p><div class="opts"></div><div class="fb" aria-live="polite"></div><div class="stepnav"><button class="btn green nvb" type="button" hidden>Lanjut ▸</button><button class="btn ghost nvb" type="button">◂ Kembali</button></div></div>`);
+    const box = v.querySelector('.opts'), fb = v.querySelector('.fb'), [nx, bk] = v.querySelectorAll('.stepnav button');
+    bk.onclick = () => goStage(0, true); nx.onclick = () => goStage(2);
+    const markSolved = () => { nx.hidden = false; };
     shown.forEach(r => {
       const b = $(`<button class="opt" style="text-align:left"><b class="small"></b><span style="display:block;font-weight:500;margin-top:4px"></span></button>`);
       b.querySelector('b').textContent = r.ref_label;
       b.querySelector('span').textContent = shortText(r);
+      if (solved && r === right) { b.classList.add('good'); fb.className = 'fb good'; fb.textContent = 'Tepat!'; markSolved(); }
       b.onclick = () => {
+        if (solved) return;
         if (r === right) {
-          sfx.good(); b.classList.add('good'); fb.className = 'fb good'; fb.textContent = 'Tepat!';
-          setTimeout(reveal, 700);
+          solved = true;
+          sfx.good(); b.classList.add('good'); fb.className = 'fb good'; fb.textContent = 'Tepat!'; markSolved();
+          setTimeout(() => { if (stage === 1) goStage(2); }, 700);
         } else { sfx.bad(); b.classList.add('bad'); fb.className = 'fb bad'; fb.textContent = 'Hmm, itu membahas hal lain. Baca lagi masalahnya, lalu coba lagi.'; setTimeout(() => b.classList.remove('bad'), 900); }
       };
       box.append(b);
@@ -98,9 +108,10 @@ function story(s, list) {
     body.replaceChildren(v); p.scrollTop = 0;
   };
   const reveal = () => {
-    const v = $(`<div class="frame"><h2 style="margin:0 0 6px">Pesan untuk ${esc(s.npc)}</h2><div class="cards"></div><button class="btn green block nx" style="margin-top:12px">Lanjut ▸</button></div>`);
+    const v = $(`<div class="frame"><h2 style="margin:0 0 6px">Pesan untuk ${esc(s.npc)}</h2><div class="cards"></div><div class="stepnav"><button class="btn green nvb nx" type="button">Lanjut ▸</button><button class="btn ghost nvb" type="button">◂ Kembali</button></div></div>`);
     s.source_rows.forEach(r => v.querySelector('.cards').append(sourceCard({ ...r, kind: r.id.split(':')[0] })));
-    v.querySelector('.nx').onclick = () => say(s.done, finish, 'Selesai ▸');
+    const [nx, bk] = v.querySelectorAll('.stepnav button');
+    bk.onclick = () => goStage(1); nx.onclick = () => goStage(3);
     body.replaceChildren(v); p.scrollTop = 0;
   };
   const finish = () => {
@@ -111,7 +122,7 @@ function story(s, list) {
     sfx.fanfare(); voice('you_win', 150);
     celebrate(`${s.npc}: "${fill(s.thanks)}"`, first ? `Kisah "${s.title}" selesai. +${coins} Koin Makna!` : `Kisah "${s.title}" diulang.`, portrait(s.look), () => { closePanel(); chapterView(); });
   };
-  say(s.ask, quiz, '📖 Buka kitab');
+  goStage(0);
 }
 // Text for a quiz option, always a verbatim part of the row: the ayah, the matn, or (for dialogues) the text from the
 // first quote after the narrator chain up to the next narrator bracket; otherwise the full text.

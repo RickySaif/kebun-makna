@@ -311,3 +311,13 @@ body{font-weight:500;letter-spacing:.1px}
 .kb-next{margin-top:6px;padding-top:6px;border-top:2px dashed #C9B98F;font-size:14px;font-weight:400}
 .kb-empty{padding:14px 8px;text-align:center;color:var(--ink-soft);border:2px dashed #C9B98F;border-radius:4px;font-size:14px}
 @media (min-width:760px){.kb-board{overflow:visible}.kb-col{flex:1 1 0}}
+
+/* Going back and forth (house rule): in every flow of steps or questions the learner can step back and forward. */
+.stepnav,.qnav{display:flex;gap:8px;margin-top:10px}
+.stepnav .btn,.qnav .btn{flex:1}
+.nvb{min-height:44px}
+.steps.nav i{position:relative;cursor:pointer}
+.steps.nav i::after{content:'';position:absolute;inset:-14px -3px}
+.steps.nav.locked i{cursor:default}
+.stepnav:empty,.qnav:empty{display:none}
+.stepnav .nvb.ghost,.qnav .nvb.ghost,.act .nvb.ghost{order:-1}

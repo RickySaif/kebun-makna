@@ -11,7 +11,7 @@ export const visitCam=()=>({camX,camY});
 import { play, sfx, stopAudio, voice } from './audio.js';
 import { cartGame, chase, pestGame, race } from './bosses.js';
 import { AW, BOSS, BY, DATA, EVENTS, HOUSE_TIERS, KAKEK, LV_XP, ORDER, QUEST, SLV_NAMES, seedPrice } from './data.js';
-import { celebrate, lesson, lessonStart, makeQ, renderQ, suratUtuh } from './lesson.js';
+import { backBtn, celebrate, fwdBtn, lesson, lessonStart, makeQ, renderQ, suratUtuh } from './lesson.js';
 import { addReview, addXP, canBuild, flushNotes, journal, levelView, note, pLevel, perk, renoNext, renoOpen, renoReady, repXP } from './progress.js';
 import { CHESTPOS, COLS, WORLD_EXIT_Y, ENTRY, FRUIT, GATE, GATE2, ICON, LOTS, OBJ, PLOTS, ROWS, SPOT, T, VC, VR, adjacent, bfs, blocked, drawChest, drawCrop, drawGate, drawHedge, drawHouse, drawHut, drawKid, drawLot, drawPlotSoil, drawShop, drawSign, drawTree, drawTrophy, drawWell, eastOpen, evLook, evName, farOpen, giverNo, hitObject, homeOf, isNight, npcHere, portrait, px, stageOf, villagers } from './render.js';
 import { blit, buildGround, canvasesOk, flushSprites, butterflySprite, cloudSprite, fenceSprite, gfxLite, glowSprite, hdCanvas, lowerCap, vignetteSprite } from './art.js';
@@ -267,6 +267,7 @@ export function dialog(who,lines,actions){
     txt.onclick=()=>{clearInterval(typing);txt.textContent=full;};
     if(!last){const b=$(`<button class="btn">Lanjut ▸</button>`);b.onclick=()=>{i++;show();};act.append(b);}
     else{ (actions||[]).forEach(([label,fn,cls])=>{const b=$(`<button class="btn ${cls||''}">${esc(label)}</button>`);b.onclick=fn;act.append(b);}); if(!actions||!actions.length){const b=$(`<button class="btn ghost">Oke</button>`);b.onclick=idleDialog;act.append(b);} }
+    if(i>0){const bk=$(`<button class="btn ghost nvb" aria-label="Kembali">◂</button>`);bk.onclick=()=>{i--;show();};act.append(bk);}   // house rule: back and forth
   };
   show();
 }
@@ -398,15 +399,28 @@ export function water(i){
 export function waterQuiz(no,finish){
   let need=3, streak=0;
   const pn=panel(`Menyiram ${QUEST[no].cropName}`,`Murajaah Surat ${BY[no].name} · 3 jawaban benar = 1 siraman`,()=>{});
-  const body=pn.querySelector('.pbody'); const frame=$(`<div class="frame"><div class="mgbar"><span>💧 <span id="wc">0</span>/3</span><span id="st"></span></div><div class="qh"></div></div>`); body.replaceChildren(frame);
-  let got=0;
-  const ask=()=>{ const q=makeQ([no],['meaning','meaning','listen','next']);
-    renderQ(frame.querySelector('.qh'),q,(ok,ms,fb)=>{
-      if(ok){got++;streak++;S.lv[q.w.a]=Math.min(3,lv(q.w.a)+1);save();sfx.water();fb.className='fb good';fb.textContent=pick(['Benar!','Hebat!','Pintar!']); if(streak>=3&&streak%3===0){comboPop(streak);voice('combo');}}
+  const body=pn.querySelector('.pbody'); const frame=$(`<div class="frame"><div class="mgbar"><span>💧 <span id="wc">0</span>/3</span><span id="st"></span></div><div class="qh"></div><div class="qnav"></div></div>`); body.replaceChildren(frame);
+  let got=0, pos=-1, done=false;
+  // House rule (back and forth): every question of this watering is kept in H with its answer. Back shows an earlier one
+  // as it was left (no sound, no scoring); forward goes on through H, and only at the end is a new question drawn.
+  const H=[];
+  const finishOnce=()=>{ if(done) return; done=true; finish(); };
+  const advance=()=>{ if(got>=need) return finishOnce(); H.push({q:makeQ([no],['meaning','meaning','listen','next'])}); show(H.length-1); };
+  const nav=()=>{ const e=H[pos], bs=[];
+    if(pos<H.length-1) bs.push(fwdBtn(()=>show(pos+1)));
+    else if(e.ans) bs.push(fwdBtn(advance,got>=need?'Selesai ▸':'Soal berikutnya ▸'));
+    if(pos>0) bs.push(backBtn(()=>show(pos-1)));
+    frame.querySelector('.qnav').replaceChildren(...bs); };
+  const show=i=>{ pos=i; const e=H[i], host=frame.querySelector('.qh');
+    if(e.ans){ renderQ(host,e.q,null,e.ans); nav(); return; }
+    renderQ(host,e.q,(ok,ms,fb,n)=>{
+      if(ok){got++;streak++;S.lv[e.q.w.a]=Math.min(3,lv(e.q.w.a)+1);save();sfx.water();fb.className='fb good';fb.textContent=pick(['Benar!','Hebat!','Pintar!']); if(streak>=3&&streak%3===0){comboPop(streak);voice('combo');}}
       else {streak=0;sfx.bad();fb.className='fb bad';fb.textContent='Tidak apa-apa, lihat jawaban yang hijau.';}
-      frame.querySelector('#wc').textContent=got;
-      setTimeout(()=>{ if(got>=need) finish(); else ask(); }, ok?700:1400); }); };
-  ask();
+      e.ans={n,text:fb.textContent,cls:fb.className};
+      frame.querySelector('#wc').textContent=got; nav();
+      setTimeout(()=>{ if(pos===i&&i===H.length-1) advance(); }, ok?700:1400); });
+    nav(); };
+  advance();
 }
 
 /* ---------- membangun rumah pemain ---------- */
@@ -448,7 +462,7 @@ export function onboarding(){
     <b>Buat tokohmu</b><div class="avslot" style="margin:6px 0 10px"></div>
     <button class="btn green block" id="go">Mulai berkebun ▸</button><p class="hint" id="err" style="margin:8px 0 0"></p></div>`);
   f.querySelector('.avslot').append(avatarBuilder(S.avatar,v=>{S.avatar=v;},{eyes:true,eyesNote:false})); // v3: avatar builder (the look is packed into S.avatar)
-  f.querySelector('#go').onclick=()=>{const n=f.querySelector('#nm').value.trim(); if(!n){f.querySelector('#err').textContent='Tulis namamu dulu, ya.';return;} const isNew=!S.name; S.name=n; save(); window.dispatchEvent(new Event('km-avatar')); sfx.fanfare(); voice('ready'); isNew?intro():farm();};
+  f.querySelector('#go').onclick=()=>{const n=f.querySelector('#nm').value.trim(); if(!n){f.querySelector('#err').textContent='Tulis namamu dulu, ya.';return;} const isNew=!S.name; S.name=n; save(); window.dispatchEvent(new Event('km-name')); window.dispatchEvent(new Event('km-avatar')); sfx.fanfare(); voice('ready'); isNew?intro():farm();};
   root.append(f);
 }
 function introDialog(){

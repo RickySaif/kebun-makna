@@ -62,14 +62,17 @@ export function firstLetter(ar) {
 
 /* ---------- small pieces of UI ---------- */
 function talk(body, who, lines, last, next) {
-  let k = 0;
-  const step = () => {
-    if (k >= lines.length) return next();
-    const line = fill(lines[k++]);
-    const v = $(`<div class="frame"><div style="display:flex;gap:10px;align-items:flex-start"><img alt="" src="${portrait(who.look)}" style="width:56px;height:56px;border:3px solid var(--ink);border-radius:4px;image-rendering:pixelated;flex:none"><div><div style="font-weight:700;color:var(--red)">${esc(who.npc)}</div><p style="margin:2px 0 0">${esc(line)}</p></div></div><button class="btn green block" style="margin-top:12px">${esc(k >= lines.length ? last : 'Lanjut ▸')}</button></div>`);
-    v.querySelector('button').onclick = step; body.replaceChildren(v);
+  if (!lines.length) return next();
+  let i = 0;   // house rule (back and forth): every line but the first has a back button
+  const show = () => {
+    const line = fill(lines[i]), final = i >= lines.length - 1;
+    const v = $(`<div class="frame"><div style="display:flex;gap:10px;align-items:flex-start"><img alt="" src="${portrait(who.look)}" style="width:56px;height:56px;border:3px solid var(--ink);border-radius:4px;image-rendering:pixelated;flex:none"><div><div style="font-weight:700;color:var(--red)">${esc(who.npc)}</div><p style="margin:2px 0 0">${esc(line)}</p></div></div><div class="stepnav"><button class="btn green nvb" type="button">${esc(final ? last : 'Lanjut ▸')}</button><button class="btn ghost nvb" type="button" ${i ? '' : 'hidden'}>◂ Kembali</button></div></div>`);
+    const [nx, bk] = v.querySelectorAll('button');
+    bk.onclick = () => { i--; show(); };
+    nx.onclick = () => { if (final) next(); else { i++; show(); } };
+    body.replaceChildren(v);
   };
-  step();
+  show();
 }
 const coins = n => { S.coins += n; save(); sfx.coin(); };
 function question(body, q, title, done) {
