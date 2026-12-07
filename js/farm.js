@@ -72,7 +72,6 @@ export function farm(){
       <div class="chip" title="Koin Makna"><img alt="" src="${ICON.coin}"><span id="coins">${S.coins}</span></div>
       <button class="chip lvchip" id="lvl" title="Level Petani">Lv ${pLevel()}<span class="minibar"><i style="width:${(()=>{const L=pLevel(),n=LV_XP[L+1];return n?Math.min(100,(S.xp-LV_XP[L])/(n-LV_XP[L])*100):100;})()}%"></i></span></button>
       <button class="btn ghost icon" id="jrn" aria-label="Jurnal Misi">📜</button>
-      <button class="btn ghost icon" id="kbn" aria-label="Papan Hafalan">📋</button>
       <button class="btn ghost icon" id="book" aria-label="Buku Kata">📖</button>
       <button class="btn ghost icon" id="gear" aria-label="Pengaturan">⚙</button></div>
     <div class="hud2"><div class="clock">Hari ${S.day} · <span id="clk">${clockStr()}</span></div>
@@ -84,7 +83,6 @@ export function farm(){
   cv.onclick=onTap;
   document.getElementById('gear').onclick=parentView;
   document.getElementById('book').onclick=bookView;
-  document.getElementById('kbn').onclick=()=>import('./kanban.js').then(m=>m.kanbanBoard()); // Papan Hafalan: kanban of the surahs
   document.getElementById('jrn').onclick=journal; document.getElementById('lvl').onclick=levelView; // v4: Lv → Level Petani, 📜 → missions
   setTimeout(flushNotes,700);
   if(introActive) introDialog(); else idleDialog();
@@ -481,7 +479,6 @@ export function parentView(){
         return $(`<div class="box"><h3>${s.name}</h3><p class="small" style="margin:0 0 6px">${s.ayat.filter(a=>S.ay[a.a]).length}/${s.ayat.length} ayat · ${ws.filter(w=>lv(w.a)>=3).length}/${ws.length} kata kuat · ${S.solved[no]?'masalah warga terjawab':'belum selesai'}</p>${need.length?`<div class="small"><b>Tanyakan lagi saat santai:</b><ul style="margin:6px 0 0;padding-left:20px">${need.map(w=>`<li><span class="ar" lang="ar" style="font-size:20px">${esc(w.ar)}</span> = ${esc(w.id)}</li>`).join('')}</ul></div>`:''}</div>`);}));
       if(tab==='arti') inner.replaceChildren($(`<p class="small" style="margin:0 0 10px">Semua arti yang dipakai di aplikasi. <span class="tag">disesuaikan</span> = ejaan atau pilihan kata kami rapikan, arti asli dari sumber ditulis di bawahnya.</p>`),...ORDER.map(no=>{const s=BY[no];return $(`<div class="box"><h3>${s.name}</h3><div class="tablewrap"><table><thead><tr><th>Ayat</th><th>Kata</th><th>Arti</th></tr></thead><tbody>${s.ayat.map(a=>a.w.map((w,k)=>`<tr><td>${k===0?a.n:''}</td><td class="ar" lang="ar">${esc(w.ar)}</td><td>${esc(w.id)}${w.id_id===undefined&&w.id!==w.src?`<br><span class="tag">disesuaikan</span> <span class="small" style="color:#6A4E36">sumber: ${esc(w.src)}</span>`:''}</td></tr>`).join('')+`<tr><td></td><td colspan="2" class="small" style="color:#6A4E36">Terjemahan ayat: ${esc(a.tr)}</td></tr>`).join('')}</tbody></table></div></div>`);}));
       if(tab==='atur'){ const b=$(`<div><div class="box"><h3>Pengaturan</h3>
-        <label class="toggle"><input type="checkbox" id="unl" ${S.unlockAll?'checked':''}> Buka semua misi tanpa urutan (termasuk boss)</label>
         <label class="toggle"><input type="checkbox" id="sfx" ${S.sfx?'checked':''}> Bunyi efek</label>
         <label class="toggle"><input type="checkbox" id="voi" ${S.voice?'checked':''}> Suara penyiar (rekaman manusia, bahasa Inggris)</label>
         <div class="row" style="margin-top:12px"><button class="btn ghost" id="rn">Ganti nama/tokoh</button><button class="btn ghost" id="rs" style="color:#C0472E">Mulai ulang dari awal</button></div><div id="cf"></div>
@@ -492,10 +489,6 @@ export function parentView(){
         <li><b>Bacaan:</b> Syaikh Mishary Rashid Alafasy per ayat (versebyversequran.com). Audio per kata dipotong dari rekaman ayat yang sama; batas kata ditentukan manual mengikuti tajwid.</li>
         <li><b>Suara penyiar</b> ("You win!", "Combo!", "3-2-1"): Kenney Voiceover Pack, kenney.nl, lisensi CC0.</li></ul>
         <p class="small" style="margin:8px 0 0">Bila menemukan arti atau potongan bunyi yang keliru, mohon dicek dengan mushaf terjemah per kata Kemenag atau ustaz/ustazah setempat.</p></div></div>`);
-        b.querySelector('#unl').onchange=e=>{const box=e.target;
-          if(!box.checked){S.unlockAll=false;save();return;}
-          box.checked=false; // only turns on after the player confirms
-          confirmBox({title:'Buka semua misi?',lines:['Semua misi dan boss langsung terbuka, <b>tanpa urutan cerita</b>. Kamu bisa melewati pelajaran yang seharusnya dipelajari dulu.','Misi yang sudah kamu kerjakan tetap tersimpan. Pilihan ini bisa dimatikan lagi kapan saja.'],ok:'Ya, buka semua',onOk:()=>{box.checked=true;S.unlockAll=true;save();}});};
         b.querySelector('#sfx').onchange=e=>{S.sfx=e.target.checked;save();};
         b.querySelector('#voi').onchange=e=>{S.voice=e.target.checked;save();if(S.voice)voice('ready');};
         b.querySelector('#rn').onclick=()=>{closePanel();onboarding();};

@@ -19,6 +19,12 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Not run:** the signed-in tests (`phase1-account`, `phase3+`) need `KM_EMAIL`/`KM_PASS`, which were not in this session.
 - **Note for Ricky:** new players now sign up with Google, so the sign-up form's "Nama panggilan" and WhatsApp fields never show. The trigger fills `display_name` from the Google name and the number comes from the one-time "Satu langkah lagi" screen after login, so nothing is lost.
 
+## 2026-12-08 — Papan Hafalan and "Buka semua misi" removed (Ricky)
+- **Removed:** the Papan Hafalan (📋 kanban of the 10 surahs, `js/kanban.js` and its CSS) and the setting "Buka semua misi tanpa urutan (termasuk boss)", which never unlocked anything (`activeEvent()` always returned the first unfinished mission). `S.unlockAll` is no longer read; old saves that have it are unaffected. The villagers keep their fixed story order.
+- **Kept:** the localhost-only test save `#/tamu/demo`, now in `js/demo.js`.
+- **Also live in this push:** the back-and-forth navigation and renaming work from 2026-11-28 (see that section), rebased onto the bug fixes and languages; English added for its new texts.
+- **Tests:** bima-intro, back-and-forth, fit-height and i18n pass.
+
 ## 2026-12-07 — Bahasa Indonesia + English, and Hikma: a home for several games (Ricky)
 **Live since 2026-12-08** (Ricky approved the merge). Indonesian is the default on every address and browser; English only after tapping EN (Ricky, 2026-12-08).
 - **What players see (Indonesian):** nothing changes in the game except two small **ID | EN** chips on the start screen and a "Bahasa · Language" box in ⚙ Pengaturan.

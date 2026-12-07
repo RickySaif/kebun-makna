@@ -91,11 +91,11 @@ async function bootGame(skipModel) {
 }
 
 // Trial: a fresh game that is never written to the device or the cloud.
-// On localhost only, `#/tamu/demo` starts the trial with sample progress in every column of the Papan Hafalan and skips the model download.
+// On localhost only, `#/tamu/demo` starts the trial with sample progress (js/demo.js) and skips the model download.
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
 async function bootGuest() {
   mode = 'guest';
-  const demo = isLocal && /^#\/tamu\/demo/.test(location.hash) ? (await import('./kanban.js')).demoState() : null;
+  const demo = isLocal && /^#\/tamu\/demo/.test(location.hash) ? (await import('./demo.js')).demoState() : null;
   setS(demo ? Object.assign(fresh(), demo) : fresh()); normalize(); setPersist(false);
   trialRibbon();
   bootGame(!!demo);
