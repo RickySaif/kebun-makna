@@ -188,7 +188,8 @@ function siram({ no, finish, quiz }) {
   // Even when the recognizer isn't ready on this phone (still downloading, crashed last time, error), the reading page
   // opens: it says why and offers "Coba lagi". Leaving it without a checked reading waters with the classic quiz.
   if (!FLAGS.recitationGate) return quiz();
-  const st = L(no), ev = eventFor(no), wasSiap = isSiap(no);
+  // the day's village event needs a checked reading: don't use it up when this watering falls back to the quiz
+  const st = L(no), ev = model.status === 'ready' ? eventFor(no) : null, wasSiap = isSiap(no);
   const pn = panel(`Menyiram ${QUEST[no].cropName}`, `Membaca Surat ${BY[no].name} · Tingkat ${st.lv}`, () => {});
   const body = pn.querySelector('.pbody');
   const before = ev && ev.before ? ev.before : (b, n) => n(), after = ev && ev.after ? ev.after : (b, n) => n();

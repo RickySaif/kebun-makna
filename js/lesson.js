@@ -9,7 +9,8 @@ import { S, bump, fill, lv, save, surahDone } from './state.js';
 import { $, closePanel, esc, panel, pick, praiseLine, shuffle } from './ui.js';
 
 /* ---------- lesson ---------- */
-export function lessonStart(no){ const j=BY[no].ayat.findIndex(a=>!S.ay[a.a]); lesson(no,j<0?0:j,false); }
+export function lessonStart(no){ if(surahDone(no)&&!S.solved[no]) return suratUtuh(no,false); // every ayah done: go on to Surat Utuh, not back to ayah 1
+  const j=BY[no].ayat.findIndex(a=>!S.ay[a.a]); lesson(no,j<0?0:j,false); }
 // ctx (optional, used by the trade-route chapter in dagang.js): {sub, back, after(j)} — the lesson then reports back to
 // the caller instead of walking the farm story; the farm's own quests never pass it.
 export function lesson(no,j,review,ctx){

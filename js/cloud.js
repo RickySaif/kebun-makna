@@ -64,7 +64,7 @@ async function push() {
   meta.busy = true;
   try {
     const c = await sb();
-    const state = JSON.parse(JSON.stringify(S));
+    const json = JSON.stringify(S), state = JSON.parse(json);
     const next = meta.version + 1;
     let ok = false;
     if (meta.version === 0) {
@@ -78,7 +78,8 @@ async function push() {
       ok = data && data.length === 1;
     }
     if (ok) {
-      meta.version = next; meta.dirty = false; writeMeta();
+      // a change made while this write was in flight is still unsent: keep it dirty so pagehide/flushNow sends it
+      meta.version = next; meta.dirty = JSON.stringify(S) !== json; writeMeta();
       const snap = publicSnapshot();
       await c.from('farm_public').upsert({
         profile_id: meta.uid, snapshot: snap, level: levelOf(S.xp || 0),
@@ -132,7 +133,10 @@ export async function startCloud(uid, { onReplace } = {}) {
   let row = null, offline = false;
   try {
     const c = await sb();
-    const { data, error } = await c.from('game_saves').select('state, version').eq('profile_id', uid).maybeSingle();
+    // offline with an expired token supabase-js keeps retrying the refresh: give up and play from the device copy
+    // (only with a device copy to fall back on: a new device keeps waiting for its save)
+    const q = c.from('game_saves').select('state, version').eq('profile_id', uid).maybeSingle();
+    const { data, error } = local.st ? await Promise.race([q, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), navigator.onLine ? 8000 : 2000))]) : await q;
     if (error) throw error;
     row = data;
   } catch (e) { offline = true; }

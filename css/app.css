@@ -81,3 +81,9 @@ body.has-tabs{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .cbox-card p{margin:0 0 8px;font-size:15px;line-height:1.4}
 .cbox-card .row{margin-top:12px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .cbox-card .btn.danger{background:#C0472E;color:#fff}
+
+/* the trial ribbon (15px) must not cover panel titles or the HUD */
+body.has-ribbon #root:has(> .farmview){padding-top:15px}
+body.has-ribbon .panel{top:15px}
+/* a toast must never swallow a tap on the dialog buttons under it */
+.toast{pointer-events:none}

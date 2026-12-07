@@ -5,7 +5,8 @@ import { BY, EVENTS, ORDER, QUEST } from './data.js';
 /* ---------- state ---------- */
 export const KEY='kebun-makna-v3';
 export const fresh=()=>({name:'',avatar:0,coins:0,day:1,min:0,ay:{},stars:{},lv:{},solved:{},seeds:{},plots:Array(18).fill(null),basket:{},pos:{x:2,y:4},
-  unlockAll:false,sfx:true,voice:true,pendingPlant:null,house:0,trophies:{},chest:false,bestRace:0});
+  unlockAll:false,sfx:true,voice:true,pendingPlant:null,house:0,trophies:{},chest:false,bestRace:0,
+  vh:{},whole:{},wholeStars:{},reviews:{},slv:{}}); // the last five were only added by migrate() at boot, so "Mulai ulang" broke the journal and the last ayah
 export let S=fresh();
 export function setS(v){S=v;}
 // v2: beta never writes the classic key (the live game shares this origin); guests start from a copy of it

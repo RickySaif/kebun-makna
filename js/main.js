@@ -57,13 +57,18 @@ window.addEventListener('km-eyes', () => { if (inGame() && S.name && S.noEyes !=
 window.addEventListener('km-avatar', () => { if (eyesChosen() && S.noEyes !== eyesOff()) { S.noEyes = eyesOff(); save(); } if (mode === 'player') updateMyAvatar(S.avatar | 0).catch(() => {}); });
 hooks.atur = box => { accountBox(box); box.prepend(settingsBox()); box.prepend(displayBox()); };
 
+// The chapters and the read-aloud watering plug into the farm. Every way into the game must install them (a brand-new
+// account used to skip this and water with the old quiz for its whole first session).
+function installChapters() {
+  import('./akhlak.js').then(m => m.installAkhlak()).catch(() => {}); // next chapter, only after boss4 + 10 surahs
+  import('./dagang.js').then(m => m.installDagang()).catch(() => {}); // Perjalanan Dagang: same unlock, new surahs
+  return import('./siram.js').then(m => m.installSiram()).catch(() => {}); // watering = reading the surah aloud (ladder 1–5) + daily village events
+}
 async function bootGame(skipModel) {
   if (!eyesChosen() && typeof S.noEyes === 'boolean') setEyesOff(S.noEyes, false); // adopt the account's choice on a new device
   if (!skipModel) await prepareScreen(); // the recitation recognizer is downloaded and built before the game starts
   migrate();
-  import('./akhlak.js').then(m => m.installAkhlak()).catch(() => {}); // next chapter, only after boss4 + 10 surahs
-  import('./dagang.js').then(m => m.installDagang()).catch(() => {}); // Perjalanan Dagang: same unlock, new surahs
-  import('./siram.js').then(m => m.installSiram()).catch(() => {}); // watering = reading the surah aloud (ladder 1–5) + daily village events
+  installChapters();
   if (!S.name) onboarding(); else farm();
 }
 
@@ -85,6 +90,7 @@ function bootLocal() {
   setTimeout(() => toast('Belum masuk: progres hanya di perangkat ini.'), 1200);
 }
 function trialRibbon() {
+  document.body.classList.add('has-ribbon'); // panels and the farm start below it
   const r = $(`<a class="trial-ribbon" href="#">Uji coba. Hasil tidak disimpan. <u>Masuk</u></a>`);
   r.onclick = e => { e.preventDefault(); location.hash = ''; location.reload(); };
   document.body.append(r);
@@ -125,12 +131,13 @@ async function bootPlayer(p) {
   // v4: the look chosen on the profile is the game's look
   if (S.name && typeof p.avatar === 'number' && (S.avatar | 0) !== p.avatar) { S.avatar = p.avatar; save(); }
   // friends' waterings and salam since the last visit (Phase 4)
-  try { const v = await import('./visit.js'); const { note } = await import('./progress.js'); await v.applyVisits(note); } catch (e) {}
+  // (with a time limit: offline with an expired token this request would hang the start for a minute)
+  try { const v = await import('./visit.js'); const { note } = await import('./progress.js'); await Promise.race([v.applyVisits(note), new Promise(r => setTimeout(r, navigator.onLine ? 6000 : 1000))]); } catch (e) {}
   if (!S.name) {
     S.name = String(p.display_name || '').slice(0, 16); S.avatar = p.avatar | 0;
     if (!eyesChosen() && typeof S.noEyes === 'boolean') setEyesOff(S.noEyes, false);
     await prepareScreen();
-    migrate(); save(); intro();
+    migrate(); await installChapters(); save(); intro();
   } else bootGame();
 }
 
@@ -139,10 +146,16 @@ async function route() {
   if (h.startsWith('#/dukung')) { mode = 'page'; const m = await import('./support.js'); return m.supportPage(); }
   if (h.startsWith('#/admin')) { mode = 'page'; await loadProfile().catch(() => null); const m = await import('./admin.js'); return m.adminPage(); }
   let p = null;
-  try { p = await loadProfile(); if (p) cacheProfile(p); }
+  // Offline with an expired token, supabase-js retries the refresh for about a minute and then reports "no session":
+  // the player saw a blank page and then the login screen. Give up early and use the cache instead.
+  // Only when this device has the player's profile cached (a new device keeps waiting, however slow the network).
+  const slow = ms => new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms));
+  let rawUser = null; try { const raw = JSON.parse(localStorage.getItem('kebun-makna-auth') || 'null'); rawUser = raw && (raw.user || (raw.currentSession && raw.currentSession.user)) || null; } catch (e) {}
+  const cached = cachedProfile(), canCache = !!(rawUser && rawUser.id && cached && cached.id === rawUser.id);
+  try { p = await (canCache ? Promise.race([loadProfile(), slow(navigator.onLine ? 8000 : 1500)]) : loadProfile()); if (p) cacheProfile(p); }
   catch (e) {
-    // offline: keep a signed-in child playing from the local cache
-    try { const c = await sb(); const { data: { session: s } } = await c.auth.getSession(); if (s) { session.user = s.user; p = cachedProfile(); if (p && p.id !== s.user.id) p = null; session.profile = p; } } catch (e2) {}
+    // offline: keep a signed-in child playing from the local cache (the stored session names the user)
+    if (rawUser && rawUser.id) { session.user = rawUser; p = cached && cached.id === rawUser.id ? cached : null; session.profile = p; }
   }
   // The recitation model (~93 MB, once) starts downloading right after a successful login (Ricky), parents included,
   // so it is ready by the first ayah. Download only: it is streamed into storage, the memory-heavy build waits for the
@@ -182,6 +195,7 @@ const SOCIAL = /^#\/(beranda|profil|grup|kunjungi|lomba)/;
 window.addEventListener('hashchange', () => {
   if (!mode || mode === 'start') return;
   if (mode === 'social' && SOCIAL.test(location.hash)) { route(); return; }
+  if (mode === 'player' && /^#?\/?$/.test(location.hash)) return; // the Kebun tab while already on the farm: nothing to do
   if (mode === 'player') { flushNow(); setTimeout(() => location.reload(), 300); return; }
   location.reload();
 });

@@ -44,7 +44,7 @@ export function chase(){
     }
     drawScene(t);
   }
-  const ask=()=>{ if(st.over) return; const q=makeQ(B.pool);
+  const ask=()=>{ if(!document.body.contains(v)) return; if(st.over) return; const q=makeQ(B.pool);
     renderQ(v.querySelector('.qh'),q,(ok,ms,fb)=>{ if(st.over) return;
       if(ok){ const fast=ms<3000; st.boost+=fast?3.2:2.2; st.streak++; S.lv[q.w.a]=Math.min(3,lv(q.w.a)+1); sfx.boost(); fb.className='fb good'; fb.textContent=fast?'SPRINT!':'Lari!'; if(st.streak%3===0){comboPop(st.streak);voice('combo');} }
       else { st.stumble=0.8; st.boost=0; st.streak=0; sfx.bad(); fb.className='fb bad'; fb.textContent='Tersandung! Lihat jawaban yang hijau.'; }
@@ -84,7 +84,7 @@ export function race(){
     }
     drawScene(t);
   }
-  const ask=()=>{ if(over) return; const q=makeQ(B.pool.filter(n=>BY[n].ayat.some(a=>S.ay[a.a])));
+  const ask=()=>{ if(!document.body.contains(v)) return; if(over) return; const q=makeQ(B.pool.filter(n=>BY[n].ayat.some(a=>S.ay[a.a])));
     renderQ(v.querySelector('.qh'),q,(ok,ms,fb)=>{ if(over) return;
       if(ok){ const fast=ms<2500, mid=ms<5000; boost+=fast?4.2:mid?3.2:2.4; streak++; S.lv[q.w.a]=Math.min(3,lv(q.w.a)+1); sfx.boost(); fb.className='fb good'; fb.textContent=fast?'TURBO!':'Ngebut!'; if(streak%3===0){comboPop(streak);voice('combo');} }
       else { boost=Math.max(0,boost-1.5); streak=0; sfx.bad(); fb.className='fb bad'; fb.textContent='Mesin tersendat! Lihat jawaban yang hijau.'; }
@@ -97,9 +97,9 @@ export function race(){
   }
   const qh=v.querySelector('.qh'); qh.innerHTML='<div class="qprompt"><div class="big" id="cd" style="font-size:48px;font-weight:700">3</div></div>';
   const cd=qh.querySelector('#cd'); voice('3'); tone([[440,0,.15]]);
-  setTimeout(()=>{cd.textContent='2';voice('2');tone([[440,0,.15]]);},900);
-  setTimeout(()=>{cd.textContent='1';voice('1');tone([[440,0,.15]]);},1800);
-  setTimeout(()=>{cd.textContent='Mulai!';voice('begin');tone([[880,0,.3]]);started=true;last=performance.now();ask();},2700);
+  setTimeout(()=>{if(!document.body.contains(v)) return; cd.textContent='2';voice('2');tone([[440,0,.15]]);},900);
+  setTimeout(()=>{if(!document.body.contains(v)) return; cd.textContent='1';voice('1');tone([[440,0,.15]]);},1800);
+  setTimeout(()=>{if(!document.body.contains(v)) return; cd.textContent='Mulai!';voice('begin');tone([[880,0,.3]]);started=true;last=performance.now();ask();},2700);
   rid=requestAnimationFrame(frameLoop);
 }
 
@@ -135,7 +135,7 @@ export function cartGame(){
     drawCart(CARTX-24,54+jy,st.bekal); drawKid(c,CARTX,58+jy,S.avatar,st.pause>0?0:f4(),null,3);
     if(st.pause>0){px(c,CARTX+4,50,4,4,'#F4B400');}
   }
-  function nextQuestion(){ if(st.over) return; const o=obs.find(o=>o.state==='open'); if(!o){ v.querySelector('.qh').innerHTML='<div class="qprompt"><div class="lead">Hampir sampai!</div></div>'; return; }
+  function nextQuestion(){ if(!document.body.contains(v)) return; if(st.over) return; const o=obs.find(o=>o.state==='open'); if(!o){ v.querySelector('.qh').innerHTML='<div class="qprompt"><div class="lead">Hampir sampai!</div></div>'; return; }
     o.state='asking'; const q=makeQ(B.pool);
     renderQ(v.querySelector('.qh'),q,(ok,ms,fb)=>{ if(st.over) return;
       if(o.state!=='asking'){fb.className='fb bad';fb.textContent='Terlambat! Gerobak sudah sampai di rintangan.';return;}
@@ -206,7 +206,7 @@ export function pestGame(){
     }
     drawScene(t);
   }
-  const ask=()=>{ if(over) return; const q=makeQ(B.pool);
+  const ask=()=>{ if(!document.body.contains(v)) return; if(over) return; const q=makeQ(B.pool);
     renderQ(v.querySelector('.qh'),q,(ok,ms,fb)=>{ if(over) return;
       if(ok){ const n=ms<3000?2:1; let sent=0; for(let i=0;i<n;i++) if(sendBird()) sent++; streak++; S.lv[q.w.a]=Math.min(3,lv(q.w.a)+1); sfx.boost(); fb.className='fb good'; fb.textContent=sent?(n===2?'Dua burung datang!':'Burung datang!'):'Benar! Belum ada ulat, burung siaga.'; if(streak%3===0){comboPop(streak);voice('combo');} }
       else { streak=0; sfx.bad(); fb.className='fb bad'; fb.textContent='Belum tepat. Lihat jawaban yang hijau.'; }
