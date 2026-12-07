@@ -270,6 +270,9 @@ export function dialog(who,lines,actions){
   show();
 }
 export function idleDialog(){
+  // Kakek Umar's welcome must end with its "Siap!" button: that is what lets the first villager (Bima) walk in.
+  // Anything that replaced it (tapping the sign, a tree, an empty plot) comes back here on "Oke", so show it again.
+  if(introActive&&document.getElementById('dlg')) return introDialog();
   dlgBusy=false;
   const d=document.getElementById('dlg'); if(!d) return;
   const e=activeEvent(); const ready=S.plots.filter(p=>p&&stageOf(p)===4).length; const thirsty=S.plots.filter(p=>p&&stageOf(p)<4&&!p.watered).length; const wateredAll=S.plots.some(p=>p&&p.watered)&&!thirsty;
