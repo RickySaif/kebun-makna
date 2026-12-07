@@ -27,7 +27,7 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Hikma hub:** on hikma.web.app the root is now "Hikma — Learn to be a good Muslim through play" with the games: Kebun Makna (Play ▸) and a "coming soon" card. The game opens as `?g=kebun-makna` with a "◂ Hikma" link back. km.generasimerdeka.com still opens the game directly. One account and one language choice for all games. Future games save in a new `platform_saves` table.
 - **How it works:** `js/i18n.js` (dictionary keyed by the Indonesian text + a DOM observer; Indonesian players run none of it), `js/i18n/en.js`, `js/platform.js`, rules in CLAUDE.md. Tools: `content/tools/i18n-extract.mjs` (find untranslated text), `content/tools/quran-en.mjs` (rebuild the English Qur'an data).
 - **Tests:** new `tests/i18n.mjs` passes (dictionary placeholders, English Qur'an coverage, Indonesian default on localhost, hub in English, game opens from the hub, Kakek's welcome and An-Nas 1 in English, no page errors). A screen sweep in English found no Indonesian left on the start, onboarding, farm, panels, journal, board, shop and settings screens of a new game and the demo save. The Indonesian tests give the same results as before.
-- **Needs applying:** `20261207100000_platform_saves.sql` (only for future games; nothing uses it yet).
+- **Applied 2026-12-08:** `20261207100000_platform_saves.sql`.
 - **Decided (Ricky, 2026-12-08):** keep "Garden of Meaning"; Indonesian is always the default; merge and go live.
 - **Questions for Ricky:** (3) Hadith cards in English mode show the Indonesian text: do you want an English hadith source (for example sunnah.com, with its own numbering) added to the `sources` library later? (4) Ustaz review of the English lines in CONTENT_REVIEW.md before English is announced.
 
@@ -45,7 +45,7 @@ Three review agents read and played the live game (trial mode, faked sign-ins wi
 - **The Kebun tab on the farm** reloaded the game (and the 90 MB model screen): now does nothing when you're already there.
 - **Toasts swallowed taps** on the dialog buttons under them (`pointer-events:none`); **the trial ribbon covered panel titles and the HUD** (they now start below it).
 - **Pengaturan → Progres counted the 6 trade-route surahs** before they're unlocked ("0/97 ayat" for a new player): it counts the 10 village surahs.
-- **Server timestamps (security):** players could set `created_at`/`created_on` on their own posts, comments, waterings and activity, beating the daily limits, pinning posts with a future date, or hiding a friend's visits with a 2099 date. Migration `20261207090000_server_timestamps.sql` makes the server set them. **Needs applying.**
+- **Server timestamps (security):** players could set `created_at`/`created_on` on their own posts, comments, waterings and activity, beating the daily limits, pinning posts with a future date, or hiding a friend's visits with a 2099 date. Migration `20261207090000_server_timestamps.sql` makes the server set them (applied 2026-12-08).
 - **Not fixed (needs Ricky):** "Buka semua misi tanpa urutan" does nothing: `activeEvent()` returns the first unfinished mission either way, so the switch never unlocks anything (the Papan Hafalan honours it, the Jurnal doesn't). Either remove the switch, or give each mission in the Jurnal a start button when it is on (bosses then need a guard: with no learned words `makeQ` returns null and the boss crashes). Which one?
 - **Tests run:** bima-intro, fit-height, stats, dagang-content, word-audio pass; the agents' own repro scripts now show the fixed behaviour. v3-visuals, practice-lock, phase0-playthrough and split-monolith fail exactly as on the unchanged code (stale tests / need the real model). Nothing that signs in was run (no test credentials).
 
@@ -325,8 +325,7 @@ Ricky: the first version felt like extra quests in a panel, not a map. Now:
 All planned phases are built. What remains is Ricky's: the ustaz review of the whole beta, measuring recitation timing on Amtar's iPhone (dashboard → Percobaan membaca), and the cutover.
 
 ## Needs applying
-- `20261129090000_display_name_guard.sql` (2026-11-29, rename): trigger on `profiles.display_name` that trims, limits to 1-16 chars and runs the `banned_words` filter. Until it is applied, renaming still works (the name syncs to the public profile) but without the word filter. Apply it soon: the name is shown to other players.
-- (earlier: `20261109060000_groups_fix_progress_admin` applied 2026-11-09 by the local session, with `admin_link_payment` changed to accept family names via `resolve_family`)
+(none) — applied 2026-12-08 at Ricky's request: `20261129090000_display_name_guard` (profiles.display_name trimmed, 1–16 chars, word filter; checked: a 20-character name is refused), `20261207090000_server_timestamps` (server sets created_at/created_on on posts, comments, farm_interactions, activity_log) and `20261207100000_platform_saves` (3 RLS policies). Applied through the Supabase connector, so their version numbers in the database are the apply time, not the file names.
 
 ## Decisions made (assumed)
 Ricky can overrule any of these.
