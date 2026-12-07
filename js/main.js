@@ -4,6 +4,8 @@ import { checkSurahLevels } from './progress.js';
 import { S, save, setS, fresh, normalize, setPersist } from './state.js';
 import { $, esc, root, toast } from './ui.js';
 import { hooks } from './hooks.js';
+import { loadLang, langSwitch, LANGS, lang, quranSource, t as L10 } from './i18n.js';
+import { wantsHub, hubPage, onPlatform, hubUrl } from './platform.js';
 import { sb, session, loadProfile, signOut, updateMyAvatar } from './api.js';
 import { eyesOff, eyesChosen, setEyesOff, gfxLite, setGfxLite } from './art.js';
 import { eyesToggle } from './avatar.js';
@@ -55,7 +57,15 @@ function displayBox() {
 const inGame = () => mode === 'guest' || mode === 'local' || mode === 'player';
 window.addEventListener('km-eyes', () => { if (inGame() && S.name && S.noEyes !== eyesOff()) { S.noEyes = eyesOff(); save(); } });
 window.addEventListener('km-avatar', () => { if (eyesChosen() && S.noEyes !== eyesOff()) { S.noEyes = eyesOff(); save(); } if (mode === 'player') updateMyAvatar(S.avatar | 0).catch(() => {}); });
-hooks.atur = box => { accountBox(box); box.prepend(settingsBox()); box.prepend(displayBox()); };
+// Language (Bahasa / English): one switch for every Hikma game on this device
+function langBox() {
+  const b = $(`<div class="box" translate="no"><h3>Bahasa · Language</h3><p class="small" style="margin:0 0 8px">Pilih bahasa permainan. Choose the game's language.</p><div class="lsw"></div><p class="small qsrc" style="margin:8px 0 0"></p></div>`);
+  b.querySelector('.lsw').append(langSwitch('big'));
+  if (lang() !== 'id') b.querySelector('.qsrc').textContent = (LANGS[lang()].beta ? 'Beta. ' : '') + (quranSource() || '');
+  if (onPlatform()) { const a = $(`<a class="btn ghost" style="margin-top:10px;display:inline-block"></a>`); a.href = hubUrl(); a.textContent = L10('Semua permainan Hikma'); b.append(a); }
+  return b;
+}
+hooks.atur = box => { accountBox(box); box.prepend(settingsBox()); box.prepend(displayBox()); box.prepend(langBox()); };
 
 // The chapters and the read-aloud watering plug into the farm. Every way into the game must install them (a brand-new
 // account used to skip this and water with the old quiz for its whole first session).
@@ -143,6 +153,8 @@ async function bootPlayer(p) {
 
 async function route() {
   const h = location.hash;
+  // Hikma platform: the hub lists the games (js/platform.js); Kebun Makna's own address goes straight to the game
+  if (wantsHub()) { mode = 'page'; let hp = null; try { hp = await Promise.race([loadProfile(), new Promise(r => setTimeout(() => r(null), 5000))]); } catch (e) {} return hubPage(hp); }
   if (h.startsWith('#/dukung')) { mode = 'page'; const m = await import('./support.js'); return m.supportPage(); }
   if (h.startsWith('#/admin')) { mode = 'page'; await loadProfile().catch(() => null); const m = await import('./admin.js'); return m.adminPage(); }
   let p = null;
@@ -201,6 +213,7 @@ window.addEventListener('hashchange', () => {
 });
 
 (async () => {
+  await loadLang(); // English (and later languages) before the first screen; Indonesian: nothing to load
   try {
     const c = await sb();
     c.auth.onAuthStateChange(ev => {

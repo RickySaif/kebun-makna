@@ -1,5 +1,6 @@
 // farm.js — split verbatim from the classic single-file game (Phase 0). v2 additions are marked "v2".
 import { hooks } from './hooks.js';
+import { t as L10 } from './i18n.js';
 
 /* ---------- v2: read-only farm for visits (same renderer, no game input) ---------- */
 export function startVisitView(canvas,pos){ cv=canvas; fitCanvas();
@@ -157,8 +158,8 @@ window.addEventListener('resize',fitCanvas); window.addEventListener('km-gfx',()
 let fxSeed=7; const fxRnd=()=>(fxSeed=(fxSeed*16807)%2147483647)/2147483647; // own generator: effects must not consume the game's Math.random
 function puff(x,y,n,col,up){ if(parts.length>60) return; for(let i=0;i<n;i++) parts.push({x:x+fxRnd()*4-2,y:y+fxRnd()*2,vx:(fxRnd()-.5)*.012,vy:up?-.012-fxRnd()*.008:-.004,life:0,max:up?1600:420,col,s:up?2:1.5}); }
 function tag(c,X,Y,w,text,dark,light,t){ const b=Math.sin(t/260)>0?0:.5; c.fillStyle=dark; c.fillRect(X+.5,Y+b,w-1,9); c.fillRect(X,Y+b+.5,w,8); c.fillRect(X+w/2-2,Y+b+9,4,1); c.fillRect(X+w/2-1,Y+b+10,2,1);
-  c.fillStyle=light; c.fillRect(X+1,Y+b+1,w-2,7); c.fillStyle='#fff'; c.font='bold 6.5px "Fredoka",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(text,X+w/2,Y+b+4.8); c.textAlign='left'; c.textBaseline='alphabetic'; }
-function board(c,X,Y,w,text){ px(c,X,Y,w,14,'#6E4426'); px(c,X+1,Y+1,w-2,12,'#C98A52'); px(c,X+1,Y+1,w-2,1.5,'#E3A96C'); px(c,X+4,Y+14,2,4,'#6E4426'); px(c,X+w-6,Y+14,2,4,'#6E4426'); c.fillStyle='#2B1D12'; c.font='bold 6.5px "Fredoka",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(text,X+w/2,Y+7.5); c.textAlign='left'; c.textBaseline='alphabetic'; }
+  c.fillStyle=light; c.fillRect(X+1,Y+b+1,w-2,7); c.fillStyle='#fff'; c.font='bold 6.5px "Fredoka",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(L10(text),X+w/2,Y+b+4.8); c.textAlign='left'; c.textBaseline='alphabetic'; }
+function board(c,X,Y,w,text){ px(c,X,Y,w,14,'#6E4426'); px(c,X+1,Y+1,w-2,12,'#C98A52'); px(c,X+1,Y+1,w-2,1.5,'#E3A96C'); px(c,X+4,Y+14,2,4,'#6E4426'); px(c,X+w-6,Y+14,2,4,'#6E4426'); c.fillStyle='#2B1D12'; c.font='bold 6.5px "Fredoka",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(L10(text),X+w/2,Y+7.5); c.textAlign='left'; c.textBaseline='alphabetic'; }
 export function draw(t){
   const c=ctx, k=cv._k||2, VW=VC*T, VH=VR*T;
   const tx=me.fx*T+8-VW/2, ty=me.fy*T+8-VH/2;
@@ -261,7 +262,7 @@ export function dialog(who,lines,actions){
   const show=()=>{
     const last=i===lines.length-1;
     d.replaceChildren($(`<div style="display:contents"><img class="portrait" alt="" src="${who.portrait||portrait(who.look,who.av)}"><div class="body"><div class="who">${esc(who.npc)}</div><div class="txt"></div><div class="row act"></div></div></div>`));
-    const txt=d.querySelector('.txt'), act=d.querySelector('.act'); const full=fill(lines[i]); let k=0; clearInterval(typing);
+    const txt=d.querySelector('.txt'), act=d.querySelector('.act'); const full=fill(L10(lines[i])); let k=0; clearInterval(typing);
     typing=setInterval(()=>{k+=2;txt.textContent=full.slice(0,k);if(k>=full.length)clearInterval(typing);},22);
     txt.onclick=()=>{clearInterval(typing);txt.textContent=full;};
     if(!last){const b=$(`<button class="btn">Lanjut ▸</button>`);b.onclick=()=>{i++;show();};act.append(b);}
@@ -287,7 +288,7 @@ export function idleDialog(){
     : typeof e==='number'?`${QUEST[e].npc} sedang menunggumu. Cari orang dengan tanda seru (!).`
     : wateredAll?'Semua tanaman sudah disiram. Tidur di rumah supaya besok pagi tumbuh.'
     : 'Rawat kebunmu, ulangi ayat di sumur, dan kumpulkan kartu di Buku Kata.';
-  d.replaceChildren($(`<div style="display:contents"><img class="portrait" alt="" src="${portrait(null,S.avatar)}"><div class="body"><div class="who">${esc(S.name)}</div><div class="txt">${esc(msg)}</div></div></div>`));
+  d.replaceChildren($(`<div style="display:contents"><img class="portrait" alt="" src="${portrait(null,S.avatar)}"><div class="body"><div class="who">${esc(S.name)}</div><div class="txt">${esc(L10(msg))}</div></div></div>`));
 }
 
 /* ---------- interactions ---------- */
@@ -464,7 +465,7 @@ export function parentView(){
     const render=()=>{ tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
       if(tab==='progres') inner.replaceChildren($(`<div class="box"><h3>Ringkasan</h3><p class="small" style="margin:0">Hari ke-${S.day} di game · ${ORDER.reduce((s,n)=>s+BY[n].ayat.filter(a=>S.ay[a.a]).length,0)}/${ORDER.reduce((s,n)=>s+BY[n].ayat.length,0)} ayat · ${ORDER.flatMap(words).filter(w=>lv(w.a)>=3).length}/${ORDER.flatMap(words).length} kata kuat (benar saat menyiram/boss) · rumah tingkat ${S.house+1}</p></div>`),...ORDER.map(no=>{const s=BY[no],ws=words(no),need=ws.filter(w=>lv(w.a)>0&&lv(w.a)<3);
         return $(`<div class="box"><h3>${s.name}</h3><p class="small" style="margin:0 0 6px">${s.ayat.filter(a=>S.ay[a.a]).length}/${s.ayat.length} ayat · ${ws.filter(w=>lv(w.a)>=3).length}/${ws.length} kata kuat · ${S.solved[no]?'masalah warga terjawab':'belum selesai'}</p>${need.length?`<div class="small"><b>Tanyakan lagi saat santai:</b><ul style="margin:6px 0 0;padding-left:20px">${need.map(w=>`<li><span class="ar" lang="ar" style="font-size:20px">${esc(w.ar)}</span> = ${esc(w.id)}</li>`).join('')}</ul></div>`:''}</div>`);}));
-      if(tab==='arti') inner.replaceChildren($(`<p class="small" style="margin:0 0 10px">Semua arti yang dipakai di aplikasi. <span class="tag">disesuaikan</span> = ejaan atau pilihan kata kami rapikan, arti asli dari sumber ditulis di bawahnya.</p>`),...ORDER.map(no=>{const s=BY[no];return $(`<div class="box"><h3>${s.name}</h3><div class="tablewrap"><table><thead><tr><th>Ayat</th><th>Kata</th><th>Arti</th></tr></thead><tbody>${s.ayat.map(a=>a.w.map((w,k)=>`<tr><td>${k===0?a.n:''}</td><td class="ar" lang="ar">${esc(w.ar)}</td><td>${esc(w.id)}${w.id!==w.src?`<br><span class="tag">disesuaikan</span> <span class="small" style="color:#6A4E36">sumber: ${esc(w.src)}</span>`:''}</td></tr>`).join('')+`<tr><td></td><td colspan="2" class="small" style="color:#6A4E36">Terjemahan ayat: ${esc(a.tr)}</td></tr>`).join('')}</tbody></table></div></div>`);}));
+      if(tab==='arti') inner.replaceChildren($(`<p class="small" style="margin:0 0 10px">Semua arti yang dipakai di aplikasi. <span class="tag">disesuaikan</span> = ejaan atau pilihan kata kami rapikan, arti asli dari sumber ditulis di bawahnya.</p>`),...ORDER.map(no=>{const s=BY[no];return $(`<div class="box"><h3>${s.name}</h3><div class="tablewrap"><table><thead><tr><th>Ayat</th><th>Kata</th><th>Arti</th></tr></thead><tbody>${s.ayat.map(a=>a.w.map((w,k)=>`<tr><td>${k===0?a.n:''}</td><td class="ar" lang="ar">${esc(w.ar)}</td><td>${esc(w.id)}${w.id_id===undefined&&w.id!==w.src?`<br><span class="tag">disesuaikan</span> <span class="small" style="color:#6A4E36">sumber: ${esc(w.src)}</span>`:''}</td></tr>`).join('')+`<tr><td></td><td colspan="2" class="small" style="color:#6A4E36">Terjemahan ayat: ${esc(a.tr)}</td></tr>`).join('')}</tbody></table></div></div>`);}));
       if(tab==='atur'){ const b=$(`<div><div class="box"><h3>Pengaturan</h3>
         <label class="toggle"><input type="checkbox" id="unl" ${S.unlockAll?'checked':''}> Buka semua misi tanpa urutan (termasuk boss)</label>
         <label class="toggle"><input type="checkbox" id="sfx" ${S.sfx?'checked':''}> Bunyi efek</label>

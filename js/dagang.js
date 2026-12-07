@@ -20,6 +20,7 @@ import { addXP, note } from './progress.js';
 import { sourceCard } from './social.js';
 import { logActivity } from './api.js';
 import { unlocked } from './akhlak.js';
+import { t as L10, localizeSurah } from './i18n.js';
 
 const BASE = new URL('../content/dagang/', import.meta.url).href; // js/ → content/dagang/
 const PRICE = 8;                                                  // coins per vegetable sold
@@ -32,6 +33,7 @@ async function load() {
   if (ST) return ST;
   const story = await (await fetch(BASE + 'story.json')).json();
   const surahs = (await Promise.all(story.surahs.map(async n => { try { const r = await fetch(BASE + `surah-${n}.json`); return r.ok ? await r.json() : null; } catch (e) { return null; } }))).filter(Boolean);
+  surahs.forEach(localizeSurah); // English: meanings from Quran.com / Saheeh International (js/i18n/quran-en.js)
   surahs.forEach(e => { if (!BY[e.no]) { DATA.push(e); BY[e.no] = e; } }); // lets lessons, questions and word cards use them
   story.flat = story.legs.flatMap(l => l.stops);
   return (ST = story);
@@ -110,9 +112,9 @@ function routeHint(from, to) {
 
 /* ---------- the overworld: free walking, camera follows ---------- */
 const VW = 12 * T, VH = 11 * T;
-function board(c, X, Y, w, text) { px(c, X, Y, w, 12, '#6E4426'); px(c, X + 1, Y + 1, w - 2, 10, '#C98A52'); px(c, X + 1, Y + 1, w - 2, 1.5, '#E3A96C'); c.fillStyle = '#2B1D12'; c.font = 'bold 5.5px "Fredoka",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, X + w / 2, Y + 6.5); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
+function board(c, X, Y, w, text) { px(c, X, Y, w, 12, '#6E4426'); px(c, X + 1, Y + 1, w - 2, 10, '#C98A52'); px(c, X + 1, Y + 1, w - 2, 1.5, '#E3A96C'); c.fillStyle = '#2B1D12'; c.font = 'bold 5.5px "Fredoka",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(L10(text), X + w / 2, Y + 6.5); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
 function tag(c, X, Y, w, text, dark, light, t) { const b = Math.sin(t / 260) > 0 ? 0 : .5; c.fillStyle = dark; c.fillRect(X + .5, Y + b, w - 1, 9); c.fillRect(X, Y + b + .5, w, 8); c.fillRect(X + w / 2 - 2, Y + b + 9, 4, 1); c.fillRect(X + w / 2 - 1, Y + b + 10, 2, 1);
-  c.fillStyle = light; c.fillRect(X + 1, Y + b + 1, w - 2, 7); c.fillStyle = '#fff'; c.font = 'bold 6.5px "Fredoka",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, X + w / 2, Y + b + 4.8); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
+  c.fillStyle = light; c.fillRect(X + 1, Y + b + 1, w - 2, 7); c.fillStyle = '#fff'; c.font = 'bold 6.5px "Fredoka",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(L10(text), X + w / 2, Y + b + 4.8); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
 
 async function worldView(quiet) {
   await load(); stopAudio();
@@ -245,7 +247,7 @@ function drawFx(c, t) {
     const x = f.from.x + (f.to.x - f.from.x) * p, y = f.from.y + (f.to.y - f.from.y) * p - (f.kind === 'text' ? 0 : Math.sin(p * Math.PI) * 14);
     if (f.kind === 'veg') c.drawImage(vegPic(f.k).cv, x - 6, y - 6, 12, 12);
     else if (f.kind === 'coin') { px(c, x - 3, y - 3, 6, 6, '#7A5A10'); px(c, x - 2.5, y - 2.5, 5, 5, '#F4C430'); px(c, x - 1.5, y - 2, 1.5, 1.5, '#FFF6A0'); }
-    else { c.globalAlpha = Math.min(1, 2 - 2 * p); c.font = 'bold 10px "Fredoka",sans-serif'; c.textAlign = 'center'; c.lineWidth = 2.5; c.strokeStyle = '#2B1D12'; c.strokeText(f.text, x, y); c.fillStyle = '#FFD84A'; c.fillText(f.text, x, y); c.textAlign = 'left'; c.globalAlpha = 1; }
+    else { c.globalAlpha = Math.min(1, 2 - 2 * p); c.font = 'bold 10px "Fredoka",sans-serif'; c.textAlign = 'center'; c.lineWidth = 2.5; c.strokeStyle = '#2B1D12'; c.strokeText(L10(f.text), x, y); c.fillStyle = '#FFD84A'; c.fillText(L10(f.text), x, y); c.textAlign = 'left'; c.globalAlpha = 1; }
   }
 }
 const vegList = c => Object.entries(c).flatMap(([k, v]) => Array(Math.max(0, v)).fill(k)).slice(0, 10);

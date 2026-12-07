@@ -1,0 +1,42 @@
+// Languages (js/i18n.js) and the Hikma hub (js/platform.js). No account needed.
+//   node tests/i18n.mjs            (BASE defaults to http://127.0.0.1:8765)
+import { newPage, noModel, assert, close, BASE } from './lib.mjs';
+import EN from '../js/i18n/en.js';
+import { WORDS, AYAT } from '../js/i18n/quran-en.js';
+import { DATA } from '../js/data.js';
+
+// 1. dictionary: every placeholder survives, no empty strings
+const ph = s => (String(s).match(/\{[^{}\s]+\}/g) || []).sort().join();
+const bad = Object.entries(EN).filter(([k, v]) => v != null && (v === '' || ph(k) !== ph(v)));
+assert(!bad.length, 'en.js: placeholders kept in every translation ' + bad.slice(0, 3).map(x => x[0]).join(' | '));
+// 2. Qur'an English covers every word and ayah of the 10 surahs (real sources only)
+const words = DATA.flatMap(s => s.ayat.flatMap(a => a.w));
+assert(words.every(w => WORDS[w.a]), 'quran-en.js: an English meaning for every word of the 10 surahs');
+assert(DATA.every(s => s.ayat.every(a => AYAT[a.a])), 'quran-en.js: an English translation for every ayah');
+
+// 3. browser: Indonesian stays the default off the Hikma addresses
+let page = await newPage('id'); await noModel(page);
+await page.goto(BASE + '/'); await page.waitForSelector('.title h1', { timeout: 30000 });
+assert(await page.$eval('.title h1', e => e.textContent) === 'Kebun Makna', 'localhost root: the game in Indonesian');
+assert(await page.$eval('html', e => e.lang) === 'id', 'html lang=id');
+
+// 4. English: hub, then the game, then the first farm dialog
+page = await newPage('en'); await noModel(page);
+await page.addInitScript(() => localStorage.setItem('hikma-lang', 'en'));
+await page.goto(BASE + '/?hub'); await page.waitForSelector('a.hubgame', { timeout: 30000 });
+assert(/Choose a game/.test(await page.innerText('.hub')), 'hub in English');
+await page.click('a.hubgame'); await page.waitForSelector('.title h1', { timeout: 30000 });
+assert(/\?g=kebun-makna/.test(page.url()), 'the hub opens the game with ?g=kebun-makna');
+assert(await page.$eval('.title h1', e => e.textContent) === 'Garden of Meaning', 'game title in English');
+assert(!!(await page.$('.hublink')), 'a link back to the hub inside the game');
+await page.click('#guest'); // "Try it first without an account"
+await page.waitForSelector('#nm, .prep .act button', { timeout: 30000 });
+if (await page.$('.prep .act button')) await page.click('.prep .act button >> nth=-1');
+await page.waitForSelector('#nm'); await page.fill('#nm', 'Test'); await page.click('#go');
+await page.waitForFunction(() => /This is your farm/.test(document.getElementById('dlg').innerText), null, { timeout: 15000 }).catch(() => {});
+assert(/This is your farm/.test(await page.$eval('#dlg', e => e.innerText)), "Kakek Umar's welcome in English");
+await page.evaluate(async () => { const l = await import('./js/lesson.js'); l.lessonStart(114); });
+await page.waitForSelector('#layer .panel', { timeout: 10000 });
+assert(/Say, "I seek refuge in the Lord of mankind/.test(await page.innerText('#layer')), 'An-Nas 1: Saheeh International translation');
+assert(!page.errors.length, 'no page errors ' + page.errors.join(' | '));
+await close();

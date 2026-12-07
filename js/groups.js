@@ -72,7 +72,7 @@ async function groupDetail(id) {
     <div style="margin-top:10px"><b>Target minggu ini: ${goal} ayat</b>
       <div class="minibar" style="height:16px;background:#E8DDBF;border:3px solid var(--ink);border-radius:6px;overflow:hidden;margin-top:6px"><div style="height:100%;width:${Math.min(100, total / goal * 100)}%;background:#7CD35E"></div></div>
       <p class="small" style="margin:4px 0 0">${pe ? 'Progres belum bisa dihitung (menunggu pembaruan server).' : `${total} dari ${goal} ayat selesai bersama sejak Senin.${total >= goal ? ' MasyaAllah, target tercapai! 🎉' : ''}`}</p></div></div>`);
-  head.querySelector('.nm').textContent = g.name;
+  head.querySelector('.nm').textContent = g.name; head.querySelector('.nm').setAttribute('translate', 'no');
   body.append(head);
   if (owner) {
     const ed = $(`<div class="frame" style="margin-bottom:12px"><b>Pengaturan (pengelola)</b>

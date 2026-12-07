@@ -3,6 +3,8 @@ import { $, esc, root } from './ui.js';
 import { avatarCanvas, eyesToggle } from './avatar.js';
 import { sb, session, friendly, loadProfile, renderGoogleButton, warmGoogle } from './api.js';
 import { normalizeWhatsapp } from './phone.js';
+import { langSwitch } from './i18n.js';
+import { hubLink } from './platform.js';
 
 // Google is the only sign-in shown (Ricky, 2026-11-23). Set to false to bring back the email form.
 const ONLY_GOOGLE = true;
@@ -13,7 +15,7 @@ export const isRememberedGuest = () => { try { return localStorage.getItem(MODE)
 
 export { avatarCanvas };
 
-const title = sub => $(`<div class="title"><h1>Kebun Makna</h1><p>${esc(sub)}</p></div>`);
+const title = sub => { const el = $(`<div class="title"><h1>Kebun Makna</h1><p>${esc(sub)}</p></div>`); const sw = langSwitch('corner'), hl = hubLink(); if (hl) sw.prepend(hl); el.prepend(sw); return el; };
 const busy = (btn, on, label) => { btn.disabled = on; if (label) btn.innerHTML = on ? '<span class="spinner"></span>' : esc(label); };
 
 /** Start screen. Calls handlers.{login, guest, local}. */

@@ -5,6 +5,7 @@ import { BY, DATA } from './data.js';
 import { sb, session, friendly, logActivity, signOut } from './api.js';
 import { avatarCanvas } from './account.js';
 import { badgeFor, loadTiers } from './badges.js';
+import { isId } from './i18n.js';
 
 export const REACTIONS = [
   { k: 'masyaallah', label: 'MasyaAllah', e: '🌟' },
@@ -38,13 +39,15 @@ export function sourceCard(src) {
   if (!src) return $(`<div class="srccard"><p class="small">Sumber tidak tersedia.</p></div>`);
   const isQ = src.id.startsWith('quran:');
   const m = matn(src);
-  const c = $(`<div class="srccard">
+  // translate="no": the source text is shown exactly as in the library, in every language (never machine-translated)
+  const c = $(`<div class="srccard" translate="no">
     ${isQ ? `<div class="ar" lang="ar" dir="rtl"></div>` : ''}
     <p class="idn"></p>
     <div class="small ref"><b></b> · <span class="attr"></span></div>
     ${!isQ ? `<button class="linkbtn more">Lihat lengkap</button><div class="full" hidden><div class="ar" lang="ar" dir="rtl" style="font-size:20px"></div><p class="small fullid"></p></div>` : ''}
   </div>`);
   if (isQ) c.querySelector('.ar').textContent = src.arabic;
+  if (!isId()) c.querySelector('.ref').insertAdjacentHTML('afterend', '<p class="small srcnote">Indonesian translation from the source library. An English translation of this source is not in the game yet.</p>');
   c.querySelector('.idn').textContent = isQ ? src.indonesian : (m ? `“${m}”` : src.indonesian.slice(0, 700) + (src.indonesian.length > 700 ? '…' : ''));
   c.querySelector('.ref b').textContent = src.ref_label;
   c.querySelector('.attr').textContent = src.attribution;
@@ -138,7 +141,7 @@ function postCard(p, author, src, reacts, ncom) {
     <div class="comments" hidden></div></article>`);
   card.querySelector('.top').append(nameRow(author, fmt(p.created_at) + (p.hidden ? ' · disembunyikan' : '')));
   card.querySelector('.src').append(sourceCard(src));
-  card.querySelector('.body').textContent = p.body;
+  card.querySelector('.body').textContent = p.body; card.querySelector('.body').setAttribute('translate', 'no'); // a player's own words
   const rx = card.querySelector('.reacts');
   const drawR = () => {
     rx.replaceChildren(...REACTIONS.map(R => {
@@ -173,7 +176,7 @@ async function loadComments(p, box, counter) {
   cs.forEach(x => {
     const r = $(`<div class="cmt"><div class="h"></div><p></p><div class="small"><button class="linkbtn rp">Laporkan</button>${(x.author_id === me() || p.author_id === me()) ? ' · <button class="linkbtn dl">Hapus</button>' : ''}</div></div>`);
     r.querySelector('.h').append(nameRow(A[x.author_id], fmt(x.created_at)));
-    r.querySelector('p').textContent = x.body;
+    r.querySelector('p').textContent = x.body; r.querySelector('p').setAttribute('translate', 'no');
     r.querySelector('.rp').onclick = () => report({ comment_id: x.id });
     const d = r.querySelector('.dl'); if (d) d.onclick = async () => { const { error: e } = await c.from('comments').delete().eq('id', x.id); if (e) toast(friendly(e)); else r.remove(); };
     box.append(r);

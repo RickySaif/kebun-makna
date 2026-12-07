@@ -82,6 +82,33 @@ body.has-tabs{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .cbox-card .row{margin-top:12px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .cbox-card .btn.danger{background:#C0472E;color:#fff}
 
+/* language switch (js/i18n.js) */
+.langsw{display:flex;gap:6px;justify-content:center}
+.langsw.corner{justify-content:flex-end;margin:0 0 2px}
+.langchip{font:600 13px/1 "Fredoka",sans-serif;min-width:40px;min-height:32px;padding:6px 10px;border:3px solid var(--ink,#2B1D12);border-radius:10px;background:#FFF6DE;color:var(--ink,#2B1D12);cursor:pointer}
+.langchip.on{background:#7CD35E}
+.langsw.big .langchip{font-size:15px;min-width:56px;min-height:40px}
+.srcnote{color:#6A4E36;margin:6px 0 0}
+
+/* Hikma hub (js/platform.js) */
+.hub{max-width:520px;margin:0 auto;padding:12px 12px 32px}
+.hub .title h1{font-size:56px}
+.hubtop{display:flex;justify-content:flex-end;align-items:center}
+.hubwho{color:#fff;text-shadow:1px 1px 0 #2B1D12;text-align:center;margin:4px 0 14px}
+.hubh{color:#fff;text-shadow:2px 2px 0 #2B1D12;margin:8px 4px}
+.hubgames{display:flex;flex-direction:column;gap:12px}
+.hubgame{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink,#2B1D12)}
+.hubgame.soon{opacity:.75}
+.hubicon{font-size:44px;line-height:1;width:56px;text-align:center}
+.hubtxt{flex:1;display:flex;flex-direction:column;gap:4px}
+.hubtxt b{font-size:20px}
+.hubmeta{color:#6A4E36}
+.hubplay{white-space:nowrap}
+.hubfoot{text-align:center;margin-top:18px}
+.hubfoot a{color:#fff}
+.hublink{font:600 14px/1 "Fredoka",sans-serif;color:#fff;text-shadow:1px 1px 0 #2B1D12;text-decoration:none;margin-right:auto;padding:8px 4px}
+.title .langsw.corner{align-items:center}
+
 /* the trial ribbon (15px) must not cover panel titles or the HUD */
 body.has-ribbon #root:has(> .farmview){padding-top:15px}
 body.has-ribbon .panel{top:15px}

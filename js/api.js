@@ -1,5 +1,6 @@
 // api.js — Supabase client and backend helpers (auth, username, activity log).
 import { SUPABASE_URL, SUPABASE_KEY, SUPABASE_ESM } from './config.js';
+import { lang } from './i18n.js';
 
 let _sb = null, _loading = null;
 export const session = { user: null, profile: null, guest: false };
@@ -70,7 +71,7 @@ export function loadGIS() {
   if (window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve(window.google);
   if (_gis) return _gis;
   _gis = new Promise((res, rej) => {
-    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client?hl=' + lang(); s.async = true;
     s.onload = () => (window.google && window.google.accounts) ? res(window.google) : rej(new Error('GIS unavailable'));
     s.onerror = () => { _gis = null; rej(new Error('GIS unavailable')); };
     document.head.append(s);
@@ -103,7 +104,7 @@ export async function renderGoogleButton(el, onDone, onError) {
       } catch (e) { onError(e); }
     },
   });
-  g.accounts.id.renderButton(el, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular', locale: 'id', width: Math.min(320, Math.max(200, el.clientWidth || 300)) });
+  g.accounts.id.renderButton(el, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular', locale: lang(), width: Math.min(320, Math.max(200, el.clientWidth || 300)) });
   return true;
 }
 
