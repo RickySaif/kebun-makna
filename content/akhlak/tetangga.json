@@ -31,7 +31,11 @@
       "ref_label": "HR. Muslim no. 4758",
       "arabic": "حَدَّثَنَا أَبُو كَامِلٍ الْجَحْدَرِيُّ وَإِسْحَقُ بْنُ إِبْرَاهِيمَ وَاللَّفْظُ لِإِسْحَقَ قَالَ أَبُو كَامِلٍ حَدَّثَنَا و قَالَ إِسْحَقُ أَخْبَرَنَا عَبْدُ الْعَزِيزِ بْنُ عَبْدِ الصَّمَدِ الْعَمِّيُّ حَدَّثَنَا أَبُو عِمْرَانَ الْجَوْنِيُّ عَنْ عَبْدِ اللَّهِ بْنِ الصَّامِتِ عَنْ أَبِي ذَرٍّ قَالَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَا أَبَا ذَرٍّ إِذَا طَبَخْتَ مَرَقَةً فَأَكْثِرْ مَاءَهَا وَتَعَاهَدْ جِيرَانَكَ",
       "indonesian": "Telah menceritakan kepada kami [Abu Kamil Al Jahdari] dan [Ishaq bin Ibrahim] dan lafazh ini milik Ishaq dia berkata; [Abu Kamil] Telah menceritakan kepada kami dan berkata [Ishaq]; Telah mengabarkan kepada kami ['Abdul 'Aziz bin 'Abdush Shamad Al 'Ammi]; Telah menceritakan kepada kami [Abu 'Imran Al Jauni] dari ['Abdullah bin Ash Shamit] dari [Abu Dzar] dia berkata; Rasulullah shallallahu 'alaihi wasallam bersabda: \"Wahai Abu Dzar, Apabila kamu memasak kuah sayur, maka perbanyaklah airnya, dan berikanlah sebagiannya kepada tetanggamu.\"",
-      "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)"
+      "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+      "english": "Abu Dharr reported Allah's Messenger (ﷺ) as saying:Abu Dharr, when you prepare the broth, add water to that and give that (as a present) to your neighbour",
+      "english_ref": "Sahih Muslim, Book 45, Hadith 185",
+      "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
+      "english_note": null
     }
   ]
 }

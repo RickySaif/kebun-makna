@@ -34,7 +34,7 @@ Read `docs/PLAN.md` for the phased work and acceptance criteria. Keep `docs/PROG
 | `farm_public` (profile_id, snapshot jsonb, level, surahs_done) | any signed-in user | self (for farm visits) |
 | `activity_log` (profile_id, kind, detail) | self, admin | self (insert) |
 | `farm_interactions` (visitor, owner, kind water/salam, preset) | both parties | visitor; water is unique per visitor, owner and day |
-| `sources` (id `quran:S:A` / `bukhari:N` / `muslim:N`, ref_label, arabic, indonesian, attribution, `search` tsvector) | everyone | nobody (read-only library) |
+| `sources` (id `quran:S:A` / `bukhari:N` / `muslim:N`, ref_label, arabic, indonesian, attribution, `search` tsvector; for the 13 story hadith also `english`, `english_ref`, `english_attribution`, `english_note`, matched by Arabic text, see CONTENT_REVIEW.md) | everyone | nobody (read-only library) |
 | `follows` | any signed-in user | follower |
 | `posts` (author, **source_id required**, body ≤ 500) | everyone, except hidden posts (visible to author, admin) | author. The trigger enforces the word filter and 10 posts a day. Admin can set `hidden`. |
 | `comments` (post, author, body ≤ 280) | same as posts | author (60 a day, filtered). The post author, or admin can delete. |

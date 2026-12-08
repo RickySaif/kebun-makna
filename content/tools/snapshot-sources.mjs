@@ -10,7 +10,7 @@ const idx = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
 for (const id of idx.stories) {
   const f = path.join(dir, id + '.json');
   const s = JSON.parse(fs.readFileSync(f, 'utf8'));
-  const { data, error } = await c.from('sources').select('id, ref_label, arabic, indonesian, attribution').in('id', s.sources);
+  const { data, error } = await c.from('sources').select('id, ref_label, arabic, indonesian, attribution, english, english_ref, english_attribution, english_note').in('id', s.sources);
   if (error) throw error;
   if (data.length !== s.sources.length) throw new Error(`${id}: missing source rows ${s.sources}`);
   s.source_rows = s.sources.map(x => data.find(r => r.id === x));

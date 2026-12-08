@@ -5,7 +5,7 @@ import { BY, DATA } from './data.js';
 import { sb, session, friendly, logActivity, signOut } from './api.js';
 import { avatarCanvas } from './account.js';
 import { badgeFor, loadTiers } from './badges.js';
-import { isId, quranText } from './i18n.js';
+import { isId, quranText, t as L10 } from './i18n.js';
 
 export const REACTIONS = [
   { k: 'masyaallah', label: 'MasyaAllah', e: '🌟' },
@@ -36,7 +36,7 @@ export function matn(src) {
   return null;
 }
 export function sourceCard(src) {
-  if (!src) return $(`<div class="srccard"><p class="small">Sumber tidak tersedia.</p></div>`);
+  if (!src) return $(`<div class="srccard"><p class="small">${esc(L10('Sumber tidak tersedia.'))}</p></div>`);
   const isQ = src.id.startsWith('quran:');
   const m = matn(src);
   // translate="no": the source text is shown exactly as in the library, in every language (never machine-translated)
@@ -47,21 +47,24 @@ export function sourceCard(src) {
     ${!isQ ? `<button class="linkbtn more">Lihat lengkap</button><div class="full" hidden><div class="ar" lang="ar" dir="rtl" style="font-size:20px"></div><p class="small fullid"></p></div>` : ''}
   </div>`);
   if (isQ) c.querySelector('.ar').textContent = src.arabic;
-  // English: an ayah shows Saheeh International (ustaz, 2026-12-08); a hadith keeps the library's Indonesian with a note
-  const qEn = isQ && !isId() ? quranText(src.id) : null;
-  if (!isId() && !qEn) c.querySelector('.ref').insertAdjacentHTML('afterend', `<p class="small srcnote">Indonesian translation from the source library. An English translation of this ${isQ ? 'ayah' : 'hadith'} is not in the game yet.</p>`);
-  c.querySelector('.idn').textContent = qEn || (isQ ? src.indonesian : (m ? `“${m}”` : src.indonesian.slice(0, 700) + (src.indonesian.length > 700 ? '…' : '')));
-  c.querySelector('.ref b').textContent = src.ref_label;
-  c.querySelector('.attr').textContent = qEn ? 'Saheeh International, via Quran.com' : src.attribution;
+  // English: an ayah shows Saheeh International (ustaz, 2026-12-08); a hadith its English edition (sources.english,
+  // matched to the Lidwa hadith by its Arabic text); anything without English keeps the library's Indonesian with a note
+  const qEn = isQ && !isId() ? quranText(src.id) : null, hEn = !isQ && !isId() && src.english ? src : null;
+  if (!isId() && !qEn && !hEn) c.querySelector('.ref').insertAdjacentHTML('afterend', `<p class="small srcnote">Indonesian translation from the source library. An English translation of this ${isQ ? 'ayah' : 'hadith'} is not in the game yet.</p>`);
+  c.querySelector('.idn').textContent = qEn || (hEn ? hEn.english : (isQ ? src.indonesian : (m ? `“${m}”` : src.indonesian.slice(0, 700) + (src.indonesian.length > 700 ? '…' : ''))));
+  c.querySelector('.ref b').textContent = hEn ? `${hEn.english_ref} · ${src.ref_label} (Lidwa)` : src.ref_label;
+  c.querySelector('.attr').textContent = qEn ? 'Saheeh International, via Quran.com' : hEn ? (hEn.english_attribution || '') : src.attribution;
   if (!isQ) {
+    const more = isId() ? 'Lihat lengkap' : hEn ? 'Show the Arabic and the full Indonesian' : 'Show in full', less = isId() ? 'Tutup' : 'Close';
+    c.querySelector('.more').textContent = more;
     c.querySelector('.full .ar').textContent = src.arabic; c.querySelector('.fullid').textContent = src.indonesian;
-    c.querySelector('.more').onclick = e => { const f = c.querySelector('.full'); f.hidden = !f.hidden; e.target.textContent = f.hidden ? 'Lihat lengkap' : 'Tutup'; };
+    c.querySelector('.more').onclick = e => { const f = c.querySelector('.full'); f.hidden = !f.hidden; e.target.textContent = f.hidden ? more : less; };
   }
   return c;
 }
 export async function getSources(ids) {
   const out = {}; ids = [...new Set(ids)].filter(Boolean); if (!ids.length) return out;
-  const c = await sb(); const { data, error } = await c.from('sources').select('id, kind, ref_label, arabic, indonesian, attribution').in('id', ids);
+  const c = await sb(); const { data, error } = await c.from('sources').select('id, kind, ref_label, arabic, indonesian, attribution, english, english_ref, english_attribution').in('id', ids);
   if (error) throw error; (data || []).forEach(s => out[s.id] = s); return out;
 }
 
@@ -239,7 +242,7 @@ export function composer(preset) {
   const listSources = (srcs) => {
     const w = $(`<div class="srclist"></div>`);
     if (!srcs.length) w.append($(`<p class="small">Tidak ada hasil.</p>`));
-    srcs.forEach(s => { const b = $(`<button class="srcpick"><b></b><span></span></button>`); b.querySelector('b').textContent = s.ref_label; b.querySelector('span').textContent = (matn(s) || s.indonesian).slice(0, 110) + '…'; b.onclick = () => choose(s); w.append(b); });
+    srcs.forEach(s => { const b = $(`<button class="srcpick"><b></b><span></span></button>`); b.querySelector('b').textContent = s.ref_label; b.querySelector('span').textContent = ((!isId() && s.english) || matn(s) || s.indonesian).slice(0, 110) + '…'; b.onclick = () => choose(s); w.append(b); });
     return w;
   };
   let modeTok = 0;
@@ -259,7 +262,7 @@ export function composer(preset) {
       const go = async () => {
         const q = f.querySelector('input').value.trim(); if (!q) return; const res = f.querySelector('.res');
         res.replaceChildren($(`<span class="spinner"></span>`));
-        const c = await sb(); const { data, error } = await c.from('sources').select('id, kind, ref_label, arabic, indonesian, attribution').textSearch('search', q, { type: 'websearch', config: 'simple' }).limit(25);
+        const c = await sb(); const { data, error } = await c.from('sources').select('id, kind, ref_label, arabic, indonesian, attribution, english, english_ref, english_attribution').textSearch('search', q, { type: 'websearch', config: 'simple' }).limit(25);
         res.replaceChildren(error ? $(`<p class="err">${esc(friendly(error))}</p>`) : listSources(data || []));
       };
       f.querySelector('button').onclick = go; f.querySelector('input').onkeydown = e => { if (e.key === 'Enter') go(); };

@@ -43,9 +43,11 @@ const cards = await page.evaluate(async () => {
   const s = await import('./js/social.js');
   const q = s.sourceCard({ id: 'quran:7:31', ref_label: "QS. Al-A'raf 7:31", attribution: 'Kemenag', arabic: 'يٰبَنِيْٓ اٰدَمَ', indonesian: 'Wahai anak cucu Adam…' });
   const h = s.sourceCard({ id: 'bukhari:194', ref_label: 'HR. Bukhari no. 194', attribution: 'Lidwa', arabic: 'حَدَّثَنَا', indonesian: 'Telah menceritakan kepada kami … "Nabi berwudu dengan satu mud"' });
-  return { q: q.innerText, h: h.innerText };
+  const he = s.sourceCard({ id: 'muslim:4760', ref_label: 'HR. Muslim no. 4760', attribution: 'Lidwa', arabic: 'حَدَّثَنِي', indonesian: 'Telah menceritakan … "Janganlah kamu menganggap remeh…"', english: "Abu Dharr reported:Allah's Apostle (ﷺ) said to me: Don't consider anything insignificant out of good things", english_ref: 'Sahih Muslim, Book 45, Hadith 187', english_attribution: 'English: fawazahmed0/hadith-api (public domain)' });
+  return { q: q.innerText, h: h.innerText, he: he.innerText };
 });
 assert(/eat and drink, but be not excessive/.test(cards.q) && /Saheeh International/.test(cards.q) && !/not in the game yet/.test(cards.q), 'ayah card: Saheeh International');
-assert(/English translation of this hadith is not in the game yet/.test(cards.h), 'hadith card: library text with a note');
+assert(/English translation of this hadith is not in the game yet/.test(cards.h), 'hadith card without English: library text with a note');
+assert(/Don't consider anything insignificant/.test(cards.he) && /Book 45, Hadith 187/.test(cards.he) && /HR\. Muslim no\. 4760 \(Lidwa\)/.test(cards.he) && !/not in the game yet/.test(cards.he), 'hadith card with English: the English edition, both references');
 assert(!page.errors.length, 'no page errors ' + page.errors.join(' | '));
 await close();

@@ -64,6 +64,6 @@ for (const st of stops) {
 }
 for (const n of story.surahs) { const parts = stops.filter(s => s.type === 'learn' && s.surah === n).map(s => s.part).sort((a, b) => a[0] - b[0]); const cover = parts.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i)); ok(surah[n] && cover.join() === surah[n].ayat.map(a => a.n).join(), `surah ${n}: parts ${JSON.stringify(parts)} cover every ayah once, in order`); }
 // source rows verbatim
-const rows = story.source_rows || [], live = await (await fetch(`${SRC}?select=id,ref_label,arabic,indonesian,attribution&id=in.(${encodeURIComponent(story.sources.map(x => `"${x}"`).join(','))})`, { headers: { apikey: KEY } })).json();
-ok(rows.length === story.sources.length && rows.every(r => { const d = live.find(x => x.id === r.id); return d && d.arabic === r.arabic && d.indonesian === r.indonesian && d.ref_label === r.ref_label && d.attribution === r.attribution; }), 'source_rows are identical to the live sources table');
+const rows = story.source_rows || [], live = await (await fetch(`${SRC}?select=id,ref_label,arabic,indonesian,attribution,english,english_ref&id=in.(${encodeURIComponent(story.sources.map(x => `"${x}"`).join(','))})`, { headers: { apikey: KEY } })).json();
+ok(rows.length === story.sources.length && rows.every(r => { const d = live.find(x => x.id === r.id); return d && d.arabic === r.arabic && d.indonesian === r.indonesian && (d.english || null) === (r.english || null) && (d.english_ref || null) === (r.english_ref || null) && d.ref_label === r.ref_label && d.attribution === r.attribution; }), 'source_rows are identical to the live sources table');
 console.log(bad ? `\n${bad} FAILED` : '\nall good'); process.exit(bad ? 1 : 0);

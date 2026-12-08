@@ -11,6 +11,7 @@ import { addXP, note } from './progress.js';
 import { celebrate } from './lesson.js';
 import { sourceCard, matn } from './social.js';
 import { logActivity } from './api.js';
+import { isId, quranText } from './i18n.js';
 
 const BASE = new URL('../content/akhlak/', import.meta.url).href; // js/ → content/
 let STORIES = null;
@@ -127,6 +128,8 @@ function story(s, list) {
 // Text for a quiz option, always a verbatim part of the row: the ayah, the matn, or (for dialogues) the text from the
 // first quote after the narrator chain up to the next narrator bracket; otherwise the full text.
 function shortText(r) {
+  // English: the ayah in Saheeh International, a hadith in its English edition (sources.english), both verbatim
+  if (!isId()) { const en = r.id.startsWith('quran:') ? quranText(r.id) : r.english; if (en) return en; }
   if (r.id.startsWith('quran:')) return r.indonesian;
   const m = matn(r); if (m) return m;
   const t = r.indonesian, a = t.indexOf('"', t.indexOf(']'));

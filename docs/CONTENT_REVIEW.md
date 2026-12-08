@@ -157,3 +157,25 @@ Permainan sekarang bisa dimainkan dalam bahasa Inggris (pilih **EN** di layar aw
 | 102 | quran:108 | Kata Ibu, Allah menghibur Nabi Muhammad saat beliau diejek, dengan Surat Al-Kautsar. Ayo kita pelajari! | Mom says that when Prophet Muhammad was mocked, Allah comforted him with Surah Al-Kautsar. Let's learn it! |
 | 103 | sources | terjemah per kata Bahasa Indonesia dari Quran.com (dataset ihzaa/quran-json-indopak-tajweed), dicek silang dengan basis data quranterjemah.com. Pada 109:5 dan 107:3 pemenggalan kata di sumber bergeser, sudah diperbaiki manual. Kata yang dirapikan ditandai di tab Cek arti. | Indonesian word-by-word translation from Quran.com (dataset ihzaa/quran-json-indopak-tajweed), cross-checked with the quranterjemah.com database. At 109:5 and 107:3 the word split in the source was shifted; we fixed it by hand. Tidied words are marked in the Check meanings tab. |
 | 104 | sources | Kementerian Agama RI, melalui Quran.com. | Ministry of Religious Affairs of the Republic of Indonesia, via Quran.com. |
+
+## Hadis dalam bahasa Inggris (2026-12-08)
+Dalam mode bahasa Inggris, kartu hadis dan pilihan jawaban di cerita Akhlak dan Perjalanan Dagang menampilkan terjemahan Inggris. Sumber: **fawazahmed0/hadith-api** (domain publik), edisi `eng-bukhari` / `eng-muslim`. Penomoran Lidwa berbeda dari edisi Inggris, jadi setiap hadis **dicocokkan lewat teks Arabnya** (bukan nomornya): teks Arab Lidwa dibandingkan dengan edisi Arab `ara-bukhari1` / `ara-muslim1` yang bernomor sama dengan edisi Inggris; nilai kecocokan (Jaccard kata) ada di tabel. Isi matan Inggris sudah dibandingkan dengan matan Indonesia, semuanya sama maknanya. Disimpan di tabel `sources` (kolom `english`, `english_ref`, `english_attribution`, `english_note`; migrasi `20261208090000_sources_english.sql`) dan disalin ke `source_rows`.
+- **Bukhari 201:** catatan penerjemah "(1 Sa` = [??] Mudds)" rusak di sumber dan bukan bagian hadis, jadi dihilangkan (dicatat di `english_note`).
+- **muslim:5258:** dua kandidat berdekatan (Book 55 no. 4 dan 5); dipilih no. 4 karena memuat matan lengkap (no. 5 hanya "seperti hadis Hammam").
+- Rujukan Muslim memakai *book & hadith* (sama dengan in-book reference sunnah.com); rujukan Bukhari memakai nomor sunnah.com.
+
+| # | Lidwa | edisi Inggris | cocok | teks Inggris (awal) |
+|---|---|---|---|---|
+| 1 | `bukhari:194` | Sahih al-Bukhari 201 | 0.926 | Narrated Anas:The Prophet (ﷺ) used to take a bath with one Sa` up to five Mudds of water and used to perform ablution with one Mudd of water… |
+| 2 | `bukhari:5514` | Sahih al-Bukhari 5971 | 0.854 | Narrated Abu Huraira:A man came to Allah's Messenger (ﷺ) and said, "O Allah's Messenger (ﷺ)! Who is more entitled to be treated with the bes… |
+| 3 | `bukhari:2292` | Sahih al-Bukhari 2472 | 0.794 | Narrated Abu Huraira:Allah's Messenger (ﷺ) said, "While a man was on the way, he found a thorny branch of a tree there on the way and remove… |
+| 4 | `bukhari:5649` | Sahih al-Bukhari 6114 | 0.906 | Narrated Abu Huraira:Allah's Messenger (ﷺ) said, "The strong is not the one who overcomes the people by his strength, but the strong is the … |
+| 5 | `bukhari:5933` | Sahih al-Bukhari 6412 | 0.892 | Narrated Ibn `Abbas:The Prophet (ﷺ) said: "There are two blessings that many people are deceived into losing: health and free time… |
+| 6 | `bukhari:6188` | Sahih al-Bukhari 6682 | 0.938 | Narrated Abu Huraira:Allah's Messenger (ﷺ) said, "(The following are) two words (sentences or utterances) that are very easy for the tongue … |
+| 7 | `muslim:4719` | Sahih Muslim, Book 45, Hadith 134 | 0.822 | Abdullah reported Allah's Messenger (ﷺ) as saying:Truth leads one to Paradise and virtue leads one to Paradise and the person tells the trut… |
+| 8 | `muslim:81` | Sahih Muslim, Book 1, Hadith 101 | 0.66 | Abu Huraira reported:The Messenger of Allah (may peace and blessing be upon him) observed: You shall not enter Paradise so long as you do no… |
+| 9 | `muslim:4758` | Sahih Muslim, Book 45, Hadith 185 | 0.805 | Abu Dharr reported Allah's Messenger (ﷺ) as saying:Abu Dharr, when you prepare the broth, add water to that and give that (as a present) to … |
+| 10 | `muslim:4760` | Sahih Muslim, Book 45, Hadith 187 | 0.895 | Abu Dharr reported:Allah's Apostle (ﷺ) said to me: Don't consider anything insignificant out of good things even if it is that you meet your… |
+| 11 | `muslim:4690` | Sahih Muslim, Book 45, Hadith 91 | 0.913 | Abu Huraira reported Allah's Messenger (ﷺ) as saying:Do you know what is backbiting? They (the Companions) said: Allah and His Messenger kno… |
+| 12 | `muslim:5258` | Sahih Muslim, Book 55, Hadith 4 | 0.6 | Mutarrif reported on the authority of his father:I came to Allah's Apostle (ﷺ) as he was reciting:" Abundance diverts you" (cii. 1). He said… |
+| 13 | `muslim:598` | Sahih Muslim, Book 4, Hadith 41 | 0.671 | Abu Huraira reported:The Apostle of Allah (ﷺ) said: If anyone observes prayer in which he does not recite Umm al-Qur'an, It is deficient [he… |

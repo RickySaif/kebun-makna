@@ -19,6 +19,18 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Not run:** the signed-in tests (`phase1-account`, `phase3+`) need `KM_EMAIL`/`KM_PASS`, which were not in this session.
 - **Note for Ricky:** new players now sign up with Google, so the sign-up form's "Nama panggilan" and WhatsApp fields never show. The trigger fills `display_name` from the Google name and the number comes from the one-time "Satu langkah lagi" screen after login, so nothing is lost.
 
+## 2026-12-08 — Google button on hikma.web.app (Ricky: "Tombol Google belum bisa dimuat")
+- **Cause:** on a slow network Google's script arrived after the hard 10 s limit (simulated slow 3G: 10.1 s); it only started after the Supabase settings check; a failed check switched Google off for the visit; a failure was never retried. In a normal browser both addresses worked.
+- **Fix (live, `1f28430`):** settings check and Google's script load in parallel; a failed check no longer disables Google; 25 s limit; the start screen retries 6 times over about a minute and brings the button back without a reload; the help shows a code (`blocked` = a content blocker or network error, `timeout`, `off`, `error`); the Google area is really hidden on failure (its inline display beat `hidden`). `tests/phase1c-google.mjs` updated (10/10).
+- **If Ricky still sees it:** ask for the code under the message.
+
+## 2026-12-08 — English hadith for the stories (Ricky: steps 1–2)
+- **What players see (English):** the 13 hadith cited in the Akhlak and Perjalanan Dagang stories now show in English on the source cards and as the quiz options, with both references ("Sahih Muslim, Book 45, Hadith 134 · HR. Muslim no. 4719 (Lidwa)"). "Show the Arabic and the full Indonesian" opens the library text. Indonesian players see no change.
+- **Source and matching:** fawazahmed0/hadith-api (public domain). Matched to each Lidwa hadith by its Arabic text, never by number (the numberings differ); every English matn read against our Indonesian. Table and the two judgement calls (Bukhari 201's broken translator note left out; muslim:5258 → the full-text twin) in `docs/CONTENT_REVIEW.md`.
+- **Data:** `sources` has new columns `english`, `english_ref`, `english_attribution`, `english_note` (migration `20261208090000_sources_english.sql`, **applied**), copied into `source_rows` by the snapshot tools (both now copy the English columns). Hadith posted on Beranda that aren't among the 13 keep the Indonesian with a note (step 4 not done, by choice).
+- **Also fixed:** source cards inside `.cards` inherited right-to-left from the word-card layout, so their text was right-aligned (Indonesian too). They are left-to-right now.
+- **Tests:** i18n 15, dagang-content 421 (English fields equal the live table), back-and-forth 76, bima-intro 3, phase1c-google 10: all pass.
+
 ## 2026-12-08 — Ustaz review of the content applied (Ricky)
 - **Review done:** `docs/CONTENT_REVIEW.md` revised: the story lines that retell hadith/ayat are approved (including "takaran yang kecil" for the mud, the trade-route parts, and Pak Haris's reflection), and the English table is final.
 - **Applied:** English #19 → "Which ayah talks about people who backbite and mock others?"; #71 → "…His wealth and what he gained did not help him." (same tense as #101).

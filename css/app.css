@@ -48,7 +48,7 @@ body.has-tabs{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .post .body{white-space:pre-wrap;margin:10px 0 6px;font-size:17px}
 .who-row{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);margin:4px 0}
 .who-row .ic canvas{width:25px;height:36px;image-rendering:pixelated;display:block}
-.srccard{background:#FFF8E1;border:2px solid #C9A465;border-radius:6px;padding:10px;margin-top:8px}
+.srccard{background:#FFF8E1;border:2px solid #C9A465;border-radius:6px;padding:10px;margin-top:8px;direction:ltr;text-align:left;flex:1 1 100%} /* inside .cards (rtl, built for the word cards) it must not inherit right-to-left */
 .srccard .ar{font-family:'Scheherazade New',serif;font-size:24px;line-height:1.9;text-align:right}
 .srccard .idn{margin:6px 0;font-size:16px}
 .srccard .ref{color:#6B5B3E}

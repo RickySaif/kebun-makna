@@ -31,14 +31,22 @@
       "ref_label": "QS. Al-A'raf 7:31",
       "arabic": "۞ يَـٰبَنِىٓ ءَادَمَ خُذُوا۟ زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ وَكُلُوا۟ وَٱشْرَبُوا۟ وَلَا تُسْرِفُوٓا۟ ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ",
       "indonesian": "Wahai anak cucu Adam! Pakailah pakaianmu yang bagus pada setiap (memasuki) masjid, makan dan minumlah, tetapi jangan berlebihan! Sesungguhnya, Allah tidak menyukai orang yang berlebih-lebihan.",
-      "attribution": "Terjemah Kemenag RI (via quran.com, resource 33)"
+      "attribution": "Terjemah Kemenag RI (via quran.com, resource 33)",
+      "english": null,
+      "english_ref": null,
+      "english_attribution": null,
+      "english_note": null
     },
     {
       "id": "bukhari:194",
       "ref_label": "HR. Bukhari no. 194",
       "arabic": "حَدَّثَنَا أَبُو نُعَيْمٍ قَالَ حَدَّثَنَا مِسْعَرٌ قَالَ حَدَّثَنِي ابْنُ جَبْرٍ قَالَ سَمِعْتُ أَنَسًا يَقُولُكَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَغْسِلُ أَوْ كَانَ يَغْتَسِلُ بِالصَّاعِ إِلَى خَمْسَةِ أَمْدَادٍ وَيَتَوَضَّأُ بِالْمُدِّ",
       "indonesian": "Telah menceritakan kepada kami [Abu Nu'aim] berkata, telah menceritakan kepada kami [Mis'ar] berkata, telah menceritakan kepadaku [Ibnu Jabar] berkata, \"Aku mendengar [Anas] berkata, \"Nabi shallallahu 'alaihi wasallam membasuh, atau mandi dengan satu sha' hingga lima mud, dan berwudlu dengan satu mud.\"",
-      "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)"
+      "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+      "english": "Narrated Anas:The Prophet (ﷺ) used to take a bath with one Sa` up to five Mudds of water and used to perform ablution with one Mudd of water",
+      "english_ref": "Sahih al-Bukhari 201",
+      "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
+      "english_note": "The translator's note \"(1 Sa` = [??] Mudds)\" after \"five Mudds\" is broken in the source and is not part of the hadith, so it is left out."
     }
   ]
 }
