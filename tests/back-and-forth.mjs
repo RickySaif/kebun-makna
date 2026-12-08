@@ -81,7 +81,9 @@ await G(async () => (await import('./js/ui.js')).closePanel());
 await G(async () => { const f = await import('./js/farm.js'); window.__fin = 0; f.waterQuiz(window.__no, () => { window.__fin++; }); });
 const seen = [];
 let finishedNow = false;
-for (let round = 0; round < 14 && !finishedNow; round++) {
+// the first option is tapped every time, so it is right only 1 time in 4: allow enough rounds to reach 3 right answers
+// (with 14 rounds about one run in four never got there and reported "finished 0 times")
+for (let round = 0; round < 40 && !finishedNow; round++) {
   await page.waitForSelector('#layer .qh .opt');
   const stem = await page.locator('#layer .qh').innerText();
   await page.locator('#layer .qh .opt').first().click();

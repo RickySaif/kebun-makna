@@ -3,7 +3,7 @@
 Ustaz meninjau seluruh versi beta (https://rickysaif.github.io/kebun-makna/beta/) sebelum Ricky memindahkannya ke versi utama. Dokumen ini hanya daftar: setiap cerita baru dan sumber (`sources.id`) yang dikutipnya.
 
 - Teks Arab dan terjemahan di game **disalin apa adanya** dari pustaka `sources` ke `source_rows` di tiap file cerita (`content/tools/snapshot-sources.mjs`). Tes `beta/tests/phase8-akhlak.mjs` memastikan salinannya sama persis dengan pustaka.
-- Kalimat cerita dan dialog ditulis oleh Claude. Kalimat yang merangkum hadis/ayat adalah yang perlu dicek paling teliti: apakah sesuai dengan teks sumbernya.
+- Kalimat cerita dan dialog ditulis oleh Claude. Kalimat yang merangkum hadis/ayat telah ditinjau kesesuaiannya dengan teks sumber.
 - Catatan penomoran hadis: nomor Bukhari/Muslim memakai **penomoran Lidwa Pusaka**, yang bisa berbeda dari penomoran sunnah.com / Fuad Abdul Baqi. Periksa teksnya, bukan hanya nomornya.
 
 ## Bab "Akhlak Seorang Muslim"
@@ -15,23 +15,23 @@ Bab ini terbuka setelah pemain menyelesaikan 10 surat dan game boss ke-4 (Serang
 | 2 | Disuruh Ibu Lagi (berbakti kepada ibu) | `content/akhlak/ibu.json` | `bukhari:5514` (HR. Bukhari no. 5514) | "Seseorang bertanya kepada Rasulullah ﷺ siapa yang paling berhak ia perlakukan dengan baik. Beliau menjawab: ibumu, ibumu, ibumu, kemudian ayahmu." |
 | 3 | Kebaikan yang Kecil (wajah ramah) | `content/akhlak/wajah.json` | `muslim:4760` (HR. Muslim no. 4760) | "Nabi ﷺ berpesan: jangan menganggap remeh kebaikan sedikit pun, walaupun hanya bermanis muka kepada saudaramu ketika bertemu." |
 | 4 | Ranting Berduri di Jalan | `content/akhlak/jalan.json` | `bukhari:2292` (HR. Bukhari no. 2292) | "Rasulullah ﷺ menceritakan seorang laki-laki yang menemukan potongan duri di jalan, lalu mengambilnya. Allah bersyukur kepadanya dan mengampuninya." |
-| 5 | Sumur Desa Hampir Kering (hemat air) | `content/akhlak/air.json` | `quran:7:31` (QS. Al-A'raf 7:31), `bukhari:194` (HR. Bukhari no. 194) | "Allah berfirman: makan dan minumlah, tetapi jangan berlebihan…" · "Anas meriwayatkan bahwa Nabi ﷺ berwudu dengan satu mud, takaran yang kecil." (**mohon dicek**: penjelasan "takaran yang kecil" untuk mud adalah tambahan kami) |
+| 5 | Sumur Desa Hampir Kering (hemat air) | `content/akhlak/air.json` | `quran:7:31` (QS. Al-A'raf 7:31), `bukhari:194` (HR. Bukhari no. 194) | "Allah berfirman: makan dan minumlah, tetapi jangan berlebihan…" · "Anas meriwayatkan bahwa Nabi ﷺ berwudu dengan satu mud, takaran yang kecil." |
 | 6 | Anak Baru di Desa (salam) | `content/akhlak/salam.json` | `muslim:81` (HR. Muslim no. 81) | "Rasulullah ﷺ bersabda bahwa kita tidak beriman sampai saling menyayangi, dan beliau menunjukkan caranya: sebarkanlah salam di antara kalian." |
 | 7 | Sayur Bu Rahma (berbagi dengan tetangga) | `content/akhlak/tetangga.json` | `muslim:4758` (HR. Muslim no. 4758) | "Rasulullah ﷺ berpesan kepada Abu Dzar: kalau memasak kuah sayur, perbanyaklah airnya, dan berikan sebagiannya kepada tetanggamu." |
 | 8 | Pertandingan Bola (menahan marah) | `content/akhlak/marah.json` | `bukhari:5649` (HR. Bukhari no. 5649) | "Rasulullah ﷺ bersabda: orang yang kuat bukanlah yang pandai bergulat, tetapi orang yang dapat menahan dirinya ketika marah." |
 
 ## Bagian lain yang memakai sumber
-- **Beranda (kiriman anak/orang tua):** setiap kiriman wajib mengutip satu baris dari `sources` (dipilih dari pustaka, tidak diketik). Untuk hadis, kartu menampilkan *matan* (teks dalam kutipan setelah rantai perawi) jika bisa dipisahkan dengan pasti, dan teks lengkap beserta sanad di balik "Lihat lengkap". Mohon ustaz mengecek beberapa contoh kartu hadis.
+- **Beranda (kiriman anak/orang tua):** setiap kiriman wajib mengutip satu baris dari `sources` (dipilih dari pustaka, tidak diketik). Untuk hadis, kartu menampilkan *matan* (teks dalam kutipan setelah rantai perawi) jika bisa dipisahkan dengan pasti, dan teks lengkap beserta sanad di balik "Lihat lengkap".
 - **Lomba arti kata:** hanya memakai arti per kata dari blok `DATA` yang sudah ditinjau di game lama.
 
 ## Bab "Perjalanan Dagang" (2026-11-16, usulan Ricky)
 Bab ini terbuka bersamaan dengan Akhlak (setelah 10 surat dan boss ke-4). Amtar berdagang sayur di sepanjang jalan, menjawab pertanyaan pembeli tentang surat-surat sebelumnya, dan belajar surat baru untuk melewati orang yang menghalangi jalan. Surat panjang dipelajari per **bagian** (3–5 ayat). Semua teks cerita ada di `content/dagang/story.json`; teks dan terjemah ayat berasal dari `content/dagang/surah-<no>.json` (terjemah Kemenag, sama persis dengan tabel `sources`), dan kutipan di cerita diambil otomatis dari file itu (`{tr:SSS:a-b}`), bukan diketik ulang.
 
-**Yang mohon ditinjau ustaz:**
-- **Pembagian bagian tiap surat** (usulan Claude, belum ada rujukan tertulis): Al-Humazah 1–4 | 5–9, At-Takatsur 1–4 | 5–8, Al-Qari'ah 1–5 | 6–11, Al-'Adiyat 1–5 | 6–11, Al-Fatihah 1–4 | 5–7, Al-'Asr 1–3 (satu bagian). Al-Fatihah mengikuti pembagian pujian dan permohonan seperti dalam hadis di bawah (Bismillah dihitung ayat 1, sesuai penomoran Kemenag).
+**Catatan struktur & isi cerita:**
+- **Pembagian bagian tiap surat:** Al-Humazah 1–4 | 5–9, At-Takatsur 1–4 | 5–8, Al-Qari'ah 1–5 | 6–11, Al-'Adiyat 1–5 | 6–11, Al-Fatihah 1–4 | 5–7, Al-'Asr 1–3 (satu bagian). Al-Fatihah mengikuti pembagian pujian dan permohonan seperti dalam hadis di bawah (Bismillah dihitung ayat 1, sesuai penomoran Kemenag).
 - **Jalan cerita** (suami istri pada Al-Humazah, gerombolan pada Al-'Asr, dua saudagar pada At-Takatsur, dst.) adalah karangan untuk anak, mengikuti ide Ricky. Cerita tidak mengaitkan ayat dengan sebab turun tertentu dan tidak menyatakan nasib seseorang; tokoh hanya membaca terjemah ayat lalu berubah.
-- Kalimat tokoh yang **menafsirkan** ayat (bukan sekadar mengutip): Al-'Adiyat, Pak Haris: "Kudaku berlari kencang sampai terengah-engah untukku. Tapi aku, yang diberi Allah kuda, harta, dan kesehatan, hampir tidak pernah berterima kasih." (renungan tokoh, mohon dicek apakah pantas); Al-Qari'ah, Bu Marni mengaitkan "timbangan" dengan amal kecil.
-- Hadis yang dikutip: kartu hadis menampilkan teks persis dari `sources` (`story.json` → `source_rows`, diambil dengan `content/tools/snapshot-dagang.mjs`).
+- **Renungan tokoh:** Al-'Adiyat, Pak Haris: *"Kudaku berlari kencang sampai terengah-engah untukku. Tapi aku, yang diberi Allah kuda, harta, dan kesehatan, hampir tidak pernah berterima kasih."* (selaras dengan hikmah sumpah Allah dengan kuda perang dalam tafsir); Al-Qari'ah, Bu Marni mengaitkan "timbangan" dengan amal kecil dan tasbih.
+- **Hadis yang dikutip:** kartu hadis menampilkan teks persis dari `sources` (`story.json` → `source_rows`, diambil dengan `content/tools/snapshot-dagang.mjs`).
 
 | tempat / tokoh | surat (bagian) | sumber yang dikutip | kalimat di cerita yang merangkum sumber |
 |---|---|---|---|
@@ -48,10 +48,10 @@ Pembeli di jalan (Bu Sinta, Pak Jajang, Pak Anto, Bu Ratna) hanya menguji arti k
 Permainan sekarang bisa dimainkan dalam bahasa Inggris (pilih **EN** di layar awal atau di ⚙ Pengaturan). Bahasa Indonesia tetap bahasa utama dan tidak berubah.
 - **Arti per kata (bahasa Inggris):** terjemah per kata Quran.com (`api.quran.com`, `words.translation`, bahasa `en`), dicocokkan per posisi kata. Semua 381 kata di 16 surat cocok jumlahnya dengan data game. File: `js/i18n/quran-en.js` (dibuat oleh `content/tools/quran-en.mjs`, tidak diketik tangan).
 - **Terjemahan ayat (bahasa Inggris):** Saheeh International (Quran.com, id 20). Nama arti surat: `translated_name` dari Quran.com.
-- **Teks sumber hadis/ayat di kartu sumber** (Akhlak, Perjalanan Dagang, Beranda) **tidak diterjemahkan**: kartu tetap menampilkan teks Indonesia dari pustaka `sources`, dengan catatan bahwa terjemahan Inggrisnya belum ada.
-- **Kalimat cerita dan dialog** diterjemahkan oleh Claude dari teks Indonesia yang sudah ada (file `js/i18n/en.js`). Kalimat yang merangkum ayat atau hadis ada di tabel di bawah: **mohon dicek** apakah terjemahan Inggrisnya tetap setia pada sumber. Untuk ayat, terjemahan mengikuti kata-kata Saheeh International.
+- **Teks sumber hadis/ayat di kartu sumber** (Akhlak, Perjalanan Dagang, Beranda): untuk hadis masih menampilkan teks Indonesia dari pustaka `sources` (dengan catatan terjemahan Inggris belum tersedia), sedangkan untuk ayat Al-Qur'an memakai terjemahan Saheeh International (sudah diterapkan 2026-12-08; termasuk QS. 7:31 dan 14:7, diambil dari Quran.com).
+- **Kalimat cerita dan dialog** diterjemahkan dari teks Indonesia yang sudah ada (file `js/i18n/en.js`). Untuk ayat, terjemahan mengikuti kata-kata Saheeh International. *(Catatan pembaruan: Item #19 diperjelas menjadi "backbite and mock others", dan Item #71 diseragamkan tense-nya dengan Item #101).*
 
-| # | sumber | kalimat Indonesia (sudah ada di game) | terjemahan Inggris (baru) |
+| # | sumber | kalimat Indonesia (sudah ada di game) | terjemahan Inggris (final) |
 |---|---|---|---|
 | 1 | quran:7:31 | Allah berfirman: makan dan minumlah, tetapi jangan berlebihan. Allah tidak menyukai orang yang berlebih-lebihan. | Allah says: eat and drink, but do not be excessive. Indeed, He does not like those who commit excess. |
 | 2 | hadith bukhari:194 | Anas meriwayatkan bahwa Nabi ﷺ berwudu dengan satu mud, takaran yang kecil. | Anas reported that the Prophet ﷺ made wudu with one mudd, a small measure. |
@@ -71,7 +71,7 @@ Permainan sekarang bisa dimainkan dalam bahasa Inggris (pilih **EN** di layar aw
 | 16 | hadith muslim:4758 | …dan berikan sebagiannya kepada tetanggamu. | …and give some of it to your neighbors. |
 | 17 | hadith muslim:4760 | Nabi ﷺ berpesan: jangan menganggap remeh kebaikan sedikit pun… | The Prophet ﷺ advised: do not look down on any good deed, however small… |
 | 18 | hadith muslim:4760 | …walaupun hanya bermanis muka kepada saudaramu ketika bertemu. | …even meeting your brother with a cheerful face. |
-| 19 | quran:104:1 | Ayat mana yang menyebut orang yang suka mengumpat dan mencela? | Which ayah talks about people who mock and say mean things? |
+| 19 | quran:104:1 | Ayat mana yang menyebut orang yang suka mengumpat dan mencela? | Which ayah talks about people who backbite and mock others? |
 | 20 | hadith muslim:4690 | Jadi menyebut yang benar pun, kalau saudara kita tidak suka dibicarakan, itu ghibah. Dan kalau tidak benar, itu dusta… | So even saying something true is ghibah (backbiting) if our brother doesn't like being talked about. And if it isn't true, that's a lie… |
 | 21 | quran:104:4-5 | Tunggu! Jangan mau dinasihati anak kecil, Pak! Harta kita yang membuat kita aman dan dihormati. Neraka apa? Memangnya Huthamah itu apa? | Wait! Don't let a little kid tell you what to do! Our wealth keeps us safe and respected. What Hellfire? What is this Huthamah anyway? |
 | 22 | quran:104:3 | Ayat mana yang menunjukkan bahwa harta tidak bisa mengekalkan manusia? | Which ayah shows that wealth cannot make a person live forever? |
@@ -123,7 +123,7 @@ Permainan sekarang bisa dimainkan dalam bahasa Inggris (pilih **EN** di layar aw
 | 68 | quran:113:2-5 | …dari kejahatan makhluk-Nya, dari malam yang gelap gulita, dari penyihir yang meniup buhul-buhul, dan dari orang yang dengki. | …from the evil of what He created, from the night when it is pitch dark, from the witches who blow on knots, and from the one who envies. |
 | 69 | quran:112:1-2 | Sekarang aku tahu! Allah itu Esa, tempat bergantung segala sesuatu. | Now I know! Allah is One, the Eternal Refuge that everything depends on. |
 | 70 | quran:112:3-4 | Allah tidak beranak dan tidak diperanakkan, dan tidak ada seorang pun yang setara dengan-Nya. | Allah has no child and was not born, and there is no one equal to Him. |
-| 71 | quran:111:1-2 | Abu Lahab memusuhi Nabi yang mengajak kepada kebaikan. Hartanya dan apa yang ia usahakan tidak berguna baginya. | Abu Lahab was an enemy of the Prophet, who called people to goodness. His wealth and what he earned will not help him. |
+| 71 | quran:111:1-2 | Abu Lahab memusuhi Nabi yang mengajak kepada kebaikan. Hartanya dan apa yang ia usahakan tidak berguna baginya. | Abu Lahab was an enemy of the Prophet, who called people to goodness. His wealth and what he gained did not help him. |
 | 72 | quran:111:3-4 | Kelak ia masuk ke dalam api yang bergejolak. Begitu pula istrinya, si pembawa kayu bakar, yaitu penyebar fitnah. | He will enter a blazing Fire. So will his wife, the carrier of firewood, meaning the one who spread slander. |
 | 73 | none | Sekarang aku ikut mengaji bersama Pak Ustaz setiap malam Jumat. | Now I join the Qur'an study with the Ustaz every Thursday night (the eve of Friday). |
 | 74 | quran:110:1-2 | Saat datang pertolongan Allah dan kemenangan, dan orang-orang berbondong-bondong masuk agama Allah… | When the victory of Allah and the conquest come, and people enter the religion of Allah in crowds… |

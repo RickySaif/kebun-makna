@@ -38,5 +38,14 @@ assert(/This is your farm/.test(await page.$eval('#dlg', e => e.innerText)), "Ka
 await page.evaluate(async () => { const l = await import('./js/lesson.js'); l.lessonStart(114); });
 await page.waitForSelector('#layer .panel', { timeout: 10000 });
 assert(/Say, "I seek refuge in the Lord of mankind/.test(await page.innerText('#layer')), 'An-Nas 1: Saheeh International translation');
+// source cards in English: an ayah shows Saheeh International, a hadith keeps the library text with a note
+const cards = await page.evaluate(async () => {
+  const s = await import('./js/social.js');
+  const q = s.sourceCard({ id: 'quran:7:31', ref_label: "QS. Al-A'raf 7:31", attribution: 'Kemenag', arabic: 'يٰبَنِيْٓ اٰدَمَ', indonesian: 'Wahai anak cucu Adam…' });
+  const h = s.sourceCard({ id: 'bukhari:194', ref_label: 'HR. Bukhari no. 194', attribution: 'Lidwa', arabic: 'حَدَّثَنَا', indonesian: 'Telah menceritakan kepada kami … "Nabi berwudu dengan satu mud"' });
+  return { q: q.innerText, h: h.innerText };
+});
+assert(/eat and drink, but be not excessive/.test(cards.q) && /Saheeh International/.test(cards.q) && !/not in the game yet/.test(cards.q), 'ayah card: Saheeh International');
+assert(/English translation of this hadith is not in the game yet/.test(cards.h), 'hadith card: library text with a note');
 assert(!page.errors.length, 'no page errors ' + page.errors.join(' | '));
 await close();

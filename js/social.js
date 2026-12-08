@@ -5,7 +5,7 @@ import { BY, DATA } from './data.js';
 import { sb, session, friendly, logActivity, signOut } from './api.js';
 import { avatarCanvas } from './account.js';
 import { badgeFor, loadTiers } from './badges.js';
-import { isId } from './i18n.js';
+import { isId, quranText } from './i18n.js';
 
 export const REACTIONS = [
   { k: 'masyaallah', label: 'MasyaAllah', e: '🌟' },
@@ -47,10 +47,12 @@ export function sourceCard(src) {
     ${!isQ ? `<button class="linkbtn more">Lihat lengkap</button><div class="full" hidden><div class="ar" lang="ar" dir="rtl" style="font-size:20px"></div><p class="small fullid"></p></div>` : ''}
   </div>`);
   if (isQ) c.querySelector('.ar').textContent = src.arabic;
-  if (!isId()) c.querySelector('.ref').insertAdjacentHTML('afterend', '<p class="small srcnote">Indonesian translation from the source library. An English translation of this source is not in the game yet.</p>');
-  c.querySelector('.idn').textContent = isQ ? src.indonesian : (m ? `“${m}”` : src.indonesian.slice(0, 700) + (src.indonesian.length > 700 ? '…' : ''));
+  // English: an ayah shows Saheeh International (ustaz, 2026-12-08); a hadith keeps the library's Indonesian with a note
+  const qEn = isQ && !isId() ? quranText(src.id) : null;
+  if (!isId() && !qEn) c.querySelector('.ref').insertAdjacentHTML('afterend', `<p class="small srcnote">Indonesian translation from the source library. An English translation of this ${isQ ? 'ayah' : 'hadith'} is not in the game yet.</p>`);
+  c.querySelector('.idn').textContent = qEn || (isQ ? src.indonesian : (m ? `“${m}”` : src.indonesian.slice(0, 700) + (src.indonesian.length > 700 ? '…' : '')));
   c.querySelector('.ref b').textContent = src.ref_label;
-  c.querySelector('.attr').textContent = src.attribution;
+  c.querySelector('.attr').textContent = qEn ? 'Saheeh International, via Quran.com' : src.attribution;
   if (!isQ) {
     c.querySelector('.full .ar').textContent = src.arabic; c.querySelector('.fullid').textContent = src.indonesian;
     c.querySelector('.more').onclick = e => { const f = c.querySelector('.full'); f.hidden = !f.hidden; e.target.textContent = f.hidden ? 'Lihat lengkap' : 'Tutup'; };

@@ -115,6 +115,12 @@ export function localizeSurah(s) {
   s._lang = lang(); return s;
 }
 export const quranSource = () => QEN ? QEN.SOURCE : null;
+/** The ayah of a source id ("quran:S:A") in the player's language from a real translation (Saheeh International for
+ *  English), or null when the game doesn't have it (then the card keeps the library's Indonesian with a note). */
+export function quranText(id) {
+  const m = /^quran:(\d+):(\d+)$/.exec(id || ''); if (!QEN || !m) return null;
+  return QEN.AYAT[m[1].padStart(3, '0') + m[2].padStart(3, '0')] || (QEN.EXTRA || {})[m[1] + ':' + m[2]] || null;
+}
 
 /** Load the player's language before the first screen. Indonesian: nothing to do. */
 export async function loadLang() {

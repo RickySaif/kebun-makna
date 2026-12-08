@@ -19,6 +19,13 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Not run:** the signed-in tests (`phase1-account`, `phase3+`) need `KM_EMAIL`/`KM_PASS`, which were not in this session.
 - **Note for Ricky:** new players now sign up with Google, so the sign-up form's "Nama panggilan" and WhatsApp fields never show. The trigger fills `display_name` from the Google name and the number comes from the one-time "Satu langkah lagi" screen after login, so nothing is lost.
 
+## 2026-12-08 — Ustaz review of the content applied (Ricky)
+- **Review done:** `docs/CONTENT_REVIEW.md` revised: the story lines that retell hadith/ayat are approved (including "takaran yang kecil" for the mud, the trade-route parts, and Pak Haris's reflection), and the English table is final.
+- **Applied:** English #19 → "Which ayah talks about people who backbite and mock others?"; #71 → "…His wealth and what he gained did not help him." (same tense as #101).
+- **Qur'an source cards in English now show Saheeh International** (the ustaz's suggestion) instead of the library's Indonesian: the 97 ayat of the game's surahs plus 7:31 and 14:7, which the stories cite (`EXTRA` in `js/i18n/quran-en.js`, fetched by `content/tools/quran-en.mjs`). An ayah the game doesn't have (a post on Beranda citing another surah) and every hadith keep the Indonesian text with a note.
+- **Test fix:** `tests/back-and-forth.mjs` failed about one run in four: it always taps the first answer (right 1 time in 4) and gave up after 14 questions, before 3 right answers finished the watering. Now up to 40 questions; 5 of 5 runs pass. Not a game bug.
+- **Tests:** i18n (14, incl. the new source-card checks), bima-intro, back-and-forth, dagang-content pass.
+
 ## 2026-12-08 — Papan Hafalan and "Buka semua misi" removed (Ricky)
 - **Removed:** the Papan Hafalan (📋 kanban of the 10 surahs, `js/kanban.js` and its CSS) and the setting "Buka semua misi tanpa urutan (termasuk boss)", which never unlocked anything (`activeEvent()` always returned the first unfinished mission). `S.unlockAll` is no longer read; old saves that have it are unaffected. The villagers keep their fixed story order.
 - **Kept:** the localhost-only test save `#/tamu/demo`, now in `js/demo.js`.
