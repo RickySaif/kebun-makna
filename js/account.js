@@ -1,7 +1,7 @@
 // account.js — start screen: one login for everyone (Google), trial without an account.
 import { $, esc, root } from './ui.js';
 import { avatarCanvas, eyesToggle } from './avatar.js';
-import { sb, session, friendly, loadProfile, renderGoogleButton, warmGoogle } from './api.js';
+import { sb, session, friendly, loadProfile, renderGoogleButton, warmGoogle, googleProblem } from './api.js';
 import { normalizeWhatsapp } from './phone.js';
 import { langSwitch } from './i18n.js';
 import { hubLink } from './platform.js';
@@ -39,21 +39,30 @@ export function loginScreen(h, mode = 'login', msg = '') {
       <div id="gbtn" style="display:flex;justify-content:center;min-height:44px"></div>
       <p class="err" id="err" style="text-align:center">${esc(msg)}</p>
       <p class="small" id="ghelp" hidden style="text-align:center;margin:10px 0 0">Tombol Google belum bisa dimuat. Periksa sambungan internet, lalu muat ulang halaman ini.</p>
+      <p class="small" id="gwhy" hidden translate="no" style="text-align:center;margin:4px 0 0;opacity:.6"></p>
       <button class="linkbtn" id="reload" hidden>Muat ulang</button></div>`);
     const err = f.querySelector('#err');
     root.append(f);
     const gbtn = f.querySelector('#gbtn');
-    const googleFailed = () => {
-      gbtn.remove();
-      f.querySelector('#ghelp').hidden = false;
+    const rb = f.querySelector('#reload'), help = f.querySelector('#ghelp'), why = f.querySelector('#gwhy');
+    // gbtn has an inline display, so `hidden` alone would not hide it
+    const showHelp = on => { gbtn.style.display = on ? 'none' : 'flex'; help.hidden = !on; why.hidden = !on; rb.hidden = !on;
       // no inline display in the markup: an inline `display` would override `hidden` and show this link all the time
-      const rb = f.querySelector('#reload'); rb.hidden = false; Object.assign(rb.style, { display: 'block', margin: '8px auto 0' }); rb.onclick = () => location.reload();
-    };
-    renderGoogleButton(gbtn, p => {
+      Object.assign(rb.style, on ? { display: 'block', margin: '8px auto 0' } : { display: '' }); };
+    rb.onclick = () => location.reload();
+    let tries = 0;
+    const tryGoogle = () => renderGoogleButton(gbtn, p => {
       if (!p) { err.className = 'err'; err.textContent = 'Profil tidak ditemukan.'; return; }
       rememberGuest(false); h.login(p);
     }, e => { err.className = 'err'; err.textContent = friendly(e); })
-      .then(ok => { if (!ok) googleFailed(); }, googleFailed); // no GIS / provider off -> say so instead of a blank card
+      .then(ok => { if (ok) showHelp(false); else googleFailed(); }, googleFailed);
+    // Not there yet (slow network, a dropped request): say so, show the code, and keep trying by itself for about a
+    // minute; the button comes back without a reload as soon as Google's script arrives.
+    const googleFailed = () => {
+      showHelp(true); why.textContent = 'Kode: ' + (googleProblem || 'error');
+      if (tries++ < 6 && document.body.contains(gbtn)) setTimeout(() => { if (document.body.contains(gbtn)) tryGoogle(); }, 4000 + tries * 2000);
+    };
+    tryGoogle();
     // trial without an account: nothing is saved
     const t = $(`<div class="frame trial"><button class="btn ghost block" id="guest">Coba dulu tanpa akun</button>
       <p class="trialnote"><b>Uji coba. Hasil tidak disimpan.</b></p>

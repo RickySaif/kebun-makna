@@ -60,22 +60,29 @@ export function googleEnabled() {
   if (_googleP) return _googleP;
   const fresh = fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_KEY } })
     .then(r => r.json()).then(j => { _google = !!(j.external && j.external.google); try { localStorage.setItem(LS_GOOGLE, JSON.stringify({ v: _google, t: Date.now() })); } catch (e) {} return _google; })
-    .catch(() => { _googleP = null; return _google = false; });
+    // the check itself failed (slow or dropped network): don't switch Google off for the whole visit, just try it
+    .catch(() => { _googleP = null; return true; });
   try { const c = JSON.parse(localStorage.getItem(LS_GOOGLE) || 'null'); if (c && Date.now() - c.t < 86400000) { _google = c.v; return Promise.resolve(_google); } } catch (e) {}
   return _googleP = fresh;
 }
 /** Start fetching what the Google button needs (call early; safe to call many times). */
-export function warmGoogle() { googleEnabled().then(on => { if (on) loadGIS().catch(() => {}); }); }
+// Both start at once: waiting for the settings before fetching Google's script cost 3–7 s on a slow phone network.
+export function warmGoogle() { googleEnabled(); loadGIS().catch(() => {}); }
+/** Why the Google button could not be shown, as a short code for the help text: 'off', 'blocked', 'timeout', 'error'. */
+export let googleProblem = '';
 let _gis = null;
 export function loadGIS() {
   if (window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve(window.google);
   if (_gis) return _gis;
   _gis = new Promise((res, rej) => {
     const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client?hl=' + lang(); s.async = true;
-    s.onload = () => (window.google && window.google.accounts) ? res(window.google) : rej(new Error('GIS unavailable'));
-    s.onerror = () => { _gis = null; rej(new Error('GIS unavailable')); };
+    const fail = (why) => { _gis = null; googleProblem = why; rej(new Error('GIS ' + why)); };
+    s.onload = () => (window.google && window.google.accounts) ? res(window.google) : fail('blocked');
+    s.onerror = () => fail('blocked'); // network error, or a content blocker
     document.head.append(s);
-    setTimeout(() => rej(new Error('GIS timeout')), 10000);
+    // was 10 s: on a slow phone network the script often came in later and the button never showed. A late script
+    // still sets window.google, so a later loadGIS() call (the retry on the start screen) resolves at once.
+    setTimeout(() => { if (!(window.google && window.google.accounts)) fail('timeout'); }, 25000);
   });
   return _gis;
 }
@@ -87,7 +94,7 @@ async function sha256hex(t) {
 export async function renderGoogleButton(el, onDone, onError) {
   // placeholder in the button's spot until Google has drawn its button
   el.innerHTML = '<div class="gload" role="status"><span class="gspin"></span>Menyiapkan tombol Google…</div>';
-  if (!(await googleEnabled())) return false;
+  if (!(await googleEnabled())) { googleProblem = 'off'; return false; }
   let g; try { g = await loadGIS(); } catch (e) { return false; }
   const ph = el.querySelector('.gload');
   new MutationObserver((ms, o) => { if (el.querySelector('iframe')) { ph && ph.remove(); o.disconnect(); } }).observe(el, { childList: true, subtree: true });

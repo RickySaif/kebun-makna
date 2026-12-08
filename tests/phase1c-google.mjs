@@ -19,7 +19,8 @@ try {
   await Q.route('https://accounts.google.com/**', r => r.abort());
   await Q.goto(BASE + '/');
   await Q.waitForTimeout(3000);
-  assert(await Q.locator('#gbtn').count() === 0, 'without the GIS script the Google area is removed');
+  assert(await Q.locator('#gbtn').count() === 0 || await Q.locator('#gbtn').isHidden(), 'without the GIS script the Google area is hidden (it comes back by itself if the script arrives later)');
+  assert(/Kode: (blocked|timeout|off|error)/.test(await Q.locator('#gwhy').innerText()), 'the help shows a short code saying which step failed');
   assert(await Q.locator('#reload').count() === 1 && await Q.locator('#reload').isVisible(), 'a reload button is offered instead of a blank card');
   assert(await Q.locator('#em').count() === 0, 'email form stays hidden without GIS');
   const errs = Q.errors.filter(e => !/accounts\.google\.com|ERR_FAILED|net::/.test(e));
