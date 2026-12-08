@@ -1,10 +1,11 @@
 // progress.js — split verbatim from the classic single-file game (Phase 0).
 import { sfx, voice } from './audio.js';
-import { BOSS, BY, EVENTS, HOUSE_TIERS, LV_XP, MTITLE, ORDER, PERKS, QUEST, SLV_NAMES, TITLES, VTIERS } from './data.js';
-import { celebrate, suratUtuh } from './lesson.js';
+import { BOSS, BY, EVENTS, HOUSE_TIERS, LV_XP, MTITLE, ORDER, PERKS, QUEST, SLV_NAMES, SURAHS, TITLES, VTIERS } from './data.js';
+import { celebrate, lessonStart, suratUtuh } from './lesson.js';
+import { dialog, farm, idleDialog } from './farm.js';
 import { ICON } from './render.js';
-import { S, activeEvent, done, lv, save, surahDone, words } from './state.js';
-import { $, esc, layer, panel } from './ui.js';
+import { S, activeEvent, done, legacyStart, lv, save, surahDone, words } from './state.js';
+import { $, closePanel, esc, layer, panel } from './ui.js';
 
 export function levelOf(xp){let l=1;for(let i=2;i<LV_XP.length;i++) if(xp>=LV_XP[i]) l=i; return l;}
 export const pLevel=()=>levelOf(S.xp||0);
@@ -24,7 +25,7 @@ export function surahLevel(no){ const s=BY[no]; if(!s.ayat.every(a=>S.ay[a.a])) 
   if(vals.filter(v=>v>=3).length/vals.length<0.8) return 3;
   if(s.ayat.every(a=>(S.stars[a.a]||0)>=3)&&((S.wholeStars||{})[no]||0)>=3) return 5; return 4; }
 export const slvHint=(no,l)=>l>=5?'Level tertinggi! Tanamanmu jadi tanaman emas.':'Berikutnya: '+['selesaikan semua ayat.','selesaikan Surat Utuh.','ulangi surat ini 3 kali (menyiram atau Surat Utuh).','jadikan 80% kartu kata surat ini emas.','dapatkan 3 bintang di semua ayat dan Surat Utuh.'][l];
-export function checkSurahLevels(silent){ S.slv=S.slv||{}; ORDER.forEach(no=>{ const l=surahLevel(no), prev=S.slv[no]||0; if(l>prev){ S.slv[no]=l; if(!silent&&l>=2) note(`${BY[no].name} naik ke Level ${l}: ${SLV_NAMES[l]}!`,slvHint(no,l)+(l===3?' Tanaman '+QUEST[no].cropName+' lebih sering panen jumbo.':''),ICON.crop(no)); } }); save(); }
+export function checkSurahLevels(silent){ S.slv=S.slv||{}; SURAHS.forEach(no=>{ const l=surahLevel(no), prev=S.slv[no]||0; if(l>prev){ S.slv[no]=l; if(!silent&&l>=2) note(`${BY[no].name} naik ke Level ${l}: ${SLV_NAMES[l]}!`,slvHint(no,l)+(l===3?' Tanaman '+QUEST[no].cropName+' lebih sering panen jumbo.':''),ICON.crop(no)); } }); save(); }
 export function addReview(no){ S.reviews=S.reviews||{}; S.reviews[no]=(S.reviews[no]||0)+1; save(); checkSurahLevels(); }
 export const canBuild=()=>{ const nx=HOUSE_TIERS[S.house+1]; return !!nx&&!S.building&&pLevel()>=nx.lv; };
 export const renoOpen=()=>!!S.solved[107];
@@ -36,7 +37,8 @@ export function journal(){
   panel('Jurnal Misi','Misi-misi di desa, satu per satu',v=>{
     const e=activeEvent();
     EVENTS.forEach((ev,i)=>{
-      const unlocked=done(ev)||ev===e; const isNum=typeof ev==='number';
+      const extra=ev===1&&!done(1)&&legacyStart(); // started before Al-Fatihah came first: an extra mission, open any time
+      const unlocked=done(ev)||ev===e||extra; const isNum=typeof ev==='number';
       if(!unlocked){ v.append($(`<div class="box mission lock"><h3>??? Misi ${i+1}</h3><p class="small" style="margin:0">Terbuka setelah misi sebelumnya selesai.</p></div>`)); return; }
       if(!isNum){ v.append($(`<div class="box mission${ev===e?' cur':''}"><h3>${done(ev)?'✔':'⚔'} ${MTITLE[ev]}</h3><p class="small" style="margin:0">${done(ev)?'Selesai! Main lagi dari Lemari Piala di rumah.':'Misi besar! Hampiri '+BOSS[ev].giver.npc+' yang bertanda seru (!).'}</p></div>`)); return; }
       const no=ev, s=BY[no], Q=QUEST[no], nA=s.ayat.filter(a=>S.ay[a.a]).length, sl=S.slv[no]||0;
@@ -45,6 +47,10 @@ export function journal(){
         <ul class="milestones">${obj.map(([t,d])=>`<li><b>${d?'☑':'☐'}</b>${esc(t)}</li>`).join('')}</ul>
         <p class="small" style="margin:8px 0 0">Level Pemahaman: <b>${'★'.repeat(sl)}${'☆'.repeat(5-sl)}</b> ${SLV_NAMES[sl]}${sl>=1?' · '+slvHint(no,sl):''}</p></div>`);
       if(surahDone(no)){ const b=$(`<button class="btn blue" style="margin-top:8px">${S.whole[no]?'Ulangi Surat Utuh':'Mulai Surat Utuh'} ▸</button>`); b.onclick=()=>suratUtuh(no,!!S.solved[no]); box.append(b); }
+      else if(extra){ box.querySelector('h3').insertAdjacentHTML('beforeend',' <span class="tag">Misi tambahan</span>');
+        const started=s.ayat.some(a=>S.ay[a.a]), b=$(`<button class="btn green" style="margin-top:8px">Bantu Adik ▸</button>`);
+        b.onclick=()=>{ closePanel(); farm(); setTimeout(()=>dialog(Q,started?[`Kak {n}, sudah ${nA} dari ${s.ayat.length} ayat Al-Fatihah yang Kakak pelajari. Lanjut, yuk!`]:Q.ask,[[started?'Lanjut belajar':'Ayo bantu!',()=>lessonStart(1),'green'],['Nanti',idleDialog,'ghost']]),80); };
+        box.append(b); }
       v.append(box); });
   });
 }

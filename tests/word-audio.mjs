@@ -24,10 +24,15 @@ const fail = m => { fails++; console.log('FAIL ' + m); };
 for (const s of DATA) for (const a of s.ayat) {
   ayat++;
   const total = dur(path.join(ROOT, 'audio/a', `${a.a}.mp3`)), e = B[a.a];
-  if (!e) { fail(`${a.a}: no boundaries`); continue; }
-  if (JSON.stringify(CUTS[a.a].slice(0, -1)) !== JSON.stringify([0, ...e.bounds])) fail(`${a.a}: wordcuts.js differs from word-boundaries.json`);
-  if (JSON.stringify(a.t) !== JSON.stringify(CUTS[a.a])) fail(`${a.a}: data.js does not use the new t array`);
-  const edges = [0, ...e.bounds, total]; let sum = 0;
+  // Al-Fatihah (the first quest since 2026-12-08) keeps its reviewed boundaries in its own t array (docs/DAGANG_DATA.md),
+  // like the other trade-route surahs: the same clip checks run on those edges.
+  const ownT = !e && Array.isArray(a.t) && a.t.length === a.w.length + 1 ? a.t : null;
+  if (!e && !ownT) { fail(`${a.a}: no boundaries`); continue; }
+  if (e) {
+    if (JSON.stringify(CUTS[a.a].slice(0, -1)) !== JSON.stringify([0, ...e.bounds])) fail(`${a.a}: wordcuts.js differs from word-boundaries.json`);
+    if (JSON.stringify(a.t) !== JSON.stringify(CUTS[a.a])) fail(`${a.a}: data.js does not use the new t array`);
+  }
+  const edges = e ? [0, ...e.bounds, total] : [...ownT.slice(0, -1), total]; let sum = 0;
   a.w.forEach((w, k) => {
     words++;
     const f = path.join(ROOT, 'audio/w', `${w.a}.mp3`);

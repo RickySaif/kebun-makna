@@ -8,7 +8,7 @@
 // The original farm code is untouched: this adds a HUD button (🧭) and its own panels.
 import { $, esc, root, layer, panel, closePanel, toast, shuffle } from './ui.js';
 import { S, save, fill } from './state.js';
-import { AA, BY, DATA, ORDER, QUEST } from './data.js';
+import { AA, BY, DATA, ORDER, QUEST, SURAHS } from './data.js';
 import { lesson, suratUtuh, makeQ, renderQ, celebrate } from './lesson.js';
 import { ICON, T, drawHut, drawKid, drawTree, portrait, px } from './render.js';
 import { bake, blit, buildGround, fenceSprite, hdCanvas, plantIcon } from './art.js';
@@ -57,9 +57,9 @@ const NARR = () => ({ npc: 'Dagangan', portrait: ICON.coin });
 // Fill the cart from the harvest basket. If the basket is short, Kakek tops it up from the village store.
 function loadCart(n) {
   const d = D(); d.cart = {}; let need = n, topped = 0, guard = 0;
-  const have = ORDER.filter(k => (S.basket[k] || 0) > 0);
+  const have = SURAHS.filter(k => (S.basket[k] || 0) > 0);
   while (need > 0 && have.some(k => S.basket[k] > 0) && guard++ < 200) for (const k of have) { if (need <= 0) break; if (S.basket[k] > 0) { S.basket[k]--; d.cart[k] = (d.cart[k] || 0) + 1; need--; } }
-  if (need > 0) { const crops = ORDER.filter(k => S.solved[k]); if (!crops.length) crops.push(114); for (let q = 0; q < need; q++) { const k = crops[q % crops.length]; d.cart[k] = (d.cart[k] || 0) + 1; topped++; } }
+  if (need > 0) { const crops = SURAHS.filter(k => S.solved[k]); if (!crops.length) crops.push(114); for (let q = 0; q < need; q++) { const k = crops[q % crops.length]; d.cart[k] = (d.cart[k] || 0) + 1; topped++; } }
   save(); return topped;
 }
 function sell(n) {

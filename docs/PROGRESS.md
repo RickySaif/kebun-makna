@@ -19,6 +19,34 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Not run:** the signed-in tests (`phase1-account`, `phase3+`) need `KM_EMAIL`/`KM_PASS`, which were not in this session.
 - **Note for Ricky:** new players now sign up with Google, so the sign-up form's "Nama panggilan" and WhatsApp fields never show. The trigger fills `display_name` from the Google name and the number comes from the one-time "Satu langkah lagi" screen after login, so nothing is lost.
 
+## 2026-12-08 — Al-Fatihah is the first quest (Ricky)
+- **What a new player sees:**
+  1. Kakek's welcome, then **Adik** comes out of the house: "Tadi waktu salat Magrib… aku membaca Al-Fatihah cepat-cepat. Memangnya artinya apa sih, Kak?"
+  2. The child learns the 7 ayat (listen, cards, match, arrange), then Surat Utuh: ordering in two parts (1–4 | 5–7, the halves of the hadith `muslim:598`), "Jelaskan ke Adik" (ayat 6), and reading the surah in two halves.
+  3. Adik's thanks, then **Kakek**:
+     - the hadith (the Lidwa wording, word for word);
+     - the word **rabb** (ar-Rāghib: tarbiyah, growing something little by little until complete);
+     - the **first rice seed**: "Padi juga tumbuh sedikit demi sedikit. Begitulah Allah, Rabb seluruh alam, merawat dan menumbuhkan kita, tahap demi tahap."
+  4. The seed is ready to plant, given once even if the dialog is walked back through. Then **Bima** arrives with An-Nas, as before.
+- **Players who started before** (Bima came, or any of the 10 learned/solved): nothing changes in their story. Al-Fatihah is an **extra mission** in the 📜 Jurnal ("Misi tambahan", "Bantu Adik ▸").
+- **Code:**
+  - `js/fatihah.js` (exact copy of `content/dagang/surah-1.json`, inlined so the first quest works offline).
+  - In `js/data.js`: `DATA.unshift(FATIHAH)`, `SURAHS = [1, ...ORDER]`, `EVENTS` starts with 1, `QUEST[1]` (Adik, crop `rice` "Padi", 3 days), `FATIHAH_KAKEK`, `EXPLAIN[1]`, `MTITLE[1]`, `PART_SURAHS` has 1.
+  - `ORDER` stays the original 10 on purpose: it places the villagers' houses (Adik lives at home), the bosses, and when Akhlak/Dagang open.
+  - `legacyStart()`/`storyEvents()` in `js/state.js`.
+  - `questDone()` in `js/lesson.js` (Kakek's gift).
+  - Rice art in `js/art.js`.
+  - English for every new line (Saheeh International / the English hadith edition for the religious ones).
+- **Tests:**
+  - New `tests/fatihah-first.mjs` (15 checks: the copy is identical, Adik first, Bima after, one seed even going back and forth, legacy players, rice art). `bima-intro` now checks that the first villager (Adik) arrives.
+  - `word-audio` also checks Al-Fatihah's 29 clips against its own reviewed boundaries (230 words, all ok).
+  - back-and-forth, fit-height, i18n, dagang-content, phase1c-google, stats: pass.
+  - A full playthrough of the quest in the browser: no errors.
+- **Open:**
+  1. **Ustaz review** of the new lines (CONTENT_REVIEW.md, "Al-Fatihah sebagai quest pertama"), especially Kakek's *rabb* line and the ar-Rāghib page.
+  2. **The trade route still teaches Al-Fatihah at the Persimpangan.** For a player who learned it in the village it now works as review (no first-time coins again). The design says to turn that stop into a murajaah; not done yet.
+  3. **Pacing:** the first quest gives about 300 XP (7 ayat + Surat Utuh), so a new player reaches Level 4 on Al-Fatihah, with three level-up pop-ups in a row.
+
 ## 2026-12-08 — Google button on hikma.web.app (Ricky: "Tombol Google belum bisa dimuat")
 - **Cause:** on a slow network Google's script arrived after the hard 10 s limit (simulated slow 3G: 10.1 s); it only started after the Supabase settings check; a failed check switched Google off for the visit; a failure was never retried. In a normal browser both addresses worked.
 - **Fix (live, `1f28430`):** settings check and Google's script load in parallel; a failed check no longer disables Google; 25 s limit; the start screen retries 6 times over about a minute and brings the button back without a reload; the help shows a code (`blocked` = a content blocker or network error, `timeout`, `off`, `error`); the Google area is really hidden on failure (its inline display beat `hidden`). `tests/phase1c-google.mjs` updated (10/10).

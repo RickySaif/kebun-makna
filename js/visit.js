@@ -2,7 +2,7 @@
 // water one plant (once a day per friend) or send a preset salam. Owners get notified on their next load.
 import { $, esc, root, toast } from './ui.js';
 import { S, fresh, setS, setSaveKey, setSaveHook } from './state.js';
-import { ORDER, QUEST } from './data.js';
+import { ORDER, QUEST, SURAHS } from './data.js';
 import { T, VC, VR } from './render.js';
 import { startVisitView, visitWalk, visitCam } from './farm.js';
 import { sb, session, friendly, logActivity } from './api.js';
@@ -25,7 +25,7 @@ function snapshotState(snap, visitorAvatar) {
   st.solved = {}; (snap.solved || []).forEach(n => st.solved[n] = true);
   st.trophies = {}; (snap.trophies || []).forEach(b => st.trophies[b] = true);
   st.vh = snap.vh || {}; st.slv = snap.slv || {};
-  st.bought = {}; ORDER.forEach(n => st.bought[n] = true); // no "BARU" seed badge
+  st.bought = {}; SURAHS.forEach(n => st.bought[n] = true); // no "BARU" seed badge
   st.arrived = {}; st.coins = 0; st.chest = false; st.xp = 0; st.hv2 = true;
   return st;
 }

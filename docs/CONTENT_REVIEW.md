@@ -179,3 +179,22 @@ Dalam mode bahasa Inggris, kartu hadis dan pilihan jawaban di cerita Akhlak dan 
 | 11 | `muslim:4690` | Sahih Muslim, Book 45, Hadith 91 | 0.913 | Abu Huraira reported Allah's Messenger (ﷺ) as saying:Do you know what is backbiting? They (the Companions) said: Allah and His Messenger kno… |
 | 12 | `muslim:5258` | Sahih Muslim, Book 55, Hadith 4 | 0.6 | Mutarrif reported on the authority of his father:I came to Allah's Apostle (ﷺ) as he was reciting:" Abundance diverts you" (cii. 1). He said… |
 | 13 | `muslim:598` | Sahih Muslim, Book 4, Hadith 41 | 0.671 | Abu Huraira reported:The Apostle of Allah (ﷺ) said: If anyone observes prayer in which he does not recite Umm al-Qur'an, It is deficient [he… |
+
+## Al-Fatihah sebagai quest pertama (2026-12-08)
+Pemain baru sekarang memulai dengan Al-Fatihah, sebelum An-Nas.
+- **Ceritanya:** Adik (adik pemain, yang sama dengan Adik di kejadian menyiram) bertanya mengapa Al-Fatihah dibaca di setiap rakaat. Pemain belajar artinya kata per kata. Di akhir, Kakek Umar mengutip hadis dan menjelaskan kata *rabb*, lalu memberi benih pertama (padi).
+- **Data surat:** `js/fatihah.js`, salinan persis `content/dagang/surah-1.json` (terjemah Kemenag, arti per kata Quran.com, sudah ditinjau). Pembagian 1–4 | 5–7 mengikuti hadis `muslim:598`.
+
+| # | tokoh | kalimat | sumber / catatan |
+|---|---|---|---|
+| 1 | Adik | "…aku membaca Al-Fatihah cepat-cepat." · "Memangnya artinya apa sih, Kak?" | cerita, tanpa sumber |
+| 2 | Adik | "Oh, jadi di awal kita memuji Allah: segala puji bagi Allah, Tuhan seluruh alam, Yang Maha Pengasih, Maha Penyayang, Pemilik hari pembalasan." | merangkum terjemah Kemenag QS 1:2–4 |
+| 3 | Adik | "Lalu kita berjanji: hanya kepada-Mu kami menyembah, dan hanya kepada-Mu kami mohon pertolongan. Terakhir kita meminta ditunjukkan jalan yang lurus." | merangkum terjemah Kemenag QS 1:5–6 |
+| 4 | Adik | "Berarti aku tidak boleh membacanya cepat-cepat lagi. Aku kan sedang berbicara kepada Allah!" | **mohon dicek:** kesimpulan anak dari hadis `muslim:598` |
+| 5 | Kakek | "Rasulullah ﷺ mengabarkan bahwa saat kita membaca Al-Fatihah dalam salat, Allah menjawab." | merangkum `muslim:598` (HR. Muslim no. 598 Lidwa = Sahih Muslim 395) |
+| 6 | Kakek | "Apabila seorang hamba berkata, 'Segala puji bagi Allah Rabb semesta alam.' Maka Allah berkata, 'HambaKu memujiKu.'" | **kutipan persis** terjemah Lidwa `muslim:598` |
+| 7 | Kakek | "Ada satu kata yang kita ucapkan di setiap rakaat: Rabb. Ulama bahasa Al-Qur'an, ar-Rāghib al-Aṣfahānī, menjelaskan bahwa asal katanya adalah tarbiyah: menumbuhkan sesuatu sedikit demi sedikit, sampai sempurna." | ar-Rāghib, *al-Mufradāt fī Gharīb al-Qur'ān*: الرَّبُّ في الأصل: التربية، وهو إنشاء الشيء حالًا فحالًا إلى حدّ التمام. Dikutip sama oleh beberapa sumber, tapi **halaman edisi cetaknya mohon dicek**. |
+| 8 | Kakek | "…Padi juga tumbuh sedikit demi sedikit. Begitulah Allah, Rabb seluruh alam, merawat dan menumbuhkan kita, tahap demi tahap." | **mohon dicek:** renungan dari makna *rabb* di atas (bukan tafsir atas kejadian tertentu) |
+| 9 | soal | "Ayat mana yang berisi permintaan kita kepada Allah?" → ayat 6 "Tunjukilah kami jalan yang lurus." | terjemah Kemenag QS 1:6 |
+
+**Bahasa Inggris:** ayat memakai Saheeh International. Kalimat 6 memakai edisi Inggris hadis yang sama (Sahih Muslim, Book 4, Hadith 41).

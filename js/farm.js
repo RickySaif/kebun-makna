@@ -10,7 +10,7 @@ export function visitWalk(x,y){ if(blocked(x,y)) return; const p=bfs(me.x,me.y,[
 export const visitCam=()=>({camX,camY});
 import { play, sfx, stopAudio, voice } from './audio.js';
 import { cartGame, chase, pestGame, race } from './bosses.js';
-import { AW, BOSS, BY, DATA, EVENTS, HOUSE_TIERS, KAKEK, LV_XP, ORDER, QUEST, SLV_NAMES, seedPrice } from './data.js';
+import { AW, BOSS, BY, DATA, EVENTS, HOUSE_TIERS, KAKEK, LV_XP, ORDER, QUEST, SLV_NAMES, SURAHS, seedPrice } from './data.js';
 import { backBtn, celebrate, fwdBtn, lesson, lessonStart, makeQ, renderQ, suratUtuh } from './lesson.js';
 import { addReview, addXP, canBuild, flushNotes, journal, levelView, note, pLevel, perk, renoNext, renoOpen, renoReady, repXP } from './progress.js';
 import { CHESTPOS, COLS, WORLD_EXIT_Y, ENTRY, FRUIT, GATE, GATE2, ICON, LOTS, OBJ, PLOTS, ROWS, SPOT, T, VC, VR, adjacent, bfs, blocked, drawChest, drawCrop, drawGate, drawHedge, drawHouse, drawHut, drawKid, drawLot, drawPlotSoil, drawShop, drawSign, drawTree, drawTrophy, drawWell, eastOpen, evLook, evName, farOpen, giverNo, hitObject, homeOf, isNight, npcHere, portrait, px, stageOf, villagers } from './render.js';
@@ -118,18 +118,20 @@ export function stepEvents(){
     // jangan pergi selama masih ada percakapan di layar; tunggu sampai ditutup
     if(dlgBusy||introActive){ clearTimeout(leaveT); leaveT=setTimeout(()=>{ if(document.getElementById('farm')) stepEvents(); },500); return; }
     const L=S.leaving; S.leaving=null; save();
-    const no=L.no; const target=no?homeOf(no):ENTRY;
-    startWalker(no?QUEST[no].look:KAKEK.look,L.from,target,{no,mode:no?'home':'exit'},()=>{ if(no){sfx.good();toast(`${QUEST[no].npc} pulang ke rumah barunya di kampung.`);} stepEvents(); });
+    const no=L.no; const target=no===1?OBJ.house.door:no?homeOf(no):ENTRY; // Adik lives with the player
+    startWalker(no?QUEST[no].look:KAKEK.look,L.from,target,{no,mode:no&&no!==1?'home':'exit'},()=>{ if(no&&no!==1){sfx.good();toast(`${QUEST[no].npc} pulang ke rumah barunya di kampung.`);} stepEvents(); });
     return; }
   const e=activeEvent(); if(!e||S.arrived[e]||walkers.some(w=>w.e===e)) return;
-  const gn=giverNo(e); const from=(typeof e==='string'&&gn&&S.solved[gn])?homeOf(gn):ENTRY;
+  const gn=giverNo(e); const from=e===1?OBJ.house.door:(typeof e==='string'&&gn&&S.solved[gn])?homeOf(gn):ENTRY;
   const name=evName(e);
   if(dlgBusy) toast(typeof e==='number'?`Ada warga baru datang: ${name}!`:`${name} berlari ke arahmu!`);
+  else if(e===1) dialog(KAKEK,['Itu adikmu. Sepertinya dia mau bertanya sesuatu kepadamu.']);
   else if(typeof e==='number') dialog(KAKEK,[`Lihat! Ada warga baru datang ke desa: ${name}. Sepertinya dia sedang punya masalah.`]);
   else dialog(BOSS[e].giver,[`${S.name}! ${S.name}! Tunggu, aku datang!`]);
   startWalker(evLook(e),from,SPOT[e],{e,no:gn&&typeof e==='string'?gn:null},()=>{ S.arrived[e]=true; save(); sfx.coin();
     if(dlgBusy) return;
-    if(typeof e==='number') dialog(QUEST[e],[`Halo! Aku ${name}. Bisa ke sini sebentar? Ketuk aku, ya.`]);
+    if(e===1) dialog(QUEST[e],['Kak {n}! Sini sebentar. Ketuk aku, ya.']);
+    else if(typeof e==='number') dialog(QUEST[e],[`Halo! Aku ${name}. Bisa ke sini sebentar? Ketuk aku, ya.`]);
     else dialog(BOSS[e].giver,[`${S.name}, cepat ke sini! Ada kejadian besar! Ketuk aku.`]); });
 }
 /* ---------- v3 renderer: cached ground, depth-sorted baked sprites, light + small effects ---------- */
@@ -278,7 +280,7 @@ export function idleDialog(){
   dlgBusy=false;
   const d=document.getElementById('dlg'); if(!d) return;
   const e=activeEvent(); const ready=S.plots.filter(p=>p&&stageOf(p)===4).length; const thirsty=S.plots.filter(p=>p&&stageOf(p)<4&&!p.watered).length; const wateredAll=S.plots.some(p=>p&&p.watered)&&!thirsty;
-  let msg = (!S.pendingPlant&&anyNewSeed())?`Ada benih BARU di Toko Benih: ${ORDER.filter(isNewSeed).map(n=>QUEST[n].cropName).join(', ')}! Ketuk tokonya.`
+  let msg = (!S.pendingPlant&&anyNewSeed())?`Ada benih BARU di Toko Benih: ${SURAHS.filter(isNewSeed).map(n=>QUEST[n].cropName).join(', ')}! Ketuk tokonya.`
     : S.pendingPlant?`Benih ${QUEST[S.pendingPlant].cropName} siap ditanam. Ketuk petak kosong.`
     : ready?`${ready} tanaman siap dipanen! Ketuk petaknya.`
     : thirsty?`${thirsty} tanaman belum disiram hari ini. Ketuk petaknya untuk menyiram dengan murajaah.`
@@ -295,7 +297,7 @@ export function interact(o){
   if(o.type==='npc'){ const e=activeEvent();
     if(typeof e==='string'){ const B=BOSS[e]; dialog(B.giver,B.ask,[['Ayo! ▸',()=>({boss1:chase,boss2:race,boss3:cartGame,boss4:pestGame})[e](),'green'],['Nanti',idleDialog,'ghost']]); return; }
     const Q=QUEST[e]; const started=BY[e].ayat.some(a=>S.ay[a.a]);
-    dialog(Q, started?[`Bagaimana, ${S.name}? Sudah ${BY[e].ayat.filter(a=>S.ay[a.a]).length} dari ${BY[e].ayat.length} ayat ${BY[e].name} kamu pelajari.`]:Q.ask,
+    dialog(Q, started?[e===1?`Kak {n}, sudah ${BY[e].ayat.filter(a=>S.ay[a.a]).length} dari ${BY[e].ayat.length} ayat Al-Fatihah yang Kakak pelajari. Lanjut, yuk!`:`Bagaimana, ${S.name}? Sudah ${BY[e].ayat.filter(a=>S.ay[a.a]).length} dari ${BY[e].ayat.length} ayat ${BY[e].name} kamu pelajari.`]:Q.ask,
       [[started?'Lanjut belajar':'Ayo bantu!',()=>lessonStart(e),'green'],['Nanti dulu',idleDialog,'ghost']]); }
   if(o.type==='villager') villagerTalk(o.no);
   if(o.type==='gate2') dialog(QUEST[110],['Tanah di balik gerbang ini milik desa. Kalau kamu terus membantu warga, mungkin suatu hari tanah ini jadi milikmu, {n}.']);
@@ -309,7 +311,7 @@ export function interact(o){
   if(o.type==='plot') plotAction(o.i);
 }
 export function openChest(){
-  S.chest=false; const roll=Math.random(); const owned=ORDER.filter(n=>S.solved[n]);
+  S.chest=false; const roll=Math.random(); const owned=SURAHS.filter(n=>S.solved[n]);
   let title,sub;
   if(roll<0.2&&owned.length){const n=pick(owned);S.seeds[n]=(S.seeds[n]||0)+1;S.pendingPlant=S.pendingPlant||n;title='Benih gratis!';sub=`Kamu dapat Benih ${QUEST[n].cropName}.`;}
   else {const c=pick([3,5,5,8,10,15]);S.coins+=c;title=c>=10?'Wah, banyak koin!':'Koin kejutan!';sub=`+${c} Koin Makna.`;}
@@ -320,7 +322,7 @@ export function plotAction(i){
   if(!p){
     if(S.pendingPlant){ const no=S.pendingPlant; S.plots[i]={no,days:(perk(8)&&QUEST[no].days>1)?1:0,watered:false}; S.seeds[no]--; S.pendingPlant=null; save(); sfx.plant();
       dialog(KAKEK,[`Benih ${QUEST[no].cropName} sudah tertanam! Butuh ${QUEST[no].days} hari untuk panen.`,(hooks.water?`Siram setiap hari dengan membaca Surat ${BY[no].name}. Makin hari bantuannya makin sedikit, sampai kamu bisa membacanya sendiri. Tanaman yang disiram tumbuh besok pagi.`:`Siram setiap hari dengan murajaah: jawab arti kata dari ${BY[no].name}. Tanaman yang disiram tumbuh besok pagi. Tidur di rumah untuk lompat ke pagi.`)],[['Siram sekarang',()=>water(i),'blue'],['Nanti',idleDialog,'ghost']]); return; }
-    const owned=ORDER.filter(n=>S.seeds[n]>0);
+    const owned=SURAHS.filter(n=>S.seeds[n]>0);
     if(owned.length){ dialog(KAKEK,['Petak ini kosong. Mau tanam benih apa?'],owned.map(n=>[`${QUEST[n].cropName} (${S.seeds[n]})`,()=>{S.pendingPlant=n;save();plotAction(i);},'green']).concat([['Batal',idleDialog,'ghost']])); return; }
     dialog(KAKEK,['Petak ini masih kosong. Benih dibeli di Toko Benih dengan Koin Makna.','Koin didapat dengan membantu warga: pelajari arti surat yang menjawab masalah mereka.']); return; }
   const Q=QUEST[p.no], st=stageOf(p);
@@ -332,12 +334,12 @@ export function plotAction(i){
 }
 
 export const isNewSeed=no=>!!S.solved[no]&&!(S.bought&&S.bought[no]);
-export const anyNewSeed=()=>ORDER.some(isNewSeed);
+export const anyNewSeed=()=>SURAHS.some(isNewSeed);
 export function shop(){
   panel(`Toko Benih`,`Koin Makna kamu: ${S.coins}`,v=>{
     v.append($(`<p class="lead">Setiap benih terbuka setelah kamu membantu warga dengan satu surat. Harganya sama dengan koin dari menyelesaikan surat itu.</p>`));
     const list=$(`<div class="list"></div>`);
-    const sorted=[...ORDER.filter(isNewSeed),...ORDER.filter(n=>!isNewSeed(n)&&S.solved[n]),...ORDER.filter(n=>!S.solved[n])];
+    const sorted=[...SURAHS.filter(isNewSeed),...SURAHS.filter(n=>!isNewSeed(n)&&S.solved[n]),...SURAHS.filter(n=>!S.solved[n])];
     sorted.forEach(no=>{ const Q=QUEST[no], price=seedPrice(no), open=!!S.solved[no], fresh=isNewSeed(no);
       const it=$(`<div class="item${fresh?' new':''}">${fresh?'<span class="newtag">BARU!</span>':''}<img alt="" src="${ICON.seed(no)}" style="${open?'':'filter:grayscale(1) opacity(.45)'}"><div class="t"><b>${open?'':'🔒 '}Benih ${Q.cropName}</b><span>${open?`${Q.days} hari sampai panen · punya ${S.seeds[no]||0}`:`Terkunci · bantu ${Q.npc} dengan Surat ${BY[no].name}`}</span></div><button class="btn" ${open&&S.coins>=price?'':'disabled'}><img alt="" src="${ICON.coin}" style="width:16px;height:16px;image-rendering:pixelated"> ${price}</button></div>`);
       it.querySelector('button').onclick=()=>{ S.coins-=price; S.seeds[no]=(S.seeds[no]||0)+1; S.pendingPlant=no; S.bought=S.bought||{}; S.bought[no]=true; save(); sfx.coin(); closePanel(); farm(); toast(`Benih ${Q.cropName} dibeli!`); };
@@ -352,7 +354,7 @@ export function house(){
     sl.querySelector('button').onclick=()=>{closePanel();sleep();}; v.append(sl);
     v.append(buildBox());
     v.append($(`<div class="box"><h3>Level desa ${vp.done}/${vp.total}</h3><ul class="milestones">${vp.list.map(([n,d])=>`<li><b>${d?'★':'☆'}</b>${esc(n)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">Rumahmu dibangun dengan Level Petani dan koin (menu Bangun di atas). Gerbang tanah baru terbuka setelah lomba mobil, dan Pak Kades menghadiahkan tanah lagi setelah hama ulat diusir.</p></div>`));
-    const items=ORDER.filter(n=>S.basket[n]);
+    const items=SURAHS.filter(n=>S.basket[n]);
     v.append($(`<div class="box"><h3>Keranjang panen</h3>${items.length?`<div class="list">${items.map(n=>`<div class="item"><img alt="" src="${ICON.crop(n)}"><div class="t"><b>${QUEST[n].cropName} × ${S.basket[n]}</b><span>Dari Surat ${BY[n].name}</span></div></div>`).join('')}</div>`:'<p class="small" style="margin:0">Belum ada panen.</p>'}</div>`));
     if(S.trophies.boss1||S.trophies.boss2||S.trophies.boss3||S.trophies.boss4){ const tb=$(`<div class="box"><h3>Lemari piala</h3><div class="list"></div></div>`);
       if(S.trophies.boss1){const it=$(`<div class="item"><img alt="" src="${ICON.trophy('#C0C0C0')}"><div class="t"><b>Penangkap Maling</b><span>Main lagi untuk latihan</span></div><button class="btn blue">Main</button></div>`);it.querySelector('button').onclick=()=>{closePanel();chase();};tb.querySelector('.list').append(it);}
@@ -363,7 +365,7 @@ export function house(){
   });
 }
 export function well(){
-  const dn=ORDER.filter(n=>BY[n].ayat.some(a=>S.ay[a.a]));
+  const dn=SURAHS.filter(n=>BY[n].ayat.some(a=>S.ay[a.a]));
   panel('Sumur Murajaah','Ulangi ayat, kejar 3 bintang',v=>{
     if(!dn.length){v.append($(`<p class="lead">Belum ada ayat yang dipelajari. Bantu warga dulu, lalu kembali ke sini.</p>`));return;}
     v.append($(`<p class="lead">Setiap ayat yang diulang memberi +2 Koin Makna. Bintang 2: tanpa salah saat mencocokkan. Bintang 3: tanpa salah saat menyusun.</p>`));
@@ -375,10 +377,10 @@ export function well(){
 }
 export function bookView(){
   const uniq=no=>{const m=new Map();words(no).forEach(w=>{const k=w.ar+'|'+w.id;const o=m.get(k);if(!o)m.set(k,{w,l:lv(w.a)});else o.l=Math.max(o.l,lv(w.a));});return [...m.values()];};
-  const all=ORDER.flatMap(uniq); const got=all.filter(x=>x.l>=1).length, gold=all.filter(x=>x.l>=3).length;
+  const all=SURAHS.flatMap(uniq); const got=all.filter(x=>x.l>=1).length, gold=all.filter(x=>x.l>=3).length;
   panel('Buku Kata',`${got}/${all.length} kartu terkumpul · ${gold} kartu emas`,v=>{
     v.append($(`<p class="lead">Kartu terbuka saat kamu mengenali kata. Kartu jadi emas setelah kamu menjawabnya dengan benar saat menyiram atau melawan boss.</p>`));
-    ORDER.forEach(no=>{ const box=$(`<div class="box"><h3>${BY[no].name}</h3><div class="book"></div></div>`);
+    SURAHS.forEach(no=>{ const box=$(`<div class="box"><h3>${BY[no].name}</h3><div class="book"></div></div>`);
       uniq(no).forEach(({w,l})=>{ const c=l>=1?$(`<button class="bk${l>=3?' gold':''}"><div><div class="ar w" lang="ar">${esc(w.ar)}</div>${w.emo?`<div class="e">${esc(w.emo)}</div>`:''}<div class="m">${esc(w.id)}</div></div></button>`):$(`<div class="bk lock">?</div>`); if(l>=1) c.onclick=()=>play(AW(w.a)); box.querySelector('.book').append(c); });
       v.append(box); });
   });
@@ -475,9 +477,9 @@ export function parentView(){
     const tabs=$(`<div class="ptab"><button data-t="progres">Progres</button><button data-t="arti">Cek arti per kata</button><button data-t="atur">Pengaturan &amp; sumber</button></div>`); const inner=$(`<div class="sys"></div>`);
     body.append(tabs,inner);
     const render=()=>{ tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
-      if(tab==='progres') inner.replaceChildren($(`<div class="box"><h3>Ringkasan</h3><p class="small" style="margin:0">Hari ke-${S.day} di game · ${ORDER.reduce((s,n)=>s+BY[n].ayat.filter(a=>S.ay[a.a]).length,0)}/${ORDER.reduce((s,n)=>s+BY[n].ayat.length,0)} ayat · ${ORDER.flatMap(words).filter(w=>lv(w.a)>=3).length}/${ORDER.flatMap(words).length} kata kuat (benar saat menyiram/boss) · rumah tingkat ${S.house+1}</p></div>`),...ORDER.map(no=>{const s=BY[no],ws=words(no),need=ws.filter(w=>lv(w.a)>0&&lv(w.a)<3);
+      if(tab==='progres') inner.replaceChildren($(`<div class="box"><h3>Ringkasan</h3><p class="small" style="margin:0">Hari ke-${S.day} di game · ${SURAHS.reduce((s,n)=>s+BY[n].ayat.filter(a=>S.ay[a.a]).length,0)}/${SURAHS.reduce((s,n)=>s+BY[n].ayat.length,0)} ayat · ${SURAHS.flatMap(words).filter(w=>lv(w.a)>=3).length}/${SURAHS.flatMap(words).length} kata kuat (benar saat menyiram/boss) · rumah tingkat ${S.house+1}</p></div>`),...SURAHS.map(no=>{const s=BY[no],ws=words(no),need=ws.filter(w=>lv(w.a)>0&&lv(w.a)<3);
         return $(`<div class="box"><h3>${s.name}</h3><p class="small" style="margin:0 0 6px">${s.ayat.filter(a=>S.ay[a.a]).length}/${s.ayat.length} ayat · ${ws.filter(w=>lv(w.a)>=3).length}/${ws.length} kata kuat · ${S.solved[no]?'masalah warga terjawab':'belum selesai'}</p>${need.length?`<div class="small"><b>Tanyakan lagi saat santai:</b><ul style="margin:6px 0 0;padding-left:20px">${need.map(w=>`<li><span class="ar" lang="ar" style="font-size:20px">${esc(w.ar)}</span> = ${esc(w.id)}</li>`).join('')}</ul></div>`:''}</div>`);}));
-      if(tab==='arti') inner.replaceChildren($(`<p class="small" style="margin:0 0 10px">Semua arti yang dipakai di aplikasi. <span class="tag">disesuaikan</span> = ejaan atau pilihan kata kami rapikan, arti asli dari sumber ditulis di bawahnya.</p>`),...ORDER.map(no=>{const s=BY[no];return $(`<div class="box"><h3>${s.name}</h3><div class="tablewrap"><table><thead><tr><th>Ayat</th><th>Kata</th><th>Arti</th></tr></thead><tbody>${s.ayat.map(a=>a.w.map((w,k)=>`<tr><td>${k===0?a.n:''}</td><td class="ar" lang="ar">${esc(w.ar)}</td><td>${esc(w.id)}${w.id_id===undefined&&w.id!==w.src?`<br><span class="tag">disesuaikan</span> <span class="small" style="color:#6A4E36">sumber: ${esc(w.src)}</span>`:''}</td></tr>`).join('')+`<tr><td></td><td colspan="2" class="small" style="color:#6A4E36">Terjemahan ayat: ${esc(a.tr)}</td></tr>`).join('')}</tbody></table></div></div>`);}));
+      if(tab==='arti') inner.replaceChildren($(`<p class="small" style="margin:0 0 10px">Semua arti yang dipakai di aplikasi. <span class="tag">disesuaikan</span> = ejaan atau pilihan kata kami rapikan, arti asli dari sumber ditulis di bawahnya.</p>`),...SURAHS.map(no=>{const s=BY[no];return $(`<div class="box"><h3>${s.name}</h3><div class="tablewrap"><table><thead><tr><th>Ayat</th><th>Kata</th><th>Arti</th></tr></thead><tbody>${s.ayat.map(a=>a.w.map((w,k)=>`<tr><td>${k===0?a.n:''}</td><td class="ar" lang="ar">${esc(w.ar)}</td><td>${esc(w.id)}${w.id_id===undefined&&w.id!==w.src?`<br><span class="tag">disesuaikan</span> <span class="small" style="color:#6A4E36">sumber: ${esc(w.src)}</span>`:''}</td></tr>`).join('')+`<tr><td></td><td colspan="2" class="small" style="color:#6A4E36">Terjemahan ayat: ${esc(a.tr)}</td></tr>`).join('')}</tbody></table></div></div>`);}));
       if(tab==='atur'){ const b=$(`<div><div class="box"><h3>Pengaturan</h3>
         <label class="toggle"><input type="checkbox" id="sfx" ${S.sfx?'checked':''}> Bunyi efek</label>
         <label class="toggle"><input type="checkbox" id="voi" ${S.voice?'checked':''}> Suara penyiar (rekaman manusia, bahasa Inggris)</label>

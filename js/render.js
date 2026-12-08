@@ -61,7 +61,7 @@ export const LOTS=[[1,11],[4,11],[7,11],[9,11],[12,11],[15,11],[18,11],[1,14],[4
 export const isEast=(x,y)=>x>=11&&y<=10;
 export const OBJ={house:{x:1,y:1,w:3,h:3,door:[2,4]},shop:{x:8,y:1,w:3,h:2,door:[9,3]},well:{x:10,y:6,w:1,h:1},sign:{x:5,y:2,w:1,h:1}};
 export const CHESTPOS={x:4,y:3};
-export const SPOT={114:[6,4],113:[5,3],112:[7,3],boss1:[6,4],111:[4,5],110:[9,5],boss2:[9,5],109:[13,5],108:[16,5],107:[19,5],boss3:[19,5],106:[13,3],105:[16,3],boss4:[16,3]};
+export const SPOT={1:[4,4],114:[6,4],113:[5,3],112:[7,3],boss1:[6,4],111:[4,5],110:[9,5],boss2:[9,5],109:[13,5],108:[16,5],107:[19,5],boss3:[19,5],106:[13,3],105:[16,3],boss4:[16,3]};
 export const evLook=e=>typeof e==='number'?QUEST[e].look:BOSS[e].giver.look;
 export const evName=e=>typeof e==='number'?QUEST[e].npc:BOSS[e].giver.npc;
 export const ENTRY=[1,4];

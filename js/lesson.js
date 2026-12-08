@@ -1,7 +1,7 @@
 // lesson.js — split verbatim from the classic single-file game (Phase 0).
 import { hooks } from './hooks.js';
 import { play, sfx, stopAudio, voice } from './audio.js';
-import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, QUEST, PART_SURAHS, partsOf } from './data.js';
+import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, FATIHAH_KAKEK, KAKEK, QUEST, PART_SURAHS, partsOf } from './data.js';
 import { dialog, farm, idleDialog, shop, well } from './farm.js';
 import { addReview, addXP, checkSurahLevels, repXP } from './progress.js';
 import { SPOT, portrait, px } from './render.js';
@@ -17,6 +17,18 @@ export const fwdBtn=(onclick,label='Lanjut ▸')=>{ const b=$(`<button class="bt
 export const stepNav=(...btns)=>{ const r=$(`<div class="stepnav"></div>`); btns.filter(Boolean).forEach(b=>r.append(b)); return r; };
 /** Make the dots of a steps bar tappable for the steps already reached. */
 function dotsNav(bar,go,state){ bar.classList.add('nav'); [...bar.children].forEach((x,k)=>{ x.onclick=()=>{ if(state.locked||k>state.furthest||k===state.cur) return; go(k); }; }); }
+
+/* ---------- a quest is solved ----------
+   The villager's thanks, then the seed is in the shop. Al-Fatihah (the first quest): Adik's thanks, then Kakek quotes the
+   hadith (muslim:598) and gives the first seed himself, so a new player can plant right away. The gift is given once,
+   however often the dialog is walked through again (house rule). */
+export function questDone(no){
+  if(no!==1) return dialog(QUEST[no],QUEST[no].done,[['Ke Toko Benih',shop,'green'],['Nanti',idleDialog,'ghost']]);
+  dialog(QUEST[1],QUEST[1].done,[['Lanjut ▸',()=>{
+    if(!(S.bought&&S.bought[1])){ S.seeds[1]=(S.seeds[1]||0)+1; S.bought=S.bought||{}; S.bought[1]=true; S.pendingPlant=S.pendingPlant||1; save(); }
+    dialog(KAKEK,FATIHAH_KAKEK,[['Tanam benihnya ▸',idleDialog,'green']]);
+  },'green']]);
+}
 
 /* ---------- lesson ---------- */
 export function lessonStart(no){ if(surahDone(no)&&!S.solved[no]) return suratUtuh(no,false); // every ayah done: go on to Surat Utuh, not back to ayah 1
@@ -49,7 +61,7 @@ export function lesson(no,j,review,ctx){
       if(!lastAyah){lesson(no,j+1,false);return;}
       if(surahDone(no)&&!S.solved[no]&&!S.whole[no]){ closePanel(); suratUtuh(no,false); return; }
       if(surahDone(no)&&!S.solved[no]){ S.solved[no]=true; S.leaving={no,from:SPOT[no]}; save(); closePanel(); farm();
-        setTimeout(()=>dialog(QUEST[no],QUEST[no].done,[['Ke Toko Benih',shop,'green'],['Nanti',idleDialog,'ghost']]),50); }
+        setTimeout(()=>questDone(no),50); }
       else {closePanel();farm();}
     },stars);
   }
@@ -237,7 +249,7 @@ export function suratUtuh(no,review,ctx){
       if(ctx){ ctx.after(first); return; }
       if(review||S.solved[no]){ closePanel(); farm(); return; }
       S.solved[no]=true; S.leaving={no,from:SPOT[no]}; save(); closePanel(); farm();
-      setTimeout(()=>dialog(QUEST[no],QUEST[no].done,[['Ke Toko Benih',shop,'green'],['Nanti',idleDialog,'ghost']]),50);
+      setTimeout(()=>questDone(no),50);
     },stars);
   }
   go(0);

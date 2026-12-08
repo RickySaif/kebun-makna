@@ -1,5 +1,5 @@
 // state.js — split verbatim from the classic single-file game (Phase 0).
-import { BY, EVENTS, ORDER, QUEST } from './data.js';
+import { BY, EVENTS, ORDER, QUEST, SURAHS } from './data.js';
 
 
 /* ---------- state ---------- */
@@ -19,7 +19,7 @@ normalize();
 // v2: normalisation shared by local load and cloud load
 export function normalize(){
 while(S.plots.length<18)S.plots.push(null);
-if(!S.bought){S.bought={};ORDER.forEach(n=>{if((S.seeds[n]||0)>0||(S.basket[n]||0)>0||S.plots.some(p=>p&&p.no===n))S.bought[n]=true;});}
+if(!S.bought){S.bought={};SURAHS.forEach(n=>{if((S.seeds[n]||0)>0||(S.basket[n]||0)>0||S.plots.some(p=>p&&p.no===n))S.bought[n]=true;});}
 }
 // v2: load a state object (from cloud or another cache) into S
 export function loadState(raw){ S=Object.assign(fresh(),raw||{}); if(!Array.isArray(S.plots)) S.plots=Array(18).fill(null); normalize(); }
@@ -35,5 +35,10 @@ export const lv=k=>S.lv[k]||0;
 export const bump=(k,t)=>{if(lv(k)<t){S.lv[k]=t;save();}};
 export const surahDone=no=>BY[no].ayat.every(a=>S.ay[a.a]);
 export const done=e=>typeof e==='number'?!!S.solved[e]:!!S.trophies[e];
-export function activeEvent(){ for(let i=0;i<EVENTS.length;i++){const e=EVENTS[i]; if(!done(e)) return (i===0||done(EVENTS[i-1]))?e:null;} return null; }
+/** A player who started before Al-Fatihah became the first quest (2026-12-08): Bima already came, or a surah of the
+ *  original ten was learned or solved. For them Al-Fatihah is an extra mission in the Jurnal, never in the way. */
+export const legacyStart=()=>!!(S.arrived&&S.arrived[114])||ORDER.some(n=>(S.solved&&S.solved[n])||BY[n].ayat.some(a=>S.ay&&S.ay[a.a]));
+/** The story order the player follows: EVENTS, without Al-Fatihah for a legacy player who has not done it. */
+export const storyEvents=()=>(!done(1)&&legacyStart())?EVENTS.filter(e=>e!==1):EVENTS;
+export function activeEvent(){ const ev=storyEvents(); for(let i=0;i<ev.length;i++){const e=ev[i]; if(!done(e)) return (i===0||done(ev[i-1]))?e:null;} return null; }
 export const words=no=>BY[no].ayat.flatMap(a=>a.w);

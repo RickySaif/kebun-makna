@@ -12,7 +12,7 @@
 import { hooks } from './hooks.js';
 import { $, esc, panel, pick, shuffle } from './ui.js';
 import { S, save, fill } from './state.js';
-import { BY, DATA, KAKEK, ORDER, PART_SURAHS, QUEST, partsOf } from './data.js';
+import { BY, DATA, KAKEK, ORDER, PART_SURAHS, QUEST, SURAHS, partsOf } from './data.js';
 import { makeQ, renderQ, celebrate } from './lesson.js';
 import { practice, model } from './recite.js';
 import { FLAGS } from './config.js';
@@ -39,7 +39,7 @@ export const ladderOf = no => (S.ladder && S.ladder[no]) || null;
 function migrate() {
   if (S.siapInit) return;
   S.siapInit = 1; S.siap = S.siap || {};
-  ORDER.forEach(n => { if (S.solved && S.solved[n]) S.siap[n] = 'lama'; });
+  SURAHS.forEach(n => { if (S.solved && S.solved[n]) S.siap[n] = 'lama'; });
   save();
 }
 // Al-Kafirun…Al-Fil: parts of at most 4 ayat (partsOf in data.js); the other surahs of up to 7 ayat are read whole, a longer one in two halves

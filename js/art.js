@@ -397,9 +397,11 @@ function plant(g, kind, st, sw, cx, by) {
   if (kind === 'corn') { P(0, -26, 2, 26, STEM); P(-5 + sw, -16, 5, 2, LEAF); P(2 + sw, -20, 6, 2, LEAFL); P(-6 + sw, -10, 6, 2, LEAFL); P(2, -17, 4, 9, '#F2D23C'); P(2, -17, 1, 9, '#D9B32A'); P(4, -16, 1, 1, '#FFF1A8'); P(4, -13, 1, 1, '#FFF1A8'); P(2, -8, 4, 2, LEAF); P(0, -29, 2, 3, '#D9B77A'); }
   if (kind === 'eggplant') { P(0, -14, 2, 14, STEM); e(0 + sw, -12, 8, 4, LEAF); e(-2 + sw, -14, 5, 2, LEAFL); [[-6, -9], [-1, -8], [4, -10]].forEach(([a, b]) => { P(a, b, 3, 8, '#7B3FA0'); P(a, b + 1, 1, 4, '#B07CD0'); P(a, b + 8, 2, 1, '#5E2E7E'); P(a, b - 1, 3, 1, STEM); }); }
   if (kind === 'watermelon') { P(-12, -2, 24, 2, STEM); P(-12, -5, 4, 3, LEAF); P(9, -6, 4, 3, LEAFL); e(0, -8, 10, 7, '#2F8A3A'); for (let i = -7; i <= 7; i += 4) P(i, -14 + Math.abs(i) / 3 | 0, 2, 13 - (Math.abs(i) / 2 | 0), '#8FD37C'); e(-3, -12, 3, 1, '#B5E8A0'); P(-1, -17, 2, 3, '#6E4426'); }
+  if (kind === 'rice') { [[-6, 1], [-2, 0], [2, 0], [6, 1]].forEach(([a, o]) => { P(a, -15 + o, 1, 15 - o, STEM); P(a - 2 + sw, -10 + o, 2, 1, LEAFL); P(a + 1 + sw, -7 + o, 2, 1, LEAF); });
+    [[-7, -20], [-3, -21], [1, -21], [5, -19]].forEach(([a, b]) => { P(a + sw, b, 2, 4, '#E2B93B'); P(a + 1 + sw, b + 3, 2, 3, '#E2B93B'); P(a + 2 + sw, b + 5, 1, 2, '#C99A22'); P(a + sw, b, 1, 2, '#F6D87A'); }); }
   if (kind === 'pumpkin') { P(-12, -3, 7, 2, STEM); P(6, -4, 7, 2, STEM); e(0, -7, 10, 7, '#E8862A'); e(-4, -7, 4, 6, '#F29B45'); P(-1, -13, 1, 12, '#C96A1C'); P(4, -12, 1, 11, '#C96A1C'); e(-5, -10, 2, 2, '#FBC078'); P(-1, -17, 2, 4, '#6E4426'); P(1, -17, 4, 2, LEAFL); }
 }
-export const CROPCOL = { carrot: '#E0702F', sunflower: '#F4C430', jasmine: '#FFFFFF', chili: '#D23A2A', pumpkin: '#E8862A', tomato: '#E0362C', strawberry: '#E8344E', corn: '#F2D23C', eggplant: '#7B3FA0', watermelon: '#3E8E35' };
+export const CROPCOL = { rice: '#E2B93B', carrot: '#E0702F', sunflower: '#F4C430', jasmine: '#FFFFFF', chili: '#D23A2A', pumpkin: '#E8862A', tomato: '#E0362C', strawberry: '#E8344E', corn: '#F2D23C', eggplant: '#7B3FA0', watermelon: '#3E8E35' };
 const BIG = { pumpkin: 1, watermelon: 1 };
 /** A plot's plants, 64×64 over the soil. stage 0 seed … 4 ripe. sway 0/1. */
 export const cropSprite = (kind, st, sw) => bake('crop' + kind + st + sw, 64, 64, g => {
