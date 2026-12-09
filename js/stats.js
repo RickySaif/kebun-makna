@@ -7,15 +7,23 @@
    Adding a new hash route to the game? Add it to ROUTES here too, or it is counted as "/". */
 (function () {
   'use strict';
-  var HOST = 'km.generasimerdeka.com';
-  // Only the real live game reports. localhost tests and the old github.io address stay out of the stats.
-  if (location.hostname !== HOST) return;
+  // The live addresses: Kebun Makna's own, and the Hikma platform on Firebase Hosting (since 2026-12-09, Ricky).
+  // Umami records the hostname, so the dashboard can filter one address. localhost tests, the old github.io address
+  // and Firebase preview channels stay out of the stats.
+  var HOSTS = { 'km.generasimerdeka.com': 1, 'hikma.web.app': 1, 'hikma.firebaseapp.com': 1 };
+  if (!HOSTS[location.hostname]) return;
+  var HIKMA = location.hostname !== 'km.generasimerdeka.com';
 
   var COLLECTOR = 'https://monitor-km.generasimerdeka.com';
   var WEBSITE_ID = '60beafb5-5349-4705-aaf8-eeb5e98acaf7';
 
   // Real pages that may keep their own path. Everything else is "/".
   var PAGES = { '/privasi.html': 1, '/syarat.html': 1 };
+  // Steps of the way in, reported by the game with window.kmScreen(name) (fixed names only, never data):
+  // the sign-in screen, the WhatsApp number, the recognizer download, the farm, a lesson. Each is reported once per
+  // page load, so the dashboard's visitors per screen read as a funnel.
+  var SCREENS = { masuk: 1, whatsapp: 1, siapkan: 1, kebun: 1, pelajaran: 1 };
+  var screen = '', sent = {};
   // Hash routes of the game (see route() in js/main.js).
   var ROUTES = /^#\/(beranda|profil|grup|kunjungi|lomba|dukung|admin|tamu)(?:\/([^/?#]*))?/;
 
@@ -27,7 +35,11 @@
       if (kind === 'dukung' || kind === 'admin' || kind === 'tamu') return '/' + kind;
       return arg ? '/' + kind + '/detail' : '/' + kind; // an ID or room code becomes "detail"
     }
-    return PAGES[location.pathname] ? location.pathname : '/';
+    if (PAGES[location.pathname]) return location.pathname;
+    if (screen) return '/' + screen;
+    // hikma.web.app without ?g= is the hub of games (js/platform.js wantsHub)
+    if (HIKMA && !/[?&]g=/.test(location.search || '')) return '/hub';
+    return '/';
   }
 
   // Keep only the origin of an outside referrer. Our own pages (also path-only ones) become empty.
@@ -35,7 +47,7 @@
     if (!ref) return '';
     try {
       var u = new URL(ref);
-      return u.hostname === HOST ? '' : u.origin;
+      return HOSTS[u.hostname] ? '' : u.origin;
     } catch (e) { return ''; }
   }
 
@@ -84,13 +96,22 @@
   s.defer = true;
   s.src = COLLECTOR + '/kebun.js';
   s.setAttribute('data-website-id', WEBSITE_ID);
-  s.setAttribute('data-domains', HOST);
+  s.setAttribute('data-domains', Object.keys(HOSTS).join(','));
   s.setAttribute('data-exclude-search', 'true');
   s.setAttribute('data-exclude-hash', 'true');
   s.setAttribute('data-before-send', 'kmStatsBeforeSend');
   s.setAttribute('data-errors', 'true');
   s.setAttribute('data-performance', 'true');
   document.head.appendChild(s);
+
+  window.kmScreen = function (name) {
+    if (!SCREENS[name]) return;
+    screen = name;
+    if (sent[name]) return;
+    sent[name] = 1;
+    // before Umami has loaded, its own first page view picks up this screen
+    if (window.umami && typeof window.umami.track === 'function') window.umami.track();
+  };
 
   // The game routes with location.hash, but Umami only watches pushState, so report hash changes ourselves.
   window.addEventListener('hashchange', function () {

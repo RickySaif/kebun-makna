@@ -127,7 +127,7 @@ test('injects the collector script with the privacy attributes on the live host 
   assert.equal(live.injected.length, 1);
   const a = live.injected[0].attrs;
   assert.equal(live.injected[0].src, 'https://monitor-km.generasimerdeka.com/kebun.js');
-  assert.equal(a['data-domains'], 'km.generasimerdeka.com');
+  assert.equal(a['data-domains'], 'km.generasimerdeka.com,hikma.web.app,hikma.firebaseapp.com');
   assert.equal(a['data-exclude-search'], 'true');
   assert.equal(a['data-exclude-hash'], 'true');
   assert.equal(a['data-before-send'], 'kmStatsBeforeSend');
@@ -137,8 +137,8 @@ test('injects the collector script with the privacy attributes on the live host 
   assert.equal(typeof live.listeners.hashchange, 'function');
 });
 
-test('nothing is injected or hooked on localhost, the old address, or a lookalike host', () => {
-  for (const hostname of ['localhost', '127.0.0.1', 'rickysaif.github.io', 'km.generasimerdeka.com.evil.test']) {
+test('nothing is injected or hooked on localhost, the old address, a preview channel, or a lookalike host', () => {
+  for (const hostname of ['localhost', '127.0.0.1', 'rickysaif.github.io', 'km.generasimerdeka.com.evil.test', 'hikma.web.app.evil.test', 'hikma--preview-qx2wbv7k.web.app']) {
     const r = load({ hostname });
     assert.equal(r.injected.length, 0, hostname);
     assert.equal(r.listeners.hashchange, undefined, hostname);
@@ -153,6 +153,35 @@ test('hashchange reports a page view only when Umami is loaded', () => {
   r.sandbox.umami = { track: () => { tracked++; } };
   r.listeners.hashchange();
   assert.equal(tracked, 1);
+});
+
+test('hikma.web.app reports too: the hub, the game, our own referrers', () => {
+  const hub = load({ hostname: 'hikma.web.app' });
+  assert.equal(hub.injected.length, 1);
+  const pv = (r, extra = {}) => r.sandbox.kmStatsBeforeSend('event', { url: 'https://hikma.web.app/', title: 't', referrer: '', ...extra });
+  assert.equal(pv(hub).url, '/hub');
+  assert.equal(pv(load({ hostname: 'hikma.web.app', search: '?g=kebun-makna' })).url, '/');
+  assert.equal(pv(load({ hostname: 'hikma.web.app', search: '?g=kebun-makna', hash: '#/grup/' + UUID })).url, '/grup/detail');
+  assert.equal(pv(load({ hostname: 'hikma.web.app', search: '?g=kebun-makna' }), { referrer: 'https://hikma.web.app/?hub' }).referrer, '');
+  assert.equal(pv(load({ hostname: 'hikma.web.app', search: '?g=kebun-makna' }), { referrer: 'https://km.generasimerdeka.com/' }).referrer, '');
+  assert.equal(pv(load({}), { referrer: 'https://www.instagram.com/p/abc' }).referrer, 'https://www.instagram.com');
+});
+
+test('kmScreen: fixed step names only, each reported once per page load, hash routes win', () => {
+  const r = load({});
+  let tracked = 0;
+  r.sandbox.umami = { track: () => { tracked++; } };
+  const pv = () => r.sandbox.kmStatsBeforeSend('performance', { url: 'x', title: 't', referrer: '' });
+  r.sandbox.kmScreen('masuk'); assert.equal(tracked, 1); assert.equal(pv().url, '/masuk');
+  r.sandbox.kmScreen('masuk'); assert.equal(tracked, 1, 'once per load');
+  r.sandbox.kmScreen('kebun'); r.sandbox.kmScreen('pelajaran'); r.sandbox.kmScreen('kebun');
+  assert.equal(tracked, 3); assert.equal(pv().url, '/kebun');
+  r.sandbox.kmScreen('Amtar'); r.sandbox.kmScreen('../' + UUID);
+  assert.equal(tracked, 3, 'unknown names are ignored'); assert.equal(pv().url, '/kebun');
+  r.sandbox.location.hash = '#/beranda'; assert.equal(pv().url, '/beranda');
+  const early = load({}); early.sandbox.kmScreen('siapkan'); // before Umami has loaded: no throw, the first page view carries it
+  assert.equal(early.sandbox.kmStatsBeforeSend('event', { url: 'x', title: 't', referrer: '' }).url, '/siapkan');
+  for (const s of ['masuk', 'whatsapp', 'siapkan', 'kebun', 'pelajaran']) { const x = load({}); x.sandbox.kmScreen(s); assert.equal(x.sandbox.kmStatsBeforeSend('performance', { url: 'x' }).url, '/' + s); }
 });
 
 console.log(failed ? `${failed} failed` : 'all stats tests pass');

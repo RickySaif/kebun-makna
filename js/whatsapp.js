@@ -33,6 +33,7 @@ const WHY = 'Kebun Makna sedang dalam uji coba (beta). Kami akan menghubungi And
 
 /** Full screen shown once after login to anyone without a number. done() runs after saving. */
 export function whatsappScreen(done) {
+  if (window.kmScreen) window.kmScreen('whatsapp'); // anonymous step count (js/stats.js)
   root.replaceChildren($(`<div class="title"><h1>Kebun Makna</h1><p>Satu langkah lagi</p></div>`));
   const f = $(`<div class="frame">
     <p style="margin:0 0 6px">${esc(WHY)}</p>

@@ -160,6 +160,7 @@ export function statusText(m) {
 export function prepareScreen() {
   return new Promise(resolve => {
     if (!FLAGS.recitationGate || asr) return resolve();
+    if (window.kmScreen) window.kmScreen('siapkan'); // anonymous step count (js/stats.js)
     const v = $(`<div class="prep"><div class="title"><h1>Kebun Makna</h1><p>Sebentar, ya…</p></div>
       <div class="frame" style="text-align:center"><div style="font-size:44px;line-height:1">🎙️</div>
         <h2 style="margin:6px 0 4px">Menyiapkan pengenal bacaan</h2>

@@ -72,6 +72,7 @@ export function lessonStart(no){ if(surahDone(no)&&!S.solved[no]) return suratUt
 // the caller instead of walking the farm story; the farm's own quests never pass it.
 export function lesson(no,j,review,ctx){
   const s=BY[no],a=s.ayat[j]; const steps=['Dengar','Kenali','Cocokkan','Susun'];
+  if (window.kmScreen) window.kmScreen('pelajaran'); // anonymous step count (js/stats.js)
   const p=panel(`${s.name} · Ayat ${a.n} dari ${s.ayat.length}`,review?'Murajaah':ctx?ctx.sub:`Membantu ${QUEST[no].npc}`,()=>{},ctx&&ctx.back);
   const body=p.querySelector('.pbody');
   const bar=$(`<div class="steps">${steps.map(()=>'<i></i>').join('')}</div>`); body.before(bar);

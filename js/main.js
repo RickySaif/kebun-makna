@@ -87,6 +87,7 @@ async function bootGame(skipModel) {
   if (!skipModel) await prepareScreen(); // the recitation recognizer is downloaded and built before the game starts
   migrate();
   installChapters();
+  if (window.kmScreen) window.kmScreen('kebun'); // anonymous step count (js/stats.js)
   if (!S.name) onboarding(); else farm();
 }
 
@@ -155,7 +156,7 @@ async function bootPlayer(p) {
     S.name = String(p.display_name || '').slice(0, 16); S.avatar = p.avatar | 0;
     if (!eyesChosen() && typeof S.noEyes === 'boolean') setEyesOff(S.noEyes, false);
     await prepareScreen();
-    migrate(); await installChapters(); save(); intro();
+    migrate(); await installChapters(); save(); if (window.kmScreen) window.kmScreen('kebun'); // anonymous step count (js/stats.js) intro();
   } else bootGame();
 }
 

@@ -39,6 +39,7 @@ export function loginScreen(h, mode = 'login', msg = '') {
   root.replaceChildren(title(mode === 'signup' ? 'Buat akun' : mode === 'reset' ? 'Lupa kata sandi' : 'Ayo bangun kebunmu!'));
   // Google-only mode: the Google button is the whole screen; the email form below is hidden.
   if (mode === 'google') {
+    if (window.kmScreen) window.kmScreen('masuk'); // anonymous step count (js/stats.js)
     const f = $(`<div class="frame">
       <div id="gbtn" style="display:flex;justify-content:center;min-height:44px"></div>
       <p class="err" id="err" style="text-align:center">${esc(msg)}</p>
