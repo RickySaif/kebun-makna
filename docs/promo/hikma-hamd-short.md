@@ -1,6 +1,6 @@
 # Video short Hikma: "Pujian bisa bohong. Tapi ada satu kata yang tidak bisa."
 
-Format: 1080×1920, ±80 detik, sama dengan video *rabb*.
+Format: 1080×1920, ±88 detik, sama dengan video *rabb*.
 - Talking head di depan rak buku, dengan kartu judul jingga di atas kepala.
 - B-roll: kertas/mushaf tua dan cuplikan game, dengan kartu jingga.
 - Teks berjalan putih di atas kotak hitam.
@@ -33,19 +33,25 @@ Dan kamu mengucapkannya setiap hari: al-ḥamdu."
 
 **Kartu-kartu:**
 - **MADḤ = pujian.** Mobil bagus pun bisa dipuji.
-- **SYUKUR = terima kasih.** Hanya kalau kita diberi sesuatu.
+- **SYUKUR = hati + lisan + perbuatan.** Hanya atas pemberian.
 - **ḤAMD = pujian + terima kasih.**
 
-**Sumber kecil:** *Ibnu Katsir, Tafsīr al-Qur'ān al-'Aẓīm (w. 774 H)*
+**Sumber kecil:** *Ibnu Katsir, Tafsīr al-Qur'ān al-'Aẓīm (w. 774 H) · Ibnul Qayyim, Madārij as-Sālikīn 2/244*
 **VO:**
 
 "Bahasa Arab punya beberapa kata untuk ini.
 
 Madḥ itu pujian. Mobil bagus pun bisa kita puji.
 
-Syukur itu terima kasih. Hanya kalau kita diberi sesuatu.
+Syukur itu bukan cuma bilang terima kasih.
 
-Ḥamd? Pujian dan terima kasih, sekaligus, dalam satu kata."
+Syukur itu terasa di hati, diucapkan, lalu dibuktikan dengan perbuatan.
+
+Dan syukur hanya untuk pemberian.
+
+Ḥamd? Pujian sekaligus terima kasih, dalam satu kata."
+
+> **Sisipan pilihan (±6 dtk), kalau ingin memperkuat "syukur = perbuatan":** kartu hadis persis dari pustaka `sources`, **HR. Bukhari no. 4459 (penomoran Lidwa)**: *"Nabi shallallahu 'alaihi wasallam berdiri shalat hingga kedua telapak kakinya bengkak-bengkak. … Beliau menjawab: 'Tidak bolehkah saya menjadi hamba yang bersyukur.'"* VO: "Nabi ﷺ salat malam sampai kakinya bengkak. Saat ditanya, beliau menjawab: 'Tidak bolehkah saya menjadi hamba yang bersyukur?'" Kalau dipakai, durasi jadi ±94 detik: pendekkan bagian 4.
 
 > Ketiga kartu tetap di layar sampai bagian 3 dimulai.
 
@@ -104,6 +110,7 @@ Di ceramah Al-Fatihah (`nouman-ali-khan-fatiha-transcript.md`), Nouman menyebut 
 
 | Poin Nouman | Sumber klasik | Status |
 |---|---|---|
+| *Syukur* bukan sekadar ucapan: terasa di hati, diucapkan, dibuktikan dengan perbuatan, dan hanya atas pemberian (koreksi Ricky, 2026-12-09) | **Ibnul Qayyim**, Madārij as-Sālikīn 2/244: syukur adalah tampaknya bekas nikmat Allah di lisan hamba-Nya (pujian dan pengakuan), di hatinya (kesadaran dan cinta), dan di anggota badannya (ketaatan). **ar-Rāghib**, al-Mufradāt: tiga macam syukur, yaitu hati, lisan, dan anggota badan. **Ibnu Katsir** (QS 1:2): syukur terjadi dengan hati, lisan dan anggota badan, sedangkan ḥamd dengan hati dan lisan. Dalil: **QS. Saba' 34:13** "Bekerjalah wahai keluarga Dawud untuk bersyukur (kepada Allah)." | Rumusan Ibnul Qayyim dikutip sama (dengan jilid dan halaman yang sama) di beberapa situs, termasuk al-Alukah dan Syamilah. Ayat dan hadis ada persis di pustaka `sources`. |
 | *Ḥamd* = pujian + terima kasih, bukan salah satunya | **Ibnu Katsir** (w. 774 H), tafsir QS 1:2: ḥamd lebih luas dari syukur dari sisi *apa* yang dipuji (sifat dan perbuatan); syukur lebih luas dari sisi *cara*nya (hati, lisan, perbuatan), tapi hanya atas pemberian. Ia juga menyebut pendapat **aṭ-Ṭabarī** (w. 310 H, yang tertua) bahwa ḥamd dan syukur bermakna sama. | Teksnya sama di beberapa salinan (quran-tafsir.net, IslamQA). Cocokkan dengan edisi cetak. |
 | Pujian bisa palsu, *ḥamd* tidak | **Ibnul Qayyim** (w. 751 H): menyebut kebaikan tanpa cinta = madḥ, disertai cinta = ḥamd. | Dikutip *Mawsū'at al-Akhlāq* (dorar.net) dari karya-karyanya (Badā'i' al-Fawā'id, Madārij as-Sālikīn, Jalā' al-Afhām). Halaman persisnya belum ditemukan, jadi minta ustaz memastikan. |
 | *Ḥamd* lebih khusus dari pujian, lebih luas dari syukur | Definisi yang dinisbatkan ke **ar-Rāghib** (al-Mufradāt): "أخص من المدح وأعم من الشكر" | Ada di kamus daring, tapi penisbatannya ke al-Mufradāt belum terkonfirmasi. **Tidak dipakai** di video. |
