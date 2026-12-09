@@ -9,7 +9,7 @@ import { wantsHub, hubPage, onPlatform, hubUrl } from './platform.js';
 import { sb, session, loadProfile, signOut, updateMyAvatar, updateMyName, friendly } from './api.js';
 import { eyesOff, eyesChosen, setEyesOff, gfxLite, setGfxLite } from './art.js';
 import { eyesToggle } from './avatar.js';
-import { startScreen, hasLocalSave, newPasswordScreen, rememberGuest, isRememberedGuest } from './account.js';
+import { startScreen, hasLocalSave, newPasswordScreen, rememberGuest, isRememberedGuest, ALLOW_TRIAL } from './account.js';
 import { startCloud, importLegacy, flushNow } from './cloud.js';
 import { settingsBox, preloadModel, prepareScreen } from './recite.js';
 import { needsWhatsapp, whatsappScreen } from './whatsapp.js';
@@ -182,12 +182,13 @@ async function route() {
   // start-up screen. Guests get it on that screen.
   if (p) preloadModel();
   if (p && await needsWhatsapp()) { mode = 'start'; return whatsappScreen(route); } // beta: everyone leaves a WhatsApp number once
-  if (h.startsWith('#/tamu')) return bootGuest();
+  if (h.startsWith('#/tamu') && ALLOW_TRIAL) return bootGuest(); // everyone signs in; the trial is localhost only
   const soc = h.match(/^#\/(beranda|profil|grup|kunjungi|lomba)(?:\/([^/]+))?/);
   if (soc && p) return socialRoute(soc[1], soc[2]);
   if (soc && !p) { mode = 'start'; return guestNudge(); }
   if (p) return bootPlayer(p);
-  if (isRememberedGuest() && hasLocalSave()) return bootLocal();
+  if (ALLOW_TRIAL && isRememberedGuest() && hasLocalSave()) return bootLocal();
+  if (!ALLOW_TRIAL) rememberGuest(false); // an old "play on this device" choice: they sign in now, and the save is offered for import
   mode = 'start';
   startScreen(handlers);
 }
@@ -231,7 +232,7 @@ window.addEventListener('hashchange', () => {
   try { await route(); }
   catch (e) {
     console.error(e);
-    if (isRememberedGuest() && hasLocalSave()) bootLocal(); else if (!navigator.onLine) bootGuest();
-    else { root.replaceChildren($(`<div class="frame"><p class="err">${esc(e.message || e)}</p></div>`)); const b = $(`<button class="btn">Main tanpa akun</button>`); b.onclick = () => bootGuest(); root.lastChild.append(b); }
+    if (ALLOW_TRIAL && isRememberedGuest() && hasLocalSave()) bootLocal(); else if (ALLOW_TRIAL && !navigator.onLine) bootGuest();
+    else { root.replaceChildren($(`<div class="frame"><p class="err">${esc(e.message || e)}</p></div>`)); const b = $(`<button class="btn">Muat ulang</button>`); b.onclick = () => location.reload(); root.lastChild.append(b); }
   }
 })();

@@ -19,6 +19,12 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Not run:** the signed-in tests (`phase1-account`, `phase3+`) need `KM_EMAIL`/`KM_PASS`, which were not in this session.
 - **Note for Ricky:** new players now sign up with Google, so the sign-up form's "Nama panggilan" and WhatsApp fields never show. The trigger fills `display_name` from the Google name and the number comes from the one-time "Satu langkah lagi" screen after login, so nothing is lost.
 
+## 2026-12-09 — Everyone signs in; no more trial (Ricky: "everyone needs to login for now")
+- **What players see:** the start screen is only the Google button (and the avatar eyes toggle). "Coba dulu tanpa akun" is gone, `#/tamu` opens the start screen, and the error screen offers "Muat ulang" instead of "Main tanpa akun".
+- **Old saves on a device:** "Lanjutkan kebun lama di perangkat ini" is gone too, and a remembered "play on this device" choice is cleared. The start screen says "Ada kebun lama di perangkat ini. Masuk dulu, nanti kebunnya bisa dipindahkan ke akunmu."; after signing in, the existing "Pakai progres lama di perangkat ini?" prompt moves it into the account. Nothing is deleted.
+- **Code:** `ALLOW_TRIAL` in `js/account.js` (true only on localhost/127.0.0.1, so development, `#/tamu/demo` and the guest-mode tests keep working); used in `js/main.js` for `#/tamu`, the old device save and the error fallback. To bring the trial back for players, set `ALLOW_TRIAL = true`.
+- **Tests:** new `tests/login-required.mjs` (opens the local server under a non-local name with Chrome's host mapping: no trial, `#/tamu` → start screen, old save not playable and mentioned, choice cleared; localhost still has the trial): 8/8. `phase1c-google` had a flaky fixed 3 s wait for the "no Google" case (failed about half the runs, also before this change); it now waits for the reload button. `bima-intro`, `fatihah-first`, `i18n` pass.
+
 ## 2026-12-08 — Al-Fatihah is the first quest (Ricky)
 - **What a new player sees:**
   1. Kakek's welcome, then **Adik** comes out of the house: "Tadi waktu salat Magrib… aku membaca Al-Fatihah cepat-cepat. Memangnya artinya apa sih, Kak?"

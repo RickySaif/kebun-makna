@@ -3,6 +3,7 @@
 // Lines that retell an ayah or a hadith are listed in docs/CONTENT_REVIEW.md ("English") for the ustaz to check.
 // To add a string: put the exact Indonesian text as the key. Regenerate the key list with content/tools/i18n-extract.mjs.
 export default {
+ "Ada kebun lama di perangkat ini. Masuk dulu, nanti kebunnya bisa dipindahkan ke akunmu.": "There is an old farm on this device. Sign in first, then you can move it into your account.",
  ", aktif sampai": ", active until",
  ", misalnya": ", for example",
  ": {0} surat selesai, {1} ayat. Mau dipindahkan ke akun": ": {0} surahs done, {1} ayahs. Move it to the account",

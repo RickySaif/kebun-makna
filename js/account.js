@@ -1,4 +1,4 @@
-// account.js — start screen: one login for everyone (Google), trial without an account.
+// account.js — start screen: one login for everyone (Google). The no-account trial is localhost only (Ricky, 2026-12-09).
 import { $, esc, root } from './ui.js';
 import { avatarCanvas, eyesToggle } from './avatar.js';
 import { sb, session, friendly, loadProfile, renderGoogleButton, warmGoogle, googleProblem } from './api.js';
@@ -8,6 +8,10 @@ import { hubLink } from './platform.js';
 
 // Google is the only sign-in shown (Ricky, 2026-11-23). Set to false to bring back the email form.
 const ONLY_GOOGLE = true;
+
+// Everyone signs in (Ricky, 2026-12-09: "everyone needs to login for now"). The no-account trial and the old
+// device save without an account are left only on localhost, for development and the test suite.
+export const ALLOW_TRIAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 
 const MODE = 'kebun-makna-mode'; // 'guest' remembered on this device
 export const rememberGuest = on => { try { on ? localStorage.setItem(MODE, 'guest') : localStorage.removeItem(MODE); } catch (e) {} };
@@ -63,14 +67,17 @@ export function loginScreen(h, mode = 'login', msg = '') {
       if (tries++ < 6 && document.body.contains(gbtn)) setTimeout(() => { if (document.body.contains(gbtn)) tryGoogle(); }, 4000 + tries * 2000);
     };
     tryGoogle();
-    // trial without an account: nothing is saved
-    const t = $(`<div class="frame trial"><button class="btn ghost block" id="guest">Coba dulu tanpa akun</button>
+    // trial without an account (nothing saved): localhost only. Players with an old save on this device are offered to
+    // move it into their account right after signing in (bootPlayer → importLegacy).
+    const t = ALLOW_TRIAL ? $(`<div class="frame trial"><button class="btn ghost block" id="guest">Coba dulu tanpa akun</button>
       <p class="trialnote"><b>Uji coba. Hasil tidak disimpan.</b></p>
-      ${hasLocalSave() ? `<button class="linkbtn" id="old">Lanjutkan kebun lama di perangkat ini</button>` : ''}</div>`);
-    t.querySelector('#guest').onclick = () => { rememberGuest(false); h.guest(); };
-    if (t.querySelector('#old')) t.querySelector('#old').onclick = () => h.local();
+      ${hasLocalSave() ? `<button class="linkbtn" id="old">Lanjutkan kebun lama di perangkat ini</button>` : ''}</div>`)
+      : hasLocalSave() ? $(`<div class="frame trial"><p class="trialnote">Ada kebun lama di perangkat ini. Masuk dulu, nanti kebunnya bisa dipindahkan ke akunmu.</p></div>`) : null;
+    if (t && t.querySelector('#guest')) t.querySelector('#guest').onclick = () => { rememberGuest(false); h.guest(); };
+    if (t && t.querySelector('#old')) t.querySelector('#old').onclick = () => h.local();
     const eo = $(`<div class="frame eyesframe"><div class="pv"></div></div>`); eo.querySelector('.pv').append(avatarCanvas(0, .5), avatarCanvas(1, .5)); eo.append(eyesToggle());
-    root.append(t, eo);
+    if (t) root.append(t);
+    root.append(eo);
     return;
   }
   const f = $(`<div class="frame">
