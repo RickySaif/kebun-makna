@@ -49,6 +49,8 @@ export function sleep(){
       if(grown.length) sfx.grow();
       const lines=[];
       if(grown.length){ grown.forEach(i=>{const p=S.plots[i],Q=QUEST[p.no]; lines.push(p.days>=Q.days?`${Q.cropName}mu sudah siap dipanen!`:`${Q.cropName}mu tumbuh! ${Q.days-p.days} hari lagi sampai panen.`);}); }
+      // the first rice: each morning recalls Rabb (growing little by little), and the harvest promises al-ḥamdu
+      if(!S.hamd&&grown.some(i=>S.plots[i].no===1)) lines.push(grown.some(i=>S.plots[i].no===1&&S.plots[i].days>=QUEST[1].days)?'Padimu sudah menguning! Ketuk petaknya: sebelum panen, Kakek mau menceritakan al-ḥamdu.':'Lihat, padimu tumbuh sedikit lagi. Begitulah makna Rabb: menumbuhkan sedikit demi sedikit.');
       else lines.push('Selamat pagi! Tanaman hanya tumbuh kalau disiram sehari sebelumnya.');
       if(chest) lines.push('Ada peti hadiah di depan rumah! Hampiri dan buka.');
       gifts.forEach(x=>lines.push(x));
@@ -326,6 +328,8 @@ export function plotAction(i){
     if(owned.length){ dialog(KAKEK,['Petak ini kosong. Mau tanam benih apa?'],owned.map(n=>[`${QUEST[n].cropName} (${S.seeds[n]})`,()=>{S.pendingPlant=n;save();plotAction(i);},'green']).concat([['Batal',idleDialog,'ghost']])); return; }
     dialog(KAKEK,['Petak ini masih kosong. Benih dibeli di Toko Benih dengan Koin Makna.','Koin didapat dengan membantu warga: pelajari arti surat yang menjawab masalah mereka.']); return; }
   const Q=QUEST[p.no], st=stageOf(p);
+  // the first rice harvest: Kakek's lesson on Rabb and al-ḥamdu comes first (lesson.js), then the harvest itself
+  if(st===4&&p.no===1&&!S.hamd){ import('./lesson.js').then(l=>l.hamdHarvest(()=>{ S.hamd=true; save(); plotAction(i); })); return; }
   if(st===4){ const sl=S.slv[p.no]||0, gold=sl>=5, jumbo=Math.random()<(sl>=3?0.35:0.2); let coins=jumbo?30:15; if(gold) coins*=2; if(perk(4)) coins+=5; const qty=(jumbo?2:1)+(perk(4)?1:0);
     S.coins+=coins; S.basket[p.no]=(S.basket[p.no]||0)+qty; S.plots[i]=null; save(); sfx.fanfare(); voice('winner',200);
     celebrate(gold?`${Q.cropName} EMAS!`:jumbo?`${Q.cropName} JUMBO!`:`Panen ${Q.cropName}!`,`+${coins} Koin Makna, ${qty} hasil panen${jumbo?' (panen jumbo!)':''}${gold?' (tanaman emas karena kamu Mahir Surat '+BY[p.no].name+')':''}. Beli benih lagi di toko untuk menanam ulang.`,ICON.crop(p.no),()=>{addXP(10);farm();}); return; }

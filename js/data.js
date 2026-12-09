@@ -79,7 +79,25 @@ export const USTAZ={npc:'Pak Ustaz',look:{hair:'#2B1D12',shirt:'#F2F2F2',pants:'
 // Kakek closes the Al-Fatihah quest and gives the first seed. The second line quotes muslim:598 (Lidwa) word for word.
 // Lines 3–4: the word rabb (Ricky, 2026-12-08). The definition is ar-Rāghib al-Aṣfahānī's (al-Mufradāt fī Gharīb
 // al-Qur'ān, d. ±502 H): الرب في الأصل التربية، وهو إنشاء الشيء حالًا فحالًا إلى حدّ التمام. Listed in CONTENT_REVIEW.md.
-export const FATIHAH_KAKEK=['Kamu benar, Adik. Rasulullah ﷺ mengabarkan bahwa saat kita membaca Al-Fatihah dalam salat, Allah menjawab.','Apabila seorang hamba berkata, \'Segala puji bagi Allah Rabb semesta alam.\' Maka Allah berkata, \'HambaKu memujiKu.\'','Ada satu kata yang kita ucapkan di setiap rakaat: Rabb. Ulama bahasa Al-Qur\'an, ar-Rāghib al-Aṣfahānī, menjelaskan bahwa asal katanya adalah tarbiyah: menumbuhkan sesuatu sedikit demi sedikit, sampai sempurna.','{n}, ini benih padi pertamamu. Padi juga tumbuh sedikit demi sedikit. Begitulah Allah, Rabb seluruh alam, merawat dan menumbuhkan kita, tahap demi tahap. Tanam di petak yang kosong, lalu siram setiap hari dengan membaca Al-Fatihah.'];
+export const FATIHAH_KAKEK=['Kamu benar, Adik. Rasulullah ﷺ mengabarkan bahwa saat kita membaca Al-Fatihah dalam salat, Allah menjawab.','Apabila seorang hamba berkata, \'Segala puji bagi Allah Rabb semesta alam.\' Maka Allah berkata, \'HambaKu memujiKu.\'','Di ayat itu ada dua kata yang kita ucapkan di setiap rakaat: al-ḥamdu dan Rabb. Kakek ceritakan Rabb dulu, ya.','Ulama bahasa Al-Qur\'an, ar-Rāghib al-Aṣfahānī, menjelaskan bahwa asal kata Rabb adalah tarbiyah: menumbuhkan sesuatu sedikit demi sedikit, sampai sempurna.','{n}, ini benih padi pertamamu. Padi juga tumbuh sedikit demi sedikit. Begitulah Allah, Rabb seluruh alam, merawat dan menumbuhkan kita, tahap demi tahap. Tanam di petak yang kosong, lalu siram setiap hari dengan membaca Al-Fatihah.','Al-ḥamdu? Kakek ceritakan saat padimu dipanen nanti. Ada teka-tekinya!'];
+// The first rice harvest (lesson.js hamdHarvest): Kakek asks back what Rabb means, then a riddle on what ḥamd is (praise
+// that can lie vs praise with love and thanks), then the three words. Sources in docs/CONTENT_REVIEW.md: ar-Rāghib
+// (Rabb), Ibnu Katsir on QS 1:2 and Ibnul Qayyim (ḥamd), muslim:328 quoted verbatim from `sources`.
+export const HAMD_HARVEST={
+ rabb:{q:'Sebelum panen, ingat lagi. Padi ini tumbuh sedikit demi sedikit, hari demi hari. Jadi Rabb artinya…?',
+  opts:[['🌱','Yang menumbuhkan dan merawat, sedikit demi sedikit, sampai sempurna',''],
+        ['⚡','Yang membuat semuanya jadi sekaligus, dalam sekejap','Bukan. Padimu tidak jadi dalam sekejap, kan? Ia tumbuh hari demi hari.'],
+        ['🚶','Yang menanam, lalu meninggalkannya','Bukan. Rabb itu terus merawat, tidak meninggalkan.']],
+  yes:'Betul! Begitulah Allah, Rabb seluruh alam: menumbuhkan padimu, dan menumbuhkan kita, sedikit demi sedikit.'},
+ hamd:{q:'Saat panen, kita mengucapkan alḥamdulillāh. Ḥamd itu pujian. Tapi pujian bisa bohong, lho! Mana yang paling mirip ḥamd?',
+  opts:[['🍚','Ibu memasak untukmu. Kamu memeluknya: "Enak sekali, Bu. Terima kasih!"',''],
+        ['😬','Rapor jelek. Lalu bilang ke Ibu: "Masakan Ibu enak banget!" supaya tidak dimarahi.','Itu pujian basa-basi, ada maunya. Ḥamd tidak bisa dibuat-buat.'],
+        ['🚗','Melihat mobil bagus lewat: "Wah, mobilnya keren!"','Itu pujian saja (madḥ). Mobil itu tidak memberimu apa-apa, jadi tidak ada terima kasihnya.']],
+  yes:'Betul! Memuji dengan cinta, sekaligus berterima kasih. Itulah ḥamd.'},
+ cards:[['MADḤ','pujian saja. Mobil bagus pun bisa dipuji.'],['SYUKUR','tindakanmu setelah menerima sesuatu.'],['ḤAMD','pujian dengan cinta, sekaligus terima kasih.']],
+ cite:'Ibnu Katsir, tafsir QS. Al-Fatihah ayat 2 · Ibnul Qayyim',
+ lines:['Al-ḥamdu lillāh: segala pujian seperti itu milik Allah, Rabb seluruh alam, yang menumbuhkan padimu sedikit demi sedikit.','Jadi alḥamdulillāh bukan basa-basi. Ucapkan dengan cinta, sambil berterima kasih kepada Allah.'],
+ hadith:{id:'…alhamdulillah memenuhi timbangan…',en:'…al-Hamdu Lillah (all praise and gratitude is for Allah alone) fills the scale…',ref_id:'HR. Muslim no. 328 (penomoran Lidwa)',ref_en:'Sahih Muslim 223 (HR. Muslim no. 328, Lidwa numbering)'}};
 export const KAKEK={npc:'Kakek Umar',look:{hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A'}};
 export const THIEF={npc:'Maling Sayur',look:{hair:'#1A1A1A',shirt:'#3B3B4A',pants:'#2A2A33',mask:true}};
 export const BOSS={

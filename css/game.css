@@ -300,3 +300,10 @@ body{font-weight:500;letter-spacing:.1px}
 .steps.nav.locked i{cursor:default}
 .stepnav:empty,.qnav:empty{display:none}
 .stepnav .nvb.ghost,.qnav .nvb.ghost,.act .nvb.ghost{order:-1}
+/* the first rice harvest (lesson.js hamdHarvest): picture answers, the three words, the hadith */
+.hopt{display:flex;gap:10px;align-items:center;text-align:left}
+.hopt .em{font-size:28px;line-height:1;flex:none}
+.hcards{display:grid;gap:6px}
+.hcard{border:2px solid var(--ink);border-radius:4px;padding:6px 8px;background:#FFF8E1}
+.hcard.on{background:#E9F7D9;border-width:3px}
+.hquote{margin-top:10px;padding:8px 10px;border-left:4px solid #E2B93B;background:#FFF8E1;border-radius:0 4px 4px 0}

@@ -1,12 +1,13 @@
 // lesson.js — split verbatim from the classic single-file game (Phase 0).
 import { hooks } from './hooks.js';
 import { play, sfx, stopAudio, voice } from './audio.js';
-import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, FATIHAH_KAKEK, KAKEK, QUEST, PART_SURAHS, partsOf } from './data.js';
+import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, FATIHAH_KAKEK, HAMD_HARVEST, KAKEK, QUEST, PART_SURAHS, partsOf } from './data.js';
 import { dialog, farm, idleDialog, shop, well } from './farm.js';
 import { addReview, addXP, checkSurahLevels, repXP } from './progress.js';
 import { SPOT, portrait, px } from './render.js';
 import { S, bump, fill, lv, save, surahDone } from './state.js';
 import { $, closePanel, esc, panel, pick, praiseLine, shuffle } from './ui.js';
+import { lang } from './i18n.js';
 
 /* ---------- going back and forth ----------
    House rule: wherever a learner works through steps or questions, they can step back and forward again (it is hard to
@@ -28,6 +29,40 @@ export function questDone(no){
     if(!(S.bought&&S.bought[1])){ S.seeds[1]=(S.seeds[1]||0)+1; S.bought=S.bought||{}; S.bought[1]=true; S.pendingPlant=S.pendingPlant||1; save(); }
     dialog(KAKEK,FATIHAH_KAKEK,[['Tanam benihnya ▸',idleDialog,'green']]);
   },'green']]);
+}
+
+/* ---------- the first rice harvest: Rabb and al-ḥamdu (Al-Fatihah ayah 2) ----------
+   Shown once, before the first rice harvest (farm.js plotAction). Three steps that can be walked back and forth: recall
+   what Rabb means (Kakek told it with the seed), a riddle on which praise is ḥamd, then madḥ / syukur / ḥamd with the
+   hadith. A wrong pick explains why; nothing is scored. done() harvests. Closing the panel leaves the rice for later. */
+export function hamdHarvest(done){
+  const H=HAMD_HARVEST, en=lang()==='en';
+  const p=panel('Panen pertama','Makna Rabb dan al-ḥamdu',()=>{});
+  const body=p.querySelector('.pbody');
+  const bar=$(`<div class="steps"><i></i><i></i><i></i></div>`); body.before(bar);
+  const views=[], passed=new Set(), st={cur:0,furthest:0,locked:false};
+  const ask=(Q,n)=>{ const opts=shuffle(Q.opts.map((o,k)=>({e:o[0],t:o[1],why:o[2],right:k===0})));
+    const v=$(`<div class="frame"><div style="display:flex;gap:10px;align-items:flex-start;margin:0 0 8px"><img alt="" src="${KAKEK.portrait||portrait(KAKEK.look,KAKEK.av)}" style="width:56px;height:56px;border:3px solid var(--ink);border-radius:4px;image-rendering:pixelated;flex:none"><div><div style="font-weight:700;color:var(--red)">${esc(KAKEK.npc)}</div><p style="margin:2px 0 0">${esc(Q.q)}</p></div></div>
+      <div class="opts">${opts.map((o,k)=>`<button class="opt hopt" data-k="${k}"><span class="em" aria-hidden="true">${o.e}</span><span>${esc(o.t)}</span></button>`).join('')}</div><div class="fb"></div>
+      <button class="btn green block" id="nx" style="margin-top:12px" disabled>Lanjut ▸</button></div>`);
+    const fb=v.querySelector('.fb'), nx=v.querySelector('#nx'); let fin=false;
+    v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(fin) return; const o=opts[+b.dataset.k];
+      if(o.right){ fin=true; b.classList.add('good'); sfx.good(); fb.className='fb good'; fb.textContent=Q.yes; nx.disabled=false; passed.add(n); }
+      else { b.classList.add('bad'); sfx.bad(); fb.className='fb bad'; fb.textContent=o.why; } });   // a wrong pick stays marked, with its reason
+    nx.onclick=()=>go(n+1); return v; };
+  const words=()=>{ const v=$(`<div class="frame"><h2 style="margin:0 0 8px">Tiga kata</h2>
+      <div class="hcards">${H.cards.map(([w,m])=>`<div class="hcard${w==='ḤAMD'?' on':''}"><b translate="no">${w}</b> = <span>${esc(m)}</span></div>`).join('')}</div>
+      <p class="small" style="margin:6px 0 10px;opacity:.75">${esc(H.cite)}</p>
+      ${H.lines.map(l=>`<p>${esc(l)}</p>`).join('')}
+      <div class="hquote" translate="no"><p style="margin:0 0 4px">${en?'The Messenger of Allah ﷺ said:':'Rasulullah ﷺ bersabda:'} “${esc(en?H.hadith.en:H.hadith.id)}”</p><span class="small">${esc(en?H.hadith.ref_en:H.hadith.ref_id)}</span></div>
+      <button class="btn green block" id="nx" style="margin-top:12px">Alḥamdulillāh! Panen ▸</button></div>`);
+    v.querySelector('#nx').onclick=()=>{ if(st.locked) return; st.locked=true; closePanel(); done(); }; return v; };
+  function go(n){ st.cur=n; st.furthest=Math.max(st.furthest,n);
+    [...bar.children].forEach((x,k)=>x.className=k===n?'on':k<=st.furthest?'past':'');
+    const v=views[n]||(views[n]=n===0?ask(H.rabb,0):n===1?ask(H.hamd,1):words());
+    body.replaceChildren(v,stepNav(n>0&&backBtn(()=>go(n-1)))); p.scrollTop=0; }
+  dotsNav(bar,go,st);
+  go(0);
 }
 
 /* ---------- lesson ---------- */
