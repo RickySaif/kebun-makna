@@ -201,6 +201,7 @@ Pemain baru sekarang memulai dengan Al-Fatihah, sebelum An-Nas.
 **Bahasa Inggris:** ayat memakai Saheeh International. Kalimat 6 memakai edisi Inggris hadis yang sama (Sahih Muslim, Book 4, Hadith 41).
 
 ### Panen padi pertama: Rabb dan al-ḥamdu (2026-12-09)
+**Disetujui ustaz (2026-12-09, disampaikan Ricky)**, termasuk kalimat 7a dan 10–16.
 Ricky: cerita Al-Fatihah memuat pesan dua video promo (*rabb* dan *ḥamd*), keduanya dari QS 1:2. Kakek menjanjikan "teka-teki al-ḥamdu" saat memberi benih (kalimat 10). Selama padi tumbuh, pagi hari mengingatkan makna *Rabb* (11). Sebelum panen padi pertama, muncul pelajaran singkat tiga langkah (`hamdHarvest` di `js/lesson.js`, teks di `HAMD_HARVEST` di `js/data.js`), sekali saja, bisa maju-mundur.
 
 | # | tempat | kalimat | sumber / catatan |
