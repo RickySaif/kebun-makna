@@ -80,7 +80,7 @@ function hop(a,b){ const q=[[a]],seen={[a]:1}; while(q.length){ const p=q.shift(
 function aimAt(){ const g=goal(); if(!g||!here()) return null; if(g.p!==here()){ const n=hop(here(),g.p),e=n&&W.place.m.exits.find(x=>x.to===n); return e?{xz:W.xz(...e.at),exit:e}:null; } return {xz:spotOf(g.spot),g}; }
 let guiding=false;
 /** "Jalan ke sana": walk to the next goal, through the places in between, and start what waits there */
-export function guide(){ const a=aimAt(); if(!a){ guiding=false; return; } guiding=true; if(a.exit){ const c=W.near(...a.xz); if(c) walkTo([c],null); return; } guiding=false;
+export function guide(){ if(!here()){ guiding=true; return; } const a=aimAt(); if(!a){ guiding=false; return; } guiding=true; if(a.exit){ const c=W.near(...a.xz); if(c) walkTo([c],null); return; } guiding=false;
   if(a.g.buku){ const c=W.near(...spotOf('mushola')); if(c) walkTo([c],mushola); return; } const p=people().find(q=>q.mark); if(p) walkTo(W.around([p.x-.2,p.x+.2,p.z-.2,p.z+.2]),()=>interact({type:'person',p})); }
 /* ---------- farm screen ---------- */
 export function villageProgress(){ const lab={boss1:'Tangkap maling sayur',boss2:'Ikut Lomba Mobil Desa',boss3:'Antar bekal anak yatim',boss4:'Usir hama ulat'};
