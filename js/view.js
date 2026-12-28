@@ -1,6 +1,7 @@
 // view.js — the map always fills its whole box (the full screen); the status bar and the text box float over it.
 // Shared by the farm, a friend's farm (visit.js) and Perjalanan Dagang (dagang.js).
-// How many tiles are visible follows from the screen: about 12 across on a phone held upright, about 28 on a desktop.
+// 12 tiles across, never more: the open part of the farm is 12 wide, so land that is still locked stays out of sight.
+// On a wide screen css/fit.css gives the map an upright frame (desktop) or a square one (phone on its side).
 // The text box never changes the size of the map. If it grows over the player, the camera slides up instead.
 import { blit, buildGround, grassTile, hdCanvas, hedgeSprite, treeSprite } from './art.js';
 const T = 16; // logical pixels per tile (same as render.js)
@@ -8,7 +9,7 @@ const T = 16; // logical pixels per tile (same as render.js)
 export const makeView = () => ({ W: 12 * T, H: 22 * T, px: 32, x: 0, y: 0, top: 0, bottom: 0, baseTo: 0, cover: 0, lift: 0, snap: true, at: 0 });
 
 /** Size of one tile in CSS px for a map shown w×h. */
-export function tilePx(w, h) { const s = Math.min(w, h); return Math.max(28, Math.min(s / 12, Math.max(56, s / 16))); }
+export function tilePx(w, h) { return Math.max(28, Math.min(w, h) / 12); }
 
 /** Fit the canvas to its CSS box and return the drawing context. */
 export function fitView(v, cv) {
@@ -21,7 +22,8 @@ export function fitView(v, cv) {
  *  `reserve` = the text box height (CSS px) the camera always keeps free; a taller box only lifts the camera when needed. */
 function measure(v, cv, host, reserve) {
   const r = cv.getBoundingClientRect(), k = T / v.px;
-  const a = host.querySelector('[data-ov=top]'), b = host.querySelector('[data-ov=bottom]');
+  const over = e => { const q = e && e.getBoundingClientRect(); return q && q.left < r.right - 1 && q.right > r.left + 1 ? e : null; }; // beside the map (phone on its side) covers nothing
+  const a = over(host.querySelector('[data-ov=top]')), b = over(host.querySelector('[data-ov=bottom]'));
   v.top = a ? Math.max(0, a.getBoundingClientRect().bottom - r.top) * k : 0;
   const d = b && b.getBoundingClientRect();
   v.cover = d ? Math.max(0, r.bottom - d.top) * k : 0;

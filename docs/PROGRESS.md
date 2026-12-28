@@ -2,6 +2,13 @@
 
 Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.io/kebun-makna/ redirects)
 
+## 2026-12-28 — Desktop is upright again: locked land no longer shows
+- **Why:** full screen on a desktop showed the whole village at once, with TANAH BARU, TANAH PAK KADES and all their plots, which spoiled the story.
+- **What players see:** never more than 12 tiles across. Desktop: the game sits in an upright frame in the middle (the farm, a friend's farm and Perjalanan Dagang). A phone held sideways: a square map on the left, the status bar and text box beside it. Phones held upright are unchanged.
+- **How:** `tilePx` in `js/view.js` is the short side / 12; the frames are in `css/fit.css` (`--gamew`, `--map`). `measure()` ignores floating parts that are beside the map.
+- **Still visible, as before:** walking to the hedge shows a few tiles of the land behind it. The planned village with separate places solves that.
+- **Tests:** `full-map.mjs` now also checks that locked land is out of sight from the house.
+
 ## 2026-12-28 — The map fills the whole screen; a long text no longer shrinks it
 - **What players see:** the map covers the full screen on every phone, upright or on its side, and on a desktop (landscape). The status bar, the text box and the tabs float over it. The text box has its full height from the first letter, long texts scroll inside it with the buttons always visible, and short messages (toasts) appear under the status bar. The same for a friend's farm and Perjalanan Dagang.
 - **The bug:** `fitCanvas()` gave the map only the height left over by the text box and kept a fixed 12×11 shape, so more text meant a smaller map in both directions.

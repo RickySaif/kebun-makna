@@ -36,27 +36,24 @@ body:has(#root > .farmview):not(:has(.panel)) .toast{bottom:auto;top:calc(112px 
 .visitbox .fb:empty{display:none}
 .farmview.visit .hud a.icon{text-decoration:none}
 
-/* wider than tall (desktop, or a phone on its side): one status line, day on the left and buttons on the right */
-@media (orientation:landscape){
-  #root:has(> .farmview){padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
-  .farmview:not(.visit){display:grid;grid-template:"day bar" auto ". ." 1fr "dlg dlg" auto / minmax(0,320px) minmax(0,1fr);column-gap:16px}
-  body:has(#root > .farmview):not(:has(.panel)) .toast{top:calc(64px + env(safe-area-inset-top,0px))}
-  .farmview > .hud2{grid-area:day;align-self:center;margin-bottom:0}
-  .farmview:not(.visit) > .hud{grid-area:bar;margin-bottom:0}
-  .farmview:not(.visit) > .hud > .grow{text-align:right}
-  .farmview:not(.visit) > .dialog{grid-area:dlg;margin:0 auto}
+/* The screen is never wider than 12 tiles, so land that is still locked stays out of sight (it spoiled the story).
+   Desktop: the game sits in an upright frame in the middle. */
+:root{--gamew:min(100vw,max(390px,56.25vh))}
+@media (orientation:landscape) and (min-height:501px){
+  #root:has(> .farmview){width:var(--gamew);margin-inline:auto}
+  canvas.fullmap,canvas#farm.fullmap{left:calc(50% - var(--gamew)/2);right:auto;width:var(--gamew);box-shadow:0 0 0 4px var(--ink)}
+  body:has(#root > .farmview) .xppop{right:calc(50% - var(--gamew)/2 + 16px)}
 }
-/* a phone on its side: little height, so a flat text box with its buttons beside the text, and flat tabs */
+/* A phone on its side: a square map on the left; the status bar and the text box beside it, not over it. */
 @media (orientation:landscape) and (max-height:500px){
-  body:has(#root > .farmview){--tabs:36px}
+  body:has(#root > .farmview){--tabs:36px;--map:100dvh}
+  body.has-tabs:has(#root > .farmview){--map:calc(100dvh - var(--tabs) - env(safe-area-inset-bottom,0px))}
   body:has(#root > .farmview) .tabbar{border-top-width:3px}
   body:has(#root > .farmview) .tabbar a{display:flex;justify-content:center;align-items:center;gap:6px;padding:0;height:33px;font-size:16px}
-  .farmview > .dialog,.farmview > .visitbox{max-width:720px;min-height:0;padding:8px 12px;max-height:46vh}
+  canvas.fullmap,canvas#farm.fullmap{inset:0 auto auto env(safe-area-inset-left,0px);width:var(--map);height:var(--map)}
+  #root:has(> .farmview){padding-left:calc(var(--map) + env(safe-area-inset-left,0px) + 12px);padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .farmview > .dialog,.farmview > .visitbox{max-width:none;min-height:0;padding:8px 12px;max-height:none;flex:0 1 auto}
   .farmview > .dialog .portrait{width:52px;height:52px}
-  .farmview > .dialog .body{display:grid;grid-template:"who act" auto "txt act" minmax(0,1fr) / minmax(0,1fr) auto;column-gap:12px}
-  .farmview > .dialog .who{grid-area:who}.farmview > .dialog .txt{grid-area:txt;margin-bottom:0}
-  .farmview > .dialog .act{grid-area:act;align-self:center;flex-wrap:nowrap}
-  .visitbox p.small:first-child{display:none}
 }
 
 /* panels: less dead space at the bottom (the fitter scales the rest) */
@@ -162,11 +159,15 @@ body{margin:0}
 .jv .stage canvas.fullmap{position:absolute}
 .jv .jdlg{margin-top:auto;min-height:112px;max-height:calc(100% - 48px);overflow-y:auto;overscroll-behavior:contain}
 .jv .jdlg .row.act{display:flex;gap:8px;flex-wrap:wrap}
-@media (orientation:landscape){
-  .panel:has(.jv) .ptop{max-width:none}
-  .jv > .jtop{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto;min-width:240px;margin:0}
+@media (orientation:landscape) and (min-height:501px){
+  .panel:has(.jv){background:#3F7F46}
+  .panel:has(.jv) > .wrap{position:relative;width:var(--gamew);box-sizing:border-box;margin-inline:auto}
+  .jv .stage canvas.fullmap{left:0;width:100%}
 }
 @media (orientation:landscape) and (max-height:500px){
+  .panel:has(.jv) .ptop{max-width:none}
+  .jv > .jtop{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto;min-width:240px;margin:0}
+  .jv .stage canvas.fullmap{inset:0;width:100%;height:100%}
   .jv .jdlg{max-width:720px;min-height:0;padding:8px 12px}
   .jv .jdlg .portrait{width:52px;height:52px}
   .jv .jdlg .body{display:grid;grid-template:"who act" auto "txt act" auto / minmax(0,1fr) auto;column-gap:12px}
