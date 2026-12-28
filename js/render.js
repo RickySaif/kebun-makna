@@ -5,6 +5,7 @@ import { BOSS, ORDER, QUEST } from './data.js';
 import { cv, draw, walkers } from './farm.js';
 import { S, activeEvent } from './state.js';
 import * as A from './art.js';
+import { portraitURL } from './faces.js';
 
 export const T=16, COLS=27, ROWS=17; // how much of it is visible depends on the screen: js/view.js
 export const eastOpen=()=>!!S.trophies.boss2;
@@ -50,7 +51,8 @@ export const ICON={
  chest:iconURL(c=>A.blit(c,A.chestSprite(0),0,0)),
  trophy:col=>iconURL(c=>A.blit(c,A.trophySprite(col),1,1),16,16,'tr'+col)
 };
-export function portrait(look,av){return A.portraitURL(look||A.lookOf(av));}
+/** Face of a person: small = the head (lists, cards), otherwise the whole bust above the text box. */
+export function portrait(look,av,mood,big){return portraitURL(look||A.lookOf(av),mood||'biasa',!big);}
 
 /* ---------- map ---------- */
 export const PLOTS=[[1,6],[4,6],[7,6],[1,8],[4,8],[7,8],[12,6],[15,6],[18,6],[12,8],[15,8],[18,8],[21,6],[24,6],[21,9],[24,9],[21,12],[24,12]];

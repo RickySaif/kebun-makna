@@ -3,7 +3,7 @@
 import { $, esc, root, toast } from './ui.js';
 import { S, fresh, setS, setSaveKey, setSaveHook } from './state.js';
 import { ORDER, QUEST, SURAHS } from './data.js';
-import { startVisitView, visitWalk, visitTile } from './farm.js';
+import { startVisitView } from './farm.js';
 import { sb, session, friendly, logActivity } from './api.js';
 import { badgeFor, loadTiers } from './badges.js';
 import { tabBar } from './social.js';
@@ -25,7 +25,7 @@ function snapshotState(snap, visitorAvatar) {
   st.trophies = {}; (snap.trophies || []).forEach(b => st.trophies[b] = true);
   st.vh = snap.vh || {}; st.slv = snap.slv || {};
   st.bought = {}; SURAHS.forEach(n => st.bought[n] = true); // no "BARU" seed badge
-  st.arrived = {}; st.coins = 0; st.chest = false; st.xp = 0; st.hv2 = true;
+  st.arrived = {}; st.coins = 0; st.chest = false; st.buku = 1; st.xp = 0; st.hv2 = true;
   return st;
 }
 
@@ -56,8 +56,7 @@ export async function visitPage(id) {
   w.querySelector('.nm').textContent = owner.display_name; w.querySelector('.bd').innerHTML = badgeFor(owner);
   root.replaceChildren(w);
   const cv = w.querySelector('#farm');
-  startVisitView(cv, { x: 2, y: 4 }, w);
-  cv.onclick = e => visitWalk(...visitTile(e));
+  startVisitView(cv, w);
   logActivity('visit', { owner: id, name: owner.display_name });
   const fb = w.querySelector('#fb');
   const thirsty = (fp.snapshot.plots || []).some(p => p && QUEST[p.no] && (p.days | 0) < QUEST[p.no].days);

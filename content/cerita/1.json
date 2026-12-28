@@ -1,0 +1,136 @@
+{
+ "surat": 1,
+ "cerita": [
+  {
+   "id": "1-1",
+   "judul": "Siapa yang Menjaga Kita?",
+   "tempat": "kebun",
+   "temui": "adik",
+   "petunjuk": "Adik duduk diam di dekat kolam. Temani dia.",
+   "pemain": {
+    "adik": [
+     -9.2,
+     1.3
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "Kak, tadi ada anak lain yang digandeng ayahnya pulang.",
+     "siapa": "adik",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Sekarang siapa yang menjaga kita, Kak?",
+     "siapa": "adik",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Kita baca lagi Al-Fatihah pelan-pelan, yuk. Aku pernah menemukan jawabannya di sana.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "tanya": "Ayat mana yang menyebut Allah sebagai Tuhan yang merawat seluruh alam?",
+     "benar": 2,
+     "pilihan": [
+      4,
+      2,
+      6
+     ],
+     "ya": "Benar. Allah Rabb seluruh alam."
+    },
+    {
+     "baca": [
+      2,
+      3
+     ]
+    },
+    {
+     "kata": "Rabb itu yang merawat dan menumbuhkan sedikit demi sedikit. Padi kita dirawat-Nya. Kita juga.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Kakak ingat kata Kakek? Waktu kita membaca ini dalam salat, Allah menjawab.",
+     "siapa": "adik",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "muslim:598"
+    },
+    {
+     "kata": "Jadi Allah merawat kita. Dia juga memberi kita Kakek, dan Kakak.",
+     "siapa": "adik",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Adik menggandeng tanganmu dan ikut menyiram kebun."
+  },
+  {
+   "id": "1-2",
+   "judul": "Sedih, tapi Tidak Tahu Kenapa",
+   "tempat": "kebun",
+   "temui": "adik",
+   "petunjuk": "Adik memanggilmu lagi. Ia berdiri di dekat papan kebun.",
+   "pemain": {
+    "adik": [
+     -2.6,
+     -1.1
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "Kak… aku sedih. Tapi aku tidak tahu kenapa.",
+     "siapa": "adik",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Kalau ditanya, aku cuma bisa diam.",
+     "siapa": "adik",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Tidak apa-apa. Tidak semua rasa harus bisa dijelaskan.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "tanya": "Ayat mana yang bisa Adik ucapkan, walaupun ia tidak bisa menjelaskan sedihnya?",
+     "benar": 5,
+     "pilihan": [
+      5,
+      3,
+      7
+     ],
+     "ya": "Tepat. Hanya kepada-Mu kami mohon pertolongan."
+    },
+    {
+     "baca": [
+      5
+     ]
+    },
+    {
+     "kata": "Lihat, di ayat ini kita hanya bilang mohon pertolongan. Kita tidak diminta menjelaskan panjang-panjang.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Jadi aku boleh bilang begitu saja kepada Allah?",
+     "siapa": "adik",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Boleh. Allah Maha Mengetahui isi hatimu.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Ya Allah, hanya kepada-Mu aku mohon pertolongan.",
+     "siapa": "adik",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Sorenya, Adik membentangkan sajadah Ayah di mushola. Satu lampu lagi menyala."
+  }
+ ]
+}

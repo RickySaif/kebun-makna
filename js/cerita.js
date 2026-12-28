@@ -1,0 +1,43 @@
+// cerita.js — the human stories that follow a surah (Nurul, 2026-12-28): after a surah is learned, two or three
+// tensions between villagers play out in the village, one at a time, and a part of the surah is taught again in each.
+// The next surah opens only when they are resolved (state.js pendingStory/activeEvent). Stories: content/cerita/<no>.json;
+// every ayah and hadith on a card is copied word for word from the `sources` library (content/cerita/sumber.json).
+// House rule (back and forth): every step can be walked back; an answered question keeps its answer; rewards are given once.
+import { $, esc, panel, closePanel, layer } from './ui.js';
+import { S, save, fill, pendingStory, storyDone } from './state.js';
+import { AW, BY, CAST, CERITA, KAKEK, QUEST } from './data.js';
+import { play, sfx, stopAudio, voice } from './audio.js';
+import { addXP, note, flushNotes } from './progress.js';
+import { backBtn, celebrate, fwdBtn, stepNav } from './lesson.js';
+import { sourceCard } from './social.js';
+import { portrait } from './render.js';
+import { t as L10 } from './i18n.js';
+import { stage, sayBox, farm, idleDialog } from './farm.js';
+
+const BASE = new URL('../content/cerita/', import.meta.url).href, files = {}; let rows = null;
+async function load(no) { if (!rows) rows = await (await fetch(BASE + 'sumber.json')).json(); if (!files[no]) files[no] = (await (await fetch(BASE + no + '.json')).json()).cerita; return files[no]; }
+/** who speaks: 'kamu' is the player, a number or name is a villager */
+export const who = k => k === 'kamu' ? { npc: S.name, av: S.avatar } : k === 'kakek' ? KAKEK : CAST[k];
+/** The story waiting now, once its file is loaded: {no, id, c}. Loads in the background; `ready` is called when it arrives. */
+export function current(ready) { const p = pendingStory(); if (!p) return null; const f = files[p.no]; if (!f) { load(p.no).then(() => ready && ready()).catch(() => {}); return { ...p, c: null }; } return { ...p, c: f.find(c => c.id === p.id) }; }
+export let playing = false;
+
+/** Play a story from the start (only offered by the person it starts with). */
+export function tell(cur) {
+  const { no, c } = cur, L = c.langkah, s = BY[no], ans = {}; let i = 0; playing = true;
+  const scene = k => { let at = { tempat: c.tempat, pemain: c.pemain, malam: 0 }; for (let q = 0; q <= k; q++) if (L[q].pindah) at = { tempat: L[q].pindah, pemain: L[q].pemain, malam: L[q].malam }; return at; };
+  const go = async k => { if (k >= L.length) return finish(); const back = k < i; i = k; const l = L[k]; stopAudio(); await stage(scene(k)); if (i !== k || !playing) return;
+    const prev = k > 0 ? () => go(k - 1) : null, next = () => go(k + 1);
+    if (l.kata || l.narasi) { layer.replaceChildren(); return sayBox(l.kata ? who(l.siapa) : null, l.kata || l.narasi, { mood: l.rasa, next, prev, label: k === L.length - 1 ? 'Selesai ▸' : 'Lanjut ▸' }); }
+    const pn = panel(c.judul, `${L10('Surat')} ${s.name}`, () => {}, () => leave()), body = pn.querySelector('.pbody'); (l.tanya ? ask : l.baca ? read : card)(body, l, k, next, prev); };
+  const leave = () => { playing = false; farm(); };     // closed half way: the story starts again next time, nothing is lost
+  const nav = (next, prev) => stepNav(next && fwdBtn(next), prev && backBtn(prev));
+  const ayat = (a, extra = '') => `<div class="ar" lang="ar" dir="rtl" style="font-size:27px;line-height:1.9;text-align:center">${esc(a.ar)}</div>${extra}<p style="margin:4px 0 0;text-align:center">${esc(a.tr)}</p>`;
+  function ask(body, l, k, next, prev) { const f = $(`<div class="frame"><h2 style="margin:0 0 6px">${esc(L10('Pilih ayatnya'))}</h2><p class="lead">${esc(fill(L10(l.tanya)))}</p><div class="opts"></div><div class="fb" aria-live="polite"></div><div class="nv"></div></div>`), fb = f.querySelector('.fb'), nv = f.querySelector('.nv'), show = () => { fb.className = 'fb good'; fb.textContent = L10(l.ya); nv.replaceChildren(nav(next, prev)); }; nv.append(nav(null, prev));
+    l.pilihan.forEach(n => { const a = s.ayat.find(x => x.n === n), b = $(`<button class="opt" type="button"><span class="ar" lang="ar" dir="rtl" style="font-size:23px;line-height:1.8;display:block">${esc(a.ar)}</span><span class="small" style="display:block">${esc(a.tr)}</span></button>`); if (ans[k] && n === l.benar) b.classList.add('good'); b.onclick = () => { if (ans[k]) return; if (n === l.benar) { ans[k] = 1; sfx.good(); b.classList.add('good'); show(); } else { sfx.bad(); b.classList.add('bad'); fb.className = 'fb bad'; fb.textContent = L10('Belum tepat. Baca lagi artinya, lalu coba lagi.'); setTimeout(() => b.classList.remove('bad'), 900); } }; f.querySelector('.opts').append(b); }); if (ans[k]) show(); body.replaceChildren(f); }
+  function read(body, l, k, next, prev) { const f = $(`<div class="frame"><h2 style="margin:0 0 6px">${esc(L10('Dengar, lalu baca bersama'))}</h2><div class="list"></div><div class="nv"></div></div>`); l.baca.forEach(n => { const a = s.ayat.find(x => x.n === n), b = $(`<div class="box" style="margin-bottom:8px">${ayat(a, `<div class="cwords">${a.w.map(w => `<button type="button" class="cw"><span class="ar" lang="ar">${esc(w.ar)}</span><span class="small">${esc(w.id)}</span></button>`).join('')}</div>`)}<div class="row" style="justify-content:center;margin-top:6px"><button class="btn blue" type="button">🔊 ${esc(L10('Dengar ayat'))}</button></div></div>`); b.querySelector('.btn').onclick = () => play(`audio/a/${a.a}.mp3`); b.querySelectorAll('.cw').forEach((x, j) => { x.onclick = () => play(AW(a.w[j].a)); }); f.querySelector('.list').append(b); }); f.querySelector('.nv').append(nav(next, prev)); body.replaceChildren(f); }
+  function card(body, l, k, next, prev) { const r = rows[l.kartu], f = $(`<div class="frame"><h2 style="margin:0 0 6px">${esc(L10(l.kartu.startsWith('quran') ? 'Allah berfirman' : 'Dari Rasulullah ﷺ'))}</h2><div class="cc"></div><div class="nv"></div></div>`); f.querySelector('.cc').append(sourceCard({ ...r, kind: l.kartu.split(':')[0] })); f.querySelector('.nv').append(nav(next, prev)); body.replaceChildren(f); }
+  function finish() { const first = !storyDone(c.id); playing = false; layer.replaceChildren(); if (first) { S.cerita = S.cerita || {}; S.cerita[c.id] = S.day; S.coins += 15; if (c.hadiah && c.hadiah.benih) S.seeds[c.hadiah.benih] = (S.seeds[c.hadiah.benih] || 0) + 1; save(); } sfx.fanfare(); voice('winner', 150);
+    const lead = who(c.temui); celebrate(c.judul, `${L10(c.selesai)}${first ? ' ' + L10('+15 Koin Makna.') : ''}`, portrait(lead.look, lead.av), () => { if (first) { addXP(30); if (!CERITA[no].some(id => !storyDone(id))) note(L10('Lampu baru menyala di mushola'), L10('Semua cerita Surat {0} selesai. Warga berikutnya bisa datang.', [s.name]), null); } farm(); idleDialog(); setTimeout(flushNotes, 500); }); }
+  go(0);
+}

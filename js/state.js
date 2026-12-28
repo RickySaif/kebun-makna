@@ -1,10 +1,10 @@
 // state.js — split verbatim from the classic single-file game (Phase 0).
-import { BY, EVENTS, ORDER, QUEST, SURAHS } from './data.js';
+import { BY, CERITA, EVENTS, ORDER, QUEST, SURAHS } from './data.js';
 
 
 /* ---------- state ---------- */
 export const KEY='kebun-makna-v3';
-export const fresh=()=>({name:'',avatar:0,coins:0,day:1,min:0,ay:{},stars:{},lv:{},solved:{},seeds:{},plots:Array(18).fill(null),basket:{},pos:{x:2,y:4},
+export const fresh=()=>({name:'',avatar:0,coins:0,day:1,min:0,ay:{},stars:{},lv:{},solved:{},seeds:{},plots:Array(18).fill(null),basket:{},pos:{x:2,y:4},at:null,cerita:{},
   sfx:true,voice:true,pendingPlant:null,house:0,trophies:{},chest:false,bestRace:0,
   vh:{},whole:{},wholeStars:{},reviews:{},slv:{}}); // the last five were only added by migrate() at boot, so "Mulai ulang" broke the journal and the last ayah
 export let S=fresh();
@@ -40,5 +40,10 @@ export const done=e=>typeof e==='number'?!!S.solved[e]:!!S.trophies[e];
 export const legacyStart=()=>!!(S.arrived&&S.arrived[114])||ORDER.some(n=>(S.solved&&S.solved[n])||BY[n].ayat.some(a=>S.ay&&S.ay[a.a]));
 /** The story order the player follows: EVENTS, without Al-Fatihah for a legacy player who has not done it. */
 export const storyEvents=()=>(!done(1)&&legacyStart())?EVENTS.filter(e=>e!==1):EVENTS;
-export function activeEvent(){ const ev=storyEvents(); for(let i=0;i<ev.length;i++){const e=ev[i]; if(!done(e)) return (i===0||done(ev[i-1]))?e:null;} return null; }
+/** The village stories of a surah (js/cerita.js). The first unfinished story of a finished surah; it comes before any new surah. */
+export const storyDone=id=>!!(S.cerita&&S.cerita[id]);
+export function pendingStory(){ for(const no of SURAHS){ if(!S.solved[no]||!CERITA[no]) continue; const id=CERITA[no].find(x=>!storyDone(x)); if(id) return {no,id}; } return null; }
+/** The player has fetched the Buku Makna from the mushola (the opening). Players from before the opening have it already. */
+export const hasBook=()=>!!S.buku||!!S.solved[1]||legacyStart()||!!(S.arrived&&S.arrived[1]);
+export function activeEvent(){ if(!hasBook()||pendingStory()) return null; const ev=storyEvents(); for(let i=0;i<ev.length;i++){const e=ev[i]; if(!done(e)) return (i===0||done(ev[i-1]))?e:null;} return null; }
 export const words=no=>BY[no].ayat.flatMap(a=>a.w);

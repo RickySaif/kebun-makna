@@ -24,6 +24,22 @@ canvas.fullmap,canvas#farm.fullmap{position:fixed;inset:0;width:100%;height:100%
 .farmview > .dialog .who,.farmview > .dialog .act{flex:none}
 .farmview > .dialog .txt.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)} /* there is more below */
 .dialog .txt .rest{visibility:hidden}
+/* who speaks: a large portrait stands on the text box (js/faces.js); the hint line and the narrator have none */
+.farmview > .dialog .portrait.bust{position:absolute;left:6px;bottom:calc(100% - 3px);width:auto;height:clamp(120px,27vh,216px);border:0;background:none;border-radius:0;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(43,29,18,.35));animation:bustin .22s ease-out}
+.farmview > .dialog:has(.bust) .who{position:absolute;left:12px;top:-17px;z-index:1;background:#A9432F;color:#FFF4DC;border:3px solid var(--ink);border-radius:9px;padding:1px 12px;line-height:1.35}
+.farmview > .dialog:has(.bust) .body{padding-top:9px}
+.farmview > .dialog.narr .who{display:none}.farmview > .dialog.narr .txt{font-style:italic}
+.farmview > .dialog.idle{min-height:0}
+.farmview > .dialog.idle .portrait{width:52px;height:52px;border-radius:50%}
+@keyframes bustin{from{transform:translateY(14px);opacity:0}}
+@media (orientation:landscape) and (max-height:500px){.farmview > .dialog .portrait.bust{height:108px}}
+.placefade{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#1d2a1a;color:#FFF6DE;font-size:30px;opacity:0;transition:opacity .22s;pointer-events:none}
+.placefade.on{opacity:1}
+/* drawn portraits and figures are smooth, not pixel art */
+img[src^="data:image/svg"],canvas[data-av],.avb-prev canvas{image-rendering:auto!important}
+.cwords{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:rtl;margin-top:4px}
+.cwords .cw{display:grid;justify-items:center;padding:2px 9px;border:2px solid #C9A227;border-radius:9px;background:#FFF8E0}
+.cwords .cw .ar{font-size:22px;line-height:1.7}.cwords .cw .small{direction:ltr}
 /* messages appear under the status bar, not over the text box and the tabs */
 body:has(#root > .farmview):not(:has(.panel)) .toast{bottom:auto;top:calc(112px + env(safe-area-inset-top,0px));width:max-content}
 /* a friend's farm: what you can do there, in a compact box */

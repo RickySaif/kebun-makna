@@ -1,0 +1,250 @@
+{
+ "surat": 111,
+ "cerita": [
+  {
+   "id": "111-1",
+   "judul": "Orang Sombong dan Tanah",
+   "tempat": "desa",
+   "temui": "tono",
+   "petunjuk": "Juragan Tono sedang marah-marah di dekat tokonya di Desa.",
+   "pemain": {
+    "tono": [
+     -1.6,
+     0.8
+    ],
+    "joko": [
+     -3,
+     1.7
+    ]
+   },
+   "langkah": [
+    {
+     "narasi": "Pak Joko, petani yang kakinya penuh lumpur, duduk di sebelah Juragan Tono. Tono menyuruhnya pindah."
+    },
+    {
+     "kata": "Aku lebih baik dari dia. Lihat kakinya, penuh tanah!",
+     "siapa": "tono",
+     "rasa": "khas"
+    },
+    {
+     "kata": "Juragan, ada yang pernah berkata begitu juga. Namanya Iblis.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "quran:7:12"
+    },
+    {
+     "kata": "Apa hubungannya denganku? Aku kan hanya punya toko besar.",
+     "siapa": "tono",
+     "rasa": "khas"
+    },
+    {
+     "tanya": "Ayat mana di Surat Al-Lahab yang bercerita tentang orang yang binasa karena menolak kebenaran?",
+     "benar": 1,
+     "pilihan": [
+      4,
+      1,
+      5
+     ],
+     "ya": "Benar. Abu Lahab menolak Nabi karena merasa dirinya lebih hebat."
+    },
+    {
+     "baca": [
+      1,
+      3
+     ]
+    },
+    {
+     "narasi": "Juragan Tono diam. Ia memandangi karung-karung benihnya."
+    },
+    {
+     "kata": "Semua benihku… hidupnya dari tanah.",
+     "siapa": "tono",
+     "rasa": "sedih"
+    },
+    {
+     "kartu": "muslim:131"
+    },
+    {
+     "kata": "Pak Joko, maaf. Silakan duduk di sini, di sebelahku.",
+     "siapa": "tono",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Tidak apa-apa, Juragan. Tanah ini bisa dibersihkan, kok.",
+     "siapa": "joko",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Juragan Tono membersihkan bangku itu, lalu duduk bersama Pak Joko."
+  },
+  {
+   "id": "111-2",
+   "judul": "Kayu yang Basah",
+   "tempat": "desa",
+   "temui": "sari",
+   "petunjuk": "Nenek Sari dan Bu Wati tidak mau saling bicara. Temui mereka di dekat sumur Desa.",
+   "pemain": {
+    "sari": [
+     5.2,
+     4.4
+    ],
+    "wati": [
+     7.9,
+     4.4
+    ],
+    "butono": [
+     6.6,
+     5.7
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "Bu Tono bilang, Nenek menyebutku orang yang pemalas!",
+     "siapa": "wati",
+     "rasa": "khas"
+    },
+    {
+     "kata": "Nenek tidak pernah bilang Bu Wati pemalas. Nenek hanya bilang Bu Wati jarang masak.",
+     "siapa": "sari",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Kata-katanya berubah di tengah jalan. Siapa yang membawanya?",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "tanya": "Ayat mana yang bercerita tentang orang yang membawa omongan ke sana kemari?",
+     "benar": 4,
+     "pilihan": [
+      2,
+      3,
+      4
+     ],
+     "ya": "Tepat: pembawa kayu bakar, penyebar fitnah."
+    },
+    {
+     "baca": [
+      4
+     ]
+    },
+    {
+     "narasi": "Kamu membuka Buku Makna. Di pinggir halamannya ada tulisan tangan Kakek."
+    },
+    {
+     "kata": "Kata Al-Qurthubi, kayu yang basah itu banyak asapnya. Begitu juga omongan yang dibawa ke sana kemari.",
+     "siapa": "kakek",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Aku yang membawa kayunya. Biar aku juga yang memadamkannya.",
+     "siapa": "butono",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Itu benar. Aku melebih-lebihkan kata-katanya, lalu menyebarkannya ke yang lain.",
+     "siapa": "butono",
+     "rasa": "sedih"
+    },
+    {
+     "kartu": "quran:49:12"
+    },
+    {
+     "kata": "Nenek, maaf aku langsung percaya. Nanti sore aku masak. Nenek harus mencicipi!",
+     "siapa": "wati",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Nenek tunggu, ya.",
+     "siapa": "sari",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Bu Tono mendatangi rumah tetangga satu per satu untuk meluruskan ucapannya."
+  },
+  {
+   "id": "111-3",
+   "judul": "Maaf yang Dititipkan",
+   "tempat": "desa",
+   "temui": "tono",
+   "petunjuk": "Juragan Tono mencarimu. Ia membawa keranjang di dekat tokonya.",
+   "pemain": {
+    "tono": [
+     -1.6,
+     0.8
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "Antarkan ini. Ini untuk kakekmu. Sekarang kita sudah impas.",
+     "siapa": "tono",
+     "rasa": "khas"
+    },
+    {
+     "narasi": "Isinya buah-buahan dan uang. Juragan Tono sendiri tidak mau ikut."
+    },
+    {
+     "kata": "Juragan, ayat kedua Surat Al-Lahab bunyinya apa?",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "tanya": "Ayat mana yang dimaksud: harta tidak bisa menolong orang yang menolak kebaikan?",
+     "benar": 2,
+     "pilihan": [
+      2,
+      5,
+      4
+     ],
+     "ya": "Benar. Kita baca bersama Juragan Tono."
+    },
+    {
+     "baca": [
+      2
+     ]
+    },
+    {
+     "kata": "Apa maksudnya? Jadi ada yang tidak bisa kubayar? Buah ini tidak bisa jadi permintaan maaf?",
+     "siapa": "tono",
+     "rasa": "sedih"
+    },
+    {
+     "pindah": "kebun",
+     "malam": 1,
+     "pemain": {
+      "tono": [
+       -3.4,
+       -0.4
+      ],
+      "kakek": [
+       -4.7,
+       -1.2
+      ]
+     },
+     "narasi": "Malam itu, Juragan Tono datang ke rumahmu dan menemui Kakek."
+    },
+    {
+     "kata": "Aku yang salah. Maafkan aku.",
+     "siapa": "tono",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Alhamdulillah, Allah Mahabaik. Kakek senang mendengar kamu sudah berubah jadi lebih baik.",
+     "siapa": "kakek",
+     "rasa": "senang"
+    },
+    {
+     "kata": "{n}, ini Benih Cabai. Bukan untuk membayar apa-apa. Ini hadiah.",
+     "siapa": "tono",
+     "rasa": "senang"
+    }
+   ],
+   "hadiah": {
+    "benih": 111
+   },
+   "selesai": "Juragan Tono menyalakan satu lampu di mushola, lalu ikut salat di sana."
+  }
+ ]
+}

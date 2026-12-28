@@ -2,12 +2,13 @@
 // "tanpa mata" display choice. The look is packed into the existing avatar integer (see art.js), so it travels
 // with the save and the profile without any schema change.
 import * as A from './art.js';
+import { person, SW, SH } from './sprite.js';
 
 const el = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
 function paint(cv, av, dir = 0, frame = 0) {
-  const s = A.charSprite(A.lookOf(av), dir, frame);
-  if (cv.width !== s.w || cv.height !== s.h) { cv.width = s.w; cv.height = s.h; }
-  const g = cv.getContext('2d'); g.clearRect(0, 0, s.w, s.h); g.drawImage(s.cv, 0, 0);
+  const s = person(A.lookOf(av), dir * 2, frame), w = (SW - 24) * 2, h = (SH - 12) * 2; // the walking figure, cropped
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const g = cv.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(s, -24, -16);
 }
 /** A still picture of an avatar. scale 1 ≈ 72 px wide (matches the old avatar canvas). */
 export function avatarCanvas(av, scale = 1) {

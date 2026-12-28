@@ -28,45 +28,45 @@ export const EVENTS=[1,114,113,112,'boss1',111,110,'boss2',109,108,107,'boss3',1
 export const QUEST={
  // Al-Fatihah: Adik (the player's little brother, the same Adik as in the watering events). Sources: muslim:598 (Kakek's
  // line about Allah answering), listed in docs/CONTENT_REVIEW.md. Kakek gives the first seed when it is done (lesson.js).
- 1:{npc:'Adik',look:{hair:'#2B1D12',shirt:'#F4C430',pants:'#3E5C8A'},crop:'rice',cropName:'Padi',days:3,
+ 1:{npc:'Adik',look:{hair:'#2B1D12',shirt:'#F4C430',pants:'#3E5C8A',young:1},crop:'rice',cropName:'Padi',days:3,
   ask:['Kak {n}! Tadi waktu salat Magrib bersama Kakek, aku membaca Al-Fatihah cepat-cepat.','Habisnya kita membacanya terus, setiap rakaat. Memangnya artinya apa sih, Kak?','Kata Kakek, Kakak belajar dulu artinya kata per kata, lalu ceritakan kepadaku. Mau, ya?'],
   done:['Oh, jadi di awal kita memuji Allah: segala puji bagi Allah, Tuhan seluruh alam, Yang Maha Pengasih, Maha Penyayang, Pemilik hari pembalasan.','Lalu kita berjanji: hanya kepada-Mu kami menyembah, dan hanya kepada-Mu kami mohon pertolongan. Terakhir kita meminta ditunjukkan jalan yang lurus.','Berarti aku tidak boleh membacanya cepat-cepat lagi. Aku kan sedang berbicara kepada Allah!'],
   thanks:'Sekarang aku membaca Al-Fatihah pelan-pelan, Kak. Aku ingat artinya.'},
- 114:{npc:'Bima',look:{hair:'#2B1D12',shirt:'#E0702F',pants:'#3E5C8A'},crop:'carrot',cropName:'Wortel',days:3,
+ 114:{npc:'Bima',look:{style:1,hair:'#2B1D12',shirt:'#E0702F',pants:'#3E5C8A'},crop:'carrot',cropName:'Wortel',days:3,
   ask:['Halo, {n}! Aku Bima, tetanggamu.','Kadang ada bisikan di hatiku: "Udah, bohong aja…" atau "Nanti aja shalatnya…". Aku harus gimana ya?','Kata Kakek, jawabannya ada di Surat An-Nas. Maukah kamu belajar artinya, lalu ceritakan padaku?'],
   done:['Jadi kita berlindung kepada Tuhan manusia, Raja manusia, sembahan manusia…','…dari kejahatan bisikan setan yang bersembunyi, yang membisikkan ke dalam dada manusia, dari golongan jin dan manusia!','Kalau bisikan itu datang lagi, aku baca An-Nas. Terima kasih, {n}! Toko Benih sekarang menjual Benih Wortel.'],
   thanks:'Aku sekarang membaca An-Nas kalau ada bisikan jahat. Terima kasih, {n}!'},
- 113:{npc:'Nenek Sari',look:{girl:true,hijab:'#F2F2F2',shirt:'#8D5BB5',hair:'#F2F2F2',pants:'#6B4A8A'},crop:'sunflower',cropName:'Bunga Matahari',days:4,
+ 113:{npc:'Nenek Sari',look:{face:'old',girl:true,hijab:'#F2F2F2',shirt:'#8D5BB5',hair:'#F2F2F2',pants:'#6B4A8A'},crop:'sunflower',cropName:'Bunga Matahari',days:4,
   ask:['Assalamu\'alaikum, {n}. Aku Nenek Sari.','Malam di desa gelap sekali, cucuku takut. Ada juga yang iri melihat kebun kami.','Surat Al-Falaq mengajarkan kita berlindung. Bantu Nenek memahaminya, ya?'],
   done:['MasyaAllah. Kita berlindung kepada Tuhan yang menguasai waktu subuh…','…dari kejahatan makhluk-Nya, dari malam yang gelap gulita, dari penyihir yang meniup buhul-buhul, dan dari orang yang dengki.','Cucuku jadi tenang. Benih Bunga Matahari sekarang ada di toko, untukmu.'],
   thanks:'Cucuku tidak takut gelap lagi. Barakallah, {n}.'},
- 112:{npc:'Dodi',look:{hair:'#5A3820',shirt:'#3A9D6A',pants:'#2F4F6F'},crop:'jasmine',cropName:'Melati',days:4,
-  ask:['{n}! Temanku bertanya: "Allah itu ada berapa? Punya anak tidak? Mirip siapa?"','Aku bingung menjawabnya.','Kata Ustazah, Surat Al-Ikhlas menjawab semuanya. Ayo kita pelajari artinya!'],
+ 112:{npc:'Dodi',look:{style:2,hair:'#5A3820',shirt:'#3A9D6A',pants:'#2F4F6F'},crop:'jasmine',cropName:'Melati',days:4,
+  ask:['{n}! Temanku bertanya: "Allah itu ada berapa? Punya anak tidak? Mirip siapa?"','Aku bingung menjawabnya.','Kata Kakek Umar, Surat Al-Ikhlas menjawab semuanya. Ayo kita pelajari artinya!'],
   done:['Sekarang aku tahu! Allah itu Esa, tempat bergantung segala sesuatu.','Allah tidak beranak dan tidak diperanakkan, dan tidak ada seorang pun yang setara dengan-Nya.','Aku sudah menjawab temanku. Benih Melati sudah ada di toko!'],
   thanks:'Temanku sekarang hafal arti Al-Ikhlas juga!'},
- 111:{npc:'Juragan Tono',look:{hair:'#2B1D12',shirt:'#B8862B',pants:'#5A3820',hat:'#6A4E36'},crop:'chili',cropName:'Cabai',days:4,
-  ask:['Oh, {n}. Aku Juragan Tono, pedagang paling sukses di desa ini.','Waktu Pak Ustaz mengajak warga mengaji, aku malah mengejeknya di depan orang banyak. Istriku juga ikut menyebarkan gosip tentang beliau.','Kenapa harus dengar nasihatnya? Tokoku paling besar, hidupku sudah aman.','Tapi warga bilang aku mirip Abu Lahab di Surat Al-Lahab. Memangnya apa isi surat itu? Jelaskan padaku, {n}.'],
-  done:['Abu Lahab memusuhi Nabi yang mengajak kepada kebaikan. Hartanya dan apa yang ia usahakan tidak berguna baginya.','Kelak ia masuk ke dalam api yang bergejolak. Begitu pula istrinya, si pembawa kayu bakar, yaitu penyebar fitnah.','Hartaku tidak bisa menyelamatkanku kalau aku menolak kebaikan dan menyebar fitnah. Aku dan istriku akan minta maaf kepada Pak Ustaz.','Terima kasih sudah berani menjelaskan, {n}. Benih Cabai ada di toko.'],
-  thanks:'Sekarang aku ikut mengaji bersama Pak Ustaz setiap malam Jumat.'},
- 110:{npc:'Pak Kades',look:{hair:'#6E6E6E',shirt:'#F2F2F2',pants:'#2B2B3B',hat:'#1A1A1A'},crop:'pumpkin',cropName:'Labu',days:5,
+ 111:{npc:'Juragan Tono',look:{moustache:1,face:'man',proud:1,eye:'green',hair:'#2B1D12',shirt:'#B8862B',pants:'#5A3820',hat:'#6A4E36'},crop:'chili',cropName:'Cabai',days:4,
+  ask:['Oh, {n}. Aku Juragan Tono, pedagang paling sukses di desa ini.','Waktu kakekmu mengajak warga mengaji, aku malah mengejeknya di depan orang banyak. Istriku juga ikut menyebarkan gosip tentang beliau.','Kenapa harus dengar nasihatnya? Tokoku paling besar, hidupku sudah aman.','Tapi warga bilang aku mirip Abu Lahab di Surat Al-Lahab. Memangnya apa isi surat itu? Jelaskan padaku, {n}.'],
+  done:['Abu Lahab memusuhi Nabi yang mengajak kepada kebaikan. Hartanya dan apa yang ia usahakan tidak berguna baginya.','Kelak ia masuk ke dalam api yang bergejolak. Begitu pula istrinya, si pembawa kayu bakar, yaitu penyebar fitnah.','Hartaku tidak bisa menyelamatkanku kalau aku menolak kebaikan dan menyebar fitnah. Tapi… mengubah kebiasaan itu susah, {n}.','Terima kasih sudah berani menjelaskan. Benih Cabai ada di toko.'],
+  thanks:'Sekarang aku ikut mengaji bersama Kakek Umar setiap malam Jumat.'},
+ 110:{npc:'Pak Kades',look:{face:'man',hair:'#6E6E6E',shirt:'#F2F2F2',pants:'#2B2B3B',hat:'#1A1A1A'},crop:'pumpkin',cropName:'Labu',days:5,
   ask:['{n}, desa kita menang lomba panen! Semua warga datang membantu.','Tapi apa yang sebaiknya kita lakukan saat berhasil?','Surat An-Nasr menjelaskannya. Pelajari artinya, lalu kita umumkan ke warga!'],
   done:['Saat datang pertolongan Allah dan kemenangan, dan orang-orang berbondong-bondong masuk agama Allah…','…kita bertasbih dengan memuji Tuhan dan memohon ampun kepada-Nya. Dia Maha Penerima tobat.','Kita bersyukur, tidak sombong. Benih Labu ada di toko untukmu, {n}!'],
   thanks:'Ingat ya, saat menang kita bertasbih dan beristighfar.'}
 };
 Object.assign(QUEST,{
  109:{npc:'Raka',look:{hair:'#2B1D12',shirt:'#C0392B',pants:'#2E2E2E',hat:'#F2F2F2'},crop:'tomato',cropName:'Tomat',days:4,
-  ask:['Halo {n}, aku Raka.','Ada yang mengajakku: "Hari ini kamu ikut menyembah sembahan kami, besok kami ikut ibadahmu." Aku bingung, boleh tidak ya?','Ustazah bilang jawabannya ada di Surat Al-Kafirun. Bantu aku memahaminya!'],
+  ask:['Halo {n}, aku Raka.','Ada yang mengajakku: "Hari ini kamu ikut menyembah sembahan kami, besok kami ikut ibadahmu." Aku bingung, boleh tidak ya?','Kakek Umar bilang jawabannya ada di Surat Al-Kafirun. Bantu aku memahaminya!'],
   done:['Jadi kita katakan: aku tidak akan menyembah apa yang kamu sembah, dan kamu bukan penyembah apa yang aku sembah.','Untukmu agamamu, dan untukku agamaku. Kita tetap bersikap baik kepada semua orang, tapi ibadah kita hanya untuk Allah.','Sekarang aku tahu jawabannya. Terima kasih, {n}! Benih Tomat ada di toko.'],
   thanks:'Untukmu agamamu, untukku agamaku. Tapi kita tetap berteman baik!'},
- 108:{npc:'Laila',look:{girl:true,hijab:'#3AA6A0',shirt:'#F4C430',hair:'#2B1D12',pants:'#8A3B5A'},crop:'strawberry',cropName:'Stroberi',days:4,
+ 108:{npc:'Laila',look:{flower:1,girl:true,hijab:'#3AA6A0',shirt:'#F4C430',hair:'#2B1D12',pants:'#8A3B5A'},crop:'strawberry',cropName:'Stroberi',days:4,
   ask:['{n}, aku Laila. Tadi ada yang mengejekku: "Kebunmu kecil, kamu tidak punya apa-apa!"','Aku jadi sedih. Apa yang harus kulakukan?','Kata Ibu, Allah menghibur Nabi Muhammad saat beliau diejek, dengan Surat Al-Kautsar. Ayo kita pelajari!'],
   done:['Sesungguhnya Allah telah memberi nikmat yang banyak!','Maka kita laksanakan salat karena Allah dan berkurban. Dan orang yang membenci Nabi, dialah yang terputus.','Aku tidak sedih lagi. Aku mau bersyukur dengan salat. Benih Stroberi ada di toko untukmu!'],
   thanks:'Nikmat Allah itu banyak sekali. Aku bersyukur dengan salat.'},
- 107:{npc:'Pak Darto',look:{hair:'#2B1D12',shirt:'#8B1E1E',pants:'#2B1D12',hat:'#1A1A1A'},crop:'corn',cropName:'Jagung',days:5,
+ 107:{npc:'Pak Darto',look:{face:'man',hair:'#2B1D12',shirt:'#8B1E1E',pants:'#2B1D12',hat:'#1A1A1A'},crop:'corn',cropName:'Jagung',days:5,
   ask:['{n}, sini sebentar. Aku Pak Darto. Beberapa hari lalu aku mengadakan pesta syukuran di rumah.','Waktu pesta, ada anak yatim dan orang miskin datang meminta-minta makanan di depan tamu-tamuku. Aku malu, jadi kubentak mereka dan kusuruh pergi.','Sekarang warga menegurku. Katanya aku tidak boleh berkata kasar kepada anak yatim dan orang miskin. Padahal aku baik kepada semua orang, dan aku rajin salat!','Aku kesal sekali. Pantas kan aku marah? Kata warga, jawabannya ada di Surat Al-Ma\'un. Benarkah? Coba jelaskan padaku, {n}.'],
   done:['Hmm… jadi orang yang mendustakan agama itu adalah yang menghardik anak yatim, dan tidak mengajak memberi makan orang miskin.','Dan celakalah orang yang salat tapi lalai terhadap salatnya, yang berbuat riya, dan enggan memberi bantuan.','Ternyata rajin salat saja tidak cukup kalau aku membentak anak yatim. Warga benar, aku yang salah.','Aku akan minta maaf kepada mereka dan mengundang mereka makan. Terima kasih, {n}. Benih Jagung ada di toko untukmu.','Satu lagi, {n}. Ayo kita jangan enggan membantu sesama. Mulai sekarang kamu bisa membantu memperbaiki rumah warga di kampung, kalau kamu sudah paham surat mereka. Cari tanda BANTU di atas rumah!'],
   thanks:'Anak-anak yatim sekarang sering main ke rumahku. Rumahku jadi ramai, {n}!'},
- 106:{npc:'Pak Hasan',look:{hair:'#2B1D12',shirt:'#C9A227',pants:'#6B4A2A',hat:'#F2F2F2'},crop:'eggplant',cropName:'Terong',days:5,
+ 106:{npc:'Pak Hasan',look:{face:'man',hair:'#2B1D12',shirt:'#C9A227',pants:'#6B4A2A',hat:'#F2F2F2'},crop:'eggplant',cropName:'Terong',days:5,
   ask:['Salam, {n}! Aku Pak Hasan, pedagang keliling.','Setiap musim aku berdagang jauh, dan selalu pulang dengan selamat dan cukup makan. Kepada siapa aku harus bersyukur?','Surat Quraisy bercerita tentang para pedagang seperti aku. Bantu aku memahaminya!'],
   done:['Dulu suku Quraisy biasa berdagang dengan perjalanan di musim dingin dan musim panas.','Maka hendaklah mereka menyembah Tuhan pemilik rumah ini, Ka\'bah: Dia yang memberi mereka makan dari kelaparan dan mengamankan mereka dari ketakutan.','Jadi aku bersyukur dan menyembah Allah. Benih Terong ada di toko untukmu!'],
   thanks:'Rezeki dan rasa aman itu dari Allah. Alhamdulillah.'},
@@ -98,7 +98,17 @@ export const HAMD_HARVEST={
  cite:'Ibnu Katsir, tafsir QS. Al-Fatihah ayat 2 · Ibnul Qayyim',
  lines:['Al-ḥamdu lillāh: segala pujian seperti itu milik Allah, Rabb seluruh alam, yang menumbuhkan padimu sedikit demi sedikit.','Jadi alḥamdulillāh bukan basa-basi. Ucapkan dengan cinta, sambil berterima kasih kepada Allah.'],
  hadith:{id:'…alhamdulillah memenuhi timbangan…',en:'…al-Hamdu Lillah (all praise and gratitude is for Allah alone) fills the scale…',ref_id:'HR. Muslim no. 328 (penomoran Lidwa)',ref_en:'Sahih Muslim 223 (HR. Muslim no. 328, Lidwa numbering)'}};
-export const KAKEK={npc:'Kakek Umar',look:{hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A'}};
+// Kakek Umar is the player's grandfather: he knows the religion well, but he is old and often ill, so villagers who come
+// to him with questions are sent to the player (Nurul, 2026-12-28).
+export const KAKEK={npc:'Kakek Umar',look:{hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A',beardC:'#F2F2F2',face:'old',skin:'#DBA273'}};
+/* The human stories after a surah (js/cerita.js, content/cerita/<no>.json). A surah listed here blocks the next one until
+   its stories are resolved. Add a surah's ids here when its file is written. */
+export const CERITA={1:['1-1','1-2'],114:['114-1','114-2'],111:['111-1','111-2','111-3']};
+export const CAST={adik:QUEST[1],bima:QUEST[114],sari:QUEST[113],tono:QUEST[111],
+ wati:{npc:'Bu Wati',look:{girl:true,hijab:'#D0743F',shirt:'#5FA85B',pants:'#6B4A2A'}},
+ butono:{npc:'Bu Tono',look:{girl:true,hijab:'#C8463A',shirt:'#B8862B',pants:'#5A3820',pin:true}},
+ joko:{npc:'Pak Joko',look:{hair:'#2B1D12',shirt:'#8A6A48',pants:'#5A4632',hat:'#E8C069',face:'man',skin:'#C98F60'}},
+ fikri:{npc:'Fikri',look:{hair:'#3B2A1A',shirt:'#8D5BB5',pants:'#3B3B4A',style:2}}};
 export const THIEF={npc:'Maling Sayur',look:{hair:'#1A1A1A',shirt:'#3B3B4A',pants:'#2A2A33',mask:true}};
 export const BOSS={
  boss1:{giver:KAKEK,title:'Kejar Maling Sayur',
@@ -128,7 +138,7 @@ export const PERKS={2:'Penyiram Besar: sekali murajaah menyiram semua petak deng
 export const HOUSE_TIERS=[{name:'Gubuk kecil'},{name:'Rumah kayu',lv:2,cost:40},{name:'Rumah berpagar',lv:3,cost:60},{name:'Rumah dua lantai',lv:5,cost:100},{name:'Rumah besar bertaman',lv:7,cost:150}];
 export const VTIERS=[{name:'Rumah sederhana'},{name:'Rumah rapi berbunga',slv:2,cost:50},{name:'Rumah indah berlentera',slv:3,cost:80}];
 export const SLV_NAMES=['Belum','Kenal','Paham','Lancar','Kuat','Mahir'];
-export const MTITLE={1:'Pertanyaan Adik',114:'Bisikan di Hati Bima',113:'Malam yang Gelap',112:'Pertanyaan Teman Dodi',111:'Juragan Tono dan Pak Ustaz',110:'Saat Desa Menang',109:'Ajakan untuk Raka',108:'Laila Diejek',107:'Pesta Pak Darto',106:'Rezeki Pak Hasan',105:'Geng Anak Sombong',boss1:'Kejar Maling Sayur',boss2:'Lomba Mobil Desa',boss3:'Antar Bekal Anak Yatim',boss4:'Serangan Hama Ulat'};
+export const MTITLE={1:'Pertanyaan Adik',114:'Bisikan di Hati Bima',113:'Malam yang Gelap',112:'Pertanyaan Teman Dodi',111:'Juragan Tono dan Kakek',110:'Saat Desa Menang',109:'Ajakan untuk Raka',108:'Laila Diejek',107:'Pesta Pak Darto',106:'Rezeki Pak Hasan',105:'Geng Anak Sombong',boss1:'Kejar Maling Sayur',boss2:'Lomba Mobil Desa',boss3:'Antar Bekal Anak Yatim',boss4:'Serangan Hama Ulat'};
 export const EXPLAIN={
  1:{ayah:6,q:'{n}, ayat mana yang berisi permintaan kita kepada Allah?',yes:'Iya! Tunjukilah kami jalan yang lurus.'},
  114:{ayah:4,q:'{n}, ayat mana yang menjelaskan bisikan di hatiku itu?',yes:'Iya! Bisikan itu dari setan yang bersembunyi. Aku berlindung kepada Allah darinya.'},

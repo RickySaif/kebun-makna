@@ -1,0 +1,92 @@
+// world.js — the village as painted places (img/world, made by tools/scenes). One place is loaded at a time. This module
+// knows pictures, walkable ground, the camera, taps and who stands in front of what; farm.js decides what is there.
+// Ground coordinates x,z (one unit = 80 scene pixels); on screen u = (x−z)/√2 to the right, v = (x+z)/√2 towards the viewer.
+import { person, dirOf, SW, SH, FOOT, flushPeople } from './sprite.js';
+import { t as L10 } from './i18n.js';
+const BASE = new URL('../img/world/', import.meta.url).href, Q = Math.SQRT1_2, EL = 40 * Math.PI / 180, SI = Math.sin(EL), CO = Math.cos(EL), K = 80, CELL = .5, GRID = 80, W = 2160, H = 1600, ACROSS = 10;
+export const uv = (x, z) => [(x - z) * Q, (x + z) * Q], xz = (u, v) => [(u + v) * Q, (v - u) * Q];
+/** ground point (and height) → scene pixels */
+export const px = (x, z, y = 0) => { const [u, v] = uv(x, z); return [W / 2 + u * K, H / 2 + (v * SI - (y - .6) * CO) * K]; };
+const unpx = (X, Y) => xz((X - W / 2) / K, ((Y - H / 2) / K - .6 * CO) / SI);
+export const cellOf = (x, z) => [Math.floor(x / CELL) + GRID / 2, Math.floor(z / CELL) + GRID / 2], mid = i => (i - GRID / 2 + .5) * CELL;
+
+/* ---------- loading ---------- */
+const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = () => no(new Error('gambar: ' + src)); i.src = src; });
+const metas = {}; let propMeta = null; const props = new Map();
+const json = async n => (await (await fetch(BASE + n + '.json')).json());
+export const meta = n => metas[n];
+export let place = null;                                   // the place on screen: {name, bg, ids, m}
+async function load(name) {
+  const [m, bg, id] = await Promise.all([metas[name] || json(name), img(BASE + name + '.webp'), img(BASE + name + '.ids.png'), propMeta || json('props').then(p => { propMeta = p; })]); metas[name] = m;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data, ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; // give the memory back at once (iPhone)
+  return { name, m, bg, ids };
+}
+let ticket = 0;
+/** Load a place and make it current. Returns false when a newer request overtook this one. */
+export async function enter(name) { const my = ++ticket; if (place && place.name === name) return true; const p = await load(name); if (my !== ticket) return false; place = p; masks.clear(); view.snap = true; return true; }
+/** a cut-out (house, crop, …); null while it is still loading */
+export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); img(BASE + name + '.webp').then(i => { props.set(name, i); masks.clear(); }).catch(() => { setTimeout(() => props.delete(name), 4000); }); return null; }
+export const propBox = name => propMeta && propMeta[name]; export const cropRow = k => propMeta && propMeta.crops ? propMeta.crops.indexOf(k) : -1;
+
+/* ---------- walking ---------- */
+let solid = new Set();                                     // cells taken by things farm.js placed
+export function setSolid(boxes) { solid = new Set(); boxes.forEach(([x0, x1, z0, z1]) => { const [i0, j0] = cellOf(x0, z0), [i1, j1] = cellOf(x1 - .01, z1 - .01); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) solid.add(i + ',' + j); }); }
+export const free = (i, j) => !!place && i >= 0 && j >= 0 && i < GRID && j < GRID && place.m.walk[j][i] === '1' && !solid.has(i + ',' + j);
+/** nearest free cell to a ground point */
+export function near(x, z, max = 14) { const [a, b] = cellOf(x, z); for (let r = 0; r <= max; r++) { let best = null, bd = 1e9; for (let i = a - r; i <= a + r; i++) for (let j = b - r; j <= b + r; j++) { if (Math.max(Math.abs(i - a), Math.abs(j - b)) !== r || !free(i, j)) continue; const d = (mid(i) - x) ** 2 + (mid(j) - z) ** 2; if (d < bd) { bd = d; best = [i, j]; } } if (best) return best; } return null; }
+const DIR8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+/** shortest way from a ground point to any of the goal cells: list of ground points, or null */
+export function route(x, z, goals) {
+  const s = near(x, z); if (!s || !goals.length) return null; const key = (i, j) => i * GRID + j, G = new Set(goals.map(([i, j]) => key(i, j))), dist = new Map([[key(...s), 0]]), prev = new Map(), buckets = [[s]];
+  for (let d = 0; d < buckets.length; d++) for (const [i, j] of buckets[d] || []) { const k = key(i, j); if (dist.get(k) !== d) continue; if (G.has(k)) { const out = []; let c = k; while (c !== undefined) { out.unshift([mid(Math.floor(c / GRID)), mid(c % GRID)]); c = prev.get(c); } return smooth(out.length > 1 ? out.slice(1) : out); }
+    for (const [a, b] of DIR8) { const I = i + a, J = j + b; if (!free(I, J) || a && b && !(free(i + a, j) && free(i, j + b))) continue; const n = d + (a && b ? 14 : 10), q = key(I, J); if (n < (dist.get(q) ?? 1e9)) { dist.set(q, n); prev.set(q, k); (buckets[n] = buckets[n] || []).push([I, J]); } } }
+  return null; }
+/** drop the points in the middle of a straight stretch */
+const smooth = p => p.filter((q, i) => i === 0 || i === p.length - 1 || Math.abs((q[0] - p[i - 1][0]) - (p[i + 1][0] - q[0])) > .01 || Math.abs((q[1] - p[i - 1][1]) - (p[i + 1][1] - q[1])) > .01);
+/** free cells right around a footprint */
+export function around([x0, x1, z0, z1], pad = 1) { const [i0, j0] = cellOf(x0, z0), [i1, j1] = cellOf(x1 - .01, z1 - .01), out = []; for (let r = 1; r <= pad + 2 && !out.length; r++) for (let i = i0 - r; i <= i1 + r; i++) for (let j = j0 - r; j <= j1 + r; j++) if ((i < i0 - r + 1 || i > i1 + r - 1 || j < j0 - r + 1 || j > j1 + r - 1) && free(i, j)) out.push([i, j]); return out; }
+/** move a walker {x,z,path,dir,step} for dt ms at `speed` units/s; true when it just arrived */
+export function advance(w, dt, speed) { if (!w.path || !w.path.length) return false; let left = speed * dt / 1000; while (left > 0 && w.path.length) { const [tx, tz] = w.path[0], dx = tx - w.x, dz = tz - w.z, d = Math.hypot(dx, dz); if (d > .001) w.dir = dirOf(...uv(dx, dz)); if (d <= left) { w.x = tx; w.z = tz; w.path.shift(); left -= d; } else { w.x += dx / d * left; w.z += dz / d * left; left = 0; } } return !w.path.length; }
+
+/* ---------- camera ---------- */
+export const view = { z: .5, w: 0, h: 0, x: 0, y: 0, top: 0, bottom: 0, base: 0, cover: 0, lift: 0, snap: true, at: 0 };
+let cv = null, ctx = null, host = null, reserve = 150, ro = null, cap = 1, onFit = null;
+export function fit() { if (!cv || !cv.isConnected) return; const cw = cv.clientWidth || 360, ch = cv.clientHeight || 640; view.z = Math.max(cw / (ACROSS * K), cw / W, ch / H); const d = Math.min(window.devicePixelRatio || 1, 1 / view.z) * cap; cv.width = Math.round(cw * d); cv.height = Math.round(ch * d); ctx = cv.getContext('2d'); view.w = cw / view.z; view.h = ch / view.z;
+  const r = cv.getBoundingClientRect(), over = e => { const q = e && e.getBoundingClientRect(); return q && q.width && q.left < r.right - 1 && q.right > r.left + 1 ? q : null; }, a = over(host.querySelector('[data-ov=top]')), b = over(host.querySelector('[data-ov=bottom]'));
+  view.top = a ? Math.max(0, a.bottom - r.top) / view.z : 0; view.cover = b ? Math.max(0, r.bottom - b.top) / view.z : 0; view.base = b ? Math.min(view.cover, (Math.max(0, r.bottom - b.bottom) + reserve) / view.z) : 0; onFit && onFit(); }
+export function attach(canvas, el, res, cb) { detach(); cv = canvas; host = el; reserve = res; onFit = cb; view.snap = true; ro = new ResizeObserver(fit); ro.observe(cv); ro.observe(host); host.querySelectorAll('[data-ov]').forEach(e => ro.observe(e)); fit(); return detach; }
+export function detach() { if (ro) ro.disconnect(); ro = null; }
+/** slow phone: draw with fewer pixels */
+export const lower = () => { if (cap < .6) return false; cap *= .8; fit(); return true; };
+function aim(X, Y) { const now = performance.now(), e = view.snap ? 1 : Math.min(1, (now - view.at) / 170); view.at = now; view.bottom += (view.base - view.bottom) * e; const open = view.h - view.top - view.bottom, x = Math.max(0, Math.min(W - view.w, X - view.w / 2)); let y = Math.max(-view.top * .35, Math.min(H - view.h + view.bottom, Y - 60 - view.top - open / 2)); const under = Math.max(0, Y + 26 - y - (view.h - view.cover)); view.lift += (under - view.lift) * e; if (view.snap) { view.x = x; view.y = y + view.lift; } else { const k = Math.min(1, e * 1.6); view.x += (x - view.x) * k; view.y += (y + view.lift - view.y) * k; } view.snap = false; }
+export const toScreen = (x, z, y = 0) => { const r = cv.getBoundingClientRect(), [X, Y] = px(x, z, y); return [r.left + (X - view.x) * view.z, r.top + (Y - view.y) * view.z]; };
+/** what is under a tap: scene pixel, ground point and the name of the painted object there */
+export function under(e) { const r = cv.getBoundingClientRect(), X = (e.clientX - r.left) / view.z + view.x, Y = (e.clientY - r.top) / view.z + view.y, id = X >= 0 && Y >= 0 && X < W && Y < H ? place.ids[(Y | 0) * W + (X | 0)] : 0; return { X, Y, at: unpx(X, Y), obj: id ? place.m.objs[id - 1] : null }; }
+
+/* ---------- who is in front ---------- */
+const inFront = (x, z, f) => { const a = f[1] - f[0], b = f[3] - f[2]; return a < 1.3 && b < 1.3 ? x + z >= (f[0] + f[1] + f[2] + f[3]) / 2 : x >= f[1] - .12 || z >= f[3] - .12; };
+const tmp = document.createElement('canvas'), masks = new Map();
+/** erase from g (a w×h picture whose corner is scene pixel X0,Y0) whatever painted object stands in front of the ground point */
+function eraseIds(g, X0, Y0, w, h, front) { const { ids, m } = place, n = m.objs.length, hide = new Uint8Array(n + 1), im = new ImageData(w, h), d = im.data; let any = false;
+  for (let k = 0; k < n; k++) { const o = m.objs[k], b = o[2]; if (!o[1] || o[0].startsWith('plot') || !b || b[0] > X0 + w || b[2] < X0 || b[1] > Y0 + h || b[3] < Y0) continue; if (!front(o[1])) { hide[k + 1] = 1; any = true; } } if (!any) return;
+  let hit = false; for (let y = Math.max(0, -Y0); y < h && Y0 + y < H; y++) { let q = (Y0 + y) * W + X0 + Math.max(0, -X0); for (let x = Math.max(0, -X0); x < w && X0 + x < W; x++, q++) if (hide[ids[q]]) { d[(y * w + x) * 4 + 3] = 255; hit = true; } } if (!hit) return;
+  const t = eraseIds.c || (eraseIds.c = document.createElement('canvas')); t.width = w; t.height = h; t.getContext('2d').putImageData(im, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(t, 0, 0); g.globalCompositeOperation = 'source-over'; }
+/** cut-out placed at x,z, already cut by the trees in front of it (kept until the place changes) */
+function placed(s) { const key = s.name + '|' + (s.sx | 0) + '|' + s.x + '|' + s.z; let c = masks.get(key); if (c) return c; const im = prop(s.name); if (!im) return null; const [w, h, ox, oy] = s.box, [X, Y] = px(s.x, s.z), X0 = Math.round(X - ox), Y0 = Math.round(Y - oy); c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, s.sx | 0, s.sy | 0, w, h, 0, 0, w, h); if (!s.flat) eraseIds(g, X0, Y0, w, h, f => s.x + s.z >= (f[0] + f[1] + f[2] + f[3]) / 2); c.X = X0; c.Y = Y0; masks.set(key, c); return c; }
+
+/* ---------- drawing ---------- */
+/** sprites: {name, x, z, box, fr, sx, sy, flat}; people: {x, z, look, dir, step, mark}; over(g): drawn on top in scene pixels; focus = the player */
+export function draw(t, focus, sprites, people, over, tint) {
+  if (!place || !ctx) return; const g = ctx, k = cv.width / view.w, [fx, fy] = px(focus.x, focus.z); aim(fx, fy); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = true; g.setTransform(k, 0, 0, k, -view.x * k, -view.y * k); g.drawImage(place.bg, 0, 0, W, H);
+  if (view.y < 0) { g.save(); g.scale(1, -1); g.drawImage(place.bg, 0, 0, W, 300, 0, 0, W, 300); g.restore(); } if (view.y + view.h > H) { g.save(); g.translate(0, H * 2); g.scale(1, -1); g.drawImage(place.bg, 0, 0, W, H); g.restore(); } // beyond the edge, always under the bars: the picture mirrored
+  const put = sprites.map(s => ({ s, c: placed(s) })).filter(e => e.c).sort((a, b) => (a.s.flat ? -99 : 0) + a.s.x + a.s.z - ((b.s.flat ? -99 : 0) + b.s.x + b.s.z)); put.forEach(({ s, c }) => { if (s.dark) { g.filter = 'none'; } g.drawImage(c, c.X, c.Y); });
+  const seen = people.filter(p => { const [X, Y] = px(p.x, p.z); p._X = X; p._Y = Y; return X > view.x - 80 && X < view.x + view.w + 80 && Y > view.y - 40 && Y < view.y + view.h + 150; }).sort((a, b) => a.x + a.z - b.x - b.z);
+  for (const p of seen) { const f = p.path && p.path.length ? 1 + Math.floor(t / 130) % 4 : 0, im = person(p.look, p.dir | 0, f === 4 ? 0 : f), X0 = Math.round(p._X - SW / 2), Y0 = Math.round(p._Y - FOOT); tmp.width = SW; tmp.height = SH; const c = tmp.getContext('2d'); c.drawImage(im, 0, 0, SW, SH);
+    eraseIds(c, X0, Y0, SW, SH, q => inFront(p.x, p.z, q)); for (const { s, c: pic } of put) if (!s.flat && s.fr && pic.X < X0 + SW && pic.X + pic.width > X0 && pic.Y < Y0 + SH && pic.Y + pic.height > Y0 && !inFront(p.x, p.z, s.fr)) { c.globalCompositeOperation = 'destination-out'; c.drawImage(pic, pic.X - X0, pic.Y - Y0); c.globalCompositeOperation = 'source-over'; } g.drawImage(tmp, X0, Y0); }
+  if (tint) { g.fillStyle = tint; g.fillRect(view.x, view.y, view.w, view.h); } over && over(g); }
+/** a soft light (lamps at night, the mushola's lanterns) */
+export function glow(g, X, Y, r, a = 1) { const q = g.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, `rgba(255,214,120,${.75 * a})`); q.addColorStop(.35, `rgba(255,190,90,${.3 * a})`); q.addColorStop(1, 'rgba(255,170,60,0)'); g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(X - r, Y - r, r * 2, r * 2); g.globalCompositeOperation = 'source-over'; }
+/** little speech-bubble sign: '!' above a head, or a word above a house */
+export function sign(g, X, Y, text, t, bg = '#fff6de', fg = '#a9432f', size = 26) { const y = Y + Math.sin(t / 220) * 4; g.font = `700 ${size}px Fredoka, sans-serif`; const w = Math.max(size * 1.15, g.measureText(L10(text)).width + size * .8), h = size * 1.35; g.lineJoin = 'round'; g.beginPath(); g.moveTo(X - 8, y - 2); g.lineTo(X, y + 11); g.lineTo(X + 8, y - 2); g.roundRect(X - w / 2, y - h, w, h, size * .38); g.lineWidth = 6; g.strokeStyle = '#3b2218'; g.stroke(); g.fillStyle = bg; g.fill(); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(L10(text), X, y - h / 2 + 1.5); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }
+/** after the phone threw our pictures away (long time in the background) */
+export async function heal() { const n = place && place.name; flushPeople(); masks.clear(); props.clear(); if (n) { place = null; try { await enter(n); } catch (e) {} } fit(); }

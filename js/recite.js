@@ -4,7 +4,7 @@ import { $, esc, root, fitSoon } from './ui.js';
 import { S, save } from './state.js';
 import { sfx, play, stopAudio } from './audio.js';
 import { AA, AW, USTAZ, partsOf } from './data.js';
-import { portraitURL } from './art.js';
+import { portraitURL } from './faces.js';
 const portrait = look => portraitURL(look);
 import { check, checkWord, weight } from './match.js';
 import { RECITE, TRANSFORMERS_ESM, FLAGS } from './config.js';

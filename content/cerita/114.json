@@ -1,0 +1,158 @@
+{
+ "surat": 114,
+ "cerita": [
+  {
+   "id": "114-1",
+   "judul": "Pot Bunga Bu Wati",
+   "tempat": "desa",
+   "temui": "bima",
+   "petunjuk": "Ada suara ribut di alun-alun Desa. Temui Bima.",
+   "pemain": {
+    "bima": [
+     -2.2,
+     4.2
+    ],
+    "wati": [
+     -0.6,
+     4.9
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "Aduh, pot bungaku pecah! Siapa yang memecahkannya?",
+     "siapa": "wati",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Ku… kucing, Bu! Aku lihat kucingnya lari.",
+     "siapa": "bima",
+     "rasa": "khas"
+    },
+    {
+     "narasi": "Bima menarikmu ke samping dan berbisik."
+    },
+    {
+     "kata": "Sebenarnya bolaku yang kena, {n}. Tapi tadi ada bisikan di hatiku: bilang saja kucing.",
+     "siapa": "bima",
+     "rasa": "sedih"
+    },
+    {
+     "tanya": "Ayat mana yang menjelaskan bisikan di dada manusia?",
+     "benar": 5,
+     "pilihan": [
+      1,
+      5,
+      3
+     ],
+     "ya": "Betul. Bisikan itu masuk ke dalam dada manusia."
+    },
+    {
+     "baca": [
+      4,
+      5
+     ]
+    },
+    {
+     "kata": "Kalau setan yang berbisik, berarti bukan salahku, kan?",
+     "siapa": "bima",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "quran:14:22"
+    },
+    {
+     "kata": "Setan hanya mengajak. Yang menurutinya atau tidak, kita sendiri.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Jadi bisikan itu tidak bisa memaksaku…",
+     "siapa": "bima",
+     "rasa": "biasa"
+    },
+    {
+     "narasi": "Bima menarik napas, lalu berjalan ke arah Bu Wati."
+    },
+    {
+     "kata": "Bu, maaf. Bukan kucing. Bolaku yang memecahkan pot Ibu.",
+     "siapa": "bima",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Terima kasih sudah jujur, Bima. Ayo kita tanam lagi bunganya bersama-sama.",
+     "siapa": "wati",
+     "rasa": "senang"
+    },
+    {
+     "kartu": "muslim:4719"
+    }
+   ],
+   "selesai": "Bima dan Bu Wati menanam bunga di pot yang baru."
+  },
+  {
+   "id": "114-2",
+   "judul": "Tidak Ada yang Tahu, Kok",
+   "tempat": "desa",
+   "temui": "bima",
+   "petunjuk": "Bima berdiri di dekat toko di Desa. Wajahnya bingung.",
+   "pemain": {
+    "bima": [
+     -1.6,
+     0.9
+    ],
+    "fikri": [
+     -2.8,
+     0.6
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "Ambil satu saja, Bim. Penjualnya sedang pergi. Tidak ada yang tahu, kok.",
+     "siapa": "fikri",
+     "rasa": "khas"
+    },
+    {
+     "kata": "{n}, aku sudah membaca An-Nas. Tapi yang berbisik kali ini Fikri, temanku sendiri.",
+     "siapa": "bima",
+     "rasa": "sedih"
+    },
+    {
+     "tanya": "Ayat mana yang menyebut bahwa bisikan bisa datang dari manusia juga?",
+     "benar": 6,
+     "pilihan": [
+      2,
+      4,
+      6
+     ],
+     "ya": "Tepat. Dari golongan jin dan manusia."
+    },
+    {
+     "baca": [
+      6
+     ]
+    },
+    {
+     "kata": "Bisikan bisa datang dari teman, dengan suara yang biasa saja. Jangan lihat siapa yang bicara. Lihat ke mana ia mengajak.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Aku… aku tidak bermaksud jadi pembisik. Maaf, Bim.",
+     "siapa": "fikri",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Kita tunggu penjualnya, yuk. Lalu kita beli satu dan makan berdua.",
+     "siapa": "bima",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Setuju! Habis itu, kita bersihkan batang berduri di jalan ke hutan. {n} boleh ikut!",
+     "siapa": "fikri",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Bima dan Fikri membersihkan jalan ke hutan. Sekarang kamu bisa ke sana lewat Desa."
+  }
+ ]
+}
