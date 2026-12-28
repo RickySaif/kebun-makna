@@ -49,4 +49,4 @@ export function live(cv, L, mood, talking, greet) {
     show('s' + k, () => { g.drawImage(still, 0, 0, W, H, 0, 0, W, H); if (k >= 0) { g.clearRect(...BOX); g.drawImage(still, W, 170 * k, BOX[2], BOX[3], ...BOX); } }); }
 }
 /** load the faces of a scene ahead, so nobody appears late */
-export const warm = (L, moods = ['biasa']) => moods.forEach(m => sheet(L, m).catch(() => {}));
+export const warm = (L, moods = ['biasa']) => moods.forEach(m => { if (m !== 'salam' || GREETS.includes(sculpture(L)[0])) sheet(L, m).catch(() => {}); });

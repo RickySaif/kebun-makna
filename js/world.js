@@ -1,7 +1,7 @@
 // world.js — the village as painted places (img/world, made by tools/scenes). One place is loaded at a time. This module
 // knows pictures, walkable ground, the camera, taps and who stands in front of what; farm.js decides what is there.
 // Ground coordinates x,z (one unit = 80 scene pixels); on screen u = (x−z)/√2 to the right, v = (x+z)/√2 towards the viewer.
-import { person, dirOf, SW, SH, FOOT, flushPeople } from './sprite.js';
+import { person, shadow, dirOf, SW, SH, FOOT, flushPeople } from './sprite.js';
 import { t as L10 } from './i18n.js';
 const BASE = new URL('../img/world/', import.meta.url).href, Q = Math.SQRT1_2, EL = 40 * Math.PI / 180, SI = Math.sin(EL), CO = Math.cos(EL), K = 80, CELL = .5, GRID = 80, W = 2160, H = 1600, ACROSS = 10;
 export const uv = (x, z) => [(x - z) * Q, (x + z) * Q], xz = (u, v) => [(u + v) * Q, (v - u) * Q];
@@ -17,15 +17,23 @@ const json = async n => (await (await fetch(BASE + n + '.json')).json());
 export const meta = n => metas[n];
 export let place = null;                                   // the place on screen: {name, bg, ids, m}
 async function load(name) {
-  const [m, bg, id] = await Promise.all([metas[name] || json(name), img(BASE + name + '.webp'), img(BASE + name + '.ids.png'), propMeta || json('props').then(p => { propMeta = p; })]); metas[name] = m;
+  const first = light()[0], [m, bg, id] = await Promise.all([metas[name] || json(name), img(BASE + name + SUF[first] + '.webp').catch(() => img(BASE + name + '.webp')), img(BASE + name + '.ids.png'), propMeta || json('props').then(p => { propMeta = p; })]); metas[name] = m;
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data, ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; // give the memory back at once (iPhone)
-  return { name, m, bg, ids };
+  return { name, m, ids, sun: { [first]: bg } };
 }
+/* ---------- the sun moves ----------
+   Every picture exists in three lights: morning (shadows to the right), midday (short) and afternoon (to the left, warmer).
+   In between, the next one is blended over the last, so shadows wander with the village clock. */
+const SUF = ['', '_siang', '_sore']; let hour = 6; export const setHour = h => { hour = h; };
+/** [light now, next light, how far 0..1] */
+export function light(h = hour) { return h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) / 4] : h < 13 ? [1, 1, 0] : h < 16.5 ? [1, 2, (h - 13) / 3.5] : [2, 2, 0]; }
+/** the place's picture in light i; asks for it when missing and gives the nearest one meanwhile */
+function sunBg(p, i) { const s = p.sun; if (s[i] === undefined) { s[i] = null; img(BASE + p.name + SUF[i] + '.webp').then(x => { s[i] = x; const keep = light(); for (const k of [0, 1, 2]) if (!keep.slice(0, 2).includes(k) && k !== i && s[k]) delete s[k]; }).catch(() => { s[i] = false; }); } return s[i] || null; }
 let ticket = 0;
 /** Load a place and make it current. Returns false when a newer request overtook this one. */
 export async function enter(name) { const my = ++ticket; if (place && place.name === name) return true; const p = await load(name); if (my !== ticket) return false; place = p; masks.clear(); view.snap = true; return true; }
 /** a cut-out (house, crop, …); null while it is still loading */
-export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); img(BASE + name + '.webp').then(i => { props.set(name, i); masks.clear(); }).catch(() => { setTimeout(() => props.delete(name), 4000); }); return null; }
+export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); img(BASE + name + '.webp').then(i => { props.set(name, i); masks.clear(); }).catch(() => { if (!/_(siang|sore)$/.test(name)) setTimeout(() => props.delete(name), 4000); }); return null; }
 export const propBox = name => propMeta && propMeta[name]; export const cropRow = k => propMeta && propMeta.crops ? propMeta.crops.indexOf(k) : -1;
 
 /* ---------- walking ---------- */
@@ -72,16 +80,18 @@ function eraseIds(g, X0, Y0, w, h, front) { const { ids, m } = place, n = m.objs
   let hit = false; for (let y = Math.max(0, -Y0); y < h && Y0 + y < H; y++) { let q = (Y0 + y) * W + X0 + Math.max(0, -X0); for (let x = Math.max(0, -X0); x < w && X0 + x < W; x++, q++) if (hide[ids[q]]) { d[(y * w + x) * 4 + 3] = 255; hit = true; } } if (!hit) return;
   const t = eraseIds.c || (eraseIds.c = document.createElement('canvas')); t.width = w; t.height = h; t.getContext('2d').putImageData(im, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(t, 0, 0); g.globalCompositeOperation = 'source-over'; }
 /** cut-out placed at x,z, already cut by the trees in front of it (kept until the place changes) */
-function placed(s) { const key = s.name + '|' + (s.sx | 0) + '|' + s.x + '|' + s.z; let c = masks.get(key); if (c) return c; const im = prop(s.name); if (!im) return null; const [w, h, ox, oy] = s.box, [X, Y] = px(s.x, s.z), X0 = Math.round(X - ox), Y0 = Math.round(Y - oy); c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, s.sx | 0, s.sy | 0, w, h, 0, 0, w, h); if (!s.flat) eraseIds(g, X0, Y0, w, h, f => s.x + s.z >= (f[0] + f[1] + f[2] + f[3]) / 2); c.X = X0; c.Y = Y0; masks.set(key, c); return c; }
+function placed(s, l = 0) { const f = s.name + SUF[l], bx = l && propMeta[f] || s.box, key = f + '|' + (s.sx | 0) + '|' + s.x + '|' + s.z; let c = masks.get(key); if (c) return c; const im = prop(f); if (!im) return null; const [w, h, ox, oy] = bx, [X, Y] = px(s.x, s.z), X0 = Math.round(X - ox), Y0 = Math.round(Y - oy); c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, s.sx | 0, s.sy | 0, w, h, 0, 0, w, h); if (!s.flat) eraseIds(g, X0, Y0, w, h, f => s.x + s.z >= (f[0] + f[1] + f[2] + f[3]) / 2); c.X = X0; c.Y = Y0; masks.set(key, c); return c; }
 
 /* ---------- drawing ---------- */
 /** sprites: {name, x, z, box, fr, sx, sy, flat}; people: {x, z, look, dir, step, mark}; over(g): drawn on top in scene pixels; focus = the player */
 export function draw(t, focus, sprites, people, over, tint) {
-  if (!place || !ctx) return; const g = ctx, k = cv.width / view.w, [fx, fy] = px(focus.x, focus.z); aim(fx, fy); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = true; g.setTransform(k, 0, 0, k, -view.x * k, -view.y * k); g.drawImage(place.bg, 0, 0, W, H);
-  if (view.y < 0) { g.save(); g.scale(1, -1); g.drawImage(place.bg, 0, 0, W, 300, 0, 0, W, 300); g.restore(); } if (view.y + view.h > H) { g.save(); g.translate(0, H * 2); g.scale(1, -1); g.drawImage(place.bg, 0, 0, W, H); g.restore(); } // beyond the edge, always under the bars: the picture mirrored
-  const put = sprites.map(s => ({ s, c: placed(s) })).filter(e => e.c).sort((a, b) => (a.s.flat ? -99 : 0) + a.s.x + a.s.z - ((b.s.flat ? -99 : 0) + b.s.x + b.s.z)); put.forEach(({ s, c }) => { if (s.dark) { g.filter = 'none'; } g.drawImage(c, c.X, c.Y); });
+  if (!place || !ctx) return; const g = ctx, k = cv.width / view.w, [fx, fy] = px(focus.x, focus.z); aim(fx, fy); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = true; g.setTransform(k, 0, 0, k, -view.x * k, -view.y * k); const [la, lb, lt] = light(), any = Object.values(place.sun).find(x => x), bga = sunBg(place, la) || any, bgb = lt > .01 ? sunBg(place, lb) : null;
+  const paint = b => { g.drawImage(b, 0, 0, W, H); if (view.y < 0) { g.save(); g.scale(1, -1); g.drawImage(b, 0, 0, W, 300, 0, 0, W, 300); g.restore(); } if (view.y + view.h > H) { g.save(); g.translate(0, H * 2); g.scale(1, -1); g.drawImage(b, 0, 0, W, H); g.restore(); } }; // beyond the edge, always under the bars: the picture mirrored
+  if (bga) paint(bga); if (bgb) { g.globalAlpha = lt; paint(bgb); g.globalAlpha = 1; }
+  const put = sprites.map(s => ({ s, c: placed(s, la) || placed(s, 0), d: lt > .01 ? placed(s, lb) : null })).filter(e => e.c).sort((a, b) => (a.s.flat ? -99 : 0) + a.s.x + a.s.z - ((b.s.flat ? -99 : 0) + b.s.x + b.s.z)); put.forEach(({ c, d }) => { g.drawImage(c, c.X, c.Y); if (d) { g.globalAlpha = lt; g.drawImage(d, d.X, d.Y); g.globalAlpha = 1; } });
   const seen = people.filter(p => { const [X, Y] = px(p.x, p.z); p._X = X; p._Y = Y; return X > view.x - 80 && X < view.x + view.w + 80 && Y > view.y - 40 && Y < view.y + view.h + 150; }).sort((a, b) => a.x + a.z - b.x - b.z);
-  for (const p of seen) { const f = p.path && p.path.length ? 1 + Math.floor(t / 130) % 4 : 0, im = person(p.look, p.dir | 0, f === 4 ? 0 : f), X0 = Math.round(p._X - SW / 2), Y0 = Math.round(p._Y - FOOT); tmp.width = SW; tmp.height = SH; const c = tmp.getContext('2d'); c.drawImage(im, 0, 0, SW, SH);
+  const lean = Math.max(-1, Math.min(1, (hour - 12) / 4.5));
+  for (const p of seen) { const f = p.path && p.path.length ? 1 + Math.floor(t / 130) % 4 : 0, im = person(p.look, p.dir | 0, f === 4 ? 0 : f), X0 = Math.round(p._X - SW / 2), Y0 = Math.round(p._Y - FOOT); tmp.width = SW; tmp.height = SH; const c = tmp.getContext('2d'); shadow(c, lean, hour > 18.5 ? .22 : .34); c.drawImage(im, 0, 0, SW, SH);
     eraseIds(c, X0, Y0, SW, SH, q => inFront(p.x, p.z, q)); for (const { s, c: pic } of put) if (!s.flat && s.fr && pic.X < X0 + SW && pic.X + pic.width > X0 && pic.Y < Y0 + SH && pic.Y + pic.height > Y0 && !inFront(p.x, p.z, s.fr)) { c.globalCompositeOperation = 'destination-out'; c.drawImage(pic, pic.X - X0, pic.Y - Y0); c.globalCompositeOperation = 'source-over'; } g.drawImage(tmp, X0, Y0); }
   if (tint) { g.fillStyle = tint; g.fillRect(view.x, view.y, view.w, view.h); } over && over(g); }
 /** a soft light (lamps at night, the mushola's lanterns) */

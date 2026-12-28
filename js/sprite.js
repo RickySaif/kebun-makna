@@ -31,7 +31,6 @@ export function person(L, dir = 0, f = 0) {
   cv = document.createElement('canvas'); cv.width = SW * 2; cv.height = SH * 2; const g = cv.getContext('2d'); g.scale(2, 2); g.lineJoin = 'round';
   const a = dir * Math.PI / 4, sa = Math.sin(a), ca = Math.cos(a), W = parts(L, f), rot = ([x, y, z]) => [x * ca - z * sa, y, x * sa + z * ca]; // → screen right, up, towards the viewer
   const pr = p => { const q = rot(p); return [SW / 2 + q[0] * K, FOOT - (q[1] * CO - q[2] * SI) * K, q[2] * CO + q[1] * SI]; };
-  g.fillStyle = 'rgba(34,48,30,.34)'; g.beginPath(); g.ellipse(SW / 2 + 5, FOOT + 1, 24, 13, 0, 0, 7); g.fill();
   const E = W.o.map(e => { const [x, y, d] = pr(e.p), [rx, ry, rz] = e.r, hw = Math.sqrt((rx * ca) ** 2 + (rz * sa) ** 2), dz = Math.sqrt((rx * sa) ** 2 + (rz * ca) ** 2), hh = Math.sqrt((ry * CO) ** 2 + (dz * SI) ** 2); return { ...e, x, y, w: hw * K, h: hh * K, d: d + (e.front ? .1 : 0) + (e.flat ? .15 : 0) }; });
   // the head's own order: skin, face, then hair or cloth that leaves the face free
   const head = E.find(e => e.head), caps = E.filter(e => e.cap), rest = E.filter(e => !e.head && !e.cap), hd = head.d, below = rest.filter(e => e.p[1] < .75 && !e.front), above = rest.filter(e => !below.includes(e));
@@ -51,6 +50,8 @@ export function person(L, dir = 0, f = 0) {
   above.sort((p, q) => p.p[1] - q.p[1] || p.d - q.d).forEach(e => { if (e.front && !seen) return; edge([e]); draw(e); });
   cache.set(key, cv); return cv;
 }
+/** the figure's shadow on the ground; lean −1 (morning, to the right) … 1 (afternoon, to the left), 0 = midday */
+export function shadow(g, lean = -.6, a = .34) { g.fillStyle = `rgba(34,48,30,${a})`; g.beginPath(); g.ellipse(SW / 2 - lean * 13, FOOT + 1 + Math.abs(lean), 21 + Math.abs(lean) * 9, 12, 0, 0, 7); g.fill(); }
 export const flushPeople = () => cache.clear(); window.addEventListener('km-eyes', flushPeople);
 /** 8-way direction for a step on the ground: du = to the right on screen, dv = towards the viewer */
 export const dirOf = (du, dv) => ((Math.round(Math.atan2(-du, dv) / (Math.PI / 4)) % 8) + 8) % 8;

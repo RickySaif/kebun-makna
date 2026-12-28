@@ -1649,5 +1649,6 @@ export default {
  "Kita tunggu penjualnya, yuk. Lalu kita beli satu dan makan berdua.": "Let's wait for the seller. Then we'll buy one and share it.",
  "Setuju! Habis itu, kita bersihkan batang berduri di jalan ke hutan. {n} boleh ikut!": "Deal! After that, let's clear the thorny trunk on the way to the forest. {n} can come too!",
  "Bima dan Fikri membersihkan jalan ke hutan. Sekarang kamu bisa ke sana lewat Desa.": "Bima and Fikri clear the way to the forest. Now you can go there through the Village.",
- "Jalan ke sana ▸": "Walk there ▸"
+ "Jalan ke sana ▸": "Walk there ▸",
+ "Temui {0} ▸": "Go to {0} ▸"
 };

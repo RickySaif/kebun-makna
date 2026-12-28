@@ -6,6 +6,7 @@ import { cv, draw, walkers } from './farm.js';
 import { S, activeEvent } from './state.js';
 import * as A from './art.js';
 import { portraitURL } from './faces.js';
+import { person, SW, SH, FOOT } from './sprite.js';
 
 export const T=16, COLS=27, ROWS=17; // how much of it is visible depends on the screen: js/view.js
 export const eastOpen=()=>!!S.trophies.boss2;
@@ -14,7 +15,8 @@ export function px(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h);}
 export const AVATARS=[{name:'Rafi'},{name:'Aisyah'}]; // the two classic characters (avatar 0 and 1); custom looks are packed integers, see art.js
 /** Draw a person whose classic 12×16 box starts at (x,y). look = a villager's look, or null for avatar integer `av`.
     frame: 0..3 walk cycle (true/1 = step). dir: 0 down, 1 left, 2 up, 3 right. */
-export function drawKid(c,x,y,av,frame,look,dir){ A.drawChar16(c,x,y,look||A.lookOf(av),dir|0,frame===true?1:frame|0); }
+export function drawKid(c,x,y,av,frame,look,dir){ const im=person(look||A.lookOf(av),[0,2,4,6][dir|0],frame===true?1:frame|0),k=.165,q=c.imageSmoothingEnabled; // the same figures as in the village (js/sprite.js)
+  c.fillStyle='rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(x+6.6,y+16,4,1.8,0,0,7); c.fill(); c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high'; c.drawImage(im,x+6-SW/2*k,y+16-FOOT*k,SW*k,SH*k); c.imageSmoothingEnabled=q; }
 export const isNight=()=>S.min>=12*60;
 export function drawTree(c,x,y,v){A.blit(c,A.treeSprite(v===true?1:Math.abs(v|0)),x,y-5);}
 export function drawHouse(c,x,y,lvl,t,lit){A.blit(c,A.houseSprite(lvl,!!lit,lvl>=2&&Math.floor(t/300)%2),x*T,y*T-(lvl>=2?16:0));}
