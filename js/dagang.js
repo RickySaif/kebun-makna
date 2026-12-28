@@ -282,6 +282,7 @@ function say(who, text, btns) {
   const el = $(`<div style="display:contents">${who.portrait ? `<img class="portrait" alt="" src="${who.portrait}">` : '<canvas class="portrait bust" aria-hidden="true"></canvas>'}<div class="body"><div class="who">${esc(who.npc)}</div><div class="txt"></div><div class="row act"></div></div></div>`);
   el.querySelector('.txt').textContent = text;
   (btns || []).forEach(([label, fn, cls]) => { const b = $(`<button class="btn ${cls || ''}">${esc(label)}</button>`); b.onclick = fn; el.querySelector('.act').append(b); });
+  const bust = el.querySelector('.bust'); if (bust && V.dlg.querySelector('.bust') && V.speaker === who.npc) bust.style.animation = 'none'; V.speaker = who.npc; // the same person goes on talking: no new entrance
   V.dlg.replaceChildren(el); if (!who.portrait) { const t0 = performance.now(), ms = Math.min(5200, 900 + text.length * 32); live(el.querySelector('.bust'), who.look || lookOf(who.av), 'biasa', () => performance.now() - t0 < ms); } chips();
 }
 const trText = t => t.replace(/\{tr:(\d+):(\d+)-(\d+)\}/g, (m, no, a, b) => BY[no].ayat.filter(x => x.n >= +a && x.n <= +b).map(x => x.tr).join(' '));
@@ -333,7 +334,7 @@ function card(id, next, back) {
   const r = rowsOf(id); if (!r) return next();
   const el = $(`<div style="flex:1;min-width:0"><div class="small" style="font-weight:700;color:var(--red);margin-bottom:4px">📖 Buka kitab</div><div class="cards"></div><button class="btn green block" style="margin-top:8px">Lanjut ▸</button></div>`);
   el.querySelector('.cards').append(sourceCard({ ...r, kind: r.id.split(':')[0] }));
-  const nb = el.querySelector('button'); nb.onclick = next;
+  const nb = el.querySelector('.btn.green'); nb.onclick = next; // not the card's own "Lihat lengkap" button
   if (back) { const bk = $(`<button class="btn ghost nvb" style="margin-top:8px">◂ Kembali</button>`); bk.onclick = back[1]; nb.after(bk); }
   V.dlg.replaceChildren(el); sfx.good();
 }
