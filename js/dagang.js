@@ -230,7 +230,7 @@ function cartAt(me, still) {
   return { x: me.fx * T + ox, y: me.fy * T + oy, dir };
 }
 // the painted cart (img/niaga/gerobak0…3), one picture per direction
-function drawCart(c, p, cp, t, moving) { const q = carts && carts[cp.dir]; if (!q) return; const [w, h, ox, oy] = q.m, now = performance.now(), hopY = V.bump > now ? Math.abs(Math.sin((V.bump - now) / 60)) * 2 : moving ? (Math.floor(t / 120) % 2) * .4 : 0, S = .78 / 4, fx = cp.x + 11, fy = cp.y + 13; behind(c, p, fx - ox * S, fy - oy * S - hopY, w * S, h * S, (cp.y + 1) / T, (g, k) => { g.scale(S * k, S * k); g.drawImage(q.i, 0, 0); }); }
+function drawCart(c, p, cp, t, moving) { const q = carts && carts[[3, 0, 1, 2][cp.dir]]; /* the picture for down, left, up, right */ if (!q) return; const [w, h, ox, oy] = q.m, now = performance.now(), hopY = V.bump > now ? Math.abs(Math.sin((V.bump - now) / 60)) * 2 : moving ? (Math.floor(t / 120) % 2) * .4 : 0, S = .78 / 4, fx = cp.x + 11, fy = cp.y + 13; behind(c, p, fx - ox * S, fy - oy * S - hopY, w * S, h * S, (cp.y + 1) / T, (g, k) => { g.scale(S * k, S * k); g.drawImage(q.i, 0, 0); }); }
 // where things fly to/from: the current stop's person (or just ahead of Amtar), the cart, Amtar
 function npcXY() { const st = stopOf(D()); return st && st.at && st.area === V.A.spec.id ? { x: st.at[0] * T + 8, y: st.at[1] * T + 4 } : { x: V.me.fx * T + 8, y: V.me.fy * T - 18 }; }
 const cartMid = () => V.cartXY ? { x: V.cartXY.x + 11, y: V.cartXY.y + 4 } : { x: V.me.fx * T + 8, y: V.me.fy * T + 8 };
