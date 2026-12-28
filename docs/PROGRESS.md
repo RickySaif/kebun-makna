@@ -23,8 +23,11 @@ From Ricky's first playtest of the painted village.
 - **The player's house can be entered** (place `kamar`; pictures `kamar`, `kamar1`–`kamar4`, one per house level). Tap the house. Bed: sleep. Desk: the old house panel (sleep, build, trophies, harvest). Bookshelf: Buku Kata. "Pulang tidur" after watering still opens the panel directly.
 - **Portraits remodelled** (Ricky: they looked like possessed dolls): longer and narrower head, smaller eyes with softer highlights, a nose bridge, one even row of teeth, a neck, shoulders and arms. Children have their own proportions (rounder face, bigger eyes, small nose, narrow shoulders: `AGES.kid`), because the first version made them look grown up. All of `img/people` was rendered again from `tools/scenes/bust.js`. The small walking figures (`js/sprite.js`) did not change.
 - **Arrow keys:** two keys together walk diagonally, holding walks smoothly, and along a wall the free direction goes on (`steer()` in `js/farm.js`). Not on Perjalanan Dagang, which walks tile by tile.
-- **Tests:** `tests/house-inside.mjs`, `tests/arrow-keys.mjs`.
+- **Tests:** `tests/house-inside.mjs`, `tests/arrow-keys.mjs`, `tests/world-sweep.mjs` (every place, house level and repair step can be loaded and walked), and `UNTIL=end node tests/whole-path.mjs` (a new child plays all 11 surahs, the village stories, the four boss games and the eight Akhlak stories; about 15 minutes; passed 2026-12-28).
+- **Fixed:** leaving Kebun within half a second of arriving no longer makes a villager's arrival be announced in the next place.
+- **Failing before this work too (same on the live `main`):** `practice-lock`, `model-boot`, `phase0-playthrough`, `v3-visuals`.
 - **Question for Ricky:** which building next (the shop, villagers' homes)?
+- **Proposal, not done: retire the Akhlak chapter.** With village stories after every surah, a separate chapter at the end repeats the same idea. Only 3 of 11 surahs have village stories now, so the chapter stays; when the other eight get theirs, move each Akhlak story (and its hadith) to the surah it fits, then remove the chapter. Players who already finished some of them must keep `S.akhlak`.
 
 ## 2026-12-28 — The painted village and the human stories (branch `desa-baru-lanjut`, NOT live)
 Direction from Nurul; design document: "Kebun Makna village design" (Claude doc). It changes rule 7 of CLAUDE.md (hadith and stories now come during the first 11 surahs) and some existing dialogue, so **Ricky has to approve before this goes to `main`**.
