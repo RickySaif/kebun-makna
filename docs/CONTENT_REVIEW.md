@@ -20,6 +20,21 @@ Bab ini terbuka setelah pemain menyelesaikan 10 surat dan game boss ke-4 (Serang
 | 7 | Sayur Bu Rahma (berbagi dengan tetangga) | `content/akhlak/tetangga.json` | `muslim:4758` (HR. Muslim no. 4758) | "Rasulullah ﷺ berpesan kepada Abu Dzar: kalau memasak kuah sayur, perbanyaklah airnya, dan berikan sebagiannya kepada tetanggamu." |
 | 8 | Pertandingan Bola (menahan marah) | `content/akhlak/marah.json` | `bukhari:5649` (HR. Bukhari no. 5649) | "Rasulullah ﷺ bersabda: orang yang kuat bukanlah yang pandai bergulat, tetapi orang yang dapat menahan dirinya ketika marah." |
 
+## Cerita warga setelah surat (2026-12-28, BELUM ditinjau ustaz, belum tayang)
+Setelah satu surat dipelajari, dua atau tiga masalah antarwarga muncul di desa, dan sebagian surat diajarkan lagi di dalamnya. File: `content/cerita/1.json`, `114.json`, `111.json`. Teks sumber di `content/cerita/sumber.json` disalin apa adanya dari pustaka `sources` (`content/tools/snapshot-cerita.mjs`). Makna per ayat mengikuti riset Nurul (Google Doc "Link Video - Al-Quran Project"). Semua dialog adalah karangan.
+
+| cerita | ayat yang diulang | sumber yang ditampilkan | kalimat yang perlu diperiksa |
+|---|---|---|---|
+| 1-1 Siapa yang Menjaga Kita? | Al-Fatihah 2–3 | `muslim:598` | "Rabb itu yang merawat dan menumbuhkan sedikit demi sedikit." (sudah dipakai di cerita padi, ar-Rāghib) · "Waktu kita membaca ini dalam salat, Allah menjawab." |
+| 1-2 Sedih, tapi Tidak Tahu Kenapa | Al-Fatihah 5 | — | "Di ayat ini kita hanya bilang mohon pertolongan. Kita tidak diminta menjelaskan panjang-panjang." (penjelasan Nouman Ali Khan dalam riset) · "Allah Maha Mengetahui isi hatimu." |
+| 114-1 Pot Bunga Bu Wati | An-Nas 4–5 | `quran:14:22`, `muslim:4719` | "Setan hanya mengajak. Yang menurutinya atau tidak, kita sendiri." |
+| 114-2 Tidak Ada yang Tahu, Kok | An-Nas 6 | — | "Bisikan bisa datang dari teman, dengan suara yang biasa saja." |
+| 111-1 Orang Sombong dan Tanah | Al-Lahab 1, 3 | `quran:7:12`, `muslim:131` | "Abu Lahab menolak Nabi karena merasa dirinya lebih hebat." · perbandingan ucapan Tono dengan ucapan Iblis |
+| 111-2 Kayu yang Basah | Al-Lahab 4 | `quran:49:12` | "Kata Al-Qurthubi, kayu yang basah itu banyak asapnya. Begitu juga omongan yang dibawa ke sana kemari." (ringkasan tafsir 111:4: kayu basah dalam syair Arab menunjuk asap, yaitu tambahan keburukan; bukan kutipan terjemahan) |
+| 111-3 Maaf yang Dititipkan | Al-Lahab 2 | — | "Jadi ada yang tidak bisa kubayar?" |
+
+Catatan: cerita Al-Lahab tidak menyebut kematian Abu Lahab dan tidak menyebut Tono celaka; ia tetangga yang masih bisa berubah. Tafsir yang dibuka: Ibnu Katsir (ringkasan Inggris dan teks Arab) dan Al-Qurthubi (Arab) lewat api.quran.com.
+
 ## Bagian lain yang memakai sumber
 - **Beranda (kiriman anak/orang tua):** setiap kiriman wajib mengutip satu baris dari `sources` (dipilih dari pustaka, tidak diketik). Untuk hadis, kartu menampilkan *matan* (teks dalam kutipan setelah rantai perawi) jika bisa dipisahkan dengan pasti, dan teks lengkap beserta sanad di balik "Lihat lengkap".
 - **Lomba arti kata:** hanya memakai arti per kata dari blok `DATA` yang sudah ditinjau di game lama.

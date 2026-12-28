@@ -2,6 +2,17 @@
 
 Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.io/kebun-makna/ redirects)
 
+## 2026-12-28 — The painted village and the human stories (branches `desa-baru` and `desa-baru-lanjut`, NOT live)
+Direction from Nurul; design document: "Kebun Makna village design" (Claude doc). It changes rule 7 of CLAUDE.md (hadith and stories now come during the first 11 surahs) and some existing dialogue, so **Ricky has to approve before this goes to `main`**.
+- **What players see:** six places instead of one tile map: Kebun, Desa (square, mushola, shop, well), Kampung (villagers' homes), Hutan, Lahan Baru, Tanah Pak Kades. One place at a time, with a short fade between them, so nothing is given away early. Closed ways are blocked by a thorny trunk. A round arrow and a button ("Temui Bima ▸") lead to whoever is waiting. Shadows move with the village clock.
+- **Opening:** the player comes home to Adik and Kakek Umar. The parents, who brought Islam to the village, have passed away (one gentle sentence). Kakek is a learned man but old and often ill, so he asks the player to learn and to help. The Buku Makna waits in the dusty mushola. Every surah whose stories are resolved lights a lantern there (at most five are drawn).
+- **Stories:** after a surah, two or three tensions between villagers, one at a time; each teaches a part of the surah again (choose the ayah, hear it, read it), then an ayah or hadith card. The next surah waits until they are resolved, also for players who are further along (extra missions). Written: Al-Fatihah (2), An-Nas (2), Al-Lahab (3). Surahs without a file in `content/cerita/` do not block.
+- **Kakek instead of Pak Ustaz/Ustazah** in the village lines of Al-Ikhlas, Al-Lahab and Al-Kafirun. The reading helper is still called Pak Ustaz, and so is the man on the trade route.
+- **Pictures:** everything is modelled and rendered by `tools/scenes` into `img/world` (places in three lights, id maps, houses, crops) and `img/people` (portraits: four moods, with and without eyes, patches for talking and blinking, a greeting for the first conversation). Player looks and most villagers are neutral busts recoloured in `js/faces.js`.
+- **Code:** `js/world.js` (places, walking, camera, who stands in front), `js/sprite.js` (walking figures, 8 directions), `js/faces.js`, `js/cerita.js` + `content/cerita/*.json`; the map part of `js/farm.js` is new, shop, planting, watering, house and lessons are as before. `S.at` (place and position), `S.buku`, `S.cerita`, `S.kenal` are new in the save; `S.pos` is left alone, so the old game can still open the save.
+- **Tests:** new `village-stories`, `whole-path`, `old-save`; updated `full-map`, `bima-intro`, `fatihah-first`, `i18n`. `phase0-playthrough` and `v3-visuals` describe the old map (`whole-path` replaces the first).
+- **Not done:** a real iPhone (speed, memory, notch); the signed-in tests; Perjalanan Dagang and the boss games still have the old scenery (the figures are new); stories for the other eight surahs; tafsir for them; Sawah and Bukit.
+
 ## 2026-12-28 — Desktop is upright again: locked land no longer shows
 - **Why:** full screen on a desktop showed the whole village at once, with TANAH BARU, TANAH PAK KADES and all their plots, which spoiled the story.
 - **What players see:** never more than 12 tiles across. Desktop: the game sits in an upright frame in the middle (the farm, a friend's farm and Perjalanan Dagang). A phone held sideways: a square map on the left, the status bar and text box beside it. Phones held upright are unchanged.
