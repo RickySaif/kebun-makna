@@ -22,9 +22,9 @@ for (const s of all) {
     a.w.forEach(w => { const pos = +String(w.a).slice(-3); const q = qw.find(x => x.position === pos); if (q) words[w.a] = q.translation.text; else issues.push('no word ' + w.a); });
   }
 }
-// Ayat cited on source cards (Akhlak, Perjalanan Dagang) outside the game's surahs: Saheeh International too.
+// Ayat cited on source cards (village stories, Perjalanan Dagang) outside the game's surahs: Saheeh International too.
 const cited = new Set();
-for (const f of [...fs.readdirSync(ROOT + '/content/akhlak').map(x => ROOT + '/content/akhlak/' + x), ROOT + '/content/dagang/story.json'])
+for (const f of [ROOT + '/content/cerita/sumber.json', ROOT + '/content/dagang/story.json'])
   for (const m of fs.readFileSync(f, 'utf8').matchAll(/"quran:(\d+):(\d+)"/g)) cited.add(m[1] + ':' + m[2]);
 const citedEn = {};
 for (const ref of [...cited].sort()) {

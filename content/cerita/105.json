@@ -1,0 +1,218 @@
+{
+ "surat": 105,
+ "cerita": [
+  {
+   "id": "105-1",
+   "judul": "Siapa yang Paling Kuat?",
+   "tempat": "hutan",
+   "temui": "rina",
+   "petunjuk": "Kebun semangka Rina di tepi Hutan rusak! Temui Rina di sana.",
+   "pemain": {
+    "rina": [
+     5.5,
+     2.3
+    ],
+    "gilang": [
+     7,
+     2.2
+    ]
+   },
+   "aku": [
+    6.4,
+    6
+   ],
+   "benda": [
+    [
+     "semangka0",
+     [
+      6.4,
+      4.3
+     ]
+    ]
+   ],
+   "langkah": [
+    {
+     "kata": "{n}, lihat kebun semangkaku! Bondan dan gengnya menginjak-injaknya.",
+     "siapa": "rina",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Ayo kita balas! Kita rusak juga kebun mereka. Biar mereka tahu siapa yang paling kuat!",
+     "siapa": "gilang",
+     "rasa": "khas"
+    },
+    {
+     "tanya": "Ayat mana yang menyebut pasukan bergajah?",
+     "benar": 1,
+     "pilihan": [
+      1,
+      3,
+      5
+     ],
+     "ya": "Betul. Pasukan itu besar dan kuat."
+    },
+    {
+     "baca": [
+      1,
+      2
+     ]
+    },
+    {
+     "kata": "Mereka kuat, tapi memakai kekuatannya untuk merusak. Akhirnya sia-sia.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Jadi kita diam saja?",
+     "siapa": "gilang",
+     "rasa": "khas"
+    },
+    {
+     "kata": "Tidak. Kita ceritakan kepada Pak Kades, supaya kebun ini diperbaiki. Tapi kita tidak ikut merusak.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "bukhari:5649"
+    },
+    {
+     "narasi": "Gilang menarik napas panjang. Sekali, dua kali. Tangannya tidak mengepal lagi."
+    },
+    {
+     "kata": "Menahan marah ternyata lebih susah daripada berkelahi.",
+     "siapa": "gilang",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Berarti kamu benar-benar kuat, Gilang. Temani aku ke rumah Pak Kades, ya.",
+     "siapa": "rina",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Pak Kades mendengarkan cerita Rina, lalu memanggil Bondan dan orang tuanya."
+  },
+  {
+   "id": "105-2",
+   "judul": "Salam untuk Bondan",
+   "tempat": "hutan",
+   "temui": "rina",
+   "petunjuk": "Bondan sendirian di Hutan, dekat kebun semangka. Rina memperhatikannya dari jauh. Temui Rina.",
+   "pemain": {
+    "rina": [
+     5.9,
+     2.2
+    ],
+    "bondan": [
+     3.4,
+     4.2
+    ]
+   },
+   "aku": [
+    6.4,
+    6
+   ],
+   "benda": [
+    [
+     "semangka0",
+     [
+      6.4,
+      4.3
+     ]
+    ]
+   ],
+   "langkah": [
+    {
+     "kata": "{n}, geng Bondan sudah bubar. Sekarang tidak ada yang mau bermain dengannya.",
+     "siapa": "rina",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Dulu semua orang takut kepadaku. Sekarang tidak ada yang menyapaku.",
+     "siapa": "bondan",
+     "rasa": "sedih"
+    },
+    {
+     "tanya": "Ayat mana yang menceritakan akhir pasukan bergajah?",
+     "benar": 5,
+     "pilihan": [
+      5,
+      1,
+      3
+     ],
+     "ya": "Betul. Mereka dijadikan seperti daun-daun yang dimakan ulat."
+    },
+    {
+     "baca": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "kata": "Pasukan itu datang untuk menghancurkan Ka'bah. Bondan bukan mereka. Dia masih bisa berubah, kan?",
+     "siapa": "rina",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Bisa, Rina. Rasulullah ﷺ mengajarkan cara supaya kita saling menyayangi.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "muslim:81",
+     "mulai": "Kalian tidak akan masuk surga",
+     "sampai": "Sebarkanlah salam di antara kalian."
+    },
+    {
+     "kata": "Assalamu'alaikum, Bondan.",
+     "siapa": "rina",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Wa'alaikumussalam… Rina, maaf. Aku merusak kebunmu supaya kelihatan kuat.",
+     "siapa": "bondan",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Kalau begitu, pakai tenagamu untuk menanam lagi. Ayo!",
+     "siapa": "rina",
+     "rasa": "senang"
+    },
+    {
+     "pindah": "hutan",
+     "malam": 0,
+     "pemain": {
+      "rina": [
+       5.3,
+       2.2
+      ],
+      "bondan": [
+       7,
+       2.2
+      ]
+     },
+     "aku": [
+      6.4,
+      6
+     ],
+     "benda": [
+      [
+       "semangka1",
+       [
+        6.4,
+        4.3
+       ]
+      ]
+     ],
+     "narasi": "Kalian menanam lagi bersama-sama. Beberapa minggu kemudian…"
+    },
+    {
+     "kata": "Lihat, semangkanya sudah besar! Sekarang aku yang menjaganya.",
+     "siapa": "bondan",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Semangka pertama dibelah bersama-sama. Potongan paling besar untuk Bondan."
+  }
+ ]
+}

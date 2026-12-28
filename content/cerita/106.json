@@ -1,0 +1,229 @@
+{
+ "surat": 106,
+ "cerita": [
+  {
+   "id": "106-1",
+   "judul": "Beras yang Basah",
+   "tempat": "desa",
+   "temui": "hasan",
+   "petunjuk": "Pak Hasan baru pulang berdagang. Temui dia di dekat toko Desa.",
+   "pemain": {
+    "hasan": [
+     -1.4,
+     2.2
+    ],
+    "budi": [
+     0,
+     2.9
+    ]
+   },
+   "aku": [
+    -0.6,
+    4.5
+   ],
+   "benda": [
+    [
+     "karung",
+     [
+      -2.7,
+      2.6
+     ]
+    ]
+   ],
+   "langkah": [
+    {
+     "kata": "{n}, kami baru pulang, alhamdulillah! Ini Budi, pembantuku. Dagangannya laku sekali.",
+     "siapa": "hasan",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Tentu saja! Untung banyak dan selamat di jalan, semua karena aku pintar.",
+     "siapa": "budi",
+     "rasa": "khas"
+    },
+    {
+     "tanya": "Dulu ada juga pedagang yang sering bepergian. Pilih ayatnya.",
+     "benar": 2,
+     "pilihan": [
+      2,
+      3,
+      4
+     ],
+     "ya": "Betul. Orang Quraisy, pada musim dingin dan musim panas."
+    },
+    {
+     "baca": [
+      1,
+      2
+     ]
+    },
+    {
+     "kata": "Budi, dulu ada orang kaya bernama Karun. Ia juga berkata begitu.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "quran:28:78"
+    },
+    {
+     "pindah": "desa",
+     "malam": 0,
+     "pemain": {
+      "hasan": [
+       -1.4,
+       2.2
+      ],
+      "budi": [
+       0,
+       2.9
+      ],
+      "wati": [
+       1.2,
+       3.7
+      ]
+     },
+     "aku": [
+      -0.6,
+      4.6
+     ],
+     "benda": [
+      [
+       "karung",
+       [
+        -2.7,
+        2.6
+       ]
+      ]
+     ],
+     "narasi": "Bu Wati datang membeli beras. Budi buru-buru menutup salah satu karung."
+    },
+    {
+     "kata": "Sst, {n}. Beras yang di bawah basah kena hujan. Tapi atasnya kering. Tidak akan ketahuan.",
+     "siapa": "budi",
+     "rasa": "khas"
+    },
+    {
+     "kata": "Rasulullah ﷺ pernah menemukan makanan basah yang disembunyikan seperti ini.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "muslim:147",
+     "mulai": "Rasulullah melewati setumpuk"
+    },
+    {
+     "kata": "Jadi itu menipu… Kukira itu namanya pintar.",
+     "siapa": "budi",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Bu Wati, maaf. Beras yang di bawah basah. Yang kering saja yang Ibu bayar.",
+     "siapa": "budi",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Terima kasih sudah jujur, Budi. Besok Ibu belanja di sini lagi.",
+     "siapa": "wati",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Itu untung yang sebenarnya, Budi. Rezeki kita dari Allah, jadi kita mencarinya dengan jujur.",
+     "siapa": "hasan",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Beras yang basah dijemur sampai kering. Budi sendiri yang menjaganya."
+  },
+  {
+   "id": "106-2",
+   "judul": "Sumur yang Hampir Kering",
+   "tempat": "desa",
+   "temui": "kades",
+   "petunjuk": "Warga berkumpul di dekat sumur Desa. Temui Pak Kades.",
+   "pemain": {
+    "kades": [
+     2.6,
+     4.6
+    ],
+    "hasan": [
+     4.1,
+     5.2
+    ],
+    "fikri": [
+     1.2,
+     5.3
+    ]
+   },
+   "aku": [
+    2.6,
+    6.2
+   ],
+   "langkah": [
+    {
+     "kata": "{n}, kemarau tahun ini panjang. Air sumur tinggal sedikit.",
+     "siapa": "kades",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Tapi airnya kan gratis! Barusan kupakai seember untuk menyiram jalan.",
+     "siapa": "fikri",
+     "rasa": "khas"
+    },
+    {
+     "kata": "Aku pernah lewat di daerah yang kering. Di sana, air lebih berharga daripada uang.",
+     "siapa": "hasan",
+     "rasa": "biasa"
+    },
+    {
+     "tanya": "Siapa yang memberi kita makan dan rasa aman? Pilih ayatnya.",
+     "benar": 4,
+     "pilihan": [
+      1,
+      4,
+      2
+     ],
+     "ya": "Betul. Allah yang memberi makanan dan rasa aman."
+    },
+    {
+     "baca": [
+      3,
+      4
+     ]
+    },
+    {
+     "kata": "Makanan, air, dan rasa aman itu dari Allah. Kita menyembah-Nya, dan kita jaga pemberian-Nya.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "quran:7:31"
+    },
+    {
+     "kata": "Berarti seember air tadi… berlebihan, ya.",
+     "siapa": "fikri",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Rasulullah ﷺ juga hemat air, bahkan saat berwudu.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "bukhari:194",
+     "mulai": "Nabi shallallahu"
+    },
+    {
+     "kata": "Kalau untuk wudu saja hemat, apalagi untuk jalan! Aku tidak akan membuang air lagi.",
+     "siapa": "fikri",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Ayo kita atur bersama: untuk minum dulu, lalu wudu, lalu tanaman.",
+     "siapa": "kades",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Air sumur cukup sampai hujan turun. Seluruh desa mengucapkan alhamdulillah."
+  }
+ ]
+}

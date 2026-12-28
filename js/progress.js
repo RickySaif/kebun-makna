@@ -67,7 +67,7 @@ export function levelView(){
       <li><b>+20–35</b> belajar ayat baru (lebih banyak bintang, lebih banyak XP)</li>
       <li><b>+50</b> Surat Utuh pertama kali</li>
       <li><b>+80</b> menang misi besar (boss) pertama kali</li>
-      <li><b>+30</b> cerita akhlak selesai</li>
+      <li><b>+30</b> cerita warga selesai</li>
       <li><b>+25</b> membantu memperbaiki rumah warga · <b>+20</b> rumahmu jadi</li>
       <li><b>+10</b> panen · <b>+2–10</b> menyiram (murajaah) dan mengulang</li></ul></div>`));
     const rows=TITLES.map((t,i)=>i?`<li class="${i<=L?'got':''}${i===L?' cur':''}"><b>${i<=L?'✔':'🔒'} Lv ${i}</b> ${esc(t)}${PERKS[i]?`<div class="small">🎁 ${esc(PERKS[i])}</div>`:''}</li>`:'').join('');

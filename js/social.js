@@ -38,7 +38,7 @@ export function matn(src) {
 export function sourceCard(src) {
   if (!src) return $(`<div class="srccard"><p class="small">${esc(L10('Sumber tidak tersedia.'))}</p></div>`);
   const isQ = src.id.startsWith('quran:');
-  const m = matn(src);
+  const m = matn(src), from = !isQ && src.mulai ? src.indonesian.indexOf(src.mulai) : -1;   // mulai: a story card starts at these words, after the chain; the whole text stays under "Lihat lengkap"
   // translate="no": the source text is shown exactly as in the library, in every language (never machine-translated)
   const c = $(`<div class="srccard" translate="no">
     ${isQ ? `<div class="ar" lang="ar" dir="rtl"></div>` : ''}
@@ -51,7 +51,7 @@ export function sourceCard(src) {
   // matched to the Lidwa hadith by its Arabic text); anything without English keeps the library's Indonesian with a note
   const qEn = isQ && !isId() ? quranText(src.id) : null, hEn = !isQ && !isId() && src.english ? src : null;
   if (!isId() && !qEn && !hEn) c.querySelector('.ref').insertAdjacentHTML('afterend', `<p class="small srcnote">Indonesian translation from the source library. An English translation of this ${isQ ? 'ayah' : 'hadith'} is not in the game yet.</p>`);
-  c.querySelector('.idn').textContent = qEn || (hEn ? hEn.english : (isQ ? src.indonesian : (m ? `“${m}”` : src.indonesian.slice(0, 700) + (src.indonesian.length > 700 ? '…' : ''))));
+  c.querySelector('.idn').textContent = qEn || (hEn ? hEn.english : (isQ ? src.indonesian : from >= 0 ? '… ' + src.indonesian.slice(from, src.sampai && src.indonesian.indexOf(src.sampai, from) > 0 ? src.indonesian.indexOf(src.sampai, from) + src.sampai.length : undefined) : (m ? `“${m}”` : src.indonesian.slice(0, 700) + (src.indonesian.length > 700 ? '…' : ''))));
   c.querySelector('.ref b').textContent = hEn ? `${hEn.english_ref} · ${src.ref_label} (Lidwa)` : src.ref_label;
   c.querySelector('.attr').textContent = qEn ? 'Saheeh International, via Quran.com' : hEn ? (hEn.english_attribution || '') : src.attribution;
   if (!isQ) {

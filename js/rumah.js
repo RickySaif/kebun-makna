@@ -63,3 +63,9 @@ export const LIHAT = {
     gambar: 'Gambar rumah buatan Rina. Ia menggambar semua rumah di Kampung.',
     semangka: 'Semangka dari kebun Rina. Satu sudah dipotong untuk tamu.' }
 };
+/** Dodi's mother is ill until the first Al-Ikhlas story is finished */
+export const IBU_SAKIT = 'Ibu Dodi sedang sakit dan beristirahat. Jangan berisik, ya.';
+/** the graves in Desa: we pray for the dead, to Allah (story 112-1) */
+export const MAKAM = 'Makam Ayah dan Ibu. Kamu berdoa: ya Allah, ampunilah dan sayangilah mereka.';
+/** Jati's house in the forest, with the roof broken by the wind (109-2) and whole */
+export const RUMAH_JATI = ['Atap rumah Jati rusak kena angin. Hujan bisa masuk.', 'Ini rumah Jati dan keluarganya.'];

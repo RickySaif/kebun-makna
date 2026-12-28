@@ -51,6 +51,26 @@
      "rasa": "biasa"
     },
     {
+     "kata": "Ingat ar-Rāghib al-Aṣfahānī, ulama bahasa sekitar seribu tahun yang lalu? Ia menghubungkan kata Rabb dengan tarbiyah: menumbuhkan sedikit demi sedikit, sampai sempurna.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Hurufnya berdekatan. Rabb: ra-ba-ba. Tarbiyah: ra-ba-wa, yang dekat dengan arti tumbuh.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Kalau begitu, waktu kita sedang susah, Allah juga sedang menumbuhkan kita, Kak?",
+     "siapa": "adik",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Kakak percaya begitu, Dik. Padi juga kena panas dan hujan sebelum berisi. Kita boleh sedih, dan Allah tetap merawat kita.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
      "kata": "Aku ingat hadis yang Kakak bacakan. Waktu kita membaca ini dalam salat, Allah menjawab.",
      "siapa": "adik",
      "rasa": "biasa"
@@ -128,9 +148,59 @@
      "kata": "Ya Allah, hanya kepada-Mu aku mohon pertolongan.",
      "siapa": "adik",
      "rasa": "senang"
+    },
+    {
+     "kata": "Sudah, Kak. Terus aku harus apa? Duduk saja, menunggu sedihnya hilang?",
+     "siapa": "adik",
+     "rasa": "biasa"
+    },
+    {
+     "tanya": "Setelah mohon pertolongan, apa yang Allah ajarkan untuk kita minta?",
+     "benar": 6,
+     "pilihan": [
+      2,
+      6,
+      4
+     ],
+     "ya": "Betul. Tunjukilah kami jalan yang lurus."
+    },
+    {
+     "baca": [
+      6,
+      7
+     ]
+    },
+    {
+     "kata": "Kita minta ditunjukkan jalan orang-orang yang diberi nikmat. Jadi waktu sedih pun, kita tetap melangkah ke hal yang baik untuk kita.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Kalau main terus sampai lupa, boleh?",
+     "siapa": "adik",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Main boleh. Tapi kalau cuma supaya lupa, sedihnya bisa datang lagi. Cari yang benar-benar baik: gerakkan badan, tolong orang, belajar, salat.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "muslim:4816",
+     "mulai": "Orang mukmin yang kuat"
+    },
+    {
+     "kata": "Dan kalau sedihnya tidak pergi-pergi, ceritakan kepada Kakak atau Kakek, ya. Kamu tidak sendirian.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Aku tahu! Aku mau lari mengambil air, lalu mengantarkannya ke Kakek. Olahraga dan menolong sekaligus!",
+     "siapa": "adik",
+     "rasa": "senang"
     }
    ],
-   "selesai": "Sorenya, Adik membentangkan sajadah Ayah di mushola. Satu lampu lagi menyala."
+   "selesai": "Kakek senang menerima air dari Adik. Sorenya, Adik membentangkan sajadah Ayah di mushola. Satu lampu lagi menyala."
   }
  ]
 }

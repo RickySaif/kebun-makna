@@ -1,0 +1,201 @@
+{
+ "surat": 108,
+ "cerita": [
+  {
+   "id": "108-1",
+   "judul": "Kebun yang Kecil",
+   "tempat": "kampung",
+   "temui": "laila",
+   "petunjuk": "Laila sedang bersama Lestari di dekat kebun stroberi, di Kampung. Temui Laila.",
+   "pemain": {
+    "laila": [
+     -1,
+     -3.3
+    ],
+    "lestari": [
+     0.7,
+     -3.3
+    ]
+   },
+   "aku": [
+    -0.2,
+    -2.2
+   ],
+   "benda": [
+    [
+     "stroberi",
+     [
+      2.7,
+      -2.9
+     ]
+    ]
+   ],
+   "langkah": [
+    {
+     "kata": "Ini kebunmu, Laila? Kecil sekali! Kebunku dua puluh kali lebih besar.",
+     "siapa": "lestari",
+     "rasa": "khas"
+    },
+    {
+     "kata": "{n}, kebunku memang kecil. Apa aku harus malu?",
+     "siapa": "laila",
+     "rasa": "sedih"
+    },
+    {
+     "tanya": "Ayat mana yang menyebut nikmat yang banyak?",
+     "benar": 1,
+     "pilihan": [
+      3,
+      1,
+      2
+     ],
+     "ya": "Betul. Sungguh, Kami telah memberimu nikmat yang banyak."
+    },
+    {
+     "baca": [
+      1
+     ]
+    },
+    {
+     "kata": "Ayat ini untuk Nabi Muhammad ﷺ. Kita juga diberi Allah banyak nikmat. Coba hitung nikmatmu, Laila.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Stroberi yang manis. Ibu. Teman-teman yang suka datang. Mata, tangan, kaki… Eh, banyak sekali!",
+     "siapa": "laila",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "quran:16:18"
+    },
+    {
+     "narasi": "Lestari diam. Ia menunduk memandangi kakinya."
+    },
+    {
+     "kata": "Kebunku besar, tapi tidak ada yang pernah datang. Aku selalu memetik stroberi sendirian.",
+     "siapa": "lestari",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Rasulullah ﷺ pernah menjelaskan siapa yang benar-benar kaya.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "muslim:1741"
+    },
+    {
+     "kata": "Maaf, Laila. Aku mengejekmu supaya aku merasa hebat.",
+     "siapa": "lestari",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Duduk sini, Lestari. Stroberiku cukup untuk kita bertiga.",
+     "siapa": "laila",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Besoknya, Lestari mengundang anak-anak memetik stroberi di kebunnya yang besar."
+  },
+  {
+   "id": "108-2",
+   "judul": "Disuruh Ibu Lagi",
+   "tempat": "kampung",
+   "temui": "laila",
+   "petunjuk": "Laila cemberut di Kampung. Temui Laila.",
+   "pemain": {
+    "laila": [
+     -5.6,
+     6.1
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "Huh, aku kesal! Dari pagi Ibu menyuruhku terus: angkat jemuran, beli garam, sapu lantai.",
+     "siapa": "laila",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Tadi salatku juga cepat-cepat, supaya bisa langsung main.",
+     "siapa": "laila",
+     "rasa": "khas"
+    },
+    {
+     "tanya": "Kita salat karena siapa? Pilih ayatnya.",
+     "benar": 2,
+     "pilihan": [
+      2,
+      1,
+      3
+     ],
+     "ya": "Betul. Laksanakanlah salat karena Tuhanmu."
+    },
+    {
+     "baca": [
+      2
+     ]
+    },
+    {
+     "kata": "Karena Tuhanmu… Jadi bukan supaya cepat selesai, ya.",
+     "siapa": "laila",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Iya. Allah sudah memberi kita banyak nikmat. Coba lihat, nikmat apa yang paling dekat denganmu?",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "pindah": "rumahlaila",
+     "malam": 1,
+     "pemain": {
+      "ibulaila": [
+       1.2,
+       -1.3
+      ],
+      "laila": [
+       -1.1,
+       -1.2
+      ]
+     },
+     "aku": [
+      0,
+      0.5
+     ],
+     "narasi": "Malamnya, di rumah Laila. Semua orang sudah beristirahat, tapi Ibu masih melipat baju."
+    },
+    {
+     "kata": "Eh, Laila. Tidurlah dulu. Tinggal sedikit lagi, kok.",
+     "siapa": "ibulaila",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Dari tadi aku cuma menghitung pekerjaanku. Aku tidak melihat pekerjaan Ibu.",
+     "siapa": "laila",
+     "rasa": "sedih"
+    },
+    {
+     "kartu": "bukhari:5514",
+     "mulai": "Seorang laki-laki datang",
+     "sampai": "Kemudian ayahmu.\""
+    },
+    {
+     "kata": "Bu, duduklah. Biar aku yang melipat. Maaf, tadi aku cemberut.",
+     "siapa": "laila",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Terima kasih, Nak. Kamu juga nikmat dari Allah untuk Ibu.",
+     "siapa": "ibulaila",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Paginya, Laila salat Subuh bersama Ibu, pelan-pelan dan tidak terburu-buru.",
+   "aku": [
+    -4.5,
+    7.2
+   ]
+  }
+ ]
+}

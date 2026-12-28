@@ -1,0 +1,413 @@
+{
+ "surat": 107,
+ "cerita": [
+  {
+   "id": "107-1",
+   "judul": "Wajah Pak Darto",
+   "tempat": "kampung",
+   "temui": "darto",
+   "petunjuk": "Pak Darto berdiri di depan rumahnya di Kampung. Ia tampak sedih.",
+   "pemain": {
+    "darto": [
+     -0.7,
+     6.1
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "{n}, aku sudah menyiapkan banyak makanan. Tapi anak-anak yatim itu tidak mau masuk.",
+     "siapa": "darto",
+     "rasa": "sedih"
+    },
+    {
+     "pindah": "kampung",
+     "malam": 0,
+     "pemain": {
+      "udin": [
+       -0.9,
+       -3.3
+      ],
+      "siti": [
+       0.7,
+       -3.3
+      ]
+     },
+     "aku": [
+      -0.1,
+      -2.3
+     ],
+     "narasi": "Kamu menemukan mereka berdiri jauh dari rumah Pak Darto."
+    },
+    {
+     "kata": "Dulu Pak Darto membentak kami di depan orang banyak. Kami takut dibentak lagi.",
+     "siapa": "udin",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Aku mengerti. Aku dan Ara juga yatim.",
+     "siapa": "kamu",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Kak… jadi Kakak tahu rasanya, ya.",
+     "siapa": "siti",
+     "rasa": "sedih"
+    },
+    {
+     "tanya": "Ayat mana yang menyebut orang yang menghardik anak yatim?",
+     "benar": 2,
+     "pilihan": [
+      2,
+      5,
+      7
+     ],
+     "ya": "Betul. Itulah orang yang menghardik anak yatim."
+    },
+    {
+     "baca": [
+      1,
+      2
+     ]
+    },
+    {
+     "pindah": "kampung",
+     "malam": 0,
+     "pemain": {
+      "darto": [
+       -0.7,
+       6.1
+      ]
+     },
+     "aku": [
+      0.5,
+      7.2
+     ],
+     "narasi": "Kamu kembali dan menceritakannya kepada Pak Darto."
+    },
+    {
+     "kata": "Jadi makanan saja tidak cukup. Mereka masih ingat wajahku yang marah.",
+     "siapa": "darto",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Kalau begitu, mulailah dari wajah Bapak.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "muslim:4760"
+    },
+    {
+     "pindah": "kampung",
+     "malam": 0,
+     "pemain": {
+      "darto": [
+       0,
+       -3.7
+      ],
+      "udin": [
+       -1.4,
+       -3.1
+      ],
+      "siti": [
+       1.4,
+       -3.1
+      ]
+     },
+     "aku": [
+      0,
+      -2.2
+     ],
+     "narasi": "Pak Darto mendatangi mereka sendiri. Ia berjongkok, lalu tersenyum."
+    },
+    {
+     "kata": "Nak, maafkan Bapak. Dulu Bapak kasar sekali. Maukah kalian makan bersama Bapak?",
+     "siapa": "darto",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Bapak tidak akan membentak lagi?",
+     "siapa": "siti",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Tidak, Nak. InsyaAllah, pintu rumah Bapak selalu terbuka untuk kalian.",
+     "siapa": "darto",
+     "rasa": "biasa"
+    },
+    {
+     "pindah": "rumahdarto",
+     "malam": 0,
+     "pemain": {
+      "darto": [
+       2.4,
+       -2.6
+      ],
+      "udin": [
+       -0.4,
+       -2
+      ],
+      "siti": [
+       -1.4,
+       0.1
+      ],
+      "adik": [
+       -0.4,
+       1
+      ]
+     },
+     "aku": [
+      0.8,
+      1.9
+     ],
+     "narasi": "Sore itu, meja panjang Pak Darto ramai. Ara duduk di sebelah Siti."
+    },
+    {
+     "kartu": "bukhari:5546"
+    },
+    {
+     "kata": "Pak, boleh tambah buburnya?",
+     "siapa": "udin",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Boleh! Tambah sebanyak yang kamu mau.",
+     "siapa": "darto",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Sejak hari itu, rumah Pak Darto tidak pernah sepi.",
+   "aku": [
+    0.5,
+    7.2
+   ]
+  },
+  {
+   "id": "107-2",
+   "judul": "Kalau Ada yang Melihat",
+   "tempat": "desa",
+   "temui": "joko",
+   "petunjuk": "Pak Joko sedang bicara dengan Pak Wiryo di alun-alun Desa. Temui Pak Joko.",
+   "pemain": {
+    "joko": [
+     -2.2,
+     4.2
+    ],
+    "wiryo": [
+     -0.6,
+     4.9
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "Pak Wiryo, boleh pinjam cangkulnya sebentar? Punya saya patah.",
+     "siapa": "joko",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Wah, tidak bisa. Permisi, aku mau salat dulu. Mushola sedang ramai, biar semua melihat betapa rajinnya aku!",
+     "siapa": "wiryo",
+     "rasa": "khas"
+    },
+    {
+     "tanya": "Ayat mana yang menyebut orang yang enggan membantu?",
+     "benar": 7,
+     "pilihan": [
+      3,
+      7,
+      1
+     ],
+     "ya": "Betul. Dan enggan memberikan bantuan."
+    },
+    {
+     "baca": [
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "kata": "Pak Wiryo, kita salat untuk Allah. Kalau supaya dilihat orang, itu namanya riya.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Ah, aku tidak begitu. Sudah, ya!",
+     "siapa": "wiryo",
+     "rasa": "khas"
+    },
+    {
+     "pindah": "desa",
+     "malam": 0,
+     "pemain": {
+      "wiryo": [
+       -1.9,
+       7
+      ]
+     },
+     "aku": [
+      0.9,
+      4.9
+     ],
+     "benda": [
+      [
+       "ranting",
+       [
+        -0.7,
+        7.4
+       ]
+      ]
+     ],
+     "narasi": "Sorenya, jalan ke Kampung sepi. Ada ranting berduri di tengah jalan. Pak Wiryo datang sendirian."
+    },
+    {
+     "kata": "Duri… Ini bisa melukai kaki orang. Tapi di sini sepi. Tidak ada yang akan memujiku.",
+     "siapa": "wiryo",
+     "rasa": "biasa"
+    },
+    {
+     "narasi": "Pak Wiryo berdiri lama. Lalu ia membungkuk."
+    },
+    {
+     "pindah": "desa",
+     "malam": 0,
+     "pemain": {
+      "wiryo": [
+       -1.2,
+       7.2
+      ]
+     },
+     "aku": [
+      0.9,
+      4.9
+     ],
+     "benda": [
+      [
+       "ranting",
+       [
+        -2.9,
+        6.9
+       ]
+      ]
+     ],
+     "narasi": "Ranting itu sekarang ada di pinggir jalan. Baru setelah itu, Pak Wiryo melihatmu."
+    },
+    {
+     "kata": "Pak Wiryo, Rasulullah ﷺ pernah bercerita tentang orang yang berbuat seperti Bapak barusan.",
+     "siapa": "kamu",
+     "rasa": "senang"
+    },
+    {
+     "kartu": "bukhari:2292"
+    },
+    {
+     "kata": "Padahal tidak ada yang melihatnya memungut duri itu…",
+     "siapa": "wiryo",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Allah melihatnya, Pak. Itu sudah cukup.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Hatiku malah lebih tenang begini. Sekarang aku mau mengantar cangkul untuk Pak Joko.",
+     "siapa": "wiryo",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Paginya, Pak Joko menemukan cangkul di depan rumahnya. Tidak ada nama di situ.",
+   "aku": [
+    -1.6,
+    6
+   ]
+  },
+  {
+   "id": "107-3",
+   "judul": "Sop Bu Rahma",
+   "tempat": "desa",
+   "temui": "rahma",
+   "petunjuk": "Bu Rahma sedang memasak di Desa. Baunya enak! Temui dia.",
+   "pemain": {
+    "rahma": [
+     -9.4,
+     6.1
+    ],
+    "adik": [
+     -7,
+     6.2
+    ]
+   },
+   "aku": [
+    -8.7,
+    7.4
+   ],
+   "benda": [
+    [
+     "kuali",
+     [
+      -8.2,
+      6
+     ]
+    ]
+   ],
+   "langkah": [
+    {
+     "kata": "{n}, Pak Amin di sebelah rumah sedang sakit. Sudah beberapa hari ia tidak bisa bekerja.",
+     "siapa": "rahma",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Ibu ingin mengantar sop. Tapi sopnya hanya cukup untuk keluarga Ibu.",
+     "siapa": "rahma",
+     "rasa": "sedih"
+    },
+    {
+     "tanya": "Ayat mana yang menyebut memberi makan orang miskin?",
+     "benar": 3,
+     "pilihan": [
+      3,
+      1,
+      6
+     ],
+     "ya": "Betul. Kita diajak saling mengingatkan untuk memberi makan orang miskin."
+    },
+    {
+     "baca": [
+      3
+     ]
+    },
+    {
+     "kata": "Ibu tidak mau diam saja. Tapi bagaimana caranya supaya cukup?",
+     "siapa": "rahma",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Rasulullah ﷺ pernah mengajarkan cara yang mudah, Bu.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "muslim:4758"
+    },
+    {
+     "kata": "Tambah airnya! Sederhana sekali. Sekarang cukup untuk dua rumah.",
+     "siapa": "rahma",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Aku yang bawa mangkuknya! Pelan-pelan, supaya tidak tumpah.",
+     "siapa": "adik",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Aku ajak tetangga yang lain, ya. Siapa tahu ada yang punya nasi.",
+     "siapa": "kamu",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Malam itu, keluarga Pak Amin makan sop hangat. Besoknya, tetangga lain datang membawa nasi dan telur."
+  }
+ ]
+}

@@ -121,56 +121,6 @@ await page.locator('#dlg button', { hasText: '◂' }).click();
 ok((await dlgText()) === 'Satu.', 'Back shows the first line again');
 await G(async () => { (await import('./js/farm.js')).idleDialog(); });
 
-// ======== 4. the Akhlak story (problem, "Buka kitab" question, source cards, thanks) ========
-await G(async () => {
-  const [{ S, save }, d, f] = await Promise.all([import('./js/state.js'), import('./js/data.js'), import('./js/farm.js')]);
-  S.solved = S.solved || {}; d.ORDER.forEach(n => { S.solved[n] = true; }); S.trophies = Object.assign({}, S.trophies, { boss4: true }); save(); f.farm();
-});
-await page.waitForSelector('#akh'); await page.click('#akh');
-await page.waitForSelector('#layer .panel .opt'); await page.locator('#layer .opt').first().click();
-const txt = () => page.locator('#layer .tx').innerText();
-const first = await txt();
-ok(await page.locator('#layer .stepnav button:not([hidden])').count() === 1, 'the first story line has no Back button');
-const coinsA = await coins();
-let guard = 0;
-await page.locator('#layer .stepnav .green').click();                        // second line (or the question, if the story has one line)
-if (await page.locator('#layer .tx').count()) {
-  ok(await page.locator('#layer .stepnav .ghost:not([hidden])').count() === 1, 'the second story line has a Back button');
-  await page.locator('#layer .stepnav .ghost').click();
-  ok(await txt() === first, 'Back shows the first story line again');
-  await page.locator('#layer .stepnav .green').click();
-}
-while (!(await page.locator('#layer .opts').count()) && guard++ < 12) await page.locator('#layer .stepnav .green').click();
-const orderOf = () => page.locator('#layer .opts .opt').allInnerTexts();
-const order1 = await orderOf();
-await page.locator('#layer .stepnav .ghost').click();                         // back from the question to the story
-ok(await page.locator('#layer .tx').count() === 1, 'Back from "Buka kitab" returns to the story text');
-await page.locator('#layer .stepnav .green').click();
-ok(JSON.stringify(await orderOf()) === JSON.stringify(order1), 'the question comes back with the same options in the same order');
-const RIGHT = 'HR. Muslim no. 4719';
-const wrongOpt = page.locator('#layer .opts .opt').filter({ hasNotText: RIGHT }).first();
-await wrongOpt.click(); await page.waitForTimeout(100);
-ok(await page.locator('#layer .stepnav .green:not([hidden])').count() === 0, 'a wrong try does not unlock the way forward');
-await page.locator('#layer .opts .opt', { hasText: RIGHT }).click();
-await page.locator('#layer .stepnav .ghost').click();                         // back right after the right answer, before the automatic move on
-await page.waitForTimeout(1000);
-ok(await page.locator('#layer .tx').count() === 1, 'the automatic move on does not drag the player forward after going back');
-await page.locator('#layer .stepnav .green').click();
-ok(await page.locator('#layer .opt.good').count() === 1 && await page.locator('#layer .stepnav .green:not([hidden])').count() === 1, 'the question stays solved when you come back to it');
-await page.locator('#layer .stepnav .green').click();
-ok(/Pesan untuk/.test(await h2()), 'forward from the solved question shows the source cards');
-await page.locator('#layer .stepnav .ghost').click();
-ok(await page.locator('#layer .opt.good').count() === 1, 'Back from the source cards returns to the solved question');
-await page.locator('#layer .stepnav .green').click(); await page.locator('#layer .stepnav .green').click();
-ok(await page.locator('#layer .tx').count() === 1, 'then the thanks lines');
-await page.locator('#layer .stepnav .ghost').click();
-ok(/Pesan untuk/.test(await h2()), 'Back from the first thanks line returns to the source cards');
-await page.locator('#layer .stepnav .green').click();
-for (let k = 0; k < 8 && !(await page.$('.celebrate')); k++) await page.locator('#layer .stepnav .green').click();
-await page.waitForSelector('.celebrate');
-ok(await coins() === coinsA + 15, 'the story pays its 15 coins once, however often the player went back');
-await page.click('.celebrate button');
-
 ok(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
 await browser.close();
 console.log(failed ? `\n${failed} check(s) failed` : '\nall back-and-forth checks passed');

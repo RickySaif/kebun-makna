@@ -10,11 +10,110 @@
   "english_attribution": null,
   "english_note": null
  },
+ "bukhari:194": {
+  "id": "bukhari:194",
+  "ref_label": "HR. Bukhari no. 194",
+  "arabic": "حَدَّثَنَا أَبُو نُعَيْمٍ قَالَ حَدَّثَنَا مِسْعَرٌ قَالَ حَدَّثَنِي ابْنُ جَبْرٍ قَالَ سَمِعْتُ أَنَسًا يَقُولُكَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَغْسِلُ أَوْ كَانَ يَغْتَسِلُ بِالصَّاعِ إِلَى خَمْسَةِ أَمْدَادٍ وَيَتَوَضَّأُ بِالْمُدِّ",
+  "indonesian": "Telah menceritakan kepada kami [Abu Nu'aim] berkata, telah menceritakan kepada kami [Mis'ar] berkata, telah menceritakan kepadaku [Ibnu Jabar] berkata, \"Aku mendengar [Anas] berkata, \"Nabi shallallahu 'alaihi wasallam membasuh, atau mandi dengan satu sha' hingga lima mud, dan berwudlu dengan satu mud.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": "Narrated Anas:The Prophet (ﷺ) used to take a bath with one Sa` up to five Mudds of water and used to perform ablution with one Mudd of water",
+  "english_ref": "Sahih al-Bukhari 201",
+  "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
+  "english_note": "The translator's note \"(1 Sa` = [??] Mudds)\" after \"five Mudds\" is broken in the source and is not part of the hadith, so it is left out."
+ },
+ "bukhari:2292": {
+  "id": "bukhari:2292",
+  "ref_label": "HR. Bukhari no. 2292",
+  "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ أَخْبَرَنَا مَالِكٌ عَنْ سُمَيٍّ عَنْ أَبِي صَالِحٍ عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُأَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ بَيْنَمَا رَجُلٌ يَمْشِي بِطَرِيقٍ وَجَدَ غُصْنَ شَوْكٍ عَلَى الطَّرِيقِ فَأَخَذَهُ فَشَكَرَ اللَّهُ لَهُ فَغَفَرَ لَهُ",
+  "indonesian": "Telah menceritakan kepada kami ['Abdullah bin Yusuf] telah mengabarkan kepada kami [Malik] dari [Sumayya] dari [Abu Shalih] dari [Abu Hurairah radliallahu 'anhu] bahwa Rasulullah shallallahu 'alaihi wasallam bersabda: \"Ada seorang laki-laki yang sedang berjalan lalu menemuklan potongan duri di jalan lalu diambilnya. Kemudian dia bersyukur kepada Allah maka Allah mengampuninya\".",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": "Narrated Abu Huraira:Allah's Messenger (ﷺ) said, \"While a man was on the way, he found a thorny branch of a tree there on the way and removed it. Allah thanked him for that deed and forgave him",
+  "english_ref": "Sahih al-Bukhari 2472",
+  "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
+  "english_note": null
+ },
+ "bukhari:2427": {
+  "id": "bukhari:2427",
+  "ref_label": "HR. Bukhari no. 2427",
+  "arabic": "حَدَّثَنَا عُبَيْدُ بْنُ إِسْمَاعِيلَ حَدَّثَنَا أَبُو أُسَامَةَ عَنْ هِشَامٍ عَنْ أَبِيهِ عَنْ أَسْمَاءَ بِنْتِ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُمَا قَالَتْقَدِمَتْ عَلَيَّ أُمِّي وَهِيَ مُشْرِكَةٌ فِي عَهْدِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَاسْتَفْتَيْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قُلْتُ وَهِيَ رَاغِبَةٌ أَفَأَصِلُ أُمِّي قَالَ نَعَمْ صِلِي أُمَّكِ",
+  "indonesian": "Telah menceritakan kepada kami ['Ubaid bin Isma'il] telah menceritakan kepada kami [Abu Usamah] dari [Hisyam] dari [Bapaknya] dari [Asma' binti Abi Bakr radliallahu 'anhuma] berkata; Ibuku menemuiku saat itu dia masih musyrik pada zaman Rasulullah shallallahu 'alaihi wasallam lalu aku meminta pendapat kepada Rasulullah shallallahu 'alaihi wasallam. Aku katakan; \"Ibuku sangat ingin (aku berbuat baik padanya), apakah aku harus menjalin hubungan dengan ibuku?\" Beliau menjawab: \"Ya, sambunglah silaturrahim dengan ibumu\".",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "bukhari:3034": {
+  "id": "bukhari:3034",
+  "ref_label": "HR. Bukhari no. 3034",
+  "arabic": "حَدَّثَنَا يَحْيَى بْنُ بُكَيْرٍ حَدَّثَنَا اللَّيْثُ عَنْ عُقَيْلٍ عَنْ ابْنِ شِهَابٍ قَالَ أَخْبَرَنِي عُرْوَةُ بْنُ الزُّبَيْرِ قَالَ أَبُو هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَأْتِي الشَّيْطَانُ أَحَدَكُمْ فَيَقُولُ مَنْ خَلَقَ كَذَا مَنْ خَلَقَ كَذَا حَتَّى يَقُولَ مَنْ خَلَقَ رَبَّكَ فَإِذَا بَلَغَهُ فَلْيَسْتَعِذْ بِاللَّهِ وَلْيَنْتَهِ",
+  "indonesian": "Telah bercerita kepada kami [Yahya bin Bukair] telah bercerita kepada kami [Al Laits] dari ['Uqail] dari [Ibnu Syihab] berkata telah mengabarkan kepadaku ['Urwah bin Az Zubair], berkata [Abu Hurairah radliallahu 'anhu]; Rasulullah shallallahu 'alaihi wasallam bersabda: \"Syetan senantiasa mendatangi salah seorang dari kalian seraya berkata; siapa yang menciptakan ini dan siapa yang menciptakan itu hingga akhirnya dia bertanya 'Lantas siapa yang menciptakan Tuhanmu?. Bila sudah sampai seperti itu maka hendaklah dia meminta perlindungan kepada Allah dan menghentikannya\".",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
  "bukhari:4630": {
   "id": "bukhari:4630",
   "ref_label": "HR. Bukhari no. 4630",
   "arabic": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ حَدَّثَنَا الْمُفَضَّلُ بْنُ فَضَالَةَ عَنْ عُقَيْلٍ عَنْ ابْنِ شِهَابٍ عَنْ عُرْوَةَ عَنْ عَائِشَةَأَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَانَ إِذَا أَوَى إِلَى فِرَاشِهِ كُلَّ لَيْلَةٍ جَمَعَ كَفَّيْهِ ثُمَّ نَفَثَ فِيهِمَا فَقَرَأَ فِيهِمَا قُلْ هُوَ اللَّهُ أَحَدٌ وَ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ وَ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقْبَلَ مِنْ جَسَدِهِ يَفْعَلُ ذَلِكَ ثَلَاثَ مَرَّاتٍ",
   "indonesian": "Telah menceritakan kepada kami [Qutaibah bin Sa'id] Telah menceritakan kepada kami [Al Mufadldlal bin Fadlalah] dari [Uqail] dari [Ibnu Syihab] dari [Urwah] dari [Aisyah] bahwa biasa Nabi shallallahu 'alaihi wasallam bila hendak beranjak ke tempat tidurnya pada setiap malam, beliau menyatukan kedua telapak tangannya, lalu meniupnya dan membacakan: \"QULHUWALLAHU AHAD..\" dan, \"QUL `A'UUDZU BIRABBIL FALAQ...\" serta, \"QUL `A'UUDZU BIRABBIN NAAS..\" Setelah itu, beliau mengusapkan dengan kedua tangannya pada anggota tubuhnya yang terjangkau olehnya. Beliau memulainya dari kepala, wajah dan pada anggota yang dapat dijangkaunya. Hal itu, beliau ulangi sebanyak tiga kali.",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "bukhari:5514": {
+  "id": "bukhari:5514",
+  "ref_label": "HR. Bukhari no. 5514",
+  "arabic": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ حَدَّثَنَا جَرِيرٌ عَنْ عُمَارَةَ بْنِ الْقَعْقَاعِ بْنِ شُبْرُمَةَ عَنْ أَبِي زُرْعَةَ عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَجَاءَ رَجُلٌ إِلَى رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَقَالَ يَا رَسُولَ اللَّهِ مَنْ أَحَقُّ النَّاسِ بِحُسْنِ صَحَابَتِي قَالَ أُمُّكَ قَالَ ثُمَّ مَنْ قَالَ ثُمَّ أُمُّكَ قَالَ ثُمَّ مَنْ قَالَ ثُمَّ أُمُّكَ قَالَ ثُمَّ مَنْ قَالَ ثُمَّ أَبُوكَوَقَالَ ابْنُ شُبْرُمَةَ وَيَحْيَى بْنُ أَيُّوبَ حَدَّثَنَا أَبُو زُرْعَةَ مِثْلَهُ",
+  "indonesian": "Telah menceritakan kepada kami [Qutaibah bin Sa'id] telah menceritakan kepada kami [Jarir] dari ['Umarah bin Al Qa'qa' bin Syubrumah] dari [Abu Zur'ah] dari [Abu Hurairah] radliallahu 'anhu dia berkata; \"Seorang laki-laki datang kepada Rasulullah shallallahu 'alaihi wasallam sambil berkata; \"Wahai Rasulullah, siapakah orang yang paling berhak aku berbakti kepadanya?\" beliau menjawab: \"Ibumu.\" Dia bertanya lagi; \"Kemudian siapa?\" beliau menjawab: \"Ibumu.\" Dia bertanya lagi; \"kemudian siapa lagi?\" beliau menjawab: \"Ibumu.\" Dia bertanya lagi; \"Kemudian siapa?\" dia menjawab: \"Kemudian ayahmu.\" [Ibnu Syubrumah] dan [Yahya bin Ayyub] berkata; telah menceritakan kepada kami [Abu Zur'ah] hadits seperti di atas.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": "Narrated Abu Huraira:A man came to Allah's Messenger (ﷺ) and said, \"O Allah's Messenger (ﷺ)! Who is more entitled to be treated with the best companionship by me?\" The Prophet (ﷺ) said, \"Your mother.\" The man said. \"Who is next?\" The Prophet said, \"Your mother.\" The man further said, \"Who is next?\" The Prophet (ﷺ) said, \"Your mother.\" The man asked for the fourth time, \"Who is next?\" The Prophet (ﷺ) said, \"Your father",
+  "english_ref": "Sahih al-Bukhari 5971",
+  "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
+  "english_note": null
+ },
+ "bukhari:5546": {
+  "id": "bukhari:5546",
+  "ref_label": "HR. Bukhari no. 5546",
+  "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ عَبْدِ الْوَهَّابِ قَالَ حَدَّثَنِي عَبْدُ الْعَزِيزِ بْنُ أَبِي حَازِمٍ قَالَ حَدَّثَنِي أَبِي قَالَ سَمِعْتُ سَهْلَ بْنَ سَعْدٍعَنْ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا وَقَالَ بِإِصْبَعَيْهِ السَّبَّابَةِ وَالْوُسْطَى",
+  "indonesian": "Telah menceritakan kepada kami [Abdullah bin Abdul Wahab] dia berkata; telah menceritakan kepadaku [Abdul Aziz bin Abu Hazim] dia berkata; telah menceritakan kepadaku [Ayahku] dia berkata; saya mendengar [Sahl bin Sa'd] dari Nabi shallallahu 'alaihi wasallam beliau bersabda: \"Aku dan orang yang menanggung anak yatim berada di surga seperti ini.\" Beliau mengisyaratkan dengan kedua jarinya yaitu telunjuk dan jari tengah.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "bukhari:5649": {
+  "id": "bukhari:5649",
+  "ref_label": "HR. Bukhari no. 5649",
+  "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ أَخْبَرَنَا مَالِكٌ عَنْ ابْنِ شِهَابٍ عَنْ سَعِيدِ بْنِ الْمُسَيَّبِ عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُأَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
+  "indonesian": "Telah menceritakan kepada kami [Abdullah bin Yusuf] telah mengabarkan kepada kami [Malik] dari [Ibnu Syihab] dari [Sa'id bin Musayyib] dari [Abu Hurairah] radliallahu 'anhu bahwa Rasulullah shallallahu 'alaihi wasallam bersabda: \"Tidaklah orang yang kuat adalah orang yang pandai bergulat, tapi orang yang kuat adalah orang yang dapat menahan nafsunya ketika ia marah.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": "Narrated Abu Huraira:Allah's Messenger (ﷺ) said, \"The strong is not the one who overcomes the people by his strength, but the strong is the one who controls himself while in anger",
+  "english_ref": "Sahih al-Bukhari 6114",
+  "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
+  "english_note": null
+ },
+ "bukhari:6827": {
+  "id": "bukhari:6827",
+  "ref_label": "HR. Bukhari no. 6827",
+  "arabic": "حَدَّثَنَا أَحْمَدُ بْنُ صَالِحٍ حَدَّثَنَا ابْنُ وَهْبٍ حَدَّثَنَا عَمْرٌو عَنْ ابْنِ أَبِي هِلَالٍ أَنَّ أَبَا الرِّجَالِ مُحَمَّدَ بْنَ عَبْدِ الرَّحْمَنِ حَدَّثَهُ عَنْ أُمِّهِ عَمْرَةَ بِنْتِ عَبْدِ الرَّحْمَنِوَكَانَتْ فِي حَجْرِ عَائِشَةَ زَوْجِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عَنْ عَائِشَةَ أَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بَعَثَ رَجُلًا عَلَى سَرِيَّةٍ وَكَانَ يَقْرَأُ لِأَصْحَابِهِ فِي صَلَاتِهِمْ فَيَخْتِمُ بِقُلْ هُوَ اللَّهُ أَحَدٌ فَلَمَّا رَجَعُوا ذَكَرُوا ذَلِكَ لِلنَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَقَالَ سَلُوهُ لِأَيِّ شَيْءٍ يَصْنَعُ ذَلِكَ فَسَأَلُوهُ فَقَالَ لِأَنَّهَا صِفَةُ الرَّحْمَنِ وَأَنَا أُحِبُّ أَنْ أَقْرَأَ بِهَا فَقَالَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَخْبِرُوهُ أَنَّ اللَّهَ يُحِبُّهُ",
+  "indonesian": "Telah menceritakan kepada kami [Ahmad bin Shalih] telah menceritakan kepada kami [Ibn Wahb] telah menceritakan kepada kami [Amru] dari [Ibnu Abu Hilal] bahwa [Abu Rijal Muhammad bin Abdurrahman] menceritakan kepadanya dari Ibunya [Amrah binti Abdurrahman] yang dahulu dalam asuhan Aisyah isteri Nabi shallallahu 'alaihi wasallam, dari ['Aisyah], bahwa Nabi shallallahu 'alaihi wasallam pernah mengutus seorang laki-laki dalam sebuah eskpedisi militer, lantas laki-laki tersebut membaca untuk sahabatnya dalam shalatnya dengan QULHUWALLAHU AHAD (Surat al Ikhlash) dan menutupnya juga dengan surat itu. Dikala mereka pulang, mereka menceritakan hal ini kepada Nabi shallallahu 'alaihi wasallam, lantas Nabi shallallahu 'alaihi wasallam bersabda: 'Tolong tanyailah dia, mengapa dia berbuat sedemikian? ' Mereka pun menanyainya, dan sahabat tadi menjawab, 'Sebab surat itu adalah menggambarkan sifat Arrahman, dan aku sedemikian menyukai membacanya.' Spontan Nabi shallallahu 'alaihi wasallam bersabda: 'Beritahukanlah kepadanya bahwa Allah menyukainya.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "bukhari:775": {
+  "id": "bukhari:775",
+  "ref_label": "HR. Bukhari no. 775",
+  "arabic": "حَدَّثَنَا مُسَدَّدٌ قَالَ حَدَّثَنَا يَحْيَى عَنْ سُفْيَانَ قَالَ حَدَّثَنِي مَنْصُورُ بْنُ الْمُعْتَمِرِ عَنْ مُسْلِمٍ هُوَ ابْنُ صُبَيْحٍ أَبِي الضُّحَى عَنْ مَسْرُوقٍ عَنْ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا أَنَّهَا قَالَتْكَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يُكْثِرُ أَنْ يَقُولَ فِي رُكُوعِهِ وَسُجُودِهِ سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ اللَّهُمَّ اغْفِرْ لِي يَتَأَوَّلُ الْقُرْآنَ",
+  "indonesian": "Telah menceritakan kepada kami [Musaddad] berkata, telah menceritakan kepada kami [Yahya] dari [Sufyan] berkata, telah menceritakan kepadaku [Manshur bin Al Mu'tamir] dari [Muslim] -yaitu Ibnu Shubaih Abu Adl Dluha- dari [Masruq] dari ['Aisyah] berkata, \"Saat rukuk dan sujud Nabi shallallahu 'alaihi wasallam memperbanyak membaca do'a: 'SUBHAANAKALLAHUMMA RABBANAA WA BIHAMDIKA ALLAHUMMAGHFIRLII (Maha suci Engkau wahai Tuhan kami, segala puji bangi-Mu, ya Allah ampunilah aku) ', sebagai pengamalan perintah Al Qur'an.\"",
   "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
   "english": null,
   "english_ref": null,
@@ -32,11 +131,66 @@
   "english_attribution": null,
   "english_note": null
  },
+ "muslim:147": {
+  "id": "muslim:147",
+  "ref_label": "HR. Muslim no. 147",
+  "arabic": "و حَدَّثَنِي يَحْيَى بْنُ أَيُّوبَ وَقُتَيْبَةُ وَابْنُ حُجْرٍ جَمِيعًا عَنْ إِسْمَعِيلَ بْنِ جَعْفَرٍ قَالَ ابْنُ أَيُّوبَ حَدَّثَنَا إِسْمَعِيلُ قَالَ أَخْبَرَنِي الْعَلَاءُ عَنْ أَبِيهِ عَنْ أَبِي هُرَيْرَةَأَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مَرَّ عَلَى صُبْرَةِ طَعَامٍ فَأَدْخَلَ يَدَهُ فِيهَا فَنَالَتْ أَصَابِعُهُ بَلَلًا فَقَالَ مَا هَذَا يَا صَاحِبَ الطَّعَامِ قَالَ أَصَابَتْهُ السَّمَاءُ يَا رَسُولَ اللَّهِ قَالَ أَفَلَا جَعَلْتَهُ فَوْقَ الطَّعَامِ كَيْ يَرَاهُ النَّاسُ مَنْ غَشَّ فَلَيْسَ مِنِّي",
+  "indonesian": "Dan telah menceritakan kepada kami [Yahya bin Ayyub] dan [Qutaibah] serta [Ibnu Hujr] semuanya dari [Ismail bin Ja'far], [Ibnu Ayyub] berkata, telah menceritakan kepada kami [Ismail] dia berkata, telah mengabarkan kepadaku [al-Ala'] dari [bapaknya] dari [Abu Hurairah] bahwa Rasulullah melewati setumpuk makanan, lalu beliau memasukkan tangannya ke dalamnya, kemudian tangan beliau menyentuh sesuatu yang basah, maka pun beliau bertanya: \"Apa ini wahai pemilik makanan?\" sang pemiliknya menjawab, \"Makanan tersebut terkena air hujan wahai Rasulullah.\" Beliau bersabda: \"Mengapa kamu tidak meletakkannya di bagian makanan agar manusia dapat melihatnya. Barangsiapa menipu maka dia bukan dari golongan kami.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "muslim:1620": {
+  "id": "muslim:1620",
+  "ref_label": "HR. Muslim no. 1620",
+  "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ وَزُهَيْرُ بْنُ حَرْبٍ قَالَا حَدَّثَنَا مُحَمَّدُ بْنُ عَبْدِ اللَّهِ الْأَسَدِيُّ عَنْ سُفْيَانَ عَنْ عَلْقَمَةَ بْنِ مَرْثَدٍ عَنْ سُلَيْمَانَ بْنِ بُرَيْدَةَ عَنْ أَبِيهِ قَالَكَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يُعَلِّمُهُمْ إِذَا خَرَجُوا إِلَى الْمَقَابِرِ فَكَانَ قَائِلُهُمْ يَقُولُ فِي رِوَايَةِ أَبِي بَكْرٍ السَّلَامُ عَلَى أَهْلِ الدِّيَارِ وَفِي رِوَايَةِ زُهَيْرٍ السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنْ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ وَإِنَّا إِنْ شَاءَ اللَّهُ لَلَاحِقُونَ أَسْأَلُ اللَّهَ لَنَا وَلَكُمْ الْعَافِيَةَ",
+  "indonesian": "Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] dan [Zuhair bin Harb] keduanya berkata, telah menceritakan kepada kami [Muhammad bin Abdullah Al Asadi] dari [Sufyan] dari [Alqamah bin Martsad] dari [Sulaiman bin Buraidah] dari [bapaknya] ia berkata; Rasulullah shallallahu 'alaihi wasallam mengajarkan kepada mereka apa yang mesti mereka kerjakan apabila mereka hendak keluar ziarah kubur. Maka salah seorang dari mereka membaca do'a sebagaimana yang tertera dalam riwayat Abu Bakar; \"AS SALAAMU 'ALA AHLID DIYAAR -sementara dalam riwayat Zuhair- AS SALAAMU 'ALAIKUM AHLAD DIYAARI MINAL MUKMINIIN WAL MUSLIMIIN WA INNAA INSYAA`ALLAHU BIKUM LAAHIQUUN ASALULLAHA LANAA WALAKUMUL 'AAFIYAH (Semoga keselamatan tercurah bagi penghuni (kubur) dari kalangan orang-orang mukmin dan muslim dan kami insya Allah akan menyulul kalian semua. Saya memohon kepada Allah bagi kami dan bagi kalian Al 'Afiyah (keselamatan).\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "muslim:1741": {
+  "id": "muslim:1741",
+  "ref_label": "HR. Muslim no. 1741",
+  "arabic": "حَدَّثَنَا زُهَيْرُ بْنُ حَرْبٍ وَابْنُ نُمَيْرٍ قَالَا حَدَّثَنَا سُفْيَانُ بْنُ عُيَيْنَةَ عَنْ أَبِي الزِّنَادِ عَنْ الْأَعْرَجِ عَنْ أَبِي هُرَيْرَةَ قَالَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ وَلَكِنَّ الْغِنَى غِنَى النَّفْسِ",
+  "indonesian": "Telah menceritakan kepada kami [Zuhair bin Harb] dan [Ibnu Numair] keduanya berkata, telah menceritakan kepada kami [Sufyan bin Uyainah] dari [Abu Zinad] dari [Al A'raj] dari [Abu Hurairah] ia berkata; Rasulullah shallallahu 'alaihi wasallam bersabda: \"Bukanlah kekayaan itu dengan banyaknya harta dunia, akan tetapi kekayaan yang hakiki itu adalah kaya akan jiwa.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
  "muslim:3084": {
   "id": "muslim:3084",
   "ref_label": "HR. Muslim no. 3084",
   "arabic": "حَدَّثَنَا يَحْيَى بْنُ أَيُّوبَ وَقُتَيْبَةُ يَعْنِي ابْنَ سَعِيدٍ وَابْنُ حُجْرٍ قَالُوا حَدَّثَنَا إِسْمَعِيلُ هُوَ ابْنُ جَعْفَرٍ عَنْ الْعَلَاءِ عَنْ أَبِيهِ عَنْ أَبِي هُرَيْرَةَأَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ أَوْ عِلْمٍ يُنْتَفَعُ بِهِ أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",
   "indonesian": "Telah menceritakan kepada kami [Yahya bin Ayyub] dan [Qutaibah] -yaitu Ibnu Sa'id- dan [Ibnu Hujr] mereka berkata; telah menceritakan kepada kami [Isma'il] -yaitu Ibnu Ja'far- dari [Al 'Ala'] dari [Ayahnya] dari [Abu Hurairah], bahwa Rasulullah shallallahu 'alaihi wasallam bersabda: \"Apabila salah seorang manusia meninggal dunia, maka terputuslah segala amalannya kecuali tiga perkara; sedekah jariyah, ilmu yang bermanfa'at baginya dan anak shalih yang selalu mendoakannya.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "muslim:4062": {
+  "id": "muslim:4062",
+  "ref_label": "HR. Muslim no. 4062",
+  "arabic": "و حَدَّثَنَا شَيْبَانُ بْنُ فَرُّوخَ حَدَّثَنَا أَبُو عَوَانَةَ عَنْ مَنْصُورٍ عَنْ إِبْرَاهِيمَ عَنْ مَسْرُوقٍ عَنْ عَائِشَةَأَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَانَ إِذَا عَادَ مَرِيضًا يَقُولُ أَذْهِبْ الْبَاسَ رَبَّ النَّاسِ اشْفِهِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا",
+  "indonesian": "Dan telah menceritakan kepada kami [Syaiban bin Farrukh]; Telah menceritakan kepada kami [Abu 'Awanah] dari [Manshur] dari [Ibrahim] dari [Masruq] dari ['Aisyah] bahwa Rasulullah shallallahu 'alaihi wasallam apabila menjenguk salah seorang di antara kami yang sakit, beliau mengucapkan: 'Wahai Rabb manusia, singkirkanlah penyakit ini dan sembuhkanlah ia Karena hanya Engkaulah yang bisa menyembuhkannya, tiada kesembuhan kecuali dari-Mu, kesembuhan yang tidak akan menyebabkan penyakit lagi.'",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "muslim:4084": {
+  "id": "muslim:4084",
+  "ref_label": "HR. Muslim no. 4084",
+  "arabic": "حَدَّثَنَا هَارُونُ بْنُ مَعْرُوفٍ وَأَبُو الطَّاهِرِ وَأَحْمَدُ بْنُ عِيسَى قَالُوا حَدَّثَنَا ابْنُ وَهْبٍ أَخْبَرَنِي عَمْرٌو وَهُوَ ابْنُ الْحَارِثِ عَنْ عَبْدِ رَبِّهِ بْنِ سَعِيدٍ عَنْ أَبِي الزُّبَيْرِ عَنْ جَابِرٍعَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَنَّهُ قَالَ لِكُلِّ دَاءٍ دَوَاءٌ فَإِذَا أُصِيبَ دَوَاءُ الدَّاءِ بَرَأَ بِإِذْنِ اللَّهِ عَزَّ وَجَلَّ",
+  "indonesian": "Telah menceritakan kepada kami [Harun bin Ma'ruf] dan [Abu Ath Thahir] serta [Ahmad bin 'Isa] mereka berkata; Telah menceritakan kepada kami [Ibnu Wahb]; Telah mengabarkan kepadaku ['Amru] yaitu Ibnu Al Harits dari ['Abdu Rabbih bin Sa'id] dari [Abu Az Zubair] dari [Jabir] dari Rasulullah shallallahu 'alaihi wasallam, beliau bersabda: \"Setiap penyakit ada obatnya. Apabila ditemukan obat yang tepat untuk suatu penyakit, maka akan sembuhlah penyakit itu dengan izin Allah 'azza wajalla.\"",
   "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
   "english": null,
   "english_ref": null,
@@ -54,6 +208,39 @@
   "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
   "english_note": null
  },
+ "muslim:4758": {
+  "id": "muslim:4758",
+  "ref_label": "HR. Muslim no. 4758",
+  "arabic": "حَدَّثَنَا أَبُو كَامِلٍ الْجَحْدَرِيُّ وَإِسْحَقُ بْنُ إِبْرَاهِيمَ وَاللَّفْظُ لِإِسْحَقَ قَالَ أَبُو كَامِلٍ حَدَّثَنَا و قَالَ إِسْحَقُ أَخْبَرَنَا عَبْدُ الْعَزِيزِ بْنُ عَبْدِ الصَّمَدِ الْعَمِّيُّ حَدَّثَنَا أَبُو عِمْرَانَ الْجَوْنِيُّ عَنْ عَبْدِ اللَّهِ بْنِ الصَّامِتِ عَنْ أَبِي ذَرٍّ قَالَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَا أَبَا ذَرٍّ إِذَا طَبَخْتَ مَرَقَةً فَأَكْثِرْ مَاءَهَا وَتَعَاهَدْ جِيرَانَكَ",
+  "indonesian": "Telah menceritakan kepada kami [Abu Kamil Al Jahdari] dan [Ishaq bin Ibrahim] dan lafazh ini milik Ishaq dia berkata; [Abu Kamil] Telah menceritakan kepada kami dan berkata [Ishaq]; Telah mengabarkan kepada kami ['Abdul 'Aziz bin 'Abdush Shamad Al 'Ammi]; Telah menceritakan kepada kami [Abu 'Imran Al Jauni] dari ['Abdullah bin Ash Shamit] dari [Abu Dzar] dia berkata; Rasulullah shallallahu 'alaihi wasallam bersabda: \"Wahai Abu Dzar, Apabila kamu memasak kuah sayur, maka perbanyaklah airnya, dan berikanlah sebagiannya kepada tetanggamu.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": "Abu Dharr reported Allah's Messenger (ﷺ) as saying:Abu Dharr, when you prepare the broth, add water to that and give that (as a present) to your neighbour",
+  "english_ref": "Sahih Muslim, Book 45, Hadith 185",
+  "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
+  "english_note": null
+ },
+ "muslim:4760": {
+  "id": "muslim:4760",
+  "ref_label": "HR. Muslim no. 4760",
+  "arabic": "حَدَّثَنِي أَبُو غَسَّانَ الْمِسْمَعِيُّ حَدَّثَنَا عُثْمَانُ بْنُ عُمَرَ حَدَّثَنَا أَبُو عَامِرٍ يَعْنِي الْخَزَّازَ عَنْ أَبِي عِمْرَانَ الْجَوْنِيِّ عَنْ عَبْدِ اللَّهِ بْنِ الصَّامِتِ عَنْ أَبِي ذَرٍّ قَالَقَالَ لِيَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ لَا تَحْقِرَنَّ مِنْ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ",
+  "indonesian": "Telah menceritakan kepadaku [Abu Ghassan Al Misma'i]; Telah menceritakan kepada kami ['Utsman bin 'Umar]; Telah menceritakan kepada kami [Abu 'Amir] yaitu Al Khazzaz dari [Abu 'Imran Al Jauni] dari ['Abdullah bin Ash Shamit] dari [Abu Dzar] dia berkata; Nabi shallallahu 'alaihi wasallam berkata kepadaku: \"Janganlah kamu menganggap remeh sedikitpun terhadap kebaikan, walaupun kamu hanya bermanis muka kepada saudaramu (sesama muslim) ketika bertemu.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": "Abu Dharr reported:Allah's Apostle (ﷺ) said to me: Don't consider anything insignificant out of good things even if it is that you meet your brother with a cheerful countenance",
+  "english_ref": "Sahih Muslim, Book 45, Hadith 187",
+  "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
+  "english_note": null
+ },
+ "muslim:4816": {
+  "id": "muslim:4816",
+  "ref_label": "HR. Muslim no. 4816",
+  "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ وَابْنُ نُمَيْرٍ قَالَا حَدَّثَنَا عَبْدُ اللَّهِ بْنُ إِدْرِيسَ عَنْ رَبِيعَةَ بْنِ عُثْمَانَ عَنْ مُحَمَّدِ بْنِ يَحْيَى بْنِ حَبَّانَ عَنْ الْأَعْرَجِ عَنْ أَبِي هُرَيْرَةَ قَالَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنْ الْمُؤْمِنِ الضَّعِيفِ وَفِي كُلٍّ خَيْرٌ احْرِصْ عَلَى مَا يَنْفَعُكَ وَاسْتَعِنْ بِاللَّهِ وَلَا تَعْجَزْ وَإِنْ أَصَابَكَ شَيْءٌ فَلَا تَقُلْ لَوْ أَنِّي فَعَلْتُ كَانَ كَذَا وَكَذَا وَلَكِنْ قُلْ قَدَرُ اللَّهِ وَمَا شَاءَ فَعَلَ فَإِنَّ لَوْ تَفْتَحُ عَمَلَ الشَّيْطَانِ",
+  "indonesian": "Telah menceritakan kepada kami [Abu Bakr bin Abu Syaibah] dan [Ibnu Numair] mereka berdua berkata; telah menceritakan kepada kami ['Abdullah bin Idris] dari [Rabi'ah bin 'Utsman] dari [Muhammad bin Yahya bin Habban] dari [Al A'raj] dari [Abu Hurairah] dia berkata; \"Rasulullah shallallahu 'alaihi wasallam bersabda: 'Orang mukmin yang kuat lebih baik dan lebih dicintai oleh Allah Subhanahu wa Ta 'ala daripada orang mukmin yang lemah. Pada masing-masing memang terdapat kebaikan. Capailah dengan sungguh-sungguh apa yang berguna bagimu, mohonlah pertolongan kepada Allah Azza wa Jalla dan janganlah kamu menjadi orang yang lemah. Apabila kamu tertimpa suatu kemalangan, maka janganlah kamu mengatakan; 'Seandainya tadi saya berbuat begini dan begitu, niscaya tidak akan menjadi begini dan begitu'. Tetapi katakanlah; 'lni sudah takdir Allah dan apa yang dikehendaki-Nya pasti akan dilaksanakan-Nya. Karena sesungguhnya ungkapan kata 'law' (seandainya) akan membukakan jalan bagi godaan syetan.'\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
  "muslim:598": {
   "id": "muslim:598",
   "ref_label": "HR. Muslim no. 598",
@@ -65,11 +252,66 @@
   "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
   "english_note": null
  },
+ "muslim:81": {
+  "id": "muslim:81",
+  "ref_label": "HR. Muslim no. 81",
+  "arabic": "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ حَدَّثَنَا أَبُو مُعَاوِيَةَ وَوَكِيعٌ عَنْ الْأَعْمَشِ عَنْ أَبِي صَالِحٍ عَنْ أَبِي هُرَيْرَةَ قَالَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ لَا تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا وَلَا تُؤْمِنُوا حَتَّى تَحَابُّوا أَوَلَا أَدُلُّكُمْ عَلَى شَيْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ أَفْشُوا السَّلَامَ بَيْنَكُمْو حَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ أَنْبَأَنَا جَرِيرٌ عَنْ الْأَعْمَشِ بِهَذَا الْإِسْنَادِ قَالَ قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَالَّذِي نَفْسِي بِيَدِهِ لَا تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا بِمِثْلِ حَدِيثِ أَبِي مُعَاوِيَةَ وَوَكِيعٍ",
+  "indonesian": "Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Abu Mu'awiyah] dan [Waki'] dari [al-A'masy] dari [Abu Shalih] dari [Abu Hurairah] dia berkata, \"Rasulullah shallallahu 'alaihi wasallam bersabda: \"Kalian tidak akan masuk surga hingga kalian beriman, dan tidaklah kalian beriman hingga kalian saling menyayangi. Maukan kalian aku tunjukkan atas sesuatu yang mana apabila kalian mengerjakannya niscaya kalian akan saling menyayangi. Sebarkanlah salam di antara kalian.\" Dan telah menceritakan kepadaku [Zuhair bin Harb] telah memberitakan kepada kami [Jarir] dari [al-A'masy] dengan sanad ini. Dia berkata, \"Rasulullah shallallahu 'alaihi wasallam bersabda: \"Demi Dzat yang jiwaku berada di tangan-Nya, kalian tidak akan masuk surga hingga kalian beriman, \" sebagaimana hadits Abu Mu'awiyah dan Waki'.\"",
+  "attribution": "Terjemah Lidwa Pusaka, penomoran Lidwa (via github.com/gadingnst/hadith-api, MIT)",
+  "english": "Abu Huraira reported:The Messenger of Allah (may peace and blessing be upon him) observed: You shall not enter Paradise so long as you do not affirm belief (in all those things which are the articles of faith) and you will not believe as long as you do not love one another. Should I not direct you to a thing which, if you do, will foster love amongst you: (i. e.) give currency to (the practice of paying salutation to one another by saying) as-salamu alaikum",
+  "english_ref": "Sahih Muslim, Book 1, Hadith 101",
+  "english_attribution": "English: fawazahmed0/hadith-api (public domain), matched to this hadith by its Arabic text",
+  "english_note": null
+ },
  "quran:14:22": {
   "id": "quran:14:22",
   "ref_label": "QS. Ibrahim 14:22",
   "arabic": "وَقَالَ ٱلشَّيْطَـٰنُ لَمَّا قُضِىَ ٱلْأَمْرُ إِنَّ ٱللَّهَ وَعَدَكُمْ وَعْدَ ٱلْحَقِّ وَوَعَدتُّكُمْ فَأَخْلَفْتُكُمْ ۖ وَمَا كَانَ لِىَ عَلَيْكُم مِّن سُلْطَـٰنٍ إِلَّآ أَن دَعَوْتُكُمْ فَٱسْتَجَبْتُمْ لِى ۖ فَلَا تَلُومُونِى وَلُومُوٓا۟ أَنفُسَكُم ۖ مَّآ أَنَا۠ بِمُصْرِخِكُمْ وَمَآ أَنتُم بِمُصْرِخِىَّ ۖ إِنِّى كَفَرْتُ بِمَآ أَشْرَكْتُمُونِ مِن قَبْلُ ۗ إِنَّ ٱلظَّـٰلِمِينَ لَهُمْ عَذَابٌ أَلِيمٌ",
   "indonesian": "Dan setan berkata ketika perkara (hisab) telah diselesaikan, \"Sesungguhnya Allah telah menjanjikan kepadamu janji yang benar, dan aku pun telah menjanjikan kepadamu tetapi aku menyalahinya. Tidak ada kekuasaan bagiku terhadapmu, melainkan (sekedar) aku menyeru kamu lalu kamu mematuhi seruanku, oleh sebab itu janganlah kamu mencerca aku, tetapi cercalah dirimu sendiri. Aku tidak dapat menolongmu, dan kamu pun tidak dapat menolongku. Sesungguhnya aku tidak membenarkan perbuatanmu mempersekutukan aku (dengan Allah) sejak dahulu.\" Sungguh, orang yang zalim akan mendapat siksaan yang pedih.",
+  "attribution": "Terjemah Kemenag RI (via quran.com, resource 33)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "quran:16:18": {
+  "id": "quran:16:18",
+  "ref_label": "QS. An-Nahl 16:18",
+  "arabic": "وَإِن تَعُدُّوا۟ نِعْمَةَ ٱللَّهِ لَا تُحْصُوهَآ ۗ إِنَّ ٱللَّهَ لَغَفُورٌ رَّحِيمٌ",
+  "indonesian": "Dan jika kamu menghitung nikmat Allah, niscaya kamu tidak akan mampu menghitungnya. Sungguh, Allah benar-benar Maha Pengampun, Maha Penyayang.",
+  "attribution": "Terjemah Kemenag RI (via quran.com, resource 33)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "quran:28:78": {
+  "id": "quran:28:78",
+  "ref_label": "QS. Al-Qasas 28:78",
+  "arabic": "قَالَ إِنَّمَآ أُوتِيتُهُۥ عَلَىٰ عِلْمٍ عِندِىٓ ۚ أَوَلَمْ يَعْلَمْ أَنَّ ٱللَّهَ قَدْ أَهْلَكَ مِن قَبْلِهِۦ مِنَ ٱلْقُرُونِ مَنْ هُوَ أَشَدُّ مِنْهُ قُوَّةً وَأَكْثَرُ جَمْعًا ۚ وَلَا يُسْـَٔلُ عَن ذُنُوبِهِمُ ٱلْمُجْرِمُونَ",
+  "indonesian": "Dia (Karun) berkata, \"Sesungguhnya aku diberi (harta itu), semata-mata karena ilmu yang ada padaku.\" Tidakkah dia tahu, bahwa Allah telah membinasakan umat-umat sebelumnya yang lebih kuat daripadanya, dan lebih banyak mengumpulkan harta? Dan orang-orang yang berdosa itu tidak perlu ditanya tentang dosa-dosa mereka.",
+  "attribution": "Terjemah Kemenag RI (via quran.com, resource 33)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "quran:31:18": {
+  "id": "quran:31:18",
+  "ref_label": "QS. Luqman 31:18",
+  "arabic": "وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِى ٱلْأَرْضِ مَرَحًا ۖ إِنَّ ٱللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ",
+  "indonesian": "Dan janganlah kamu memalingkan wajah dari manusia (karena sombong) dan janganlah berjalan di bumi dengan angkuh. Sungguh, Allah tidak menyukai orang-orang yang sombong dan membanggakan diri.",
+  "attribution": "Terjemah Kemenag RI (via quran.com, resource 33)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "quran:42:11": {
+  "id": "quran:42:11",
+  "ref_label": "QS. Ash-Shuraa 42:11",
+  "arabic": "فَاطِرُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ جَعَلَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا وَمِنَ ٱلْأَنْعَـٰمِ أَزْوَٰجًا ۖ يَذْرَؤُكُمْ فِيهِ ۚ لَيْسَ كَمِثْلِهِۦ شَىْءٌ ۖ وَهُوَ ٱلسَّمِيعُ ٱلْبَصِيرُ",
+  "indonesian": "(Allah) Pencipta langit dan bumi. Dia menjadikan bagi kamu pasangan-pasangan dari jenis kamu sendiri, dan dari jenis hewan ternak pasangan-pasangan (juga). Dijadikan-Nya kamu berkembang biak dengan jalan itu. Tidak ada sesuatu pun yang serupa dengan Dia. Dan Dia Yang Maha Mendengar, Maha Melihat.",
   "attribution": "Terjemah Kemenag RI (via quran.com, resource 33)",
   "english": null,
   "english_ref": null,
@@ -109,11 +351,33 @@
   "english_attribution": null,
   "english_note": null
  },
+ "quran:60:8": {
+  "id": "quran:60:8",
+  "ref_label": "QS. Al-Mumtahanah 60:8",
+  "arabic": "لَّا يَنْهَىٰكُمُ ٱللَّهُ عَنِ ٱلَّذِينَ لَمْ يُقَـٰتِلُوكُمْ فِى ٱلدِّينِ وَلَمْ يُخْرِجُوكُم مِّن دِيَـٰرِكُمْ أَن تَبَرُّوهُمْ وَتُقْسِطُوٓا۟ إِلَيْهِمْ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُقْسِطِينَ",
+  "indonesian": "Allah tidak melarang kamu berbuat baik dan berlaku adil terhadap orang-orang yang tidak memerangimu dalam urusan agama dan tidak mengusir kamu dari kampung halamanmu. Sesungguhnya Allah mencintai orang-orang yang berlaku adil.",
+  "attribution": "Terjemah Kemenag RI (via quran.com, resource 33)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
  "quran:7:12": {
   "id": "quran:7:12",
   "ref_label": "QS. Al-A'raf 7:12",
   "arabic": "قَالَ مَا مَنَعَكَ أَلَّا تَسْجُدَ إِذْ أَمَرْتُكَ ۖ قَالَ أَنَا۠ خَيْرٌ مِّنْهُ خَلَقْتَنِى مِن نَّارٍ وَخَلَقْتَهُۥ مِن طِينٍ",
   "indonesian": "(Allah) berfirman, \"Apakah yang menghalangimu (sehingga) kamu tidak bersujud (kepada Adam) ketika Aku menyuruhmu?\" (Iblis) menjawab, \"Aku lebih baik daripada dia. Engkau ciptakan aku dari api, sedangkan dia Engkau ciptakan dari tanah.\"",
+  "attribution": "Terjemah Kemenag RI (via quran.com, resource 33)",
+  "english": null,
+  "english_ref": null,
+  "english_attribution": null,
+  "english_note": null
+ },
+ "quran:7:31": {
+  "id": "quran:7:31",
+  "ref_label": "QS. Al-A'raf 7:31",
+  "arabic": "۞ يَـٰبَنِىٓ ءَادَمَ خُذُوا۟ زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ وَكُلُوا۟ وَٱشْرَبُوا۟ وَلَا تُسْرِفُوٓا۟ ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ",
+  "indonesian": "Wahai anak cucu Adam! Pakailah pakaianmu yang bagus pada setiap (memasuki) masjid, makan dan minumlah, tetapi jangan berlebihan! Sesungguhnya, Allah tidak menyukai orang yang berlebih-lebihan.",
   "attribution": "Terjemah Kemenag RI (via quran.com, resource 33)",
   "english": null,
   "english_ref": null,

@@ -11,8 +11,8 @@ export const AW=w=>`audio/w/${w}.mp3`; // word clips re-cut from the ayah record
 export const AA=a=>`audio/a/${a}.mp3`, AV=v=>`audio/v/${v}.mp3`;
 export const BY=Object.fromEntries(DATA.map(s=>[s.no,s]));
 export const ORDER=[114,113,112,111,110,109,108,107,106,105];
-// ORDER stays the original 10: it decides the villagers' house plots, the bosses and when the Akhlak / Dagang chapters
-// open. SURAHS adds Al-Fatihah in front for everything a player learns, plants and reviews (shop, Buku Kata, well, progress).
+// ORDER stays the original 10: it decides the villagers' house plots, the bosses and when the Dagang chapter
+// opens. SURAHS adds Al-Fatihah in front for everything a player learns, plants and reviews (shop, Buku Kata, well, progress).
 export const SURAHS=[1,...ORDER];
 // Ricky (2026-11-21): a new surah is hard to memorise at once. From Al-Kafirun to Al-Fil, a surah with more than 4 ayat is
 // practised in parts of at most 4 ayat (arranging the ayat, reading it aloud, watering). The parts are even
@@ -104,11 +104,26 @@ export const HAMD_HARVEST={
 export const KAKEK={npc:'Kakek Umar',look:{bust:'kakek',hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A',beardC:'#F2F2F2',face:'old',skin:'#DBA273'}};
 /* The human stories after a surah (js/cerita.js, content/cerita/<no>.json). A surah listed here blocks the next one until
    its stories are resolved. Add a surah's ids here when its file is written. */
-export const CERITA={1:['1-1','1-2'],114:['114-1','114-2'],113:['113-1','113-2'],111:['111-1','111-2','111-3']};
-export const CAST={adik:QUEST[1],bima:QUEST[114],sari:QUEST[113],tono:QUEST[111],
+export const CERITA={1:['1-1','1-2'],114:['114-1','114-2'],113:['113-1','113-2'],112:['112-1','112-2'],111:['111-1','111-2','111-3'],110:['110-1','110-2'],109:['109-1','109-2'],108:['108-1','108-2'],107:['107-1','107-2','107-3'],106:['106-1','106-2'],105:['105-1','105-2']};
+export const CAST={adik:QUEST[1],bima:QUEST[114],sari:QUEST[113],dodi:QUEST[112],tono:QUEST[111],kades:QUEST[110],raka:QUEST[109],laila:QUEST[108],darto:QUEST[107],hasan:QUEST[106],rina:QUEST[105],
  wati:{npc:'Bu Wati',look:{girl:true,face:'woman',hijab:'#D0743F',shirt:'#5FA85B',pants:'#6B4A2A'}},
  butono:{npc:'Bu Tono',look:{girl:true,face:'woman',hijab:'#C8463A',shirt:'#B8862B',pants:'#5A3820',pin:true}},
  joko:{npc:'Pak Joko',look:{hair:'#2B1D12',shirt:'#8A6A48',pants:'#5A4632',hat:'#E8C069',face:'man',skin:'#C98F60'}},
+ mira:{npc:'Mira',look:{girl:true,hijab:'#4F7FB0',shirt:'#E6C06A',hair:'#5A3820',pants:'#3E4F6F'}},
+ ibudodi:{npc:'Ibu Dodi',look:{girl:true,face:'woman',hijab:'#8FBF9F',shirt:'#A8685A',pants:'#5A4632'}},
+ anton:{npc:'Anton',look:{hair:'#7A4A24',shirt:'#C98A3A',pants:'#4A3A2A',style:1}},
+ agus:{npc:'Agus',look:{hair:'#1F1712',shirt:'#2F8F8A',pants:'#3B3B4A',style:2}},
+ rustam:{npc:'Pak Rustam',look:{hair:'#4A4038',shirt:'#7A8A5A',pants:'#5A4632',hat:'#C9A86A',face:'man'}},
+ jati:{npc:'Jati',look:{hair:'#3B2A1A',shirt:'#6A8FC0',pants:'#5A4632',style:1}},
+ lestari:{npc:'Lestari',look:{girl:true,hijab:'#D8729A',shirt:'#F0E2C0',hair:'#2B1D12',pants:'#8A5B7A'}},
+ ibulaila:{npc:'Ibu Laila',look:{girl:true,face:'woman',hijab:'#C9A24A',shirt:'#3F7F7A',pants:'#4A3A2A'}},
+ udin:{npc:'Udin',look:{hair:'#2B1D12',shirt:'#B08A5A',pants:'#5A4A3A',style:2,young:1}},
+ siti:{npc:'Siti',look:{girl:true,hijab:'#A8B87A',shirt:'#C98A6A',hair:'#2B1D12',pants:'#6A5A4A',young:1}},
+ wiryo:{npc:'Pak Wiryo',look:{hair:'#5A5048',shirt:'#6A6F9A',pants:'#2B2B3B',hat:'#F2F2F2',face:'man'}},
+ rahma:{npc:'Bu Rahma',look:{girl:true,face:'woman',hijab:'#3A5A40',shirt:'#A3B18A',pants:'#588157'}},
+ budi:{npc:'Budi',look:{hair:'#2B1D12',shirt:'#A8553A',pants:'#4A3A2A',style:1}},
+ bondan:{npc:'Bondan',look:{hair:'#17120E',shirt:'#4A4A55',pants:'#2E2E2E',style:2}},
+ gilang:{npc:'Gilang',look:{hair:'#1A1A1A',shirt:'#E63946',pants:'#1D3557',style:1}},
  sekar:{npc:'Sekar',look:{girl:true,style:2,hair:'#2B1D12',shirt:'#E58A9A',pants:'#8D5BB5',skin:'#D9A066',young:1}},
  ustaz:{npc:'Ustaz Hamid',look:{hair:'#2B1D12',shirt:'#EDE6D6',pants:'#5A4632',hat:'#33333D',face:'man',skin:'#C98F60'}},
  fikri:{npc:'Fikri',look:{hair:'#3B2A1A',shirt:'#8D5BB5',pants:'#3B3B4A',style:2}}};

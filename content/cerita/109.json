@@ -1,0 +1,244 @@
+{
+ "surat": 109,
+ "cerita": [
+  {
+   "id": "109-1",
+   "judul": "Kalau Kamu Temanku",
+   "tempat": "kampung",
+   "temui": "raka",
+   "petunjuk": "Raka sedang bersama Jati di Kampung. Wajahnya bingung. Temui Raka.",
+   "pemain": {
+    "raka": [
+     -0.9,
+     -3.3
+    ],
+    "jati": [
+     0.8,
+     -3.3
+    ]
+   },
+   "aku": [
+    0,
+    -2.2
+   ],
+   "langkah": [
+    {
+     "kata": "Raka! Besok keluargaku beribadah. Kamu ikut, ya. Sekali saja!",
+     "siapa": "jati",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Nanti gantian, aku ikut ibadahmu. Adil, kan?",
+     "siapa": "jati",
+     "rasa": "biasa"
+    },
+    {
+     "narasi": "Raka menarikmu ke samping dan berbisik."
+    },
+    {
+     "kata": "{n}, Jati teman baikku. Kalau kutolak, nanti dia marah.",
+     "siapa": "raka",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Kalau kamu temanku, kamu pasti mau!",
+     "siapa": "jati",
+     "rasa": "khas"
+    },
+    {
+     "tanya": "Ayat mana yang menjawab ajakan Jati?",
+     "benar": 2,
+     "pilihan": [
+      1,
+      2,
+      3
+     ],
+     "ya": "Betul. Aku tidak akan menyembah apa yang kamu sembah."
+    },
+    {
+     "baca": [
+      2,
+      4
+     ]
+    },
+    {
+     "kata": "Kalau cuma sekali, tetap tidak boleh?",
+     "siapa": "raka",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Tidak boleh, Raka. Ibadah bukan mainan yang bisa ditukar. Kita hanya menyembah Allah.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Tapi kamu bisa menolak dengan sopan. Tidak perlu marah, tidak perlu mengejek.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Jati, maaf. Aku tidak bisa ikut ibadahmu, walaupun cuma sekali. Aku hanya menyembah Allah.",
+     "siapa": "raka",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Jadi… kita tidak berteman lagi?",
+     "siapa": "jati",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Tetap berteman, dong! Lusa kita main gasing, yuk.",
+     "siapa": "raka",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Setuju! Tapi gasingku pasti menang.",
+     "siapa": "jati",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Lusanya, Raka dan Jati bermain gasing sampai sore."
+  },
+  {
+   "id": "109-2",
+   "judul": "Atap Rumah Jati",
+   "tempat": "hutan",
+   "temui": "raka",
+   "petunjuk": "Semalam angin kencang. Raka ada di dekat rumah Jati, di Hutan.",
+   "pemain": {
+    "raka": [
+     -8.4,
+     1.5
+    ],
+    "jati": [
+     -7,
+     1.9
+    ],
+    "fikri": [
+     -5.6,
+     1.5
+    ]
+   },
+   "aku": [
+    -7,
+    3.1
+   ],
+   "benda": [
+    [
+     "pondok0",
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "langkah": [
+    {
+     "kata": "{n}, semalam angin kencang sekali. Atap rumah Jati rusak!",
+     "siapa": "raka",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Hujan masuk ke rumah. Adikku kedinginan.",
+     "siapa": "jati",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Kasihan… Tapi agamanya berbeda dengan kita. Apa kita boleh menolong?",
+     "siapa": "fikri",
+     "rasa": "biasa"
+    },
+    {
+     "tanya": "Ayat mana yang menjelaskan bahwa agama kita masing-masing?",
+     "benar": 6,
+     "pilihan": [
+      6,
+      3,
+      2
+     ],
+     "ya": "Betul. Untukmu agamamu, dan untukku agamaku."
+    },
+    {
+     "baca": [
+      6
+     ]
+    },
+    {
+     "kata": "Ibadah kita tidak dicampur. Tapi berbuat baik kepada Jati tetap boleh. Allah sendiri yang menjelaskannya.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "quran:60:8"
+    },
+    {
+     "kata": "Apa sahabat Rasulullah ﷺ pernah mengalami hal seperti ini?",
+     "siapa": "fikri",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Pernah. Asma' punya ibu yang belum masuk Islam. Ia bertanya kepada Rasulullah ﷺ.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "bukhari:2427",
+     "mulai": "Ibuku menemuiku"
+    },
+    {
+     "kata": "Jadi, berbeda agama bukan alasan untuk berhenti berbuat baik.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Kalau begitu, tunggu apa lagi? Aku ambil tangga!",
+     "siapa": "fikri",
+     "rasa": "senang"
+    },
+    {
+     "pindah": "hutan",
+     "malam": 0,
+     "pemain": {
+      "raka": [
+       -8.4,
+       1.5
+      ],
+      "jati": [
+       -7,
+       1.9
+      ],
+      "fikri": [
+       -5.6,
+       1.5
+      ]
+     },
+     "aku": [
+      -7,
+      3.1
+     ],
+     "benda": [
+      [
+       "pondok1",
+       [
+        0,
+        0
+       ]
+      ]
+     ],
+     "narasi": "Semua bekerja bersama. Sebelum sore, atapnya sudah tertutup lagi."
+    },
+    {
+     "kata": "Terima kasih, semuanya. Kukira kalian tidak akan datang.",
+     "siapa": "jati",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Kami pasti datang, Jati. Kita kan teman.",
+     "siapa": "raka",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Malam itu hujan turun lagi. Rumah Jati tetap kering."
+  }
+ ]
+}

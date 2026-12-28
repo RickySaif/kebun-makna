@@ -1,0 +1,220 @@
+{
+ "surat": 110,
+ "cerita": [
+  {
+   "id": "110-1",
+   "judul": "Desa yang Kalah",
+   "tempat": "desa",
+   "temui": "kades",
+   "petunjuk": "Pak Kades dan Agus ada di alun-alun Desa. Temui Pak Kades.",
+   "pemain": {
+    "kades": [
+     -2.2,
+     4.2
+    ],
+    "agus": [
+     -0.6,
+     4.9
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "{n}, desa kita menang lomba panen, alhamdulillah. Tapi coba dengar Agus.",
+     "siapa": "kades",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Kita juara! Desa seberang payah. Panen mereka cuma sedikit!",
+     "siapa": "agus",
+     "rasa": "khas"
+    },
+    {
+     "pindah": "desa",
+     "malam": 0,
+     "pemain": {
+      "kades": [
+       -2.6,
+       4.2
+      ],
+      "agus": [
+       -1.2,
+       4.8
+      ],
+      "rustam": [
+       0.4,
+       4.4
+      ]
+     },
+     "aku": [
+      -0.6,
+      6.2
+     ],
+     "benda": [
+      [
+       "gerobak",
+       [
+        2.2,
+        5
+       ]
+      ]
+     ],
+     "narasi": "Sebuah gerobak berhenti di alun-alun. Seorang petani dari desa seberang turun. Kepalanya menunduk."
+    },
+    {
+     "kata": "Assalamu'alaikum. Saya Pak Rustam. Tanaman kami rusak karena banjir. Boleh kami minta sedikit benih?",
+     "siapa": "rustam",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Nah, benar, kan? Mereka memang tidak bisa bertani.",
+     "siapa": "agus",
+     "rasa": "khas"
+    },
+    {
+     "tanya": "Kemenangan itu datangnya dari siapa? Pilih ayatnya.",
+     "benar": 1,
+     "pilihan": [
+      3,
+      1,
+      2
+     ],
+     "ya": "Betul. Pertolongan Allah, lalu kemenangan."
+    },
+    {
+     "baca": [
+      1,
+      2
+     ]
+    },
+    {
+     "kata": "Hujan turun pada waktunya, dan hama tidak datang. Kita tidak bisa membuat itu sendiri, Agus. Allah yang menolong kita.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Jadi… aku menyombongkan sesuatu yang bukan buatanku?",
+     "siapa": "agus",
+     "rasa": "sedih"
+    },
+    {
+     "kartu": "quran:31:18"
+    },
+    {
+     "kata": "Pak Rustam, maafkan aku. Tadi aku mengejek desa Bapak.",
+     "siapa": "agus",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Tidak apa-apa, Nak. Doakan panen kami berikutnya, ya.",
+     "siapa": "rustam",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Aamiin! Biar aku yang mengangkat karung benihnya ke gerobak.",
+     "siapa": "agus",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Agus ikut ke desa seberang dan tinggal sehari untuk membantu menanam."
+  },
+  {
+   "id": "110-2",
+   "judul": "Nama di Piala",
+   "tempat": "desa",
+   "temui": "kades",
+   "petunjuk": "Pak Kades membawa piala ke alun-alun Desa. Temui dia.",
+   "pemain": {
+    "kades": [
+     -2.2,
+     4.2
+    ],
+    "joko": [
+     -0.6,
+     4.9
+    ],
+    "wati": [
+     0.8,
+     4.2
+    ]
+   },
+   "benda": [
+    [
+     "emas",
+     [
+      -3.3,
+      4.9
+     ]
+    ]
+   ],
+   "aku": [
+    -1.6,
+    6.1
+   ],
+   "langkah": [
+    {
+     "kata": "Lihat pialanya, {n}! Di bawahnya akan kutulis: PAK KADES, PEMENANG LOMBA PANEN.",
+     "siapa": "kades",
+     "rasa": "senang"
+    },
+    {
+     "narasi": "Pak Joko dan Bu Wati saling memandang. Mereka tidak berkata apa-apa."
+    },
+    {
+     "kata": "Pak Kades, siapa saja yang menanam dan memanen waktu itu?",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Semua warga. Tapi aku kan yang memimpin…",
+     "siapa": "kades",
+     "rasa": "biasa"
+    },
+    {
+     "tanya": "Apa yang Allah perintahkan saat kemenangan datang?",
+     "benar": 3,
+     "pilihan": [
+      2,
+      3,
+      1
+     ],
+     "ya": "Betul. Bertasbih, memuji Allah, dan memohon ampun."
+    },
+    {
+     "baca": [
+      3
+     ]
+    },
+    {
+     "kata": "Memohon ampun? Padahal aku sedang menang…",
+     "siapa": "kades",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Waktu menang, kita mudah lupa bahwa semuanya dari Allah. Rasulullah ﷺ mengamalkan ayat ini dalam salatnya.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "bukhari:775",
+     "mulai": "Saat rukuk dan sujud Nabi"
+    },
+    {
+     "kata": "Astagfirullah. Tadi aku ingin dipuji sendirian.",
+     "siapa": "kades",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Pak Joko, Bu Wati, panen ini hasil kerja kalian juga. Terima kasih.",
+     "siapa": "kades",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Sama-sama, Pak. Alhamdulillah, kita diberi panen yang baik.",
+     "siapa": "joko",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Di bawah piala itu sekarang tertulis: Alhamdulillah. Panen seluruh warga desa."
+  }
+ ]
+}

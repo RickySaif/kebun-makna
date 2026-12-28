@@ -6,7 +6,9 @@ Ustaz meninjau seluruh versi beta (https://rickysaif.github.io/kebun-makna/beta/
 - Kalimat cerita dan dialog ditulis oleh Claude. Kalimat yang merangkum hadis/ayat telah ditinjau kesesuaiannya dengan teks sumber.
 - Catatan penomoran hadis: nomor Bukhari/Muslim memakai **penomoran Lidwa Pusaka**, yang bisa berbeda dari penomoran sunnah.com / Fuad Abdul Baqi. Periksa teksnya, bukan hanya nomornya.
 
-## Bab "Akhlak Seorang Muslim"
+## Bab "Akhlak Seorang Muslim" (dihapus 2026-12-28)
+Bab ini sudah tidak ada di game. Tema dan sumbernya dipakai lagi di cerita-cerita warga (lihat bagian terakhir). Tabel ini disimpan sebagai catatan.
+
 Bab ini terbuka setelah pemain menyelesaikan 10 surat dan game boss ke-4 (Serangan Hama Ulat). Di setiap kisah, seorang warga punya masalah; pemain memilih hadis/ayat yang tepat dari tiga pilihan, lalu sumbernya ditampilkan lengkap dan warga menceritakan apa yang akan ia lakukan.
 
 | # | cerita | file | sumber yang dikutip | kalimat di cerita yang merangkum sumber |
@@ -252,3 +254,34 @@ Latar (Ricky): sebelum ada TV, radio, dan internet. Desa jauh dari kota, jadi wa
 | 113-2 Bunga yang Paling Tinggi | Al-Falaq 5 | `quran:4:32`, `bukhari:12` | "Rasa iri bisa datang kepada siapa saja. Tapi jangan diikuti sampai merugikan orang lain. Kalau rasa itu datang, mintalah kepada Allah." (bacaan tingkat anak untuk *apabila dia dengki*) |
 
 Ayat 4 (sihir) sengaja tidak diberi cerita; artinya tetap diajarkan di pelajaran suratnya.
+
+## Cerita Al-Ikhlas (2026-12-28) — BELUM ditinjau ustaz
+Gagasan 112-1 dari Ricky: Mira putus asa karena ibunya sakit, lalu ingin berdoa kepada ayah dan ibu pemain di makam mereka.
+
+| cerita | ayat yang diulang | kartu | **mohon dicek** |
+|---|---|---|---|
+| 112-1 Hanya kepada Allah | Al-Ikhlas 1–2 | `muslim:1620`, `muslim:4084`, `muslim:4062` | (a) "Islam melarang kita berdoa kepada orang yang sudah meninggal, walaupun mereka orang baik." (b) "Kita yang mendoakan mereka, bukan meminta kepada mereka." (c) Ziarah kubur boleh, dan doanya tetap kepada Allah. (d) "Dokter dan obat hanya jalan. Yang menyembuhkan itu Allah." (e) Ibu sembuh di akhir cerita. Supaya anak tidak mengira doa pasti langsung dikabulkan, sebelumnya ada: "Kita terus berobat dan terus berdoa, Dodi. Apa pun yang terjadi, Allah tempat kita berharap." |
+| 112-2 Pertanyaan Anton | Al-Ikhlas 3 dan 4 | `quran:42:11`, `bukhari:3034`, `bukhari:6827` | (a) "Allah tidak diciptakan. Allah yang menciptakan segala sesuatu." (b) Apakah `bukhari:3034` cocok untuk anak kecil? (c) "Tentang Allah, kita hanya mengatakan apa yang Allah dan Rasul-Nya ajarkan." |
+
+Di Desa sekarang ada makam ayah dan ibu (tanpa tulisan). Kalau diketuk: "Makam Ayah dan Ibu. Kamu berdoa: ya Allah, ampunilah dan sayangilah mereka." Doa ini kalimat kami sendiri, bukan kutipan. **Mohon dicek** juga bentuk makam dan bunga di atasnya.
+
+## Cerita An-Nasr sampai Al-Fil, dan perubahan Al-Fatihah (2026-12-28) — BELUM ditinjau ustaz
+Daftar cerita disetujui Ricky. Semua kartu disalin persis dari `sources` (`content/cerita/sumber.json`). Kalau sanadnya panjang, kartu mulai dari isi hadis (`mulai`, `sampai` di berkas cerita); teks lengkap ada di "Lihat lengkap". Bab "Akhlak Seorang Muslim" dihapus karena temanya sudah masuk ke cerita-cerita ini.
+
+| cerita | ayat yang diulang | kartu | **mohon dicek** |
+|---|---|---|---|
+| 1-1 Siapa yang Menjaga Kita? | Al-Fatihah 2–3 | `muslim:598` | (a) ar-Rāghib al-Aṣfahānī "ulama bahasa sekitar seribu tahun yang lalu" (wafat sekitar awal abad ke-5 atau ke-6 H; ulama berbeda pendapat). (b) "Rabb: ra-ba-ba. Tarbiyah: ra-ba-wa, yang dekat dengan arti tumbuh." Akar katanya memang berbeda; ar-Rāghib menghubungkan maknanya. (c) Renungan Ricky: "waktu kita sedang susah, Allah juga sedang menumbuhkan kita". Pemain menjawab "Kakak percaya begitu", bukan tafsir atas kejadian tertentu |
+| 1-2 Sedih, tapi Tidak Tahu Kenapa | Al-Fatihah 5, 6–7 | `muslim:4816` | "Kita minta ditunjukkan jalan orang-orang yang diberi nikmat. Jadi waktu sedih pun, kita tetap melangkah ke hal yang baik untuk kita." (bergerak, menolong, belajar, salat) |
+| 110-1 Desa yang Kalah | An-Nasr 1–2 | `quran:31:18` | An-Nasr tentang kemenangan yang Allah berikan kepada Rasulullah ﷺ; di sini dipakai untuk kemenangan kecil: "Allah yang menolong kita" |
+| 110-2 Nama di Piala | An-Nasr 3 | `bukhari:775` | "Waktu menang, kita mudah lupa bahwa semuanya dari Allah." |
+| 109-1 Kalau Kamu Temanku | Al-Kafirun 2 dan 4 | – | Teman beda agama (Jati), agamanya tidak disebut. Ayat 1 sengaja tidak dibacakan di depan Jati. "Ibadah bukan mainan yang bisa ditukar. Kita hanya menyembah Allah." |
+| 109-2 Atap Rumah Jati | Al-Kafirun 6 | `quran:60:8`, `bukhari:2427` | "Ibadah kita tidak dicampur. Tapi berbuat baik kepada Jati tetap boleh." Hadis Asma' tentang ibunya dipakai untuk teman (**mohon dicek** kesesuaiannya) |
+| 108-1 Kebun yang Kecil | Al-Kautsar 1 | `quran:16:18`, `muslim:1741` | "Ayat ini untuk Nabi Muhammad ﷺ. Kita juga diberi Allah banyak nikmat." Ayat 3 sengaja tidak dipakai untuk anak yang mengejek |
+| 108-2 Disuruh Ibu Lagi | Al-Kautsar 2 | `bukhari:5514` | "Kita salat karena Allah, bukan supaya cepat selesai." |
+| 107-1 Wajah Pak Darto | Al-Ma'un 1–2 | `muslim:4760`, `bukhari:5546` | Pemain berkata "Aku dan Ara juga yatim" (disetujui Ricky) |
+| 107-2 Kalau Ada yang Melihat | Al-Ma'un 4–7 | `bukhari:2292` | (a) "Kalau supaya dilihat orang, itu namanya riya." (b) Terjemah Lidwa: "Kemudian dia bersyukur kepada Allah", sedangkan teks Arabnya فَشَكَرَ اللَّهُ لَهُ. Teks tidak kami ubah |
+| 107-3 Sop Bu Rahma | Al-Ma'un 3 | `muslim:4758` | "Kita diajak saling mengingatkan untuk memberi makan orang miskin." |
+| 106-1 Beras yang Basah | Quraisy 1–2 | `quran:28:78`, `muslim:147` | Budi dibandingkan dengan Karun: "Ia juga berkata begitu." |
+| 106-2 Sumur yang Hampir Kering | Quraisy 3–4 | `quran:7:31`, `bukhari:194` | "Makanan, air, dan rasa aman itu dari Allah. Kita menyembah-Nya, dan kita jaga pemberian-Nya." |
+| 105-1 Siapa yang Paling Kuat? | Al-Fil 1–2 | `bukhari:5649` | "Mereka kuat, tapi memakai kekuatannya untuk merusak. Akhirnya sia-sia." |
+| 105-2 Salam untuk Bondan | Al-Fil 3–5 | `muslim:81` | "Pasukan itu datang untuk menghancurkan Ka'bah. Bondan bukan mereka. Dia masih bisa berubah." |

@@ -78,8 +78,7 @@ hooks.atur = box => { accountBox(box); box.prepend(settingsBox()); box.prepend(d
 // The chapters and the read-aloud watering plug into the farm. Every way into the game must install them (a brand-new
 // account used to skip this and water with the old quiz for its whole first session).
 function installChapters() {
-  import('./akhlak.js').then(m => m.installAkhlak()).catch(() => {}); // next chapter, only after boss4 + 10 surahs
-  import('./dagang.js').then(m => m.installDagang()).catch(() => {}); // Perjalanan Dagang: same unlock, new surahs
+  import('./dagang.js').then(m => m.installDagang()).catch(() => {}); // Perjalanan Dagang: after boss4 + 10 surahs, new surahs
   return import('./siram.js').then(m => m.installSiram()).catch(() => {}); // watering = reading the surah aloud (ladder 1–5) + daily village events
 }
 async function bootGame(skipModel) {

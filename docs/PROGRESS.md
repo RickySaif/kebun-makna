@@ -8,9 +8,9 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Play it:** `node tools/serve.mjs` in the repo, then open `http://localhost:8765/#/tamu` (guest mode, no account; works only on localhost). Not `python3 -m http.server`: it drops connections when the many pictures load at once.
 - **Tests and pictures** need Node and Google Chrome. In the repo: `npm i --no-save playwright@1.56.1 @supabase/supabase-js@2.45.4 three@0.170.0` (never commit `node_modules`). With the server running: `node tests/village-stories.mjs`. To render a place again: `DEPS=$PWD node tools/scenes/render.mjs place desa` (heavy: one render at a time, not beside tests).
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
-- **Next:** stories for the other seven surahs (Al-Ikhlas next), a real iPhone, the signed-in tests, the boss games' scenery.
+- **Next:** ustaz review of all new stories, a real iPhone, the signed-in tests, the boss games' scenery.
 
-## 2026-12-28 — New opening, Kakek's new role, Al-Falaq stories, Nenek Sari's home (NOT live; needs the ustaz)
+## 2026-12-28 — New opening, Kakek's new role, Al-Falaq stories, Nenek Sari's home (merged to `main` 2026-12-29 at Ricky's request; the ustaz has not reviewed the new stories yet)
 - **Period:** before TV, radio and the internet. News comes by letter.
 - **Opening** (`js/prolog.js`): `prolog()` "Lima tahun yang lalu" at the pesantren (new place `pesantren`): the children open and read Kakek's letter about the accident themselves, then cry together. "Lewati" skips it. Plays once (`S.prolog`), only for new players. Then Kakek's welcome explains the five years, the neglected mushola and why villagers cannot learn alone.
 - **Note and promise** (`janji()`, same file): in the mushola the two find the parents' note, see `muslim:3084` and `quran:52:21`, and the player promises to help people and stay close to their brother.
@@ -18,6 +18,10 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Kakek Umar** is a local who worked for the parents, not a relative and not a teacher. The player, the Buku Makna, or what villagers remember of the parents now carries the religious lines. Also changed in Perjalanan Dagang.
 - **Al-Falaq stories** 113-1 and 113-2 (`content/cerita/113.json`). Players who already finished Al-Falaq get them as extra missions. New in the story engine: `malam:'subuh'` (dawn), `benda` (things on the stage) and `aku` (where the player stands).
 - **Nenek Sari's home** (`rumahsari`, `rumahsari1` branch cut, `rumahsari2` with the sunflowers): the door opens after Al-Falaq.
+- **Al-Ikhlas stories** (`content/cerita/112.json`): 112-1 "Hanya kepada Allah" (Ricky's idea: Mira wants to pray at the parents' grave for a sick mother) and 112-2 "Pertanyaan Anton". New: the parents' graves in Desa (prop `makam`, `GRAVE` in `js/farm.js`), Dodi's room with the ill mother until 112-1 is done (`rumahdodi1`), and Mira, Ibu Dodi and Anton in `CAST`. Not yet reviewed by the ustaz.
+- **All 24 village stories are built** (list approved by Ricky): 13 new ones for An-Nasr to Al-Fil (`content/cerita/110.json` … `105.json`), and Al-Fatihah 1-1 (ar-Rāghib: *Rabb* and *tarbiyah*) and 1-2 (after asking for help, ask for the straight path and do what is truly good) extended. Twelve new people in `CAST`, story objects in `tools/scenes/props.js`, and Jati's house in the forest (`JATI` in `js/farm.js`, its roof is broken between 109-1 and 109-2). A story card can start and stop inside a long hadith (`mulai`, `sampai`). Not yet reviewed by the ustaz.
+- **Tested (2026-12-28/29):** all 24 stories played with taps (`village-stories`), the whole game from first start to the last boss (`UNTIL=end whole-path`), and the other local tests. Not tested: a real iPhone, signed-in play.
+- **The Akhlak chapter is retired:** button, stories (`content/akhlak/`) and its test are removed; `js/akhlak.js` only keeps the condition that opens Perjalanan Dagang.
 - **Everyone's home:** nine more rooms (`rumahbima` … `rumahrina`, modelled in `tools/scenes/inside.js`, names and lines in `js/rumah.js`). A door opens when its owner has moved to Kampung. Rooms can change with later stories the way Nenek Sari's does (`W.setFiles` in `js/farm.js`).
 - **All players' progress was reset** (Ricky ran `supabase/scripts/reset_progress.sql`; 24 saves backed up and 24 reset, from Ricky's memory). The old saves are in the schema `backup` (`game_saves_before_reset`, `farm_public_before_reset`); the undo steps are at the end of that file.
 - **Tests:** new `homes`, `opening`, `sari-home`; updated `bima-intro`, `fatihah-first`, `fatihah-hamd`, `mushola-inside`.
@@ -40,7 +44,7 @@ From Ricky's first playtest of the painted village.
 - **Fixed:** leaving Kebun within half a second of arriving no longer makes a villager's arrival be announced in the next place.
 - **Failing before this work too (same on the live `main`):** `practice-lock`, `model-boot`, `phase0-playthrough`, `v3-visuals`.
 - **Question for Ricky:** which building next (the shop, villagers' homes)?
-- **Proposal, not done: retire the Akhlak chapter.** With village stories after every surah, a separate chapter at the end repeats the same idea. Only 3 of 11 surahs have village stories now, so the chapter stays; when the other eight get theirs, move each Akhlak story (and its hadith) to the surah it fits, then remove the chapter. Players who already finished some of them must keep `S.akhlak`.
+- **Proposal (done later on 2026-12-28, see above): retire the Akhlak chapter.** With village stories after every surah, a separate chapter at the end repeats the same idea. Only 3 of 11 surahs have village stories now, so the chapter stays; when the other eight get theirs, move each Akhlak story (and its hadith) to the surah it fits, then remove the chapter. Players who already finished some of them must keep `S.akhlak`.
 
 ## 2026-12-28 — The painted village and the human stories (live since 2026-12-28)
 Direction from Nurul; design document: "Kebun Makna village design" (Claude doc). It changes rule 7 of CLAUDE.md (hadith and stories now come during the first 11 surahs) and some existing dialogue, **approved by Ricky and the ustaz before the merge (2026-12-28)**.
