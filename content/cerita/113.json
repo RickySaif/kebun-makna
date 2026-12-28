@@ -1,0 +1,334 @@
+{
+ "surat": 113,
+ "cerita": [
+  {
+   "id": "113-1",
+   "judul": "Suara di Balik Jendela",
+   "tempat": "kampung",
+   "temui": "sari",
+   "petunjuk": "Nenek Sari menunggumu di depan rumahnya di Kampung.",
+   "pemain": {
+    "sari": [
+     -5.6,
+     -3.6
+    ],
+    "sekar": [
+     -6.6,
+     -3.3
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "{n}, cucuku Sekar susah tidur. Setiap malam ada suara aneh di jendelanya.",
+     "siapa": "sari",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Krek… krek… begitu, Kak. Aku takut.",
+     "siapa": "sekar",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Maukah kamu menemani Sekar sebentar malam ini?",
+     "siapa": "sari",
+     "rasa": "biasa"
+    },
+    {
+     "pindah": "rumahsari",
+     "malam": 1,
+     "pemain": {
+      "sari": [
+       0.9,
+       -0.3
+      ],
+      "sekar": [
+       -0.7,
+       -0.4
+      ]
+     },
+     "aku": [
+      0.1,
+      1.2
+     ],
+     "narasi": "Malamnya, di rumah Nenek Sari. Dari jendela terdengar suara: krek… krek…"
+    },
+    {
+     "kata": "Itu suaranya! Nenek sudah mengajariku Al-Falaq. Kalau aku sudah berlindung, kenapa malamnya masih gelap?",
+     "siapa": "sekar",
+     "rasa": "sedih"
+    },
+    {
+     "tanya": "Ayat mana yang menyebut malam yang gelap?",
+     "benar": 3,
+     "pilihan": [
+      5,
+      3,
+      2
+     ],
+     "ya": "Betul. Dari kejahatan malam apabila telah gelap gulita."
+    },
+    {
+     "baca": [
+      1,
+      3
+     ]
+    },
+    {
+     "kata": "Malamnya memang tetap gelap. Tapi kita berlindung kepada Allah, Tuhan yang menguasai subuh. Jadi kita tidak menghadapinya sendirian.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Rasulullah ﷺ juga membaca surat ini setiap malam sebelum tidur, Sekar.",
+     "siapa": "sari",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "bukhari:4630"
+    },
+    {
+     "kata": "Nek, nanti kita baca juga sebelum tidur, ya.",
+     "siapa": "sekar",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Sekarang kita lihat sama-sama, suara apa itu. Kakak bawa lampunya.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "narasi": "Kamu mengangkat lampu ke dekat jendela. Ternyata ada ranting yang menggesek jendela setiap kali angin bertiup."
+    },
+    {
+     "kata": "Cuma ranting! Aku masih takut sedikit… tapi sekarang aku bisa tidur.",
+     "siapa": "sekar",
+     "rasa": "senang"
+    },
+    {
+     "pindah": "rumahsari",
+     "malam": "subuh",
+     "pemain": {
+      "sari": [
+       0.9,
+       -0.3
+      ],
+      "sekar": [
+       -0.7,
+       -0.4
+      ]
+     },
+     "aku": [
+      0.1,
+      1.2
+     ],
+     "narasi": "Subuh datang. Cahaya pertama masuk lewat jendela."
+    },
+    {
+     "kata": "Kak, gelapnya pergi! Semalam kita berlindung kepada Tuhan yang menguasai subuh ini, ya?",
+     "siapa": "sekar",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Iya, Sekar. Kepada-Nya kita berlindung, waktu gelap dan waktu terang.",
+     "siapa": "kamu",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Sekar tidur nyenyak. Paginya, Nenek Sari memotong ranting di dekat jendela."
+  },
+  {
+   "id": "113-2",
+   "judul": "Bunga yang Paling Tinggi",
+   "tempat": "kampung",
+   "temui": "sekar",
+   "petunjuk": "Sekar menanam bunga matahari di depan rumahnya. Temui Sekar di Kampung.",
+   "pemain": {
+    "sari": [
+     -5.6,
+     -3.6
+    ],
+    "sekar": [
+     -4.6,
+     -3
+    ],
+    "adik": [
+     -3.2,
+     -2.9
+    ]
+   },
+   "benda": [
+    [
+     "matahariA",
+     [
+      -4.1,
+      -3.9
+     ]
+    ],
+    [
+     "matahariK",
+     [
+      -2.5,
+      -3.5
+     ]
+    ]
+   ],
+   "langkah": [
+    {
+     "kata": "Lihat bunga matahari Sekar, {n}! Paling tinggi di kampung ini.",
+     "siapa": "sari",
+     "rasa": "senang"
+    },
+    {
+     "narasi": "Di sebelahnya, bunga Adik masih kecil. Adik diam saja."
+    },
+    {
+     "pindah": "kampung",
+     "malam": 0,
+     "pemain": {
+      "sari": [
+       -5.6,
+       -3.6
+      ],
+      "sekar": [
+       -4.6,
+       -3
+      ],
+      "adik": [
+       -3.2,
+       -2.9
+      ]
+     },
+     "benda": [
+      [
+       "matahariL",
+       [
+        -2.6,
+        -5
+       ]
+      ],
+      [
+       "matahariK",
+       [
+        -2.5,
+        -3.5
+       ]
+      ]
+     ],
+     "narasi": "Keesokan harinya…",
+     "aku": [
+      -5.2,
+      -1.7
+     ]
+    },
+    {
+     "kata": "Kak, bungaku layu! Potnya ada di tempat yang gelap. Siapa yang memindahkannya?",
+     "siapa": "sekar",
+     "rasa": "sedih"
+    },
+    {
+     "narasi": "Adik menarik bajumu dan berbisik."
+    },
+    {
+     "kata": "Aku yang memindahkannya, Kak. Aku cuma ingin punyaku juga dipuji.",
+     "siapa": "adik",
+     "rasa": "sedih"
+    },
+    {
+     "tanya": "Ayat mana yang menyebut orang yang dengki?",
+     "benar": 5,
+     "pilihan": [
+      1,
+      5,
+      3
+     ],
+     "ya": "Betul. Dari kejahatan orang yang dengki apabila dia dengki."
+    },
+    {
+     "baca": [
+      5
+     ]
+    },
+    {
+     "kata": "Jadi… orang yang dengki itu aku?",
+     "siapa": "adik",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Rasa iri bisa datang kepada siapa saja. Tapi jangan diikuti sampai merugikan orang lain. Kalau rasa itu datang, mintalah kepada Allah.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "quran:4:32"
+    },
+    {
+     "kata": "Ya Allah, aku juga ingin bungaku tumbuh tinggi.",
+     "siapa": "adik",
+     "rasa": "biasa"
+    },
+    {
+     "pindah": "kampung",
+     "malam": 0,
+     "pemain": {
+      "sari": [
+       -5.6,
+       -3.6
+      ],
+      "sekar": [
+       -4.6,
+       -3
+      ],
+      "adik": [
+       -3.2,
+       -2.9
+      ]
+     },
+     "benda": [
+      [
+       "matahariL",
+       [
+        -4.1,
+        -3.9
+       ]
+      ],
+      [
+       "matahariK",
+       [
+        -2.5,
+        -3.5
+       ]
+      ]
+     ],
+     "narasi": "Adik mengangkat pot Sekar kembali ke tempat yang terang.",
+     "aku": [
+      -5.2,
+      -1.7
+     ]
+    },
+    {
+     "kata": "Sekar, maaf. Aku yang memindahkan bungamu, karena aku iri.",
+     "siapa": "adik",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Aku tadi sedih sekali. Tapi terima kasih sudah jujur. Kita siram dua-duanya, yuk. Punyamu juga!",
+     "siapa": "sekar",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "bukhari:12"
+    },
+    {
+     "kata": "Kalau bunga Sekar tinggi, aku ikut senang. Nanti punyaku menyusul!",
+     "siapa": "adik",
+     "rasa": "senang"
+    }
+   ],
+   "selesai": "Beberapa hari kemudian, dua bunga matahari berdiri di dekat jendela rumah Nenek Sari.",
+   "aku": [
+    -5.2,
+    -1.7
+   ]
+  }
+ ]
+}

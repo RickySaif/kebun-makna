@@ -34,8 +34,10 @@ const desa = { plaza, paths: (u, v) => Math.min(seg(u, v, [[-17, 5.2], [-9, 4.4]
     waterPlane(P(13, 13, -.3), 34); banks(this.river, this.paths, 900); bridge(P(10, 5.9), P(13.4, 9)); ripples(this.river); woods((u, v) => this.paths(u, v) < 1.4 || this.river(u, v) < 1 || (u < .4 && v < -8.4)); grass(this.paths, plaza, this.river, (u, v) => v < -8.8 && u < .2); } };
 
 const LOTS = [[-9.8, -6.4], [-4.9, -6.4], [0, -6.4], [4.9, -6.4], [9.8, -6.4], [-9.8, 3], [-4.9, 3], [0, 3], [4.9, 3], [9.8, 3]];
+/* a door for every villager, in the order they move in: lot i belongs to surah no */
+const HOMES = [['bima', 114], ['sari', 113], ['dodi', 112], ['tono', 111], ['kades', 110], ['raka', 109], ['laila', 108], ['darto', 107], ['hasan', 106], ['rina', 105]].map(([n, no], i) => ({ to: 'rumah' + n, at: [+(LOTS[i][0] - 1.6).toFixed(2), +(LOTS[i][1] + .96).toFixed(2)], from: 'kampung', door: 1, need: 'huni', no, i, out: [+(LOTS[i][0] - 1.4).toFixed(2), +(LOTS[i][1] + 1.8).toFixed(2)] }));
 const kampung = { paths: (u, v) => Math.min(seg(u, v, [[-12.6, -2.7], [12.6, -2.7]], .75), seg(u, v, [[-12.6, 6.7], [12.6, 6.7]], .75), seg(u, v, [[-12.6, -2.7], [-12.6, 6.7]], .6), seg(u, v, [[12.6, -2.7], [12.6, 6.7]], .6), seg(u, v, [[2.4, -2.7], [2.4, -17]], .7)) + wob(u, v), river: none,
-  meta: { lots: LOTS, spots: { jalan: [0, -2.7], jalan2: [0, 6.7], kiri: [-7.3, -2.6], kanan: [7.3, -2.6], sumur: [2.4, 6.4] }, exits: [{ to: 'desa', at: [2.4, -9.2], from: 'kampung' }] },
+  meta: { lots: LOTS, spots: { jalan: [0, -2.7], jalan2: [0, 6.7], kiri: [-7.3, -2.6], kanan: [7.3, -2.6], sumur: [2.4, 6.4] }, exits: [{ to: 'desa', at: [2.4, -9.2], from: 'kampung' }, ...HOMES] },
   build() { [[-12.9, -8.6], [12.8, -8.8], [-7.4, -9.8], [7.2, -10]].forEach(a => T1(...a)); [[-7.4, -5.2, .4, '#e8596b'], [-2.4, -5.4, .4], [7.4, -5.2, .4, '#f3c743'], [-7.4, 4.4, .4, '#ffffff'], [-2.4, 4.3, .4, '#e8596b'], [7.4, 4.4, .4]].forEach(a => B1(...a)); FEN([-12, 9], [-3, 9.2]); FEN([3, 9.2], [12, 9]); hen(P(5, -1.2), '#f4ead2', 1); hen(P(5.8, -.9), '#b5673a', 2.4); BAN(12.8, -5.6); POT(-1.7, 7.7, '#f3c743'); POT(1.7, 7.7, '#e8596b');
     woods((u, v) => this.paths(u, v) < 1.4); grass(this.paths, none, this.river, (u, v) => LOTS.some(([a, b]) => { const p = P(u - a, v - b); return Math.abs(p.x) < 1.9 && Math.abs(p.z) < 1.7; })); } };
 
@@ -63,5 +65,5 @@ const terr = () => obj('terasering', () => terraces(4, 19, -9.2));
 import { peb as peb0 } from './kit.js';
 /** Desa after the villagers' repairs of the mushola (1, 2): the same picture otherwise */
 let FIX = 0; const repaired = n => ({ ...desa, meta: { ...desa.meta }, build() { FIX = n; try { desa.build(); } finally { FIX = 0; } } });
-export const PLACES = { kebun, desa, desa1: repaired(1), desa2: repaired(2), kampung, hutan, lahan, kades, ...ROOMS };
+export const PLACES = { kebun, desa, desa1: repaired(1), desa2: repaired(2), kampung, hutan, lahan, kades, ...Object.fromEntries(Object.entries(ROOMS).filter(([, r]) => r.build)) };
 for (const [k, s] of Object.entries(PLACES)) { s.name = k; s.plaza = s.plaza || none; s.meta.limit = [-12.9, 12.9, -9.8, 9.4]; }

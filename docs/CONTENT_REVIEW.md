@@ -201,7 +201,7 @@ Dalam mode bahasa Inggris, kartu hadis dan pilihan jawaban di cerita Akhlak dan 
 
 ## Al-Fatihah sebagai quest pertama (2026-12-08)
 Pemain baru sekarang memulai dengan Al-Fatihah, sebelum An-Nas.
-- **Ceritanya:** Adik (adik pemain, yang sama dengan Adik di kejadian menyiram) bertanya mengapa Al-Fatihah dibaca di setiap rakaat. Pemain belajar artinya kata per kata. Di akhir, Kakek Umar mengutip hadis dan menjelaskan kata *rabb*, lalu memberi benih pertama (padi).
+- **Ceritanya:** Adik (adik pemain, yang sama dengan Adik di kejadian menyiram) bertanya mengapa Al-Fatihah dibaca di setiap rakaat. Pemain belajar artinya kata per kata. Di akhir, Kakek Umar mengutip hadis dan menjelaskan kata *rabb*, lalu memberi benih pertama (padi). **Sejak 2026-12-28** kalimat 5–8 dan 10 diucapkan pemain, bukan Kakek (lihat bagian terakhir).
 - **Data surat:** `js/fatihah.js`, salinan persis `content/dagang/surah-1.json` (terjemah Kemenag, arti per kata Quran.com, sudah ditinjau). Pembagian 1–4 | 5–7 mengikuti hadis `muslim:598`.
 
 | # | tokoh | kalimat | sumber / catatan |
@@ -232,3 +232,23 @@ Ricky: cerita Al-Fatihah memuat pesan dua video promo (*rabb* dan *ḥamd*), ked
 | 14 | tiga kartu | MADḤ = pujian saja. Mobil bagus pun bisa dipuji. · SYUKUR = tindakanmu setelah menerima sesuatu. · ḤAMD = pujian dengan cinta, sekaligus terima kasih. · "Ibnu Katsir, tafsir QS. Al-Fatihah ayat 2 · Ibnul Qayyim" | Sama dengan video `docs/promo/hikma-hamd-short.md` (sumber dan status di sana). Ibnul Qayyim: فالإخبار عن محاسن الغير إما أن يكون إخبارًا مجردًا من حبٍّ وإرادة، أو مقرونًا بحبه وإرادته (dikutip *Mawsū'at al-Akhlāq*, **halaman kitab mohon dicek**). Syukur disederhanakan sesuai keputusan Ricky. |
 | 15 | Kakek | "Al-ḥamdu lillāh: segala pujian seperti itu milik Allah, Rabb seluruh alam, yang menumbuhkan padimu sedikit demi sedikit." · "Jadi alḥamdulillāh bukan basa-basi. Ucapkan dengan cinta, sambil berterima kasih kepada Allah." | renungan dari QS 1:2 dan kalimat 13–14 |
 | 16 | hadis | Rasulullah ﷺ bersabda: "…alhamdulillah memenuhi timbangan…" HR. Muslim no. 328 (penomoran Lidwa) | **kutipan persis** dari `muslim:328` di `sources` (dicek oleh `tests/fatihah-hamd.mjs`). Inggris: "…al-Hamdu Lillah (all praise and gratitude is for Allah alone) fills the scale…", Sahih Muslim 223 (edisi Inggris fawazahmed0/hadith-api, cocok dengan teks Arab). |
+
+## Pembuka baru, Kakek Umar, dan cerita Al-Falaq (2026-12-28) — BELUM ditinjau ustaz
+Latar (Ricky): sebelum ada TV, radio, dan internet. Desa jauh dari kota, jadi warga tidak bisa belajar Islam sendiri. Ayah dan ibu pemain, yang mengenalkan Islam ke desa, meninggal karena kecelakaan lima tahun sebelum permainan mulai. Selama itu pemain dan adiknya (**Ara**) belajar di pesantren, dan mushola tidak terawat.
+
+**Kakek Umar** bukan kakek kandung. Ia orang desa yang dulu membantu pekerjaan ayah dan ibu, dan baru sedikit belajar agama. Penjelasan agama yang dulu ia ucapkan sekarang datang dari pemain, dari Buku Makna, atau dari ingatan warga tentang ayah dan ibu ("Dulu ayahmu pernah bilang…"). Isi hadis dan makna *Rabb* tidak berubah, hanya pengucapnya. Contoh "mobil bagus" di pelajaran *ḥamd* menjadi "kuda bagus".
+
+| tempat | kalimat | sumber / catatan |
+|---|---|---|
+| Pesantren, 5 tahun lalu | Ustaz Hamid: "Innā lillāhi wa innā ilaihi rāji'ūn. Sesungguhnya kami milik Allah dan kepada-Nyalah kami kembali." | dari terjemah Kemenag `quran:2:156` |
+| Mushola, halaman pertama Buku Makna | "InsyaAllah Mushola ini, dan anak-anak kami [nama] & Ara, jadi amal jariyah kami. Amin..." | teks Ricky; kartu `muslim:3084` |
+| Mushola | "Amal yang pahalanya terus mengalir, walaupun orangnya sudah meninggal." · "Kita jadi anak yang saleh, dan selalu mendoakan mereka." | penjelasan anak-anak untuk `muslim:3084`. **Mohon dicek:** catatan itu menyebut *anak* sebagai amal jariyah, sedangkan hadis menyebut sedekah jariyah dan anak saleh sebagai dua hal terpisah |
+| Mushola | "Apa kita bisa berkumpul lagi dengan Ayah dan Ibu?" → "Semoga Allah mengumpulkan kita semua di surga, Dik. Kita berusaha dan terus berdoa, ya." | kartu `quran:52:21`; sengaja "semoga", bukan janji pasti |
+| Mushola | Janji pemain: "berusaha jadi orang baik yang suka menolong" dan "selalu dekat dengan Ara, supaya Ara bisa mencontoh yang baik dariku" | cerita |
+
+| cerita | ayat yang diulang | kartu | **mohon dicek** |
+|---|---|---|---|
+| 113-1 Suara di Balik Jendela | Al-Falaq 1 dan 3 | `bukhari:4630` | "Malamnya memang tetap gelap. Tapi kita berlindung kepada Allah, Tuhan yang menguasai subuh. Jadi kita tidak menghadapinya sendirian." dan hubungannya dengan subuh di akhir cerita (renungan dari ayat 1 dan 3) |
+| 113-2 Bunga yang Paling Tinggi | Al-Falaq 5 | `quran:4:32`, `bukhari:12` | "Rasa iri bisa datang kepada siapa saja. Tapi jangan diikuti sampai merugikan orang lain. Kalau rasa itu datang, mintalah kepada Allah." (bacaan tingkat anak untuk *apabila dia dengki*) |
+
+Ayat 4 (sihir) sengaja tidak diberi cerita; artinya tetap diajarkan di pelajaran suratnya.

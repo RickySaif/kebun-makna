@@ -8,7 +8,20 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Play it:** `node tools/serve.mjs` in the repo, then open `http://localhost:8765/#/tamu` (guest mode, no account; works only on localhost). Not `python3 -m http.server`: it drops connections when the many pictures load at once.
 - **Tests and pictures** need Node and Google Chrome. In the repo: `npm i --no-save playwright@1.56.1 @supabase/supabase-js@2.45.4 three@0.170.0` (never commit `node_modules`). With the server running: `node tests/village-stories.mjs`. To render a place again: `DEPS=$PWD node tools/scenes/render.mjs place desa` (heavy: one render at a time, not beside tests).
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
-- **Next:** stories for the other eight surahs (Al-Falaq first), a real iPhone, the signed-in tests, the boss games' scenery. Approval still needed: rule 7 of CLAUDE.md, the parents' story, and stories blocking the next surah.
+- **Next:** stories for the other seven surahs (Al-Ikhlas next), a real iPhone, the signed-in tests, the boss games' scenery.
+
+## 2026-12-28 — New opening, Kakek's new role, Al-Falaq stories, Nenek Sari's home (NOT live; needs the ustaz)
+- **Period:** before TV, radio and the internet. News comes by letter.
+- **Opening** (`js/prolog.js`): `prolog()` "Lima tahun yang lalu" at the pesantren (new place `pesantren`): the children open and read Kakek's letter about the accident themselves, then cry together. "Lewati" skips it. Plays once (`S.prolog`), only for new players. Then Kakek's welcome explains the five years, the neglected mushola and why villagers cannot learn alone.
+- **Note and promise** (`janji()`, same file): in the mushola the two find the parents' note, see `muslim:3084` and `quran:52:21`, and the player promises to help people and stay close to their brother.
+- **Names:** the brother is **Ara** (from Ricky's text of the note); he is still labelled "Adik". Nenek Sari's granddaughter is **Sekar**.
+- **Kakek Umar** is a local who worked for the parents, not a relative and not a teacher. The player, the Buku Makna, or what villagers remember of the parents now carries the religious lines. Also changed in Perjalanan Dagang.
+- **Al-Falaq stories** 113-1 and 113-2 (`content/cerita/113.json`). Players who already finished Al-Falaq get them as extra missions. New in the story engine: `malam:'subuh'` (dawn), `benda` (things on the stage) and `aku` (where the player stands).
+- **Nenek Sari's home** (`rumahsari`, `rumahsari1` branch cut, `rumahsari2` with the sunflowers): the door opens after Al-Falaq.
+- **Everyone's home:** nine more rooms (`rumahbima` … `rumahrina`, modelled in `tools/scenes/inside.js`, names and lines in `js/rumah.js`). A door opens when its owner has moved to Kampung. Rooms can change with later stories the way Nenek Sari's does (`W.setFiles` in `js/farm.js`).
+- **All players' progress was reset** (Ricky ran `supabase/scripts/reset_progress.sql`; 24 saves backed up and 24 reset, from Ricky's memory). The old saves are in the schema `backup` (`game_saves_before_reset`, `farm_public_before_reset`); the undo steps are at the end of that file.
+- **Tests:** new `homes`, `opening`, `sari-home`; updated `bima-intro`, `fatihah-first`, `fatihah-hamd`, `mushola-inside`.
+- **Period fixes (approved by Ricky):** the boss 2 race is now "Lomba Gerobak Sapi" (ox carts; same rules, rewards and trophy), and Kakek's phone calls on Perjalanan Dagang are letters.
 
 ## 2026-12-28 — Walking, depth, and going inside the mushola (live since 2026-12-28)
 From Ricky's first playtest of the painted village.

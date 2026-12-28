@@ -25,7 +25,7 @@ export let playing = false;
 /** Play a story from the start (only offered by the person it starts with). */
 export function tell(cur) {
   const { no, c } = cur, L = c.langkah, s = BY[no], ans = {}; let i = 0; playing = true;
-  const scene = k => { let at = { tempat: c.tempat, pemain: c.pemain, malam: 0 }; for (let q = 0; q <= k; q++) if (L[q].pindah) at = { tempat: L[q].pindah, pemain: L[q].pemain, malam: L[q].malam }; return at; };
+  const scene = k => { let at = { tempat: c.tempat, pemain: c.pemain, malam: 0, benda: c.benda, aku: c.aku }; for (let q = 0; q <= k; q++) if (L[q].pindah) at = { tempat: L[q].pindah, pemain: L[q].pemain, malam: L[q].malam, benda: L[q].benda, aku: L[q].aku }; return at; };
   const go = async k => { if (k >= L.length) return finish(); const back = k < i; i = k; const l = L[k]; stopAudio(); await stage(scene(k)); if (i !== k || !playing) return;
     const prev = k > 0 ? () => go(k - 1) : null, next = () => go(k + 1);
     if (l.kata || l.narasi) { layer.replaceChildren(); return sayBox(l.kata ? who(l.siapa) : null, l.kata || l.narasi, { mood: l.rasa, next, prev, label: k === L.length - 1 ? 'Selesai ▸' : 'Lanjut ▸' }); }

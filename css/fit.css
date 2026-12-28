@@ -212,3 +212,11 @@ body{margin:0}
 .siram-goat{position:absolute;font-size:40px;background:none;border:0;padding:0;line-height:1;cursor:pointer;transition:left .35s,top .35s}
 .siram-walk{animation:siramwalk 1.3s linear}
 @keyframes siramwalk{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+/* the opening scene: the player and Adik side by side (js/prolog.js) */
+.farmview > .dialog .portrait.bust.duo{height:clamp(120px,28vh,225px)}
+.farmview > .dialog .portrait.bust.duo.d1{left:auto;right:4px;height:clamp(105px,25vh,200px)}
+.farmview > .dialog.narr:has(.duo) .who{display:none}
+/* a letter lying open above the text box (js/prolog.js) */
+.farmview > .dialog .surat{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%) rotate(-1deg);width:min(330px,88%);max-height:46vh;overflow-y:auto;background:#FBF1D6;border:3px solid var(--ink);border-radius:4px;box-shadow:0 6px 0 rgba(0,0,0,.28);padding:14px 18px;font-size:16px;line-height:1.45}
+.farmview > .dialog .surat p{margin:0 0 9px}.farmview > .dialog .surat p:last-child{margin:0;text-align:right;font-weight:700}
+@media (max-height:700px){.farmview > .dialog .surat{font-size:14.5px;padding:10px 14px}.farmview > .dialog .surat p{margin:0 0 6px}}

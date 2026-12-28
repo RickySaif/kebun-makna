@@ -1,5 +1,5 @@
 // Things the game places itself, because they change with the player's progress. Each stands on (0,0,0).
-import * as T from 'three'; import { P, add, box, ball, peb, cyl, cone, rnd, rr, pick, frame, blob, leafG, G, soft, roof, bush } from './kit.js'; import { house, pot, fence, log } from './parts.js';
+import * as T from 'three'; import { P, add, box, ball, peb, cyl, cone, rnd, rr, pick, frame, blob, leafG, G, soft, roof, bush } from './kit.js'; import { house, pot, fence, log } from './parts.js'; import { sunflower } from './inside.js';
 const O = new T.Vector3(), V = (x, y, z) => new T.Vector3(x, y, z);
 export const HUTROOF = ['#c0603a', '#4f7fa8', '#4f8f6c', '#8a68a6', '#b98a3e', '#d0743f', '#6a86b8', '#cf7d92', '#94724a', '#4f9a94'];
 const lantern = (x, z, h = 1.9) => { add(cyl, [x, h / 2, z], null, [.05, h, .05], '#6b4427'); add(box, [x, h + .16, z], null, [.26, .32, .26], '#ffd98a', 0, 'glow'); add(cone, [x, h + .42, z], null, [.26, .2, .26], '#6b4427'); };
@@ -31,5 +31,5 @@ export const CROPS = Object.keys(CROP);
 const crop = (k, st) => { const s = [.12, .45, .75, 1][st]; const big = k === 'pumpkin' || k === 'watermelon'; for (let r = 0; r < 4; r++) for (let i = 0; i < 6; i++) { if (big && (r + i) % 2) continue; CROP[k](-1.02 + i * .41, -.7 + r * .47, s); } };
 export const PROPS = {};
 PLAYER.forEach((f, i) => PROPS['rumah' + i] = f); for (let i = 0; i < 10; i++) for (let t = 0; t < 3; t++) PROPS[`huni${i}_${t}`] = () => HUT(i, t);
-Object.assign(PROPS, { kavling: lot, peti: chest, perak: () => cup('#cfd4da'), emas: () => cup('#f2bd32'), perunggu: () => cup('#c98246'), hijau: () => cup('#7cc35e'), zamrud: () => cup('#3a9d6a'), batangA: () => log(P(-1.5, 0), P(1.5, 0)), batangB: () => log(P(0, -1.6), P(0, 1.6)) });
+Object.assign(PROPS, { kavling: lot, peti: chest, perak: () => cup('#cfd4da'), emas: () => cup('#f2bd32'), perunggu: () => cup('#c98246'), hijau: () => cup('#7cc35e'), zamrud: () => cup('#3a9d6a'), matahariA: () => sunflower(0, 0, 1.45, 1.25), matahariK: () => sunflower(0, 0, .3, .65), matahariL: () => sunflower(0, 0, 1.3, 1.1, 1), batangA: () => log(P(-1.5, 0), P(1.5, 0)), batangB: () => log(P(0, -1.6), P(0, 1.6)) });
 export const CROPJOBS = CROPS.flatMap(k => [0, 1, 2, 3].map(st => [k, st, () => crop(k, st)]));

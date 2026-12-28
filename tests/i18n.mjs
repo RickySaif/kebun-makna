@@ -32,9 +32,9 @@ assert(!!(await page.$('.hublink')), 'a link back to the hub inside the game');
 await page.click('#guest'); // "Try it first without an account"
 await page.waitForSelector('#nm, .prep .act button', { timeout: 30000 });
 if (await page.$('.prep .act button')) await page.click('.prep .act button >> nth=-1');
-await page.waitForSelector('#nm'); await page.fill('#nm', 'Test'); await page.click('#go');
-await page.waitForFunction(() => /you're home/.test(document.getElementById('dlg').innerText), null, { timeout: 15000 }).catch(() => {});
-assert(/you're home/.test(await page.$eval('#dlg', e => e.innerText)), "Kakek Umar's welcome in English");
+await page.waitForSelector('#nm'); await page.fill('#nm', 'Test'); await page.click('#go'); await page.waitForSelector('#dlg .skip', { timeout: 30000 }); await page.click('#dlg .skip'); await page.waitForTimeout(600);
+await page.waitForFunction(() => /you're both home/.test(document.getElementById('dlg').innerText), null, { timeout: 15000 }).catch(() => {});
+assert(/you're both home/.test(await page.$eval('#dlg', e => e.innerText)), "Kakek Umar's welcome in English");
 await page.evaluate(async () => { const l = await import('./js/lesson.js'); l.lessonStart(114); });
 await page.waitForSelector('#layer .panel', { timeout: 10000 });
 assert(/Say, "I seek refuge in the Lord of mankind/.test(await page.innerText('#layer')), 'An-Nas 1: Saheeh International translation');

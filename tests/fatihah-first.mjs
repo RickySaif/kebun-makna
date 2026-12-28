@@ -18,7 +18,7 @@ await page.waitForSelector('#nm, .prep .act button', { timeout: 30000 });
 if (await page.$('.prep .act button')) await page.click('.prep .act button:has-text("Main tanpa latihan baca")');
 await page.waitForSelector('#nm'); await page.fill('#nm', 'Uji'); await page.click('#go');
 await page.waitForSelector('#dlg .act button');
-for (let i = 0; i < 6; i++) { await page.waitForTimeout(300); const b = await page.$('#dlg .act button:not(.nvb)'); const t = await b.innerText(); await b.click(); if (/Siap/.test(t)) break; }
+for (let i = 0; i < 24; i++) { await page.waitForTimeout(300); const b = await page.$('#dlg .act button:not(.nvb)'); const t = await b.innerText(); await b.click(); if (/Siap/.test(t)) break; }
 assert((await S(page)).active === null, 'nobody comes before the Buku Makna is found');
 assert(await findBook(page), 'the Buku Makna is found and brought home');
 assert((await S(page)).active === 1, 'the first mission is Al-Fatihah');

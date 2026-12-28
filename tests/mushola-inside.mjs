@@ -1,6 +1,6 @@
 // The mushola can be entered: the guide leads through the door to the shelf, things inside can be looked at, the way out works.
 // Also: the sign on the empty lot in Kampung can be read, and no loose stones block the grass. node tests/mushola-inside.mjs
-import { newPage, noModel, assert, close, BASE } from './lib.mjs';
+import { newPage, noModel, assert, close, findBook, BASE } from './lib.mjs';
 const p = await newPage('mushola'); await noModel(p); await p.goto(BASE + '/#/tamu'); await p.waitForSelector('#nm, .prep .act button', { timeout: 30000 });
 if (await p.$('.prep .act button')) await p.click('.prep .act button:has-text("Main tanpa latihan baca")'); await p.waitForSelector('#nm'); await p.fill('#nm', 'Uji'); await p.click('#go');
 for (let i = 0; i < 20; i++) { const b = await p.waitForSelector('#dlg .act button:not(.nvb)'), t = await b.innerText(); await b.click(); if (/Siap/.test(t)) break; await p.waitForTimeout(250); }
@@ -8,7 +8,7 @@ const G = (f, a) => p.evaluate(f, a), place = () => G(async () => (await import(
 const look = async (name, re) => { await G(async name => { const W = await import('./js/world.js'), f = await import('./js/farm.js'), o = W.place.m.objs.find(q => q[0] === name)[1]; f.interact({ type: { rak: 'shelf', mihrab: 'mihrab', ember: 'bucket', sapu: 'broom', lampu: 'lamp', gulungan: 'mats' }[name], goals: W.around(o) }); }, name); const ok = await p.waitForFunction(s => new RegExp(s).test(document.getElementById('dlg').textContent), re.source, { timeout: 5000 }).then(() => true, () => false); assert(ok, name + ' can be looked at'); };
 await p.waitForSelector('#antar'); await p.click('#antar'); await p.waitForSelector('#dlg.narr', { timeout: 40000 }); assert(await place() === 'mushola', 'the guide leads into the mushola'); await p.waitForTimeout(900); await shot('in-dark');
 await look('mihrab', /mihrab/); await look('ember', /bocor/); await look('sapu', /Sapu/); await look('gulungan', /Tikar/); await look('rak', /gelap dan berdebu/);
-await G(async () => { const s = await import('./js/state.js'), f = await import('./js/farm.js'); s.S.buku = 1; s.save(); f.idleDialog(); }); await p.waitForTimeout(600); await shot('in-lamp'); await look('rak', /penuh buku/); await look('lampu', /lampu/);
+assert(await findBook(p, 1), 'the note and the promise are read to the end'); await p.waitForTimeout(600); await G(async () => { const f = await import('./js/farm.js'); await f.travel('mushola', null); f.idleDialog(); }); await p.waitForTimeout(600); await shot('in-lamp'); await look('rak', /penuh buku/); await look('lampu', /lampu/);
 const reach = async n => { for (let i = 0; i < 80; i++) { if (await place() === n) return true; await p.waitForTimeout(250); } return false; };
 const tapAt = async (u, v, y = 0) => { const xy = await G(async a => (await import('./js/farm.js')).tileScreen(...a), [u, v, y]); await p.touchscreen.tap(...xy); };
 await G(async () => { const f = await import('./js/farm.js'); f.idleDialog(); f.me.x = -1; f.me.z = 1.8; f.me.path = []; }); await p.waitForTimeout(700); const at = await G(async () => (await import('./js/world.js')).place.m.exits[0].at); await tapAt(...at); assert(await reach('desa'), 'walks out to Desa'); await p.waitForTimeout(900); await shot('out');

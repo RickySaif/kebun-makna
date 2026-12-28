@@ -24,9 +24,9 @@ export async function launch() { browser = browser || await chromium.launch({ ch
 /** Always the last line of a test: closes the browser and ends the process (an open connection must not keep it alive). */
 export async function close() { if (browser) await browser.close(); browser = null; setTimeout(() => process.exit(process.exitCode || 0), 200); }
 /** The opening after Kakek's "Siap!": walk to the mushola with the guide button, find the Buku Makna, come home. */
-export async function findBook(page) {
-  await page.click('#antar'); await page.waitForSelector('#dlg.narr', { timeout: 30000 });
-  for (let i = 0; i < 12; i++) { const b = await page.$('#dlg .act button:not(.nvb)'); if (!b) { await page.waitForTimeout(300); continue; } const t = await b.innerText(); await b.click(); if (/Mengerti/.test(t)) return true; await page.waitForTimeout(/Pulang/.test(t) ? 1500 : 200); }
+export async function findBook(page, there) {
+  if (!there) await page.click('#antar'); await page.waitForSelector('#dlg.narr', { timeout: 30000 });
+  for (let i = 0; i < 60; i++) { const c = await page.$('.panel .stepnav .btn.green'); if (c) { await c.click(); await page.waitForTimeout(250); continue; } const b = await page.$('#dlg .act button:not(.nvb)'); if (!b) { await page.waitForTimeout(300); continue; } const t = await b.innerText(); await b.click(); if (/Mengerti/.test(t)) return true; await page.waitForTimeout(/Pulang/.test(t) ? 1500 : 200); }
   return false; }
 /** Mark the village stories of a surah as resolved (tests/village-stories.mjs plays them for real). */
 export const finishStories = (page, no) => page.evaluate(async no => { const [{ S, save }, { CERITA }] = await Promise.all([import('./js/state.js'), import('./js/data.js')]); S.cerita = S.cerita || {}; (CERITA[no] || []).forEach(id => { S.cerita[id] = 1; }); save(); }, no);
@@ -125,4 +125,7 @@ export async function skipPrep(page) {
   await page.waitForSelector('#farm', { timeout: 10000 });
 }
 
+/** Waits until fn (which may be async: import a game module and look) is true in the page. page.waitForFunction does not await an
+    async function: its promise counts as true, so it returns at once. Throws after the timeout, like waitForFunction. */
+export async function until(page, fn, arg, { timeout = 30000 } = {}) { const end = Date.now() + timeout; for (;;) { const v = await page.evaluate(fn, arg); if (v) return v; if (Date.now() > end) throw new Error('until: timed out after ' + timeout + ' ms'); await page.waitForTimeout(100); } }
 export function assert(cond, msg) { if (!cond) { console.log('  FAIL', msg); process.exitCode = 1; } else console.log('  ok  ', msg); }

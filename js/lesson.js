@@ -1,7 +1,7 @@
 // lesson.js — split verbatim from the classic single-file game (Phase 0).
 import { hooks } from './hooks.js';
 import { play, sfx, stopAudio, voice } from './audio.js';
-import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, FATIHAH_KAKEK, HAMD_HARVEST, KAKEK, QUEST, PART_SURAHS, partsOf } from './data.js';
+import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, FATIHAH_BENIH, HAMD_HARVEST, KAKEK, QUEST, PART_SURAHS, partsOf } from './data.js';
 import { dialog, farm, idleDialog, shop, well } from './farm.js';
 import { addReview, addXP, checkSurahLevels, repXP } from './progress.js';
 import { SPOT, portrait, px } from './render.js';
@@ -20,20 +20,20 @@ export const stepNav=(...btns)=>{ const r=$(`<div class="stepnav"></div>`); btns
 function dotsNav(bar,go,state){ bar.classList.add('nav'); [...bar.children].forEach((x,k)=>{ x.onclick=()=>{ if(state.locked||k>state.furthest||k===state.cur) return; go(k); }; }); }
 
 /* ---------- a quest is solved ----------
-   The villager's thanks, then the seed is in the shop. Al-Fatihah (the first quest): Adik's thanks, then Kakek quotes the
-   hadith (muslim:598) and gives the first seed himself, so a new player can plant right away. The gift is given once,
+   The villager's thanks, then the seed is in the shop. Al-Fatihah (the first quest): Adik's thanks, then the player quotes the
+   hadith (muslim:598) and Kakek gives the first seed himself, so a new player can plant right away. The gift is given once,
    however often the dialog is walked through again (house rule). */
 export function questDone(no){
   if(no!==1) return dialog(QUEST[no],QUEST[no].done,[['Ke Toko Benih',shop,'green'],['Nanti',idleDialog,'ghost']]);
   dialog(QUEST[1],QUEST[1].done,[['Lanjut ▸',()=>{
     if(!(S.bought&&S.bought[1])){ S.seeds[1]=(S.seeds[1]||0)+1; S.bought=S.bought||{}; S.bought[1]=true; S.pendingPlant=S.pendingPlant||1; save(); }
-    dialog(KAKEK,FATIHAH_KAKEK,[['Tanam benihnya ▸',idleDialog,'green']]);
+    dialog(KAKEK,FATIHAH_BENIH.map(l=>l.k?l.t:{t:l,who:{npc:S.name,av:S.avatar}}),[['Tanam benihnya ▸',idleDialog,'green']]);
   },'green']]);
 }
 
 /* ---------- the first rice harvest: Rabb and al-ḥamdu (Al-Fatihah ayah 2) ----------
    Shown once, before the first rice harvest (farm.js plotAction). Three steps that can be walked back and forth: recall
-   what Rabb means (Kakek told it with the seed), a riddle on which praise is ḥamd, then madḥ / syukur / ḥamd with the
+   what Rabb means (told with the seed), a riddle on which praise is ḥamd, then madḥ / syukur / ḥamd with the
    hadith. A wrong pick explains why; nothing is scored. done() harvests. Closing the panel leaves the rice for later. */
 export function hamdHarvest(done){
   const H=HAMD_HARVEST, en=lang()==='en';
@@ -42,7 +42,7 @@ export function hamdHarvest(done){
   const bar=$(`<div class="steps"><i></i><i></i><i></i></div>`); body.before(bar);
   const views=[], passed=new Set(), st={cur:0,furthest:0,locked:false};
   const ask=(Q,n)=>{ const opts=shuffle(Q.opts.map((o,k)=>({e:o[0],t:o[1],why:o[2],right:k===0})));
-    const v=$(`<div class="frame"><div style="display:flex;gap:10px;align-items:flex-start;margin:0 0 8px"><img alt="" src="${KAKEK.portrait||portrait(KAKEK.look,KAKEK.av)}" style="width:56px;height:56px;border:3px solid var(--ink);border-radius:4px;image-rendering:pixelated;flex:none"><div><div style="font-weight:700;color:var(--red)">${esc(KAKEK.npc)}</div><p style="margin:2px 0 0">${esc(Q.q)}</p></div></div>
+    const v=$(`<div class="frame"><div style="display:flex;gap:10px;align-items:flex-start;margin:0 0 8px"><div aria-hidden="true" style="width:56px;height:56px;border:3px solid var(--ink);border-radius:4px;background:#F6E3B4;display:grid;place-items:center;font-size:34px;flex:none">📖</div><div><div style="font-weight:700;color:var(--red)">Buku Makna</div><p style="margin:2px 0 0">${esc(Q.q)}</p></div></div>
       <div class="opts">${opts.map((o,k)=>`<button class="opt hopt" data-k="${k}"><span class="em" aria-hidden="true">${o.e}</span><span>${esc(o.t)}</span></button>`).join('')}</div><div class="fb"></div>
       <button class="btn green block" id="nx" style="margin-top:12px" disabled>Lanjut ▸</button></div>`);
     const fb=v.querySelector('.fb'), nx=v.querySelector('#nx'); let fin=false;

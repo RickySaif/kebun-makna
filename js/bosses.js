@@ -58,10 +58,10 @@ export function chase(){
   rid=requestAnimationFrame(frameLoop);
 }
 
-/* ---------- BOSS 2: village car race ---------- */
+/* ---------- BOSS 2: village ox-cart race (before 2026-12-28 a car race; the story is set before cars) ---------- */
 export function race(){
   const B=BOSS.boss2;
-  const pn=panel(B.title,'Jawab benar supaya mobilmu melaju. Makin cepat, makin kencang!',()=>{},()=>farm());
+  const pn=panel(B.title,'Jawab benar supaya gerobakmu melaju. Makin cepat, makin kencang!',()=>{},()=>farm());
   const body=pn.querySelector('.pbody');
   const W=192,H=104;
   const v=$(`<div><canvas class="mg" width="${W}" height="${H}"></canvas><div class="mgbar"><span>Posisi: <span id="pos">-</span></span><span>⏱ <span id="tm">0</span></span></div><div class="frame"><div class="qh"></div></div></div>`);
@@ -69,11 +69,13 @@ export function race(){
   const L=100;
   const cars=[{name:S.name,col:lookOf(S.avatar).shirt,x:0,v:0,me:true},{name:'Bima',col:'#E0702F',x:0,v:1.55+Math.random()*.15},{name:'Dodi',col:'#3A9D6A',x:0,v:1.75+Math.random()*.15},{name:'Tono',col:'#B8862B',x:0,v:1.95+Math.random()*.15}];
   let boost=0, started=false, over=false, time=0, finish=[], streak=0, last=performance.now(), rid;
-  function car(X,Y,col,t,moving){ const b=moving&&Math.floor(t/100)%2?1:0; px(c,X,Y+3-b,16,6,col); px(c,X+3,Y-b,8,4,col); px(c,X+4,Y+1-b,5,2,'#BFE7FA'); px(c,X+1,Y+8,4,4,'#2B1D12'); px(c,X+11,Y+8,4,4,'#2B1D12'); px(c,X+2,Y+9,2,2,'#9A9A9A'); px(c,X+12,Y+9,2,2,'#9A9A9A'); px(c,X+15,Y+4-b,1,2,'#FFE07A'); }
+  function car(X,Y,col,t,moving){ const k=moving?Math.floor(t/110)%2:0,b=k; // driver, wooden cart with one big wheel, then the ox
+    px(c,X+3,Y-3-b,3,3,'#D9A066'); px(c,X+3,Y-4-b,3,1,'#2B1D12'); px(c,X+2,Y-b,5,3,col); px(c,X,Y+3-b,10,4,'#A5713F'); px(c,X,Y+3-b,10,1,col); px(c,X+9,Y+5-b,4,1,'#6B4427'); px(c,X+2,Y+6,6,6,'#5A3820'); px(c,X+3,Y+7,4,4,'#C9A06A'); if(k){ px(c,X+3,Y+8,4,1,'#5A3820'); px(c,X+4,Y+7,1,4,'#5A3820'); } else { px(c,X+3,Y+7,1,1,'#5A3820'); px(c,X+6,Y+7,1,1,'#5A3820'); px(c,X+4,Y+8,2,2,'#5A3820'); px(c,X+3,Y+10,1,1,'#5A3820'); px(c,X+6,Y+10,1,1,'#5A3820'); }
+    px(c,X+12,Y+3-b,8,5,'#E9DCC3'); px(c,X+13,Y+2-b,2,1,'#E9DCC3'); px(c,X+19,Y+1-b,4,4,'#E9DCC3'); px(c,X+22,Y+3-b,2,2,'#C9A58A'); px(c,X+21,Y+2-b,1,1,'#2B1D12'); px(c,X+19,Y-1-b,1,2,'#6B5A44'); px(c,X+11,Y+4-b,1,3,'#8A7458'); px(c,X+12+k,Y+8,2,4,'#B9A98C'); px(c,X+17+k*-1,Y+8,2,4,'#B9A98C'); }
   function drawScene(t){
-    px(c,0,0,W,H,'#5DBB4A'); for(let i=0;i<4;i++){const Y=8+i*24; px(c,0,Y,W,20,'#7A7A7A'); px(c,0,Y,W,1,'#FFFFFF'); px(c,0,Y+19,W,1,'#FFFFFF'); for(let k=0;k<12;k++)px(c,k*16+((started?Math.floor(t/40):0)%16)-8,Y+10,6,1,'#D0D0D0');}
+    px(c,0,0,W,H,'#5DBB4A'); for(let i=0;i<4;i++){const Y=8+i*24; px(c,0,Y,W,20,'#C79B62'); px(c,0,Y,W,1,'#9A7444'); px(c,0,Y+19,W,1,'#9A7444'); px(c,0,Y+15,W,1,'#B48850'); for(let k=0;k<12;k++)px(c,k*16+(k*7)%9,Y+4+(k*5)%12,2,1,'#A97F4A');}
     for(let y=8;y<H-4;y+=4){px(c,176,y,4,2,(y/4)%2?'#fff':'#2B1D12');px(c,180,y+2,4,2,(y/4)%2?'#fff':'#2B1D12');}
-    cars.forEach((cr,i)=>{const X=Math.round(4+cr.x/L*160),Y=12+i*24; car(X,Y,cr.col,t,started&&!cr.done); if(cr.me){px(c,X+5,Y-4,6,2,'#F4B400');}});
+    cars.forEach((cr,i)=>{const X=Math.round(2+cr.x/L*152),Y=12+i*24; car(X,Y,cr.col,t,started&&!cr.done); if(cr.me){px(c,X+2,Y-7,5,2,'#F4B400');}});
   }
   function frameLoop(t){ rid=requestAnimationFrame(frameLoop); const dt=Math.min(0.1,(t-last)/1000); last=t;
     if(!document.body.contains(v)){cancelAnimationFrame(rid);return;}
@@ -86,8 +88,8 @@ export function race(){
   }
   const ask=()=>{ if(!document.body.contains(v)) return; if(over) return; const q=makeQ(B.pool.filter(n=>BY[n].ayat.some(a=>S.ay[a.a])));
     renderQ(v.querySelector('.qh'),q,(ok,ms,fb)=>{ if(over) return;
-      if(ok){ const fast=ms<2500, mid=ms<5000; boost+=fast?4.2:mid?3.2:2.4; streak++; S.lv[q.w.a]=Math.min(3,lv(q.w.a)+1); sfx.boost(); fb.className='fb good'; fb.textContent=fast?'TURBO!':'Ngebut!'; if(streak%3===0){comboPop(streak);voice('combo');} }
-      else { boost=Math.max(0,boost-1.5); streak=0; sfx.bad(); fb.className='fb bad'; fb.textContent='Mesin tersendat! Lihat jawaban yang hijau.'; }
+      if(ok){ const fast=ms<2500, mid=ms<5000; boost+=fast?4.2:mid?3.2:2.4; streak++; S.lv[q.w.a]=Math.min(3,lv(q.w.a)+1); sfx.boost(); fb.className='fb good'; fb.textContent=fast?'Kencang sekali!':'Ayo, maju!'; if(streak%3===0){comboPop(streak);voice('combo');} }
+      else { boost=Math.max(0,boost-1.5); streak=0; sfx.bad(); fb.className='fb bad'; fb.textContent='Sapimu berhenti makan rumput! Lihat jawaban yang hijau.'; }
       save(); setTimeout(ask, ok?400:1300); }); };
   function end(rank){
     const coins=[0,60,40,30,20][rank]; const first=!S.trophies.boss2; S.trophies.boss2=true; if(first){const gn=giverNo('boss2'); S.leaving={no:gn,from:SPOT['boss2']};} S.bestRace=S.bestRace?Math.min(S.bestRace,rank):rank; S.coins+=coins; save(); addXP(first?80:repXP('boss2',15));

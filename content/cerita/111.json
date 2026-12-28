@@ -131,11 +131,11 @@
      ]
     },
     {
-     "narasi": "Kamu membuka Buku Makna. Di pinggir halamannya ada tulisan tangan Kakek."
+     "narasi": "Kamu membuka Buku Makna. Di pinggir halamannya ada tulisan tangan Ayah."
     },
     {
      "kata": "Kata Al-Qurthubi, kayu yang basah itu banyak asapnya. Begitu juga omongan yang dibawa ke sana kemari.",
-     "siapa": "kakek",
+     "siapa": "kamu",
      "rasa": "biasa"
     },
     {
@@ -178,7 +178,7 @@
    },
    "langkah": [
     {
-     "kata": "Antarkan ini. Ini untuk kakekmu. Sekarang kita sudah impas.",
+     "kata": "Antarkan ini. Ini untuk Kakek Umar. Sekarang kita sudah impas.",
      "siapa": "tono",
      "rasa": "khas"
     },

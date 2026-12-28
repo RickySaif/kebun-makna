@@ -14,6 +14,7 @@ import { dirOf } from './sprite.js';
 import * as cerita from './cerita.js';
 import { live, warm } from './faces.js';
 import { avatarBuilder } from './avatar.js';
+import { NAMA as HOME_NAMES, LIHAT } from './rumah.js';
 import { S, activeEvent, done, fill, fresh, hasBook, lv, save, setS, storyDone, surahDone, words } from './state.js';
 import { $, clockStr, closePanel, comboPop, confirmBox, esc, layer, panel, pick, root, toast } from './ui.js';
 
@@ -45,7 +46,7 @@ export function sleep(){
       const lines=[];
       if(grown.length){ grown.forEach(i=>{const p=S.plots[i],Q=QUEST[p.no]; lines.push(p.days>=Q.days?`${Q.cropName}mu sudah siap dipanen!`:`${Q.cropName}mu tumbuh! ${Q.days-p.days} hari lagi sampai panen.`);}); }
       // the first rice: each morning recalls Rabb (growing little by little), and the harvest promises al-ḥamdu
-      if(!S.hamd&&grown.some(i=>S.plots[i].no===1)) lines.push(grown.some(i=>S.plots[i].no===1&&S.plots[i].days>=QUEST[1].days)?'Padimu sudah menguning! Ketuk petaknya: sebelum panen, Kakek mau menceritakan al-ḥamdu.':'Lihat, padimu tumbuh sedikit lagi. Begitulah makna Rabb: menumbuhkan sedikit demi sedikit.');
+      if(!S.hamd&&grown.some(i=>S.plots[i].no===1)) lines.push(grown.some(i=>S.plots[i].no===1&&S.plots[i].days>=QUEST[1].days)?'Padimu sudah menguning! Ketuk petaknya: sebelum panen, kita buka Buku Makna tentang al-ḥamdu.':'Lihat, padimu tumbuh sedikit lagi. Begitulah makna Rabb: menumbuhkan sedikit demi sedikit.');
       else lines.push('Selamat pagi! Tanaman hanya tumbuh kalau disiram sehari sebelumnya.');
       if(chest) lines.push('Ada peti hadiah di depan rumah! Hampiri dan buka.');
       gifts.forEach(x=>lines.push(x));
@@ -58,24 +59,25 @@ export function sleep(){
 /* ---------- the village (js/world.js draws it; here is what stands where) ----------
    Six places. S.at = {s: place, x, z} is where the player is; the old tile position S.pos stays in the save untouched. */
 export let cv=null,me={x:0,z:0,path:[],dir:0,onArrive:null,look:null},walkers=[],raf=null,lastT=0,selPlot=-1;
+let stageThings=[], stageTears=false, dawn=false;
 let lastStep=0, moving=false, stageCast=null, night=false, slow=0, ema=16, fxOff=false, readyT=0, visiting=false, sawExit=null;
-export const NAMES={kebun:'Kebun',desa:'Desa',kampung:'Kampung',hutan:'Hutan',lahan:'Lahan Baru',kades:'Tanah Pak Kades',dagang:'Jalan Dagang',mushola:'Mushola',kamar:'Rumah'};
+export const NAMES={kebun:'Kebun',desa:'Desa',kampung:'Kampung',hutan:'Hutan',lahan:'Lahan Baru',kades:'Tanah Pak Kades',dagang:'Jalan Dagang',mushola:'Mushola',kamar:'Rumah',rumahsari:'Rumah Nenek Sari',pesantren:'Pesantren',...HOME_NAMES};
 const here=()=>W.place&&W.place.name;
 const spotOf=(k,p=here())=>{ const m=W.meta(p), a=Array.isArray(k)?k:m&&m.spots[k]; return a?W.xz(a[0],a[1]):[0,0]; };
 /** how far the villagers have repaired the mushola: 0 neglected, 1 walls, door and windows, 2 the roof and the inside too */
 export const fixed=()=>{ const n=hasBook()?lampCount():0; return n>=6?2:n>=3?1:0; };
-W.setFiles(n=>n==='desa'||n==='mushola'?n+(visiting||!fixed()?'':fixed()):n==='kamar'?n+(Math.min(4,S.house|0)||''):n);
+W.setFiles(n=>n==='desa'||n==='mushola'?n+(visiting||!fixed()?'':fixed()):n==='kamar'?n+(Math.min(4,S.house|0)||''):n==='rumahsari'?n+(storyDone('113-2')?2:storyDone('113-1')?1:''):n);
 const HOUSE={kebun:[-7.6,-5]}, houseXZ=()=>W.xz(...HOUSE.kebun), houseFr=()=>{ const [x,z]=houseXZ(),w=S.house>=3?2.3:2.1,d=S.house>=3?1.95:1.75; return [x-w,x+w,z-d,z+d]; };
 const doorXZ=()=>{ const [x,z]=houseXZ(); return [x-.7,z+2.9]; };
 const evXZ=()=>spotOf('tamu','kebun');
 export const storiesDone=no=>!!CERITA[no]&&CERITA[no].every(storyDone);
 /** may the player go there? */
-export function openTo(e){ if(!e.need) return true; if(e.need==='hutan') return storiesDone(114); if(e.need==='dagang') return !!(hooks.worldOpen&&hooks.worldOpen()); return !!S.trophies[e.need]; }
+export function openTo(e){ if(!e.need) return true; if(e.need==='hutan') return storiesDone(114); if(e.need==='huni') return (villagers()[e.i]||{}).no===e.no&&!walkers.some(w=>w.no===e.no); if(e.need==='dagang') return !!(hooks.worldOpen&&hooks.worldOpen()); return !!S.trophies[e.need]; }
 const lots=()=>W.meta('kampung').lots.map(([u,v])=>W.xz(u,v));
 export const npcAt=()=>{ const e=activeEvent(); return e&&S.arrived&&S.arrived[e]&&!walkers.some(w=>w.e===e)&&!stageCast?e:null; };
 /** What the player should do next: {p: place, at: ground point, who} — drives the '!' marks and Kakek's advice. */
 export function goal(){ if(visiting) return null; if(!hasBook()) return introActive?null:{p:'mushola',spot:'rak',buku:1}; const c=cerita.current(()=>{ if(cv&&!dlgBusy&&!paused()) idleDialog(); }); if(c) return c.c?{p:c.c.tempat,spot:c.c.pemain[c.c.temui],c}:null; const e=activeEvent(); return e?{p:'kebun',spot:'tamu',e}:null; }
-const LINKS={kebun:['desa','lahan','kamar'],kamar:['kebun'],desa:['kebun','kampung','hutan','mushola'],mushola:['desa'],kampung:['desa'],hutan:['desa'],lahan:['kebun','kades'],kades:['lahan']};
+const LINKS={kebun:['desa','lahan','kamar'],kamar:['kebun'],desa:['kebun','kampung','hutan','mushola'],mushola:['desa'],kampung:['desa','rumahsari',...Object.keys(HOME_NAMES)],rumahsari:['kampung'],...Object.fromEntries(Object.keys(HOME_NAMES).map(n=>[n,['kampung']])),hutan:['desa'],lahan:['kebun','kades'],kades:['lahan']};
 /** the next place on the way from a to b */
 function hop(a,b){ const q=[[a]],seen={[a]:1}; while(q.length){ const p=q.shift(),l=p[p.length-1]; if(l===b) return p[1]; (LINKS[l]||[]).forEach(n=>{ if(!seen[n]){ seen[n]=1; q.push([...p,n]); } }); } return null; }
 
@@ -86,9 +88,9 @@ let guiding=false;
 export function guide(){ if(!here()){ guiding=true; return; } const a=aimAt(); if(!a){ guiding=false; return; } guiding=true; if(a.exit){ const c=W.near(...a.xz); if(c) walkTo([c],a.exit.door?()=>enterDoor(a.exit):null); return; } guiding=false;
   if(a.g.buku){ const c=W.near(...spotOf('rak')); if(c) walkTo([c],mushola); return; } const p=people().find(q=>q.mark); if(p) walkTo(W.around([p.x-.2,p.x+.2,p.z-.2,p.z+.2]),()=>interact({type:'person',p})); }
 /** a building's door: entered by tapping it (or with the guide), never by just walking past */
-function enterDoor(ex){ if(visiting||stageCast) return; me.path=[]; me.onArrive=null; travel(ex.to,here()); }
+function enterDoor(ex){ if(visiting||stageCast||!openTo(ex)) return; me.path=[]; me.onArrive=null; travel(ex.to,here()); }
 /* ---------- farm screen ---------- */
-export function villageProgress(){ const lab={boss1:'Tangkap maling sayur',boss2:'Ikut Lomba Mobil Desa',boss3:'Antar bekal anak yatim',boss4:'Usir hama ulat'};
+export function villageProgress(){ const lab={boss1:'Tangkap maling sayur',boss2:'Ikut Lomba Gerobak Sapi',boss3:'Antar bekal anak yatim',boss4:'Usir hama ulat'};
   const list=EVENTS.map(e=>[typeof e==='number'?'Bantu '+QUEST[e].npc+' ('+BY[e].name+')':lab[e],done(e)]);
   return {list,done:list.filter(x=>x[1]).length,total:list.length}; }
 export function farm(){
@@ -132,11 +134,12 @@ let stepT=null;
 /** load the faces of the people who will speak next, so nobody appears late */
 function warmFaces(){ if(visiting) return; const g=goal(); if(g&&g.c&&g.c.c){ const m={}; g.c.c.langkah.forEach(l=>{ if(l.siapa&&l.siapa!=='kamu') (m[l.siapa]=m[l.siapa]||new Set()).add(l.rasa||'biasa'); }); Object.entries(m).forEach(([k,s])=>warm(cerita.who(k).look,[...s,'salam'])); } else if(g&&g.e) warm(evLook(g.e),['biasa','salam']); else if(here()==='kebun') warm(KAKEK.look,['biasa','senang']); }
 /** Story stage (js/cerita.js): be in this place, with these people standing there. */
-export async function stage({tempat,pemain,malam}){ night=!!malam; stageCast=Object.entries(pemain).map(([k,a])=>{ const [x,z]=W.xz(a[0],a[1]); return {k,x,z}; }); if(here()!==tempat) await travel(tempat,null); if(!stageCast) return; faceCast(); placeSolid(); const mx=stageCast.reduce((s,a)=>s+a.x,0)/stageCast.length,mz=stageCast.reduce((s,a)=>s+a.z,0)/stageCast.length; if(Math.hypot(me.x-mx,me.z-mz)>3.4){ const c=W.near(mx+1.1,mz+1.1); if(c){ const p=W.route(me.x,me.z,[c]); if(p&&p.length<40) me.path=p; else { me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; } } } }
+export async function stage({tempat,pemain,malam,benda,aku,tears}){ dawn=malam==='subuh'; night=!!malam&&!dawn; stageThings=benda||[]; stageTears=!!tears; const wasHere=here()===tempat&&!!stageCast; stageCast=Object.entries(pemain).map(([k,a])=>{ const [x,z]=W.xz(a[0],a[1]); return {k,x,z}; }); if(here()!==tempat) await travel(tempat,null); if(!stageCast) return; faceCast(); placeSolid(); if(aku){ if(!wasHere){ const c=W.near(...W.xz(...aku)); me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; me.path=[]; me.dir=0; W.view.snap=true; } return; } const mx=stageCast.reduce((s,a)=>s+a.x,0)/stageCast.length,mz=stageCast.reduce((s,a)=>s+a.z,0)/stageCast.length; if(Math.hypot(me.x-mx,me.z-mz)>3.4){ const c=W.near(mx+1.1,mz+1.1); if(c){ const p=W.route(me.x,me.z,[c]); if(p&&p.length<40) me.path=p; else { me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; } } } }
 function faceCast(){ const n=stageCast.length; stageCast.forEach((a,i)=>{ if(n===1){ a.dir=0; return; } const o=stageCast.filter((_,j)=>j!==i),tx=o.reduce((s,b)=>s+b.x,0)/o.length,tz=o.reduce((s,b)=>s+b.z,0)/o.length,[du,dv]=W.uv(tx-a.x,tz-a.z); a.dir=dirOf(du,Math.max(dv,.25*Math.abs(du))); }); }
 
 /* what is solid here besides the painted things */
 function placeSolid(){ const p=here(),b=[]; if(p==='kebun'){ b.push(houseFr()); const e=npcAt(); if(e){ const [x,z]=evXZ(); b.push([x-.2,x+.2,z-.2,z+.2]); } if(S.chest){ const [x,z]=spotOf('peti'); b.push([x-.4,x+.4,z-.3,z+.3]); } }
+  if(stageCast) stageThings.forEach(([,a])=>{ const [x,z]=W.xz(...a); b.push([x-.3,x+.3,z-.3,z+.3]); });
   if(p==='kampung') lots().forEach(([x,z],i)=>{ if(villagers()[i]) b.push([x-1.75,x+1.75,z-1.5,z+1.5]); else if(i===villagers().length) b.push([x-.2,x+.2,z-.2,z+.2]); });
   W.place.m.exits.forEach(e=>{ if(e.log&&!openTo(e)){ const [a,c]=e.log.map(q=>W.xz(...q)); for(let i=0;i<=8;i++){ const x=a[0]+(c[0]-a[0])*i/8,z=a[1]+(c[1]-a[1])*i/8; b.push([x-.25,x+.25,z-.25,z+.25]); } } });
   people().forEach(q=>{ if(q!==me&&!q.path) b.push([q.x-.2,q.x+.2,q.z-.2,q.z+.2]); }); W.setSolid(b); }
@@ -153,6 +156,7 @@ export function people(){ const p=here(),out=[],add=(look,xz,o)=>out.push({look,
 function things(){ const p=here(),out=[],box=n=>W.propBox(n),put=(name,xz,o)=>{ if(box(name)) out.push({name,x:xz[0],z:xz[1],box:box(name),...o}); };
   if(p==='kebun'){ put('rumah'+Math.min(4,S.house|0),houseXZ(),{fr:houseFr()}); if(S.chest) put('peti',spotOf('peti'),{fr:[0,0,0,0]}); [['boss1','perak'],['boss2',S.bestRace===1?'emas':S.bestRace===2?'perak':'perunggu'],['boss3','hijau'],['boss4','zamrud']].forEach(([b,n],i)=>{ if(S.trophies[b]){ const [x,z]=W.xz(-10.6+i*.95,-1.7+i*.62); put(n,[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); } }); }
   if(p==='kampung') lots().forEach(([x,z],i)=>{ const v=villagers()[i],n=v&&!walkers.some(w=>w.no===v.no)?`huni${i}_${Math.min(2,(S.vh||{})[v.no]||0)}`:null; if(n) put(n,[x,z],{fr:[x-1.75,x+1.75,z-1.5,z+1.5]}); else if(i<=villagers().length) put('kavling',[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); });
+  if(stageCast) stageThings.forEach(([n,a])=>{ const [x,z]=W.xz(...a); put(n,[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); });
   W.place.m.exits.forEach(e=>{ if(e.log&&!openTo(e)){ const [a,c]=e.log,xz=W.xz((a[0]+c[0])/2,(a[1]+c[1])/2); put(Math.abs(a[0]-c[0])>1?'batangA':'batangB',xz,{fr:[xz[0]-.6,xz[0]+.6,xz[1]-.6,xz[1]+.6]}); } });
   (W.place.m.plots||[]).forEach(([i,u,v])=>{ const q=S.plots[i]; if(!q) return; const r=W.cropRow(QUEST[q.no].crop),st=[0,1,1,2,3][stageOf(q)],xz=W.xz(u,v); if(r>=0) out.push({name:'crops',x:xz[0],z:xz[1],box:[260,230,130,152],sx:st*260,sy:r*230,fr:[xz[0]-1.4,xz[0]+1.4,xz[1]-1.1,xz[1]+1.1]}); });
   return out; }
@@ -167,14 +171,14 @@ const quadPath=(g,x,z,a,b)=>{ g.beginPath(); [[-a,-b],[a,-b],[a,b],[-a,b]].forEa
 export function draw(t){
   if(!here()) return; const h=6+S.min/60, inside=!!W.place.m.inside, dark=!inside&&(night||isNight()), lite=gfxLite()||fxOff; let tint=null;
   if(night) tint='rgba(22,28,92,.42)'; else if(h>=16&&h<18) tint=`rgba(255,140,40,${((h-16)/2*.18).toFixed(3)})`; else if(h>=18) tint=`rgba(24,30,96,${(.22+Math.min(1,(h-18)/4)*.22).toFixed(3)})`; else if(h<7) tint=`rgba(255,200,120,${((7-h)*.12).toFixed(3)})`;
-  const home=here()==='kamar', eve=night||isNight();
-  if(home) tint=`rgba(24,22,70,${eve?.4:h>=17?.16:.03})`; else if(inside) tint=`rgba(14,12,30,${hasBook()?Math.max(.1,.42-.05*lampCount()).toFixed(2):.58})`;   // dark and dusty; every lamp makes it lighter
+  const home=(here()in LIHAT||['kamar','rumahsari','pesantren'].includes(here())), eve=night||!dawn&&isNight();
+  if(home&&dawn) tint='rgba(255,150,90,.2)'; else if(home) tint=`rgba(24,22,70,${eve?.4:h>=17?.16:.03})`; else if(inside) tint=`rgba(14,12,30,${hasBook()?Math.max(.1,.42-.05*lampCount()).toFixed(2):.58})`;   // dark and dusty; every lamp makes it lighter
   const P=people(), g0=goal(), g0here=g0&&g0.p===here(), plots=(W.place.m.plots||[]);
   const beds=g=>{ plots.forEach(([i,u,v])=>{ const [x,z]=W.xz(u,v),q=S.plots[i]; if(q&&q.watered){ g.fillStyle='rgba(40,24,14,.38)'; quadPath(g,x,z,1.25,.95); g.fill(); } if(!q&&!visiting){ const [X,Y]=W.px(x,z,.2); g.fillStyle='rgba(255,246,222,.75)'; g.fillRect(X-15,Y-3.5,30,7); g.fillRect(X-3.5,Y-15,7,30); } if(i===selPlot){ g.strokeStyle='#FFE07A'; g.lineWidth=4; g.setLineDash([14,9]); g.lineDashOffset=-t/30; quadPath(g,x,z,1.45,1.15); g.stroke(); g.setLineDash([]); } }); if(tapFx){ const a=(t-tapFx.t)/450; if(a>=1) tapFx=null; else { g.strokeStyle=`rgba(255,255,255,${(.9*(1-a)).toFixed(2)})`; g.lineWidth=4; g.beginPath(); g.ellipse(tapFx.X,tapFx.Y,10+a*22,(10+a*22)*.64,0,0,7); g.stroke(); } } };
   W.setHour(night?20:h); W.draw(t,me,things(),P,g=>{
     const vis=(X,Y,r=60)=>X>W.view.x-r&&X<W.view.x+W.view.w+r&&Y>W.view.y-r&&Y<W.view.y+W.view.h+r;
     if(!lite&&!inside){ if(!dark) for(let i=0;i<4;i++){ const X=(300+i*520+Math.sin(t/2300+i*2)*150)%2160,Y=420+i*230+Math.sin(t/1700+i)*70,s=butterflySprite(['#FFFFFF','#FFD23F','#F7A8C0','#BFE3FF'][i],Math.floor(t/140+i)%2); if(vis(X,Y)) g.drawImage(s.cv,X,Y,s.w*2.6,s.h*2.6); } else for(let i=0;i<16;i++){ const X=(140+i*297)%2100+Math.sin(t/900+i)*26,Y=(330+i*187)%1200+Math.cos(t/1100+i*1.7)*22,a=.3+.7*Math.abs(Math.sin(t/500+i*1.3)); if(vis(X,Y)){ g.fillStyle=`rgba(255,240,140,${a.toFixed(2)})`; g.beginPath(); g.arc(X,Y,2.6,0,7); g.fill(); } } }
-    if(home){ if(eve||h>=17) (W.place.m.lamps||[]).forEach(([u,v])=>{ const [X,Y]=W.px(...W.xz(u,v),1.2); W.glow(g,X,Y,(eve?330:170)*(1+Math.sin(t/300)*.04),.85); }); }
+    if(home){ if(!dawn&&(eve||h>=17)) (W.place.m.lamps||[]).forEach(([u,v])=>{ const [X,Y]=W.px(...W.xz(u,v),1.2); W.glow(g,X,Y,(eve?330:170)*(1+Math.sin(t/300)*.04),.85); }); }
     else if(inside){ const n=hasBook()?Math.max(1,lampCount()):0; (W.place.m.lamps||[]).slice(0,Math.min(5,n)).forEach(([u,v],i)=>{ const [X,Y]=W.px(...W.xz(u,v),2.2),b=1+Math.sin(t/300+i)*.05; g.strokeStyle='#3b2218'; g.lineWidth=2.5; g.beginPath(); g.moveTo(X,Y-62); g.lineTo(X,Y-12); g.stroke(); g.fillStyle='#ffd98a'; g.lineWidth=3; g.beginPath(); g.roundRect(X-10,Y-12,20,25,6); g.fill(); g.stroke(); W.glow(g,X,Y+20,210*b,.8); });
       if(!hasBook()){ const [X,Y]=W.px(-3.75,-1.2,1.3); W.glow(g,X,Y-8,62+Math.sin(t/400)*8,.8); g.save(); g.translate(X,Y-9); g.rotate(-.5); g.fillStyle='#8a3f2e'; g.strokeStyle='#3b2218'; g.lineWidth=2.5; g.beginPath(); g.roundRect(-13,-8,26,16,3); g.fill(); g.stroke(); g.fillStyle='#e3b552'; g.fillRect(-6,-2,12,4); g.restore(); } }
     // lights: the mushola gets one lantern for every surah whose stories are resolved
@@ -184,10 +188,11 @@ export function draw(t){
     // crops: how far they are, thirsty or ripe
     if(!stageCast) plots.forEach(([i,u,v])=>{ const q=S.plots[i]; if(!q) return; const [X,Y]=W.px(...W.xz(u,v),1.35),st=stageOf(q),need=QUEST[q.no].days; if(!vis(X,Y)) return; g.fillStyle='#3b2218'; g.beginPath(); g.roundRect(X-36,Y-8,72,15,7); g.fill(); g.fillStyle='#6b4a34'; g.beginPath(); g.roundRect(X-33,Y-5,66,9,4); g.fill(); const w=66*Math.min(1,q.days/need); if(w>3){ g.fillStyle=st===4?'#7CD35E':'#F4B400'; g.beginPath(); g.roundRect(X-33,Y-5,w,9,4); g.fill(); } if(st===4) W.sign(g,X,Y-14,'Panen',t+i*300,'#7CD35E','#1d3b12',21); else if(!q.watered){ const b=Math.sin(t/300+i)*3; g.fillStyle='#4A9BE8'; g.strokeStyle='#3b2218'; g.lineWidth=3; g.beginPath(); g.moveTo(X,Y-40+b); g.bezierCurveTo(X+13,Y-24+b,X+10,Y-14+b,X,Y-14+b); g.bezierCurveTo(X-10,Y-14+b,X-13,Y-24+b,X,Y-40+b); g.stroke(); g.fill(); } });
     sparkles.forEach(s=>{ if(s.until<t) return; const q=plots.find(a=>a[0]===s.i); if(!q) return; const [X,Y]=W.px(...W.xz(q[1],q[2]),.6); for(let k=0;k<9;k++){ const a=k/9*6.283+t/300,r=40+(t/12+k*9)%34; g.fillStyle=k%2?'#FFF6A0':'#FFFFFF'; g.beginPath(); g.arc(X+Math.cos(a)*r,Y+Math.sin(a)*r*.6,4,0,7); g.fill(); } });
+    if(stageCast&&stageTears) P.forEach(p=>{ if(p!==me&&p.look!==CAST.adik.look) return; for(let k=0;k<4;k++){ const a=(t/900+k*.25)%1; g.globalAlpha=1-a; g.fillStyle='#8fd0ff'; g.strokeStyle='#2f6fa8'; g.lineWidth=1.5; g.beginPath(); g.ellipse(p._X+(k%2?13:-13)+(k%2?1:-1)*a*7,p._Y-66+a*34,3.4,5,0,0,7); g.fill(); g.stroke(); g.globalAlpha=1; } });
     if(visiting||stageCast) return;
     // signs over places and people
-    W.place.m.exits.forEach(e=>{ const [X,Y]=W.px(...W.xz(...e.at),.5),k=X<300?1:X>1860?-1:0,want=g0&&!g0here&&hop(here(),g0.p)===e.to; if(!openTo(e)) return; if(want) W.sign(g,X+k*70,Y-(e.door?146:54),'!',t,'#a9432f','#fff6de',32); W.sign(g,X+k*70,Y-(e.door?100:8),NAMES[e.to],0,'#fff6de','#3b2218',22); });
-    if(home&&!dlgBusy){ const [X,Y]=W.px(-2.45,-2.25,1.5); W.sign(g,X,Y,'Tidur',0,'#fff6de','#3b2218',22); if(canBuild()){ const [X2,Y2]=W.px(1.9,-3.05,1.7); W.sign(g,X2,Y2,'BANGUN',t,'#3FAE4C','#fff',22); } }
+    W.place.m.exits.forEach(e=>{ const [X,Y]=W.px(...W.xz(...e.at),.5),k=X<300?1:X>1860?-1:0,want=g0&&!g0here&&hop(here(),g0.p)===e.to; if(!openTo(e)||e.need==='huni'&&!want&&Math.hypot(me.x-W.xz(...e.at)[0],me.z-W.xz(...e.at)[1])>3.4) return; if(want) W.sign(g,X+k*70,Y-(e.door?146:54),'!',t,'#a9432f','#fff6de',32); W.sign(g,X+k*70,Y-(e.door?100:8),NAMES[e.to],0,'#fff6de','#3b2218',22); });
+    if(here()==='kamar'&&!dlgBusy){ const [X,Y]=W.px(-2.45,-2.25,1.5); W.sign(g,X,Y,'Tidur',0,'#fff6de','#3b2218',22); if(canBuild()){ const [X2,Y2]=W.px(1.9,-3.05,1.7); W.sign(g,X2,Y2,'BANGUN',t,'#3FAE4C','#fff',22); } }
     if(here()==='kebun'){ const [x,z]=houseXZ(),[X,Y]=W.px(x,z,S.house>=3?6.1:4.2); if(canBuild()) W.sign(g,X,Y,'BANGUN',t,'#3FAE4C','#fff',22); }
     if(here()==='desa'&&!(g0here)){ if(anyNewSeed()){ const [X,Y]=W.px(...W.xz(-3.7,-1.9),3.2); W.sign(g,X,Y,'BARU',t,'#E2483B','#fff',22); } }
     if(here()==='kampung') villagers().forEach((v,i)=>{ if(renoReady(v.no)){ const [X,Y]=W.px(...lots()[i],4.1); W.sign(g,X,Y,'BANTU',t,'#5B95E0','#fff',22); } });
@@ -245,11 +250,12 @@ export function stepEvents(){
 const boxGoal=f=>W.around(f), ptGoal=(x,z)=>W.around([x-.2,x+.2,z-.2,z+.2]);
 /** what is under the finger: a person, a bed, a house, a painted thing, an exit */
 export function hit(e){ const q=W.under(e),P=people(); let best=null,bd=1e9; P.forEach(p=>{ if(p===me||p.path&&p.path.length) return; const [X,Y]=W.px(p.x,p.z),dx=Math.abs(q.X-X),dy=q.Y-Y; if(dx<46&&dy>-128&&dy<26){ const d=dx+Math.abs(dy+50)*.4; if(d<bd){ bd=d; best=p; } } }); if(best) return {type:'person',p:best,goals:ptGoal(best.x,best.z)};
+  for(const ex of W.place.m.exits) if(ex.door&&openTo(ex)){ const [X,Y]=W.px(...W.xz(...ex.at)); if(Math.abs(q.X-X)<46&&q.Y<Y+30&&q.Y>Y-125) return {type:'exit',ex,goals:ptGoal(...W.xz(...ex.at))}; }
   const near=(xz,f)=>{ const [x,z]=q.at; return x>f[0]&&x<f[1]&&z>f[2]&&z<f[3]; };
   for(const [i,u,v] of W.place.m.plots||[]){ const [x,z]=W.xz(u,v),f=[x-1.45,x+1.45,z-1.15,z+1.15]; if(near(q.at,f)) return {type:'plot',i,goals:boxGoal(f)}; }
   for(const s of things()){ if(s.name==='kavling'){ const [X,Y]=W.px(s.x,s.z),x=q.X-X+s.box[2],y=q.Y-Y+s.box[3]; if(x>66&&x<154&&y>-4&&y<98) return {type:'lot',goals:ptGoal(s.x,s.z)}; continue; } if(s.name==='crops'||s.flat) continue; const [X,Y]=W.px(s.x,s.z),[w,h,ox,oy]=s.box,x=q.X-X+ox,y=q.Y-Y+oy; if(x>w*.04&&x<w*.72&&y>0&&y<h*.98){ if(s.name.startsWith('rumah')) return {type:'house',goals:ptGoal(...doorXZ())}; if(s.name.startsWith('huni')) return {type:'villager',no:villagers()[+s.name.slice(4).split('_')[0]].no,goals:boxGoal(s.fr)}; if(s.name==='peti') return {type:'chest',goals:ptGoal(s.x,s.z)}; if(s.name.startsWith('batang')){ const ex=W.place.m.exits.filter(k=>k.log&&!openTo(k))[0]; return {type:'log',ex,goals:boxGoal(s.fr)}; } } }
-  const o=q.obj; if(o){ if(o[0]==='mushola'){ const ex=W.place.m.exits.find(x=>x.door&&x.to==='mushola'); if(ex) return {type:'exit',ex,goals:ptGoal(...W.xz(...ex.at))}; } const T={sumur:'well',toko:'shop',rak:'shelf',mihrab:'mihrab',ember:'bucket',sapu:'broom',lampu:'lamp',gulungan:'mats',kasur:'bed',meja:'desk',keranjang:'basket',sajadah:'mat',tanaman:'plant',laci:'drawer',papan:'sign',buah:'fruit',batang:'log'}[o[0]]; if(T) return {type:T,goals:boxGoal(o[1])}; }
-  for(const x of W.place.m.exits){ const [X,Y]=W.px(...W.xz(...x.at)); if(Math.hypot(q.X-X,q.Y-Y)<(x.door?55:130)||!x.door&&q.Y<Y-40&&Y<420&&Math.abs(q.X-X)<110) return {type:'exit',ex:x,goals:ptGoal(...W.xz(...x.at))}; }
+  const o=q.obj; if(o){ if(o[0]==='mushola'){ const ex=W.place.m.exits.find(x=>x.door&&x.to==='mushola'); if(ex) return {type:'exit',ex,goals:ptGoal(...W.xz(...ex.at))}; } if((LIHAT[here()]||{})[o[0]]&&o[1]) return {type:'look',text:LIHAT[here()][o[0]],goals:boxGoal(o[1])}; const T={sumur:'well',toko:'shop',rak:'shelf',mihrab:'mihrab',ember:'bucket',sapu:'broom',lampu:'lamp',gulungan:'mats',kasur:'bed',meja:'desk',keranjang:'basket',sajadah:'mat',tanaman:'plant',laci:'drawer',jendela:'window',pelita:'oil',biji:'seeds',bunga:'flowers',papan:'sign',buah:'fruit',batang:'log'}[o[0]]; if(T) return {type:T,goals:boxGoal(o[1])}; }
+  for(const x of W.place.m.exits){ if(x.door&&!openTo(x)) continue; const [X,Y]=W.px(...W.xz(...x.at)); if(Math.hypot(q.X-X,q.Y-Y)<(x.door?55:130)||!x.door&&q.Y<Y-40&&Y<420&&Math.abs(q.X-X)<110) return {type:'exit',ex:x,goals:ptGoal(...W.xz(...x.at))}; }
   return null; }
 export function walkTo(goals,then){ const p=W.route(me.x,me.z,goals); if(!p){ toast('Tidak bisa ke sana.'); return; } me.path=p.filter((q,i)=>i||Math.hypot(q[0]-me.x,q[1]-me.z)>.05); me.onArrive=then||null; if(!me.path.length){ me.onArrive=null; then&&then(); } }
 export function onTap(e){
@@ -261,7 +267,7 @@ export function onTap(e){
 const held=new Set(), ARROW={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}; let steered='';
 const canSteer=()=>!!document.getElementById('farm')&&!paused()&&!stageCast&&!!here();
 function steer(){ if(!held.size) return; if(!canSteer()){ held.clear(); return; } let u=0,v=0; held.forEach(k=>{ u+=ARROW[k][0]; v+=ARROW[k][1]; }); const way=u+','+v; if(!u&&!v) return;
-  if(v<0&&!u){ const ex=W.place.m.exits.find(k=>{ const [x,z]=W.xz(...k.at); return k.door&&Math.hypot(me.x-x,me.z-z)<.8; }); if(ex){ held.clear(); return enterDoor(ex); } }
+  if(v<0&&!u){ const ex=W.place.m.exits.find(k=>{ const [x,z]=W.xz(...k.at); return k.door&&openTo(k)&&Math.hypot(me.x-x,me.z-z)<.8; }); if(ex){ held.clear(); return enterDoor(ex); } }
   const turn=way!==steered, end=me.path[me.path.length-1]; if(!turn&&end&&(me.path.length>1||Math.hypot(end[0]-me.x,end[1]-me.z)>.2)) return;   // the next step is added just before this one ends
   const from=turn||!end?[me.x,me.z]:end, tries=u&&v?[[u*.7,v*.7],[u,0],[0,v]]:[[u,v]];
   for(const [a,b] of tries) for(const k of [.75,.45]){ const [x,z]=W.xz(a*k,b*k),c=W.near(from[0]+x,from[1]+z,k<.5?1:0); if(!c) continue; const p=W.route(from[0],from[1],[c]); if(!p||p.length>2) continue; const l=p[p.length-1],[du,dv]=W.uv(l[0]-from[0],l[1]-from[1]); if(du*a+dv*b<.15) continue; me.path=turn||!end?p:[...me.path,...p]; me.onArrive=null; steered=way; return; } }
@@ -302,7 +308,9 @@ function speak(d,who,full,mood){
   const more=()=>txt.classList.toggle('more',txt.scrollTop+txt.clientHeight<txt.scrollHeight-4); txt.onscroll=more; more(); // long text fades out at the bottom until it is scrolled to the end
 }
 /** One story line with forward and back (js/cerita.js). */
-export function sayBox(who,text,{mood,next,prev,label}){ dlgBusy=true; const d=document.getElementById('dlg'); if(!d) return; speak(d,who,fill(L10(text)),mood); const act=d.querySelector('.act'),b=$(`<button class="btn green">${esc(label)}</button>`); b.onclick=next; act.append(b); if(prev){ const bk=$(`<button class="btn ghost nvb" aria-label="Kembali">◂</button>`); bk.onclick=prev; act.append(bk); } }
+export function sayBox(who,text,{mood,next,prev,label,duo,skip,surat}){ dlgBusy=true; const d=document.getElementById('dlg'); if(!d) return; speak(d,who,fill(L10(text)),mood); if(surat){ const p=$(`<div class="surat"></div>`); surat.forEach(l=>{ const q=document.createElement('p'); q.textContent=fill(L10(l)); p.append(q); }); d.prepend(p); }
+  if(duo) duo.forEach((w,i)=>{ const c=$(`<canvas class="portrait bust duo d${i}" aria-hidden="true"></canvas>`); d.prepend(c); live(c,w.look||lookOf(w.av),'sedih',()=>false,false); });
+  const act=d.querySelector('.act'),b=$(`<button class="btn green">${esc(label)}</button>`); b.onclick=next; act.append(b); if(skip){ const s=$(`<button class="btn ghost nvb skip">Lewati</button>`); s.onclick=skip; act.append(s); } if(prev){ const bk=$(`<button class="btn ghost nvb" aria-label="Kembali">◂</button>`); bk.onclick=prev; act.append(bk); } }
 export function idleDialog(){
   // Kakek Umar's welcome must end with its "Siap!" button: that is what lets the first villager (Bima) walk in.
   // Anything that replaced it (tapping the sign, a tree, an empty plot) comes back here on "Oke", so show it again.
@@ -333,7 +341,7 @@ export function idleDialog(){
 
 /* ---------- interactions ---------- */
 /** things you can look at: one line each */
-const LOOK_AT={ lot:'Tanah ini masih kosong. Nanti ada rumah warga di sini.', shelf:'Dulu rak ini penuh buku. Sekarang tinggal beberapa, dan semuanya berdebu.', mihrab:'Ini mihrab, tempat imam berdiri saat memimpin salat. Hiasannya sudah banyak yang lepas.', bucket:'Atapnya bocor. Ada yang menaruh ember di sini supaya lantainya tidak basah.', broom:'Sapu tua. Sudah lama tidak ada yang memakainya.', mats:'Tikar yang digulung. Dulu, tikar ini dibentangkan saat banyak warga datang.', mat:'Sajadah keluarga, terlipat rapi. Siap dipakai untuk salat.', plant:'Tanaman ini tumbuh subur. Ada yang rajin menyiramnya.', drawer:'Laci kecil berisi baju yang dilipat rapi.' };
+const LOOK_AT={ lot:'Tanah ini masih kosong. Nanti ada rumah warga di sini.', shelf:'Dulu rak ini penuh buku. Sekarang tinggal beberapa, dan semuanya berdebu.', mihrab:'Ini mihrab, tempat imam berdiri saat memimpin salat. Hiasannya sudah banyak yang lepas.', bucket:'Atapnya bocor. Ada yang menaruh ember di sini supaya lantainya tidak basah.', broom:'Sapu tua. Sudah lama tidak ada yang memakainya.', mats:'Tikar yang digulung. Dulu, tikar ini dibentangkan saat banyak warga datang.', mat:'Sajadah keluarga, terlipat rapi. Siap dipakai untuk salat.', plant:'Tanaman ini tumbuh subur. Ada yang rajin menyiramnya.', drawer:'Laci kecil berisi baju yang dilipat rapi.', bed:'Tempat tidur Sekar. Selimutnya terlipat rapi.', window:'Dulu ada ranting yang menggesek jendela ini setiap malam. Krek… krek…', oil:'Lampu minyak Nenek Sari. Setiap malam lampu ini menemani Sekar.', seeds:'Biji bunga matahari yang sedang dijemur. Sebagian untuk ditanam lagi.', flowers:'Dua bunga matahari, milik Sekar dan Adik. Keduanya disiram setiap hari.' };
 /** the same things in the mushola once the villagers have repaired it */
 const LOOK_FIXED=[{},{broom:'Sapu ini dipakai lagi. Sekarang lantainya bersih.'},{broom:'Sapu ini dipakai lagi. Sekarang lantainya bersih.', shelf:'Rak ini penuh buku lagi. Warga ikut menyumbangkan buku mereka.', mihrab:'Ini mihrab, tempat imam berdiri saat memimpin salat. Sekarang hiasannya sudah lengkap lagi.', mats:'Ini tikar yang lama. Sekarang lantainya sudah memakai karpet baru.'}];
 const FIX_NEWS=['','Lihat, warga mulai memperbaiki mushola! Dindingnya dicat dan jendelanya sudah dibuka lagi.','Mushola sudah bagus lagi! Atapnya diperbaiki, dan di dalamnya ada karpet baru.'];
@@ -342,13 +350,14 @@ function fixNews(){ if(here()!=='desa'||visiting||stageCast||introActive||dlgBus
 export function interact(o){
   if(o.type==='person'){ const p=o.p; if(p.story){ const c=cerita.current(); if(!c||!c.c) return; if(p.mark) dialog(p.npc,[L10('{n}, untung kamu datang.')],[['Ada apa? ▸',()=>cerita.tell(c),'green'],['Nanti dulu',idleDialog,'ghost']]); else dialog(p.npc,['Sebentar, {n}. Bicara dulu dengan yang bertanda seru (!).']); return; }
     if(p.ev) o={type:'npc'}; else if(p.no) o={type:'villager',no:p.no}; else if(p.kakek) return kakekTalk(); else if(p.adik) return dialog(QUEST[1],[S.solved[1]?QUEST[1].thanks:'Kak, ikannya bersembunyi di bawah daun teratai!']); else return; }
+  if(o.type==='look') return dialog(null,[o.text]);
   if(o.type==='exit'){ if(o.ex.door) enterDoor(o.ex); return; }
   if(o.type==='lamp'||o.type==='shelf'&&!hasBook()) return mushola();
   if(here()==='kamar'){ if(o.type==='shelf') return bookView(); if(o.type==='desk') return house();
     if(o.type==='bed') return dialog(null,['Mau tidur sampai pagi? Tanaman yang sudah disiram akan tumbuh.'],[['Tidur sampai pagi 💤',sleep,'green'],['Nanti dulu',idleDialog,'ghost']]);
     if(o.type==='basket'){ const n=SURAHS.filter(q=>S.basket[q]); return n.length?house():dialog(null,['Keranjang untuk hasil panen. Nanti panenmu juga disimpan di sini.']); } }
-  { const l=here()==='mushola'&&LOOK_FIXED[fixed()][o.type]||LOOK_AT[o.type]; if(l) return dialog(null,[l]); }
-  if(o.type==='log') return dialog(KAKEK,[o.ex&&o.ex.to==='hutan'||here()==='desa'?'Jalan ke hutan tertutup batang berduri. Bantu Bima dulu. Mungkin nanti ada yang membersihkannya.':o.ex&&o.ex.to==='lahan'?'Di balik batang ini ada tanah baru yang luas. Jalannya dibuka setelah kamu ikut Lomba Mobil Desa.':here()==='hutan'?'Batang ini berat sekali, dan penuh duri. Belum ada yang bisa memindahkannya.':'Tanah di balik batang ini milik desa. Kalau kamu terus membantu warga, mungkin suatu hari tanah ini jadi milikmu, {n}.']);
+  { const l=here()==='mushola'&&LOOK_FIXED[fixed()][o.type]||(o.type==='window'&&!storyDone('113-1')?'Ada ranting yang menyentuh jendela. Kalau angin bertiup, bunyinya krek… krek…':LOOK_AT[o.type]); if(l) return dialog(null,[l]); }
+  if(o.type==='log') return dialog(KAKEK,[o.ex&&o.ex.to==='hutan'||here()==='desa'?'Jalan ke hutan tertutup batang berduri. Bantu Bima dulu. Mungkin nanti ada yang membersihkannya.':o.ex&&o.ex.to==='lahan'?'Di balik batang ini ada tanah baru yang luas. Jalannya dibuka setelah kamu ikut Lomba Gerobak Sapi.':here()==='hutan'?'Batang ini berat sekali, dan penuh duri. Belum ada yang bisa memindahkannya.':'Tanah di balik batang ini milik desa. Kalau kamu terus membantu warga, mungkin suatu hari tanah ini jadi milikmu, {n}.']);
   if(o.type==='npc'){ const e=activeEvent();
     if(typeof e==='string'){ const B=BOSS[e]; dialog(B.giver,B.ask,[['Ayo! ▸',()=>({boss1:chase,boss2:race,boss3:cartGame,boss4:pestGame})[e](),'green'],['Nanti',idleDialog,'ghost']]); return; }
     const Q=QUEST[e]; const started=BY[e].ayat.some(a=>S.ay[a.a]);
@@ -408,12 +417,12 @@ export function house(){
     const sl=$(`<div class="box"><h3>Tidur</h3><p class="small" style="margin:0 0 8px">Tidur untuk lompat ke pagi hari berikutnya. Tanaman yang sudah disiram akan tumbuh.</p><button class="btn green">Tidur sampai pagi 💤</button></div>`);
     sl.querySelector('button').onclick=()=>{closePanel();sleep();}; v.append(sl);
     v.append(buildBox());
-    v.append($(`<div class="box"><h3>Level desa ${vp.done}/${vp.total}</h3><ul class="milestones">${vp.list.map(([n,d])=>`<li><b>${d?'★':'☆'}</b>${esc(n)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">Rumahmu dibangun dengan Level Petani dan koin (menu Bangun di atas). Gerbang tanah baru terbuka setelah lomba mobil, dan Pak Kades menghadiahkan tanah lagi setelah hama ulat diusir.</p></div>`));
+    v.append($(`<div class="box"><h3>Level desa ${vp.done}/${vp.total}</h3><ul class="milestones">${vp.list.map(([n,d])=>`<li><b>${d?'★':'☆'}</b>${esc(n)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">Rumahmu dibangun dengan Level Petani dan koin (menu Bangun di atas). Gerbang tanah baru terbuka setelah lomba gerobak sapi, dan Pak Kades menghadiahkan tanah lagi setelah hama ulat diusir.</p></div>`));
     const items=SURAHS.filter(n=>S.basket[n]);
     v.append($(`<div class="box"><h3>Keranjang panen</h3>${items.length?`<div class="list">${items.map(n=>`<div class="item"><img alt="" src="${ICON.crop(n)}"><div class="t"><b>${QUEST[n].cropName} × ${S.basket[n]}</b><span>Dari Surat ${BY[n].name}</span></div></div>`).join('')}</div>`:'<p class="small" style="margin:0">Belum ada panen.</p>'}</div>`));
     if(S.trophies.boss1||S.trophies.boss2||S.trophies.boss3||S.trophies.boss4){ const tb=$(`<div class="box"><h3>Lemari piala</h3><div class="list"></div></div>`);
       if(S.trophies.boss1){const it=$(`<div class="item"><img alt="" src="${ICON.trophy('#C0C0C0')}"><div class="t"><b>Penangkap Maling</b><span>Main lagi untuk latihan</span></div><button class="btn blue">Main</button></div>`);it.querySelector('button').onclick=()=>{closePanel();chase();};tb.querySelector('.list').append(it);}
-      if(S.trophies.boss2){const it=$(`<div class="item"><img alt="" src="${ICON.trophy(S.bestRace===1?'#F4B400':S.bestRace===2?'#C0C0C0':'#CD7F32')}"><div class="t"><b>Lomba Mobil · juara ${S.bestRace}</b><span>Kejar juara 1!</span></div><button class="btn blue">Main</button></div>`);it.querySelector('button').onclick=()=>{closePanel();race();};tb.querySelector('.list').append(it);}
+      if(S.trophies.boss2){const it=$(`<div class="item"><img alt="" src="${ICON.trophy(S.bestRace===1?'#F4B400':S.bestRace===2?'#C0C0C0':'#CD7F32')}"><div class="t"><b>Lomba Gerobak · juara ${S.bestRace}</b><span>Kejar juara 1!</span></div><button class="btn blue">Main</button></div>`);it.querySelector('button').onclick=()=>{closePanel();race();};tb.querySelector('.list').append(it);}
       if(S.trophies.boss3){const it=$(`<div class="item"><img alt="" src="${ICON.trophy('#7CD35E')}"><div class="t"><b>Pengantar Bekal · ${S.best3||0}/5</b><span>Antar 5 bekal!</span></div><button class="btn blue">Main</button></div>`);it.querySelector('button').onclick=()=>{closePanel();cartGame();};tb.querySelector('.list').append(it);}
       if(S.trophies.boss4){const it=$(`<div class="item"><img alt="" src="${ICON.trophy('#3A9D6A')}"><div class="t"><b>Penjaga Kebun · ${S.best4||0}/5</b><span>Selamatkan 5 tanaman!</span></div><button class="btn blue">Main</button></div>`);it.querySelector('button').onclick=()=>{closePanel();pestGame();};tb.querySelector('.list').append(it);}
       v.append(tb);}
@@ -512,7 +521,7 @@ export let renoFx=null;
 export function onboarding(){
   root.replaceChildren($(`<div class="title"><h1>Kebun Makna</h1><p>Ayo bangun kebunmu!</p></div>`));
   const f=$(`<div class="frame"><img class="portrait" alt="" style="float:left;margin:0 12px 6px 0;width:64px;height:64px;border:3px solid var(--ink);image-rendering:pixelated" src="${portrait(KAKEK.look)}">
-    <div class="who" style="font-weight:700;color:var(--red)">Kakek Umar</div><p style="margin:2px 0 10px">Assalamu'alaikum, cucuku! Akhirnya kamu pulang. Tulis namamu, ya, supaya Kakek tidak salah panggil.</p>
+    <div class="who" style="font-weight:700;color:var(--red)">Kakek Umar</div><p style="margin:2px 0 10px">Assalamu'alaikum, Nak! Akhirnya kamu pulang. Tulis namamu, ya, supaya Kakek tidak salah panggil.</p>
     <div class="field" style="clear:both"><label for="nm"><b>Namamu</b></label><input id="nm" maxlength="16" autocomplete="off" placeholder="Tulis namamu" value="${esc(S.name)}"></div>
     <b>Buat tokohmu</b><div class="avslot" style="margin:6px 0 10px"></div>
     <button class="btn green block" id="go">Mulai berkebun ▸</button><p class="hint" id="err" style="margin:8px 0 0"></p></div>`);
@@ -520,11 +529,11 @@ export function onboarding(){
   f.querySelector('#go').onclick=()=>{const n=f.querySelector('#nm').value.trim(); if(!n){f.querySelector('#err').textContent='Tulis namamu dulu, ya.';return;} const isNew=!S.name; S.name=n; save(); window.dispatchEvent(new Event('km-name')); window.dispatchEvent(new Event('km-avatar')); sfx.fanfare(); voice('ready'); isNew?intro():farm();};
   root.append(f);
 }
-/* The opening (Nurul, 2026-12-28): the player comes home. The parents, who brought Islam to this village, have passed away;
-   it happened before the game and is told in one gentle sentence. Kakek Umar is old and often ill, so he asks the player to
+/* The opening (Nurul, 2026-12-28): the player and Adik come home after five years at a pesantren. Their parents, who brought
+   Islam to this village, died five years ago; js/prolog.js shows how the two heard it. Nobody has cared for the mushola since. Kakek Umar is old and often ill, so he asks the player to
    learn and to help the villagers. The Buku Makna, the family's notebook, waits in the dusty mushola. */
 function introDialog(){
-  dialog(KAKEK,[{t:'Alhamdulillah, kamu sudah pulang, {n}. Adikmu menunggumu sejak pagi.',mood:'senang'},'Ayah dan ibumu yang dulu mengenalkan Islam ke desa ini. Sekarang mereka sudah tiada, dan warga masih banyak bertanya.',{t:'Kakek ingin menjawab semuanya. Tapi Kakek sudah tua dan sering sakit.',mood:'sedih'},'Maukah kamu belajar Al-Qur\'an, lalu membantu warga? Kamu juga boleh merawat kebun ini.','Di mushola Desa ada Buku Makna, catatan Ayah, Ibu, dan Kakek. Ambillah buku itu dulu, ya. Ikuti tanda seru (!).'],[['Siap!',()=>{introActive=false;idleDialog();stepEvents();},'green']]);
+  dialog(KAKEK,[{t:'Alhamdulillah, kalian sudah pulang, {n}! Lima tahun kamu dan Ara belajar di pesantren.',mood:'senang'},'Kakek ini orang desa sini. Dulu Kakek membantu pekerjaan ayah dan ibumu. Merekalah yang mengenalkan Islam kepada kami.','Sejak mereka tiada, tidak ada lagi yang mengajar. Kakek sendiri baru belajar sedikit. Desa kita jauh dari kota, dan hampir tidak ada buku.',{t:'Lima tahun ini mushola juga tidak terawat. Kakek sudah tua dan sering sakit, jadi tidak sanggup mengurusnya sendirian.',mood:'sedih'},'Kamu sudah lama belajar agama. Kalau warga bertanya, maukah kamu membantu mereka? Kamu juga boleh merawat kebun ini.','Ayah dan ibumu meninggalkan sebuah buku di mushola Desa: Buku Makna. Ambillah buku itu dulu, ya. Ikuti tanda seru (!).'],[['Siap!',()=>{introActive=false;idleDialog();stepEvents();},'green']]);
 }
 /** Kakek rests in front of the house: he says what to do next and explains how things work. */
 function kakekTalk(){ if(introActive) return introDialog(); const g=goal(), e=activeEvent();
@@ -533,9 +542,10 @@ function kakekTalk(){ if(introActive) return introDialog(); const g=goal(), e=ac
 const TUTOR=['Di desa ini, benih dibeli dengan Koin Makna. Koin didapat saat kamu memahami arti ayat Al-Qur\'an untuk membantu warga.','Tanam benih, siram setiap hari dengan murajaah, lalu tidur. Besok pagi tanamanmu tumbuh!','Lihat jam di atas. Satu hari di desa sekitar 16 menit. Warga akan datang membawa masalah. Cari orang dengan tanda seru (!).'];
 /** The mushola: first the notebook is found; later it shows how many lamps burn again. */
 function mushola(){
-  if(!hasBook()) return dialog(null,['Mushola itu gelap dan berdebu. Di rak kayu ada sebuah buku tua.','Di halaman pertamanya tertulis: "Untuk anak-anakku. Pelajari dulu, baru bagikan."',{t:'Ini Buku Makna. Tulisan Ayah, Ibu, dan Kakek…',who:{npc:S.name,av:S.avatar}},'Kamu menyapu lantai dan menyalakan satu lampu. Musholanya tidak gelap lagi.'],[['Pulang ke Kakek ▸',()=>{ S.buku=S.day; save(); sfx.chest(); addXP(10); travel('kebun',null).then(()=>{ dialog(KAKEK,[{t:'Kamu menemukannya! Simpan buku itu baik-baik, dan ini Al-Qur\'an untukmu.',mood:'senang'},...TUTOR],[['Mengerti, Kek!',()=>{idleDialog();stepEvents();},'green']]); }); },'green']]);
+  if(!hasBook()) return import('./prolog.js').then(m=>m.janji(()=>{ S.buku=S.day; save(); farm(); sfx.chest(); addXP(10); travel('kebun',null).then(()=>{ dialog(KAKEK,[{t:'Kamu menemukannya! Simpan buku itu baik-baik, dan ini Al-Qur\'an untukmu.',mood:'senang'},...TUTOR],[['Mengerti, Kek!',()=>{idleDialog();stepEvents();},'green']]); }); },()=>farm()));
   const n=lampCount(); dialog(null,[n>=SURAHS.length?'Semua lampu mushola menyala. Setiap malam, warga salat di sini bersama-sama.':L10('{0} lampu sudah menyala di mushola. Setiap surat yang selesai dengan ceritanya menyalakan satu lampu lagi.',[n])]); }
-export function intro(){ introActive=true; farm(); }
+export function intro(){ introActive=true; farm(); if(S.prolog) return; const d=document.getElementById('dlg'); if(d) d.replaceChildren();
+  import('./prolog.js').then(m=>m.prolog(()=>{ S.prolog=1; S.at={s:'kebun'}; save(); farm(); })).catch(()=>introDialog()); }
 
 /* ---------- parent view ---------- */
 export function parentView(){

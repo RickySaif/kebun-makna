@@ -3,8 +3,8 @@
 // walkable back and forth, shown once. No account needed: node tests/fatihah-hamd.mjs
 import { newPage, noModel, assert, close, BASE, client } from './lib.mjs';
 
-const { FATIHAH_KAKEK, HAMD_HARVEST } = await import('../js/data.js');
-assert(FATIHAH_KAKEK.some(l => /al-ḥamdu dan Rabb/.test(l)) && FATIHAH_KAKEK.some(l => /tarbiyah/.test(l)), 'Kakek names both words of ayah 2 when he gives the seed');
+const { FATIHAH_BENIH, HAMD_HARVEST } = await import('../js/data.js');
+assert(FATIHAH_BENIH.some(l => /al-ḥamdu dan Rabb/.test(l)) && FATIHAH_BENIH.some(l => /tarbiyah/.test(l)), 'both words of ayah 2 are named with the first seed');
 // the hadith quote is verbatim from the sources library
 const { data: src } = await client().from('sources').select('indonesian').eq('id', 'muslim:328').single();
 assert(src && src.indonesian.includes(HAMD_HARVEST.hadith.id.replace(/…/g, '')), 'the hadith quote is a verbatim piece of muslim:328 in sources');

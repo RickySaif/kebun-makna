@@ -228,7 +228,7 @@
             ],
             [
               "kakek",
-              "Sekarang waktunya berdagang. Jual sayurmu, kumpulkan uang untuk membantu orang tuamu dan desa kita."
+              "Sekarang waktunya berdagang. Jual sayurmu, kumpulkan uang untuk membantu warga dan desa kita."
             ],
             [
               "kakek",
@@ -518,17 +518,21 @@
         {
           "id": "telepon1",
           "type": "call",
-          "name": "Telepon Kakek",
+          "name": "Surat dari Kakek Umar",
           "auto": true,
           "npc": "kakek",
           "lines": [
             [
-              "kakek",
-              "Assalamu'alaikum, {n}? Ini Kakek. Bagaimana dagangannya?"
+              "me",
+              "Seorang kusir memberiku surat. Ini dari Kakek Umar!"
             ],
             [
               "kakek",
-              "Habis semua? Alhamdulillah! Kakek bangga padamu. Sekarang pulanglah, ya. Hari sudah sore, dan jalan pulang lebih baik dilewati selagi terang."
+              "Assalamu'alaikum, {n}. Semoga daganganmu habis hari ini. Kakek bangga padamu."
+            ],
+            [
+              "kakek",
+              "Kalau sudah selesai, pulanglah, ya. Jalan pulang lebih baik dilewati selagi terang."
             ],
             [
               "kakek",
@@ -666,7 +670,7 @@
             ],
             [
               "kakek",
-              "Uang hasil dagangmu akan membantu orang tuamu dan desa kita. Terima kasih, cucu Kakek."
+              "Uang hasil dagangmu akan membantu warga dan desa kita. Terima kasih, Nak."
             ],
             [
               "kades",
@@ -674,7 +678,7 @@
             ],
             [
               "kakek",
-              "Hmm. Kakek ingat satu surat yang cocok untuk ini: At-Takatsur. Ayo, {n}, duduk sini. Kakek ceritakan."
+              "Hmm. Dulu ayahmu pernah membacakan surat yang cocok untuk ini: At-Takatsur. Ayo, {n}, duduk sini. Kita buka Buku Makna."
             ]
           ],
           "area": "desa",
@@ -742,7 +746,7 @@
             ],
             [
               "me",
-              "Maaf, Juragan. Aku baru mempelajari satu surat dari Kakek. Artinya: {tr:102:1-4}"
+              "Maaf, Juragan. Aku baru membaca lagi satu surat di Buku Makna. Artinya: {tr:102:1-4}"
             ],
             [
               "karto",
@@ -754,7 +758,7 @@
             ],
             [
               "me",
-              "Aku… belum tahu, Juragan. Surat itu belum selesai kupelajari. Aku tanya Kakek dulu, ya."
+              "Aku… belum bisa menjawab, Juragan. Surat itu belum selesai kubaca. Aku buka Buku Makna dulu, ya."
             ]
           ],
           "area": "desa",
@@ -827,7 +831,7 @@
             ],
             [
               "me",
-              "Kakek bilang, Nabi ﷺ pernah membaca surat ini lalu bersabda:"
+              "Di Buku Makna tertulis, Nabi ﷺ pernah membaca surat ini lalu bersabda:"
             ],
             {
               "card": "muslim:5258"
@@ -1530,18 +1534,22 @@
         {
           "id": "selesai",
           "type": "call",
-          "name": "Telepon Kakek",
+          "name": "Surat dari Kakek Umar",
           "auto": true,
           "npc": "kakek",
           "final": true,
           "lines": [
+            [
+              "me",
+              "Ada surat lagi dari Kakek Umar."
+            ],
             [
               "kakek",
               "Assalamu'alaikum, {n}. Kakek sudah dengar dari Pak Ustaz."
             ],
             [
               "kakek",
-              "Kamu sudah belajar Al-Humazah, Al-'Asr, At-Takatsur, Al-Qari'ah, Al-'Adiyat, dan Al-Fatihah. Dan kamu juga berdagang dengan jujur. Barakallah, cucu Kakek!"
+              "Kamu sudah belajar Al-Humazah, Al-'Asr, At-Takatsur, Al-Qari'ah, Al-'Adiyat, dan Al-Fatihah. Dan kamu juga berdagang dengan jujur. Barakallah, Nak!"
             ],
             [
               "kakek",
