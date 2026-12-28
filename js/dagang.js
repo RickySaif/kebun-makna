@@ -10,9 +10,11 @@ import { $, esc, root, layer, panel, closePanel, toast, shuffle } from './ui.js'
 import { S, save, fill } from './state.js';
 import { AA, BY, DATA, ORDER, QUEST, SURAHS } from './data.js';
 import { lesson, suratUtuh, makeQ, renderQ, celebrate } from './lesson.js';
-import { ICON, T, drawHut, drawKid, drawTree, portrait, px } from './render.js';
-import { bake, blit, buildGround, fenceSprite, plantIcon } from './art.js';
-import { aim, drawGround, makeView, putForest, tileAt, watchView } from './view.js';
+import { ICON, T, portrait, px } from './render.js';
+import { bake, lookOf, plantIcon } from './art.js';
+import { person, shadow, SW, SH, FOOT } from './sprite.js';
+import { live } from './faces.js';
+import { aim, makeView, tileAt, watchView } from './view.js';
 import { buildArea, bfs, exitAt, key } from './dunia-grid.js';
 import { hooks } from './hooks.js';
 import { farm } from './farm.js';
@@ -97,7 +99,7 @@ async function enterWorld({ fromFarm }) {
 
 /* ---------- areas ---------- */
 const AREAS = {};
-const area = id => AREAS[id] || (AREAS[id] = (() => { const spec = ST.areas.find(a => a.id === id), g = buildArea(spec, ST.flat); return { spec, g, ground: buildGround(spec.cols, spec.rows, (x, y) => g.road.has(key(Math.max(0, Math.min(spec.cols - 1, x)), Math.max(0, Math.min(spec.rows - 1, y)))), {}) }; })());
+const area = id => AREAS[id] || (AREAS[id] = (() => { const spec = ST.areas.find(a => a.id === id); return { spec, g: buildArea(spec, ST.flat) }; })());
 // may the player enter this area now? Only areas on the way to the current quest, or ones already visited
 function allowed(id) {
   const d = D(), st = stopOf(d); if (id === 'desa' || !st || !st.area) return true;
@@ -111,6 +113,20 @@ function routeHint(from, to) {
   return '';
 }
 
+/* ---------- the painted areas (img/niaga, made by tools/scenes/niaga.js) ----------
+   The picture has a margin of 4 tiles around the map, 80 px per tile. In the row map every pixel of a tree or house holds
+   the row it stands on (+5), so whoever stands on a smaller row is hidden behind it. */
+const PIC = new URL('../img/niaga/', import.meta.url).href, MG = 4, PT = 80, pics = {}; let carts = null;
+const pic = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = PIC + u; });
+function painted(id) { if (pics[id]) return pics[id]; Object.keys(pics).forEach(k => { if (k !== id) delete pics[k]; }); const p = pics[id] = { bg: null, rows: null };
+  pic(id + '.webp').then(i => { p.bg = i; }).catch(() => { delete pics[id]; }); pic(id + '.ids.png').then(i => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data, a = new Uint8Array(i.width * i.height); for (let k = 0; k < a.length; k++) a[k] = d[k * 4]; c.width = c.height = 1; p.w = i.width; p.h = i.height; p.rows = a; }).catch(() => {});
+  if (!carts) { carts = {}; fetch(PIC + 'gerobak.json').then(r => r.json()).then(m => { for (const d in m) pic(`gerobak${d}.webp`).then(i => { carts[d] = { i, m: m[d] }; }); }).catch(() => {}); } return p; }
+const veil = document.createElement('canvas'), cut = document.createElement('canvas');
+/** draw something that stands on row fy, hidden by the trees and houses in front of it. X,Y,W,H in map units (16 per tile); fn draws in picture pixels from the corner */
+function behind(c, p, X, Y, W, H, fy, fn) { const k = PT / T, x0 = Math.floor((X + MG * T) * k), y0 = Math.floor((Y + MG * T) * k), w = Math.ceil(W * k), h = Math.ceil(H * k); veil.width = w; veil.height = h; const g = veil.getContext('2d'); fn(g, k); if (p.rows) { const im = new ImageData(w, h), d = im.data, lim = Math.round(fy) + MG + 1; let any = false; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = x0 + x, b = y0 + y; if (a < 0 || b < 0 || a >= p.w || b >= p.h) continue; if (p.rows[b * p.w + a] > lim) { d[(y * w + x) * 4 + 3] = 255; any = true; } } if (any) { cut.width = w; cut.height = h; cut.getContext('2d').putImageData(im, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(cut, 0, 0); g.globalCompositeOperation = 'source-over'; } } c.drawImage(veil, x0 / k - MG * T, y0 / k - MG * T, w / k, h / k); }
+function figure(c, p, fx, fy, look, dir, f) { const S = 1 / 5.2; behind(c, p, fx * T + 8 - SW * S / 2, fy * T + 13 - FOOT * S, SW * S, SH * S, fy, (g, k) => { g.scale(S * k, S * k); shadow(g, -.6); g.drawImage(person(look, dir, f), 0, 0, SW, SH); }); }
+/** a rope across the road's shoulder where someone stands in the way */
+function rope(c, x, y) { const X = x * T, Y = y * T; c.fillStyle = 'rgba(34,48,30,.3)'; c.fillRect(X + 1, Y + 13, 15, 2); for (const q of [1, 12]) { c.fillStyle = '#3b2218'; c.fillRect(X + q - .4, Y + 1.6, 3.2, 12.4); c.fillStyle = '#a5713f'; c.fillRect(X + q, Y + 2, 2.4, 11.6); } c.strokeStyle = '#3b2218'; c.lineWidth = 2; c.beginPath(); c.moveTo(X + 2, Y + 5); c.quadraticCurveTo(X + 7.5, Y + 10, X + 13, Y + 5); c.stroke(); c.strokeStyle = '#e3bd68'; c.lineWidth = 1.1; c.stroke(); }
 /* ---------- the overworld: free walking, camera follows ---------- */
 const view = makeView(); // the map fills the screen, the status bar and the text box float over it (js/view.js)
 function board(c, X, Y, w, text) { px(c, X, Y, w, 12, '#6E4426'); px(c, X + 1, Y + 1, w - 2, 10, '#C98A52'); px(c, X + 1, Y + 1, w - 2, 1.5, '#E3A96C'); c.fillStyle = '#2B1D12'; c.font = 'bold 5.5px "Fredoka",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(L10(text), X + w / 2, Y + 6.5); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
@@ -189,18 +205,15 @@ function startWorld() {
   function paint(t) {
     const c = ctx, k = cv._k || 2, A = V.A, d2 = D(), st = stopOf(d2), cam = view;
     aim(view, A.spec.cols, A.spec.rows, me.fx, me.fy, k);
-    c.setTransform(k, 0, 0, k, -cam.x * k, -cam.y * k); c.imageSmoothingEnabled = false;
-    drawGround(c, view, A.ground, A.spec.cols, A.spec.rows, roads);
-    const vis = (x, y, w, h) => x < cam.x + view.W && x + w > cam.x && y < cam.y + view.H && y + h > cam.y, items = [], put = (b, f) => items.push({ b, f });
-    putForest(c, view, A.spec.cols, A.spec.rows, roads, put);
-    A.g.trees.forEach(tr => { if (vis(tr.x * T - 2, tr.y * T - 8, 20, 26)) put(tr.y * T + 15, () => drawTree(c, tr.x * T, tr.y * T, tr.v)); });
-    A.g.huts.forEach((h, i) => { if (vis(h.x * T - 4, h.y * T - 16, 40, 52)) { put(h.y * T + 31, () => drawHut(c, h.x * T, h.y * T, HUTROOF[h.r % 10], null, 0, false)); if (h.label) put(h.y * T + 40, () => board(c, h.x * T + 16 - Math.max(24, h.label.length * 3.1 + 6) / 2, h.y * T + 34, Math.max(24, h.label.length * 3.1 + 6), h.label)); } });
-    A.g.fences.forEach(f => { if (!d2.done[f.stop] && vis(f.x * T, f.y * T - 4, 16, 20)) put(f.y * T + 14, () => blit(c, fenceSprite(), f.x * T, f.y * T)); });
-    if (st && st.area === A.spec.id && st.at && !st.auto) { const [x, y] = st.at, look = ST.cast[st.npc] && ST.cast[st.npc].look; if (look) put(y * T + 16, () => drawKid(c, x * T + 2, y * T, 0, 0, look, y * T > me.fy * T ? 2 : 0)); }
-    const moving = me.path.length > 0, wf = Math.floor(t / 120) % 4;
-    put(me.fy * T + 16.5, () => drawKid(c, Math.round(me.fx * T * 2) / 2 + 2, Math.round(me.fy * T * 2) / 2, S.avatar, moving ? wf : 0, null, me.dir | 0));
-    const cp = V.cartXY = cartAt(me, V.busy); put(cp.y + 14, () => drawCart(c, Math.round(cp.x * 2) / 2, Math.round(cp.y * 2) / 2, cp.dir, t, moving));
+    const P = painted(A.spec.id), S8 = [0, 2, 4, 6]; c.setTransform(k, 0, 0, k, -cam.x * k, -cam.y * k); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.fillStyle = '#7c9150'; c.fillRect(cam.x, cam.y, view.W, view.H);
+    if (P.bg) { const W = P.bg.width / PT * T, H = P.bg.height / PT * T, x0 = -MG * T, y0 = -MG * T; for (let q = Math.floor((cam.x - x0) / W); q <= Math.floor((cam.x + view.W - x0) / W); q++) for (let v = Math.floor((cam.y - y0) / H); v <= Math.floor((cam.y + view.H - y0) / H); v++) { c.save(); c.translate(x0 + (q + (q & 1)) * W, y0 + (v + (v & 1)) * H); c.scale(q & 1 ? -1 : 1, v & 1 ? -1 : 1); c.drawImage(P.bg, 0, 0, W, H); c.restore(); } } // beyond the margin (a very wide or tall screen): the picture mirrored
+    const items = [], put = (b, f) => items.push({ b, f }), moving = me.path.length > 0, wf = moving ? Math.floor(t / 120) % 4 : 0;
+    A.g.fences.forEach(f => { if (!d2.done[f.stop]) put(f.y, () => rope(c, f.x, f.y)); });
+    if (st && st.area === A.spec.id && st.at && !st.auto) { const [x, y] = st.at, look = ST.cast[st.npc] && ST.cast[st.npc].look; if (look) put(y, () => figure(c, P, x, y, look, y > me.fy + .5 ? 4 : 0, 0)); }
+    put(me.fy + .01, () => figure(c, P, me.fx, me.fy, lookOf(S.avatar), S8[me.dir | 0], wf));
+    const cp = V.cartXY = cartAt(me, V.busy); put((cp.y + 1) / T, () => drawCart(c, P, cp, t, moving));
     items.sort((a, b) => a.b - b.b).forEach(it => it.f());
+    A.g.huts.forEach(h => { if (h.label) board(c, h.x * T + 16 - Math.max(24, h.label.length * 1.75), h.y * T + 33, Math.max(48, h.label.length * 3.5), h.label); });
     drawFx(c, t);
     if (st && st.area === A.spec.id && st.at && !st.auto && !V.busy && !d2.arrived) tag(c, st.at[0] * T + 3, st.at[1] * T - 13, 10, '!', '#A8362B', '#E2483B', t);
     c.setTransform(k, 0, 0, k, 0, 0);
@@ -216,25 +229,8 @@ function cartAt(me, still) {
   const d0 = me.dir | 0, dir = !still ? d0 : d0 === 1 ? 3 : d0 === 3 ? 1 : 3, [ox, oy] = CART_OFF[dir]; // talking: behind him, or at his side
   return { x: me.fx * T + ox, y: me.fy * T + oy, dir };
 }
-// a 22×16 wooden cart with two wheels, the wares piled on top (one picture per vegetable, up to 6)
-function drawCart(c, X, Y, dir, t, moving) {
-  const wob = moving ? (Math.floor(t / 120) % 2) * .5 : 0, now = performance.now();
-  const by = Y - (V.bump > now ? Math.abs(Math.sin((V.bump - now) / 60)) * 2 : 0);
-  const dark = '#2B1D12';
-  // handle on the side Amtar holds
-  if (dir === 3) px(c, X - 4, by + 7, 6, 2, dark); else if (dir === 1) px(c, X + 20, by + 7, 6, 2, dark);
-  else if (dir === 0) { px(c, X + 5, by - 1, 2, 7, dark); px(c, X + 15, by - 1, 2, 7, dark); px(c, X + 5, by - 1, 12, 2, dark); }
-  // wares
-  const pile = Object.entries(D().cart).flatMap(([k, v]) => Array(Math.max(0, Math.min(v, 6))).fill(k)).slice(0, 6);
-  const spots = [[1, 1], [7, 1], [13, 1], [4, -3], [10, -3], [7, -6]];
-  pile.forEach((k, i) => { const [ix, iy] = spots[i]; c.drawImage(vegPic(k).cv, X + ix, by + iy + wob, 8, 8); });
-  // wheels
-  for (const wx of [2, 14]) { px(c, X + wx, by + 11, 6, 6, dark); px(c, X + wx + 1, by + 12, 4, 4, '#8A6A4A'); px(c, X + wx + 2.5, by + 13.5, 1, 1, (Math.floor(t / 90) % 2 && moving) ? '#E8D6A8' : dark); }
-  // the box
-  px(c, X, by + 6 + wob, 22, 7, dark); px(c, X + 1, by + 7 + wob, 20, 5, '#B5793F'); px(c, X + 1, by + 7 + wob, 20, 1, '#D99A5B'); px(c, X + 1, by + 9.5 + wob, 20, .8, '#8A5A2B');
-  for (const sx of [6, 11, 16]) px(c, X + sx, by + 7 + wob, .8, 5, '#8A5A2B');
-  if (dir === 2) { px(c, X + 5, by + 12, 2, 7, dark); px(c, X + 15, by + 12, 2, 7, dark); }
-}
+// the painted cart (img/niaga/gerobak0…3), one picture per direction
+function drawCart(c, p, cp, t, moving) { const q = carts && carts[cp.dir]; if (!q) return; const [w, h, ox, oy] = q.m, now = performance.now(), hopY = V.bump > now ? Math.abs(Math.sin((V.bump - now) / 60)) * 2 : moving ? (Math.floor(t / 120) % 2) * .4 : 0, S = .78 / 4, fx = cp.x + 11, fy = cp.y + 13; behind(c, p, fx - ox * S, fy - oy * S - hopY, w * S, h * S, (cp.y + 1) / T, (g, k) => { g.scale(S * k, S * k); g.drawImage(q.i, 0, 0); }); }
 // where things fly to/from: the current stop's person (or just ahead of Amtar), the cart, Amtar
 function npcXY() { const st = stopOf(D()); return st && st.at && st.area === V.A.spec.id ? { x: st.at[0] * T + 8, y: st.at[1] * T + 4 } : { x: V.me.fx * T + 8, y: V.me.fy * T - 18 }; }
 const cartMid = () => V.cartXY ? { x: V.cartXY.x + 11, y: V.cartXY.y + 4 } : { x: V.me.fx * T + 8, y: V.me.fy * T + 8 };
@@ -267,7 +263,7 @@ function animLoad() { if (!V || !V.cartXY) return; const end = fly(npcXY(), cart
 
 function useExit(ex) {
   const me = V.me;
-  if (ex.to === 'farm') { V.stop(); closePanel(); S.pos = { x: 25, y: 4 }; save(); farm(); return; }
+  if (ex.to === 'farm') { V.stop(); closePanel(); save(); farm(); return; } // S.at still stands at the bridge in Desa
   if (!allowed(ex.to)) { me.path = []; const st = stopOf(D()); say(cast('me'), `Belum waktunya ke sana. Tujuanmu sekarang: ${st.name}.${routeHint(V.A.spec.id, st.area)}`, []); sfx.bad(); const g = V.A.g; // step back inside
     const back = [[me.x + 1, me.y], [me.x - 1, me.y], [me.x, me.y + 1], [me.x, me.y - 1]].find(([x, y]) => g.base(x, y) && !exitAt(V.A.spec, g, x, y)); if (back) { me.x = me.fx = back[0]; me.y = me.fy = back[1]; D().pos = { a: V.A.spec.id, x: me.x, y: me.y }; } return; }
   const A2 = area(ex.to), d = D(); d.pos = { a: ex.to, x: ex.spawn[0], y: ex.spawn[1] }; save(); sfx.coin();
@@ -283,10 +279,10 @@ function triggers() {
 }
 
 function say(who, text, btns) {
-  const el = $(`<div style="display:contents"><img class="portrait" alt="" src="${who.portrait || portrait(who.look, who.av)}"><div class="body"><div class="who">${esc(who.npc)}</div><div class="txt"></div><div class="row act"></div></div></div>`);
+  const el = $(`<div style="display:contents">${who.portrait ? `<img class="portrait" alt="" src="${who.portrait}">` : '<canvas class="portrait bust" aria-hidden="true"></canvas>'}<div class="body"><div class="who">${esc(who.npc)}</div><div class="txt"></div><div class="row act"></div></div></div>`);
   el.querySelector('.txt').textContent = text;
   (btns || []).forEach(([label, fn, cls]) => { const b = $(`<button class="btn ${cls || ''}">${esc(label)}</button>`); b.onclick = fn; el.querySelector('.act').append(b); });
-  V.dlg.replaceChildren(el); chips();
+  V.dlg.replaceChildren(el); if (!who.portrait) { const t0 = performance.now(), ms = Math.min(5200, 900 + text.length * 32); live(el.querySelector('.bust'), who.look || lookOf(who.av), 'biasa', () => performance.now() - t0 < ms); } chips();
 }
 const trText = t => t.replace(/\{tr:(\d+):(\d+)-(\d+)\}/g, (m, no, a, b) => BY[no].ayat.filter(x => x.n >= +a && x.n <= +b).map(x => x.tr).join(' '));
 const txt = t => fill(trText(t));
