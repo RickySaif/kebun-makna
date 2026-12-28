@@ -2,7 +2,15 @@
 
 Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.io/kebun-makna/ redirects)
 
-## 2026-12-28 — The painted village and the human stories (branches `desa-baru` and `desa-baru-lanjut`, NOT live)
+## Continue the painted village on another computer
+- **Branch:** everything is on `desa-baru-lanjut`. `main` is the live game: every push to it reaches players at once, so do not merge until Ricky and the ustaz have approved.
+- **Get it:** `git clone https://github.com/RickySaif/kebun-makna`, then `git switch desa-baru-lanjut`.
+- **Play it:** `python3 -m http.server 8765` in the repo, then open `http://localhost:8765/#/tamu` (guest mode, no account; works only on localhost).
+- **Tests and pictures** need Node and Google Chrome. In the repo: `npm i --no-save playwright@1.56.1 @supabase/supabase-js@2.45.4 three@0.170.0` (never commit `node_modules`). With the server running: `node tests/village-stories.mjs`. To render a place again: `DEPS=$PWD node tools/scenes/render.mjs place desa` (heavy: one render at a time, not beside tests).
+- **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
+- **Next:** stories for the other eight surahs (Al-Falaq first), a real iPhone, the signed-in tests, the boss games' scenery. Approval still needed: rule 7 of CLAUDE.md, the parents' story, and stories blocking the next surah.
+
+## 2026-12-28 — The painted village and the human stories (branch `desa-baru-lanjut`, NOT live)
 Direction from Nurul; design document: "Kebun Makna village design" (Claude doc). It changes rule 7 of CLAUDE.md (hadith and stories now come during the first 11 surahs) and some existing dialogue, so **Ricky has to approve before this goes to `main`**.
 - **What players see:** six places instead of one tile map: Kebun, Desa (square, mushola, shop, well), Kampung (villagers' homes), Hutan, Lahan Baru, Tanah Pak Kades. One place at a time, with a short fade between them, so nothing is given away early. Closed ways are blocked by a thorny trunk. A round arrow and a button ("Temui Bima ▸") lead to whoever is waiting. Shadows move with the village clock.
 - **Opening:** the player comes home to Adik and Kakek Umar. The parents, who brought Islam to the village, have passed away (one gentle sentence). Kakek is a learned man but old and often ill, so he asks the player to learn and to help. The Buku Makna waits in the dusty mushola. Every surah whose stories are resolved lights a lantern there (at most five are drawn).
@@ -11,9 +19,13 @@ Direction from Nurul; design document: "Kebun Makna village design" (Claude doc)
 - **Pictures:** everything is modelled and rendered by `tools/scenes` into `img/world` (places in three lights, id maps, houses, crops) and `img/people` (portraits: four moods, with and without eyes, patches for talking and blinking, a greeting for the first conversation). Player looks and most villagers are neutral busts recoloured in `js/faces.js`.
 - **Code:** `js/world.js` (places, walking, camera, who stands in front), `js/sprite.js` (walking figures, 8 directions), `js/faces.js`, `js/cerita.js` + `content/cerita/*.json`; the map part of `js/farm.js` is new, shop, planting, watering, house and lessons are as before. `S.at` (place and position), `S.buku`, `S.cerita`, `S.kenal` are new in the save; `S.pos` is left alone, so the old game can still open the save.
 - **Tests:** new `village-stories`, `whole-path`, `old-save`; updated `full-map`, `bima-intro`, `fatihah-first`, `i18n`. `phase0-playthrough` and `v3-visuals` describe the old map (`whole-path` replaces the first).
-- **Tests for it:** `tests/trade-route.mjs` walks all 33 stops in the six areas in guest mode (the surah lessons are marked as learned) and checks that nobody to be met is hidden. It found two things, both fixed here: Kakek stood behind the Balai Desa (`takatsur_2` moved to 9,11), and "Lanjut" was dead on hadith cards. The second one is also in the live game; the fix alone is on the local branch `perbaiki-kartu-hadis`.
+- **Tests for it:** `tests/trade-route.mjs` walks all 33 stops in the six areas in guest mode (the surah lessons are marked as learned) and checks that nobody to be met is hidden. It found two things, both fixed here: Kakek stood behind the Balai Desa (`takatsur_2` moved to 9,11), and "Lanjut" was dead on hadith cards. The second one was also in the live game and was fixed there on 2026-12-28.
 - **Perjalanan Dagang, painted:** the six areas are pictures in `img/niaga` (`<area>.webp` plus `<area>.ids.png`, which holds the row each tree or house stands on, so people pass behind them). `tools/scenes/niaga.js` builds them from the same `content/dagang/story.json` areas and `js/dunia-grid.js` tiles the game walks on; the rules, paths and stops in `js/dagang.js` did not change. After changing an area's map, render it again: `node tools/scenes/render.mjs trade <area>` (and `cart` for the cart), or the picture and the walkable tiles no longer match.
 - **Not done:** a real iPhone (speed, memory, notch); the signed-in tests; the boss games still have the old scenery (the figures are new); stories for the other eight surahs; tafsir for them; Sawah and Bukit.
+
+## 2026-12-28: Hadith cards in Perjalanan Dagang
+- **Bug:** on a hadith card "Lanjut" did nothing and "Lihat lengkap" skipped ahead without showing the text (`card()` in `js/dagang.js` took the first button it found, which belongs to the card itself). Cards with an ayah were fine.
+- **Fixed:** "Lanjut" goes on, "Lihat lengkap" opens the full hadith. Checked in guest mode at Pak Burhan's stop, before and after the fix.
 
 ## 2026-12-28 — Desktop is upright again: locked land no longer shows
 - **Why:** full screen on a desktop showed the whole village at once, with TANAH BARU, TANAH PAK KADES and all their plots, which spoiled the story.
