@@ -10,6 +10,22 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
 - **Next:** stories for the other eight surahs (Al-Falaq first), a real iPhone, the signed-in tests, the boss games' scenery. Approval still needed: rule 7 of CLAUDE.md, the parents' story, and stories blocking the next surah.
 
+## 2026-12-28 — Walking, depth, and going inside the mushola (branch `desa-baru-lanjut`, NOT live)
+From Ricky's first playtest of the painted village.
+- **Loose coloured dots removed** from all six places. They were meant as flowers, looked like stones, and each one blocked a walking cell, so the player zigzagged. Bushes and pots keep their flowers. (Perjalanan Dagang still has such dots; they never blocked anything there.)
+- **Mushola from outside looks neglected:** mossy roof with missing tiles, stained walls, bare bricks, boarded windows, weeds, dead leaves. Its door and steps moved right, clear of the banyan tree. The steps are their own object, so someone beside them is no longer drawn behind the building.
+- **Mushola inside** is a new place (`tools/scenes/inside.js`, `img/world/mushola*`): enter by tapping the door or with the guide button, leave at the door mat. Dark and dusty until the Buku Makna is taken from the shelf; every resolved surah lights a lamp (five are drawn) and the room gets lighter. Shelf, mihrab, bucket, broom, mats and lamp can be tapped.
+- **Another room:** add a place with `meta.inside` and `walk` in `inside.js`, an exit with `door: 1` and `out` in the place outside, and its name in `NAMES` and `LINKS` (`js/farm.js`).
+- **Empty lot sign in Kampung:** hides what is behind it, and can be read.
+- **Shadows** of houses and signs no longer make people behind them see-through (`body()` in `js/world.js`).
+- **Test:** `tests/mushola-inside.mjs`.
+- **Mushola repaired in two steps** (Ricky, 2026-12-28), outside and inside. Step 1 at 3 lamps: painted walls, open door and windows, swept floor. Step 2 at 6: new roof tiles and woodwork, carpets, a full bookshelf. One line tells the player the first time (`S.perbaikan`). Pictures: `desa1`, `desa2` (three lights each), `mushola1`, `mushola2`; `fixed()` in `js/farm.js` chooses, `setFiles()` in `js/world.js` maps a place to its picture. After a change to Desa, render `desa`, `desa1` and `desa2`.
+- **The player's house can be entered** (place `kamar`; pictures `kamar`, `kamar1`–`kamar4`, one per house level). Tap the house. Bed: sleep. Desk: the old house panel (sleep, build, trophies, harvest). Bookshelf: Buku Kata. "Pulang tidur" after watering still opens the panel directly.
+- **Portraits remodelled** (Ricky: they looked like possessed dolls): longer and narrower head, smaller eyes with softer highlights, a nose bridge, one even row of teeth, a neck, shoulders and arms. Children have their own proportions (rounder face, bigger eyes, small nose, narrow shoulders: `AGES.kid`), because the first version made them look grown up. All of `img/people` was rendered again from `tools/scenes/bust.js`. The small walking figures (`js/sprite.js`) did not change.
+- **Arrow keys:** two keys together walk diagonally, holding walks smoothly, and along a wall the free direction goes on (`steer()` in `js/farm.js`). Not on Perjalanan Dagang, which walks tile by tile.
+- **Tests:** `tests/house-inside.mjs`, `tests/arrow-keys.mjs`.
+- **Question for Ricky:** which building next (the shop, villagers' homes)?
+
 ## 2026-12-28 — The painted village and the human stories (branch `desa-baru-lanjut`, NOT live)
 Direction from Nurul; design document: "Kebun Makna village design" (Claude doc). It changes rule 7 of CLAUDE.md (hadith and stories now come during the first 11 surahs) and some existing dialogue, so **Ricky has to approve before this goes to `main`**.
 - **What players see:** six places instead of one tile map: Kebun, Desa (square, mushola, shop, well), Kampung (villagers' homes), Hutan, Lahan Baru, Tanah Pak Kades. One place at a time, with a short fade between them, so nothing is given away early. Closed ways are blocked by a thorny trunk. A round arrow and a button ("Temui Bima ▸") lead to whoever is waiting. Shadows move with the village clock.

@@ -59,9 +59,12 @@ export function sleep(){
    Six places. S.at = {s: place, x, z} is where the player is; the old tile position S.pos stays in the save untouched. */
 export let cv=null,me={x:0,z:0,path:[],dir:0,onArrive:null,look:null},walkers=[],raf=null,lastT=0,selPlot=-1;
 let lastStep=0, moving=false, stageCast=null, night=false, slow=0, ema=16, fxOff=false, readyT=0, visiting=false, sawExit=null;
-export const NAMES={kebun:'Kebun',desa:'Desa',kampung:'Kampung',hutan:'Hutan',lahan:'Lahan Baru',kades:'Tanah Pak Kades',dagang:'Jalan Dagang'};
+export const NAMES={kebun:'Kebun',desa:'Desa',kampung:'Kampung',hutan:'Hutan',lahan:'Lahan Baru',kades:'Tanah Pak Kades',dagang:'Jalan Dagang',mushola:'Mushola',kamar:'Rumah'};
 const here=()=>W.place&&W.place.name;
 const spotOf=(k,p=here())=>{ const m=W.meta(p), a=Array.isArray(k)?k:m&&m.spots[k]; return a?W.xz(a[0],a[1]):[0,0]; };
+/** how far the villagers have repaired the mushola: 0 neglected, 1 walls, door and windows, 2 the roof and the inside too */
+export const fixed=()=>{ const n=hasBook()?lampCount():0; return n>=6?2:n>=3?1:0; };
+W.setFiles(n=>n==='desa'||n==='mushola'?n+(visiting||!fixed()?'':fixed()):n==='kamar'?n+(Math.min(4,S.house|0)||''):n);
 const HOUSE={kebun:[-7.6,-5]}, houseXZ=()=>W.xz(...HOUSE.kebun), houseFr=()=>{ const [x,z]=houseXZ(),w=S.house>=3?2.3:2.1,d=S.house>=3?1.95:1.75; return [x-w,x+w,z-d,z+d]; };
 const doorXZ=()=>{ const [x,z]=houseXZ(); return [x-.7,z+2.9]; };
 const evXZ=()=>spotOf('tamu','kebun');
@@ -71,8 +74,8 @@ export function openTo(e){ if(!e.need) return true; if(e.need==='hutan') return 
 const lots=()=>W.meta('kampung').lots.map(([u,v])=>W.xz(u,v));
 export const npcAt=()=>{ const e=activeEvent(); return e&&S.arrived&&S.arrived[e]&&!walkers.some(w=>w.e===e)&&!stageCast?e:null; };
 /** What the player should do next: {p: place, at: ground point, who} — drives the '!' marks and Kakek's advice. */
-export function goal(){ if(visiting) return null; if(!hasBook()) return introActive?null:{p:'desa',spot:'mushola',buku:1}; const c=cerita.current(()=>{ if(cv&&!dlgBusy&&!paused()) idleDialog(); }); if(c) return c.c?{p:c.c.tempat,spot:c.c.pemain[c.c.temui],c}:null; const e=activeEvent(); return e?{p:'kebun',spot:'tamu',e}:null; }
-const LINKS={kebun:['desa','lahan'],desa:['kebun','kampung','hutan'],kampung:['desa'],hutan:['desa'],lahan:['kebun','kades'],kades:['lahan']};
+export function goal(){ if(visiting) return null; if(!hasBook()) return introActive?null:{p:'mushola',spot:'rak',buku:1}; const c=cerita.current(()=>{ if(cv&&!dlgBusy&&!paused()) idleDialog(); }); if(c) return c.c?{p:c.c.tempat,spot:c.c.pemain[c.c.temui],c}:null; const e=activeEvent(); return e?{p:'kebun',spot:'tamu',e}:null; }
+const LINKS={kebun:['desa','lahan','kamar'],kamar:['kebun'],desa:['kebun','kampung','hutan','mushola'],mushola:['desa'],kampung:['desa'],hutan:['desa'],lahan:['kebun','kades'],kades:['lahan']};
 /** the next place on the way from a to b */
 function hop(a,b){ const q=[[a]],seen={[a]:1}; while(q.length){ const p=q.shift(),l=p[p.length-1]; if(l===b) return p[1]; (LINKS[l]||[]).forEach(n=>{ if(!seen[n]){ seen[n]=1; q.push([...p,n]); } }); } return null; }
 
@@ -80,8 +83,10 @@ function hop(a,b){ const q=[[a]],seen={[a]:1}; while(q.length){ const p=q.shift(
 function aimAt(){ const g=goal(); if(!g||!here()) return null; if(g.p!==here()){ const n=hop(here(),g.p),e=n&&W.place.m.exits.find(x=>x.to===n); return e?{xz:W.xz(...e.at),exit:e}:null; } return {xz:spotOf(g.spot),g}; }
 let guiding=false;
 /** "Jalan ke sana": walk to the next goal, through the places in between, and start what waits there */
-export function guide(){ if(!here()){ guiding=true; return; } const a=aimAt(); if(!a){ guiding=false; return; } guiding=true; if(a.exit){ const c=W.near(...a.xz); if(c) walkTo([c],null); return; } guiding=false;
-  if(a.g.buku){ const c=W.near(...spotOf('mushola')); if(c) walkTo([c],mushola); return; } const p=people().find(q=>q.mark); if(p) walkTo(W.around([p.x-.2,p.x+.2,p.z-.2,p.z+.2]),()=>interact({type:'person',p})); }
+export function guide(){ if(!here()){ guiding=true; return; } const a=aimAt(); if(!a){ guiding=false; return; } guiding=true; if(a.exit){ const c=W.near(...a.xz); if(c) walkTo([c],a.exit.door?()=>enterDoor(a.exit):null); return; } guiding=false;
+  if(a.g.buku){ const c=W.near(...spotOf('rak')); if(c) walkTo([c],mushola); return; } const p=people().find(q=>q.mark); if(p) walkTo(W.around([p.x-.2,p.x+.2,p.z-.2,p.z+.2]),()=>interact({type:'person',p})); }
+/** a building's door: entered by tapping it (or with the guide), never by just walking past */
+function enterDoor(ex){ if(visiting||stageCast) return; me.path=[]; me.onArrive=null; travel(ex.to,here()); }
 /* ---------- farm screen ---------- */
 export function villageProgress(){ const lab={boss1:'Tangkap maling sayur',boss2:'Ikut Lomba Mobil Desa',boss3:'Antar bekal anak yatim',boss4:'Usir hama ulat'};
   const list=EVENTS.map(e=>[typeof e==='number'?'Bantu '+QUEST[e].npc+' ('+BY[e].name+')':lab[e],done(e)]);
@@ -115,10 +120,10 @@ export function farm(){
 export async function travel(to,pos,quiet){
   const f=here()===to?null:$(`<div class="placefade${quiet?' on':''}"><b>${esc(L10(NAMES[to]))}</b></div>`); if(f){ document.body.append(f); requestAnimationFrame(()=>f.classList.add('on')); if(!quiet) await new Promise(r=>setTimeout(r,230)); }
   let ok=true; try{ ok=await W.enter(to); }catch(e){ ok=false; toast('Tempat ini belum bisa dimuat. Cek internet, lalu coba lagi.'); if(!W.place&&to!=='kebun'){ if(f) f.remove(); return travel('kebun',null,true); } }
-  if(ok){ let p=pos; if(typeof pos==='string'||!pos){ const ex=typeof pos==='string'&&W.meta(to).exits.find(e=>e.to===pos); if(ex){ const [u,v]=ex.at,d=Math.hypot(u,v),k=(d-1.9)/d; p=W.xz(u*k,v*k); } else p=to==='kebun'?doorXZ():spotOf(Object.keys(W.meta(to).spots)[0],to); }
+  if(ok){ let p=pos; if(typeof pos==='string'||!pos){ const ex=typeof pos==='string'&&W.meta(to).exits.find(e=>e.to===pos); if(ex&&ex.out) p=W.xz(...ex.out); else if(ex){ const [u,v]=ex.at,d=Math.hypot(u,v),k=(d-1.9)/d; p=W.xz(u*k,v*k); } else p=to==='kebun'?doorXZ():spotOf(Object.keys(W.meta(to).spots)[0],to); }
     placeSolid(); const c=W.near(p[0],p[1])||W.near(0,0); me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; me.path=[]; me.onArrive=null; sawExit=null; W.view.snap=true; readyT=performance.now();
     if(!visiting&&!stageCast){ S.at={s:to,x:me.x,z:me.z}; save(); } walkers=[]; const el=document.getElementById('plc'); if(el) el.textContent=L10(NAMES[to]); W.fit(); if(!dlgBusy&&!introActive&&cv&&document.getElementById('dlg')) idleDialog();
-    warmFaces(); clearTimeout(stepT); stepT=setTimeout(stepEvents,500); if(guiding) setTimeout(()=>{ if(guiding&&here()===to&&!stageCast) guide(); },350); }
+    warmFaces(); clearTimeout(stepT); stepT=setTimeout(()=>{ stepEvents(); fixNews(); },500); if(guiding) setTimeout(()=>{ if(guiding&&here()===to&&!stageCast) guide(); },350); }
   if(f){ f.classList.remove('on'); setTimeout(()=>f.remove(),260); }
   return ok; }
 let stepT=null;
@@ -130,7 +135,7 @@ function faceCast(){ const n=stageCast.length; stageCast.forEach((a,i)=>{ if(n==
 
 /* what is solid here besides the painted things */
 function placeSolid(){ const p=here(),b=[]; if(p==='kebun'){ b.push(houseFr()); const e=npcAt(); if(e){ const [x,z]=evXZ(); b.push([x-.2,x+.2,z-.2,z+.2]); } if(S.chest){ const [x,z]=spotOf('peti'); b.push([x-.4,x+.4,z-.3,z+.3]); } }
-  if(p==='kampung') lots().forEach(([x,z],i)=>{ if(villagers()[i]) b.push([x-1.75,x+1.75,z-1.5,z+1.5]); });
+  if(p==='kampung') lots().forEach(([x,z],i)=>{ if(villagers()[i]) b.push([x-1.75,x+1.75,z-1.5,z+1.5]); else if(i===villagers().length) b.push([x-.2,x+.2,z-.2,z+.2]); });
   W.place.m.exits.forEach(e=>{ if(e.log&&!openTo(e)){ const [a,c]=e.log.map(q=>W.xz(...q)); for(let i=0;i<=8;i++){ const x=a[0]+(c[0]-a[0])*i/8,z=a[1]+(c[1]-a[1])*i/8; b.push([x-.25,x+.25,z-.25,z+.25]); } } });
   people().forEach(q=>{ if(q!==me&&!q.path) b.push([q.x-.2,q.x+.2,q.z-.2,q.z+.2]); }); W.setSolid(b); }
 
@@ -145,7 +150,7 @@ export function people(){ const p=here(),out=[],add=(look,xz,o)=>out.push({look,
 /** houses, crops, … that depend on the player's progress */
 function things(){ const p=here(),out=[],box=n=>W.propBox(n),put=(name,xz,o)=>{ if(box(name)) out.push({name,x:xz[0],z:xz[1],box:box(name),...o}); };
   if(p==='kebun'){ put('rumah'+Math.min(4,S.house|0),houseXZ(),{fr:houseFr()}); if(S.chest) put('peti',spotOf('peti'),{fr:[0,0,0,0]}); [['boss1','perak'],['boss2',S.bestRace===1?'emas':S.bestRace===2?'perak':'perunggu'],['boss3','hijau'],['boss4','zamrud']].forEach(([b,n],i)=>{ if(S.trophies[b]){ const [x,z]=W.xz(-10.6+i*.95,-1.7+i*.62); put(n,[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); } }); }
-  if(p==='kampung') lots().forEach(([x,z],i)=>{ const v=villagers()[i],n=v&&!walkers.some(w=>w.no===v.no)?`huni${i}_${Math.min(2,(S.vh||{})[v.no]||0)}`:null; if(n) put(n,[x,z],{fr:[x-1.75,x+1.75,z-1.5,z+1.5]}); else if(i<=villagers().length) put('kavling',[x,z],{flat:1}); });
+  if(p==='kampung') lots().forEach(([x,z],i)=>{ const v=villagers()[i],n=v&&!walkers.some(w=>w.no===v.no)?`huni${i}_${Math.min(2,(S.vh||{})[v.no]||0)}`:null; if(n) put(n,[x,z],{fr:[x-1.75,x+1.75,z-1.5,z+1.5]}); else if(i<=villagers().length) put('kavling',[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); });
   W.place.m.exits.forEach(e=>{ if(e.log&&!openTo(e)){ const [a,c]=e.log,xz=W.xz((a[0]+c[0])/2,(a[1]+c[1])/2); put(Math.abs(a[0]-c[0])>1?'batangA':'batangB',xz,{fr:[xz[0]-.6,xz[0]+.6,xz[1]-.6,xz[1]+.6]}); } });
   (W.place.m.plots||[]).forEach(([i,u,v])=>{ const q=S.plots[i]; if(!q) return; const r=W.cropRow(QUEST[q.no].crop),st=[0,1,1,2,3][stageOf(q)],xz=W.xz(u,v); if(r>=0) out.push({name:'crops',x:xz[0],z:xz[1],box:[260,230,130,152],sx:st*260,sy:r*230,fr:[xz[0]-1.4,xz[0]+1.4,xz[1]-1.1,xz[1]+1.1]}); });
   return out; }
@@ -158,13 +163,18 @@ window.addEventListener('pageshow',e=>{ if(e.persisted||!canvasesOk()){ flushSpr
 window.addEventListener('km-gfx',()=>{ fxOff=false; W.fit(); }); window.addEventListener('km-eyes',()=>{ if(document.getElementById('farm')&&!dlgBusy&&!introActive&&!visiting) idleDialog(); });
 const quadPath=(g,x,z,a,b)=>{ g.beginPath(); [[-a,-b],[a,-b],[a,b],[-a,b]].forEach(([p,q],i)=>g[i?'lineTo':'moveTo'](...W.px(x+p,z+q,.12))); g.closePath(); };
 export function draw(t){
-  if(!here()) return; const h=6+S.min/60, dark=night||isNight(), lite=gfxLite()||fxOff; let tint=null;
+  if(!here()) return; const h=6+S.min/60, inside=!!W.place.m.inside, dark=!inside&&(night||isNight()), lite=gfxLite()||fxOff; let tint=null;
   if(night) tint='rgba(22,28,92,.42)'; else if(h>=16&&h<18) tint=`rgba(255,140,40,${((h-16)/2*.18).toFixed(3)})`; else if(h>=18) tint=`rgba(24,30,96,${(.22+Math.min(1,(h-18)/4)*.22).toFixed(3)})`; else if(h<7) tint=`rgba(255,200,120,${((7-h)*.12).toFixed(3)})`;
+  const home=here()==='kamar', eve=night||isNight();
+  if(home) tint=`rgba(24,22,70,${eve?.4:h>=17?.16:.03})`; else if(inside) tint=`rgba(14,12,30,${hasBook()?Math.max(.1,.42-.05*lampCount()).toFixed(2):.58})`;   // dark and dusty; every lamp makes it lighter
   const P=people(), g0=goal(), g0here=g0&&g0.p===here(), plots=(W.place.m.plots||[]);
   const beds=g=>{ plots.forEach(([i,u,v])=>{ const [x,z]=W.xz(u,v),q=S.plots[i]; if(q&&q.watered){ g.fillStyle='rgba(40,24,14,.38)'; quadPath(g,x,z,1.25,.95); g.fill(); } if(!q&&!visiting){ const [X,Y]=W.px(x,z,.2); g.fillStyle='rgba(255,246,222,.75)'; g.fillRect(X-15,Y-3.5,30,7); g.fillRect(X-3.5,Y-15,7,30); } if(i===selPlot){ g.strokeStyle='#FFE07A'; g.lineWidth=4; g.setLineDash([14,9]); g.lineDashOffset=-t/30; quadPath(g,x,z,1.45,1.15); g.stroke(); g.setLineDash([]); } }); if(tapFx){ const a=(t-tapFx.t)/450; if(a>=1) tapFx=null; else { g.strokeStyle=`rgba(255,255,255,${(.9*(1-a)).toFixed(2)})`; g.lineWidth=4; g.beginPath(); g.ellipse(tapFx.X,tapFx.Y,10+a*22,(10+a*22)*.64,0,0,7); g.stroke(); } } };
   W.setHour(night?20:h); W.draw(t,me,things(),P,g=>{
     const vis=(X,Y,r=60)=>X>W.view.x-r&&X<W.view.x+W.view.w+r&&Y>W.view.y-r&&Y<W.view.y+W.view.h+r;
-    if(!lite){ if(!dark) for(let i=0;i<4;i++){ const X=(300+i*520+Math.sin(t/2300+i*2)*150)%2160,Y=420+i*230+Math.sin(t/1700+i)*70,s=butterflySprite(['#FFFFFF','#FFD23F','#F7A8C0','#BFE3FF'][i],Math.floor(t/140+i)%2); if(vis(X,Y)) g.drawImage(s.cv,X,Y,s.w*2.6,s.h*2.6); } else for(let i=0;i<16;i++){ const X=(140+i*297)%2100+Math.sin(t/900+i)*26,Y=(330+i*187)%1200+Math.cos(t/1100+i*1.7)*22,a=.3+.7*Math.abs(Math.sin(t/500+i*1.3)); if(vis(X,Y)){ g.fillStyle=`rgba(255,240,140,${a.toFixed(2)})`; g.beginPath(); g.arc(X,Y,2.6,0,7); g.fill(); } } }
+    if(!lite&&!inside){ if(!dark) for(let i=0;i<4;i++){ const X=(300+i*520+Math.sin(t/2300+i*2)*150)%2160,Y=420+i*230+Math.sin(t/1700+i)*70,s=butterflySprite(['#FFFFFF','#FFD23F','#F7A8C0','#BFE3FF'][i],Math.floor(t/140+i)%2); if(vis(X,Y)) g.drawImage(s.cv,X,Y,s.w*2.6,s.h*2.6); } else for(let i=0;i<16;i++){ const X=(140+i*297)%2100+Math.sin(t/900+i)*26,Y=(330+i*187)%1200+Math.cos(t/1100+i*1.7)*22,a=.3+.7*Math.abs(Math.sin(t/500+i*1.3)); if(vis(X,Y)){ g.fillStyle=`rgba(255,240,140,${a.toFixed(2)})`; g.beginPath(); g.arc(X,Y,2.6,0,7); g.fill(); } } }
+    if(home){ if(eve||h>=17) (W.place.m.lamps||[]).forEach(([u,v])=>{ const [X,Y]=W.px(...W.xz(u,v),1.2); W.glow(g,X,Y,(eve?330:170)*(1+Math.sin(t/300)*.04),.85); }); }
+    else if(inside){ const n=hasBook()?Math.max(1,lampCount()):0; (W.place.m.lamps||[]).slice(0,Math.min(5,n)).forEach(([u,v],i)=>{ const [X,Y]=W.px(...W.xz(u,v),2.2),b=1+Math.sin(t/300+i)*.05; g.strokeStyle='#3b2218'; g.lineWidth=2.5; g.beginPath(); g.moveTo(X,Y-62); g.lineTo(X,Y-12); g.stroke(); g.fillStyle='#ffd98a'; g.lineWidth=3; g.beginPath(); g.roundRect(X-10,Y-12,20,25,6); g.fill(); g.stroke(); W.glow(g,X,Y+20,210*b,.8); });
+      if(!hasBook()){ const [X,Y]=W.px(-3.75,-1.2,1.3); W.glow(g,X,Y-8,62+Math.sin(t/400)*8,.8); g.save(); g.translate(X,Y-9); g.rotate(-.5); g.fillStyle='#8a3f2e'; g.strokeStyle='#3b2218'; g.lineWidth=2.5; g.beginPath(); g.roundRect(-13,-8,26,16,3); g.fill(); g.stroke(); g.fillStyle='#e3b552'; g.fillRect(-6,-2,12,4); g.restore(); } }
     // lights: the mushola gets one lantern for every surah whose stories are resolved
     if(here()==='desa'&&!visiting){ const n=lampCount(); (W.place.m.lamps||[]).slice(0,Math.min(5,n)).forEach(([u,v],i)=>{ const [X,Y]=W.px(...W.xz(u,v),2.7),b=1+Math.sin(t/300+i)*.06; g.fillStyle='#3b2218'; g.fillRect(X-1.5,Y-26,3,16); g.fillStyle='#ffd98a'; g.strokeStyle='#3b2218'; g.lineWidth=3; g.beginPath(); g.roundRect(X-9,Y-11,18,22,6); g.fill(); g.stroke(); W.glow(g,X,Y,(dark?120:52)*b,dark?1:.7); }); }
     if(dark&&here()==='kebun'){ const [x,z]=houseXZ(),[X,Y]=W.px(x+1,z+1.8,1.5); W.glow(g,X,Y,95); const [X2,Y2]=W.px(x+2.2,z,1.5); W.glow(g,X2,Y2,95); }
@@ -174,11 +184,12 @@ export function draw(t){
     sparkles.forEach(s=>{ if(s.until<t) return; const q=plots.find(a=>a[0]===s.i); if(!q) return; const [X,Y]=W.px(...W.xz(q[1],q[2]),.6); for(let k=0;k<9;k++){ const a=k/9*6.283+t/300,r=40+(t/12+k*9)%34; g.fillStyle=k%2?'#FFF6A0':'#FFFFFF'; g.beginPath(); g.arc(X+Math.cos(a)*r,Y+Math.sin(a)*r*.6,4,0,7); g.fill(); } });
     if(visiting||stageCast) return;
     // signs over places and people
-    W.place.m.exits.forEach(e=>{ const [X,Y]=W.px(...W.xz(...e.at),.5),k=X<300?1:X>1860?-1:0,want=g0&&!g0here&&hop(here(),g0.p)===e.to; if(!openTo(e)) return; if(want) W.sign(g,X+k*70,Y-54,'!',t,'#a9432f','#fff6de',32); W.sign(g,X+k*70,Y-8,NAMES[e.to],0,'#fff6de','#3b2218',22); });
+    W.place.m.exits.forEach(e=>{ const [X,Y]=W.px(...W.xz(...e.at),.5),k=X<300?1:X>1860?-1:0,want=g0&&!g0here&&hop(here(),g0.p)===e.to; if(!openTo(e)) return; if(want) W.sign(g,X+k*70,Y-(e.door?146:54),'!',t,'#a9432f','#fff6de',32); W.sign(g,X+k*70,Y-(e.door?100:8),NAMES[e.to],0,'#fff6de','#3b2218',22); });
+    if(home&&!dlgBusy){ const [X,Y]=W.px(-2.45,-2.25,1.5); W.sign(g,X,Y,'Tidur',0,'#fff6de','#3b2218',22); if(canBuild()){ const [X2,Y2]=W.px(1.9,-3.05,1.7); W.sign(g,X2,Y2,'BANGUN',t,'#3FAE4C','#fff',22); } }
     if(here()==='kebun'){ const [x,z]=houseXZ(),[X,Y]=W.px(x,z,S.house>=3?6.1:4.2); if(canBuild()) W.sign(g,X,Y,'BANGUN',t,'#3FAE4C','#fff',22); }
     if(here()==='desa'&&!(g0here)){ if(anyNewSeed()){ const [X,Y]=W.px(...W.xz(-3.7,-1.9),3.2); W.sign(g,X,Y,'BARU',t,'#E2483B','#fff',22); } }
     if(here()==='kampung') villagers().forEach((v,i)=>{ if(renoReady(v.no)){ const [X,Y]=W.px(...lots()[i],4.1); W.sign(g,X,Y,'BANTU',t,'#5B95E0','#fff',22); } });
-    if(g0here&&g0.buku){ const [X,Y]=W.px(...spotOf('mushola'),1.6); W.sign(g,X,Y,'!',t,'#a9432f','#fff6de',32); }
+    if(g0here&&g0.buku){ const [X,Y]=W.px(-3.75,-1.2,2.3); W.sign(g,X,Y,'!',t,'#a9432f','#fff6de',32); }
     { const a=aimAt(); if(a){ const [X,Y]=W.px(...a.xz,.7),v=W.view,x0=v.x+46,x1=v.x+v.w-46,y0=v.y+v.top+50,y1=v.y+v.h-Math.max(v.cover,v.bottom)-46; if(X<x0-20||X>x1+20||Y<y0-20||Y>y1+20){ const cx=Math.max(x0,Math.min(x1,X)),cy=Math.max(y0,Math.min(y1,Y)),an=Math.atan2(Y-cy,X-cx),b=Math.sin(t/200)*5; g.save(); g.translate(cx+Math.cos(an)*b,cy+Math.sin(an)*b); g.fillStyle='#a9432f'; g.strokeStyle='#3b2218'; g.lineWidth=5; g.beginPath(); g.arc(0,0,30,0,7); g.stroke(); g.fill(); g.rotate(an); g.fillStyle='#fff6de'; g.beginPath(); g.moveTo(19,0); g.lineTo(-9,-15); g.lineTo(-3,0); g.lineTo(-9,15); g.closePath(); g.fill(); g.restore(); } } }
     P.forEach(p=>{ if(p.mark) W.sign(g,p._X,p._Y-112,'!',t+p.x*99,typeof p.ev==='string'?'#F4B400':'#fff6de',typeof p.ev==='string'?'#3b2218':'#a9432f',30); });
   },tint,beds); }
@@ -190,10 +201,10 @@ export function loop(t){
   raf=requestAnimationFrame(loop);
   if(!document.getElementById('farm')){cancelAnimationFrame(raf);return;}
   const dt=Math.min(100,t-lastT); lastT=t; if(!visiting) tickClock(dt); if(!here()) return;
-  moving=me.path.length>0; if(moving){ const end=W.advance(me,dt,perk(6)?5.2:3.9); if(t-lastStep>230){ sfx.step(); lastStep=t; }
+  steer(); moving=me.path.length>0; if(moving){ const end=W.advance(me,dt,perk(6)?5.2:3.9); if(t-lastStep>230){ sfx.step(); lastStep=t; }
     // walking into an exit leads to the next place
-    if(!stageCast){ const ex=W.place.m.exits.find(e=>{ const [x,z]=W.xz(...e.at); return Math.hypot(me.x-x,me.z-z)<.95; }); if(ex&&sawExit!==ex){ sawExit=ex; if(visiting&&!['kebun','lahan','kades'].includes(ex.to)){ me.path=[]; } else if(openTo(ex)){ me.path=[]; me.onArrive=null; if(ex.to==='dagang'){ S.at={s:'desa',...backFrom(ex)}; save(); hooks.worldEnter&&hooks.worldEnter(); return; } travel(ex.to,here()); return; } } else if(!ex) sawExit=null; }
-    if(end){ if(!visiting&&!stageCast){ S.at={s:here(),x:me.x,z:me.z}; save(); } const f=me.onArrive; me.onArrive=null; f&&f(); } }
+    if(!stageCast){ const ex=W.place.m.exits.find(e=>{ const [x,z]=W.xz(...e.at); return !e.door&&Math.hypot(me.x-x,me.z-z)<.95; }); if(ex&&sawExit!==ex){ sawExit=ex; if(visiting&&!['kebun','lahan','kades'].includes(ex.to)){ me.path=[]; } else if(openTo(ex)){ me.path=[]; me.onArrive=null; if(ex.to==='dagang'){ S.at={s:'desa',...backFrom(ex)}; save(); hooks.worldEnter&&hooks.worldEnter(); return; } travel(ex.to,here()); return; } } else if(!ex) sawExit=null; }
+    if(end){ if(!visiting&&!stageCast&&!held.size){ S.at={s:here(),x:me.x,z:me.z}; save(); } const f=me.onArrive; me.onArrive=null; f&&f(); } }
   walkers.slice().forEach(w=>{ if(W.advance(w,dt,2.3)){ walkers=walkers.filter(x=>x!==w); w.done&&w.done(); } });
   // a full-screen panel (lesson, shop, boss) hides the village, so don't spend frames on it
   const top=layer.firstElementChild; if(top&&top.classList.contains('panel')) return;
@@ -234,9 +245,9 @@ const boxGoal=f=>W.around(f), ptGoal=(x,z)=>W.around([x-.2,x+.2,z-.2,z+.2]);
 export function hit(e){ const q=W.under(e),P=people(); let best=null,bd=1e9; P.forEach(p=>{ if(p===me||p.path&&p.path.length) return; const [X,Y]=W.px(p.x,p.z),dx=Math.abs(q.X-X),dy=q.Y-Y; if(dx<46&&dy>-128&&dy<26){ const d=dx+Math.abs(dy+50)*.4; if(d<bd){ bd=d; best=p; } } }); if(best) return {type:'person',p:best,goals:ptGoal(best.x,best.z)};
   const near=(xz,f)=>{ const [x,z]=q.at; return x>f[0]&&x<f[1]&&z>f[2]&&z<f[3]; };
   for(const [i,u,v] of W.place.m.plots||[]){ const [x,z]=W.xz(u,v),f=[x-1.45,x+1.45,z-1.15,z+1.15]; if(near(q.at,f)) return {type:'plot',i,goals:boxGoal(f)}; }
-  for(const s of things()){ if(s.name==='crops'||s.flat) continue; const [X,Y]=W.px(s.x,s.z),[w,h,ox,oy]=s.box,x=q.X-X+ox,y=q.Y-Y+oy; if(x>w*.04&&x<w*.72&&y>0&&y<h*.98){ if(s.name.startsWith('rumah')) return {type:'house',goals:ptGoal(...doorXZ())}; if(s.name.startsWith('huni')) return {type:'villager',no:villagers()[+s.name.slice(4).split('_')[0]].no,goals:boxGoal(s.fr)}; if(s.name==='peti') return {type:'chest',goals:ptGoal(s.x,s.z)}; if(s.name.startsWith('batang')){ const ex=W.place.m.exits.filter(k=>k.log&&!openTo(k))[0]; return {type:'log',ex,goals:boxGoal(s.fr)}; } } }
-  const o=q.obj; if(o){ const T={sumur:'well',toko:'shop',mushola:'mushola',papan:'sign',buah:'fruit',batang:'log'}[o[0]]; if(T) return {type:T,goals:boxGoal(o[1])}; }
-  for(const x of W.place.m.exits){ const [X,Y]=W.px(...W.xz(...x.at)); if(Math.hypot(q.X-X,q.Y-Y)<130||q.Y<Y-40&&Y<420&&Math.abs(q.X-X)<110) return {type:'exit',ex:x,goals:ptGoal(...W.xz(...x.at))}; }
+  for(const s of things()){ if(s.name==='kavling'){ const [X,Y]=W.px(s.x,s.z),x=q.X-X+s.box[2],y=q.Y-Y+s.box[3]; if(x>66&&x<154&&y>-4&&y<98) return {type:'lot',goals:ptGoal(s.x,s.z)}; continue; } if(s.name==='crops'||s.flat) continue; const [X,Y]=W.px(s.x,s.z),[w,h,ox,oy]=s.box,x=q.X-X+ox,y=q.Y-Y+oy; if(x>w*.04&&x<w*.72&&y>0&&y<h*.98){ if(s.name.startsWith('rumah')) return {type:'house',goals:ptGoal(...doorXZ())}; if(s.name.startsWith('huni')) return {type:'villager',no:villagers()[+s.name.slice(4).split('_')[0]].no,goals:boxGoal(s.fr)}; if(s.name==='peti') return {type:'chest',goals:ptGoal(s.x,s.z)}; if(s.name.startsWith('batang')){ const ex=W.place.m.exits.filter(k=>k.log&&!openTo(k))[0]; return {type:'log',ex,goals:boxGoal(s.fr)}; } } }
+  const o=q.obj; if(o){ if(o[0]==='mushola'){ const ex=W.place.m.exits.find(x=>x.door&&x.to==='mushola'); if(ex) return {type:'exit',ex,goals:ptGoal(...W.xz(...ex.at))}; } const T={sumur:'well',toko:'shop',rak:'shelf',mihrab:'mihrab',ember:'bucket',sapu:'broom',lampu:'lamp',gulungan:'mats',kasur:'bed',meja:'desk',keranjang:'basket',sajadah:'mat',tanaman:'plant',laci:'drawer',papan:'sign',buah:'fruit',batang:'log'}[o[0]]; if(T) return {type:T,goals:boxGoal(o[1])}; }
+  for(const x of W.place.m.exits){ const [X,Y]=W.px(...W.xz(...x.at)); if(Math.hypot(q.X-X,q.Y-Y)<(x.door?55:130)||!x.door&&q.Y<Y-40&&Y<420&&Math.abs(q.X-X)<110) return {type:'exit',ex:x,goals:ptGoal(...W.xz(...x.at))}; }
   return null; }
 export function walkTo(goals,then){ const p=W.route(me.x,me.z,goals); if(!p){ toast('Tidak bisa ke sana.'); return; } me.path=p.filter((q,i)=>i||Math.hypot(q[0]-me.x,q[1]-me.z)>.05); me.onArrive=then||null; if(!me.path.length){ me.onArrive=null; then&&then(); } }
 export function onTap(e){
@@ -244,7 +255,16 @@ export function onTap(e){
   if(visiting){ if(!o||o.type==='exit'){ const c=o?null:W.near(...q.at,3); const g=o?o.goals:c?[c]:[]; if(g.length) walkTo(g,null); } return; }
   if(o){ if(o.type==='plot') selPlot=o.i; if(!o.goals.length) return; walkTo(o.goals,()=>{ if(o.p){ const [du,dv]=W.uv(o.p.x-me.x,o.p.z-me.z); me.dir=dirOf(du,dv); } interact(o); }); return; }
   const c=W.near(...q.at,4); if(c) walkTo([c],null); }
-window.addEventListener('keydown',e=>{ if(!document.getElementById('farm')||paused()||stageCast||!here()) return; const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]; if(!d) return; e.preventDefault(); if(me.path.length>1) return; const [x,z]=W.xz(d[0]*.75,d[1]*.75),c=W.near(me.x+x,me.z+z,0)||W.near(me.x+x*.6,me.z+z*.6,1); if(c) walkTo([c],null); });
+/* arrow keys: held keys add up, so two together walk diagonally; along a wall the free direction goes on */
+const held=new Set(), ARROW={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}; let steered='';
+const canSteer=()=>!!document.getElementById('farm')&&!paused()&&!stageCast&&!!here();
+function steer(){ if(!held.size) return; if(!canSteer()){ held.clear(); return; } let u=0,v=0; held.forEach(k=>{ u+=ARROW[k][0]; v+=ARROW[k][1]; }); const way=u+','+v; if(!u&&!v) return;
+  if(v<0&&!u){ const ex=W.place.m.exits.find(k=>{ const [x,z]=W.xz(...k.at); return k.door&&Math.hypot(me.x-x,me.z-z)<.8; }); if(ex){ held.clear(); return enterDoor(ex); } }
+  const turn=way!==steered, end=me.path[me.path.length-1]; if(!turn&&end&&(me.path.length>1||Math.hypot(end[0]-me.x,end[1]-me.z)>.2)) return;   // the next step is added just before this one ends
+  const from=turn||!end?[me.x,me.z]:end, tries=u&&v?[[u*.7,v*.7],[u,0],[0,v]]:[[u,v]];
+  for(const [a,b] of tries) for(const k of [.75,.45]){ const [x,z]=W.xz(a*k,b*k),c=W.near(from[0]+x,from[1]+z,k<.5?1:0); if(!c) continue; const p=W.route(from[0],from[1],[c]); if(!p||p.length>2) continue; const l=p[p.length-1],[du,dv]=W.uv(l[0]-from[0],l[1]-from[1]); if(du*a+dv*b<.15) continue; me.path=turn||!end?p:[...me.path,...p]; me.onArrive=null; steered=way; return; } }
+window.addEventListener('keydown',e=>{ if(!ARROW[e.key]||!canSteer()||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||'')) return; e.preventDefault(); if(held.has(e.key)) return; held.add(e.key); guiding=false; steered=''; steer(); });
+window.addEventListener('keyup',e=>{ if(!held.delete(e.key)) return; steered=''; if(!held.size&&!me.path.length&&!visiting&&canSteer()){ S.at={s:here(),x:me.x,z:me.z}; save(); } }); window.addEventListener('blur',()=>held.clear());
 const goHome=()=>{ if(here()==='kebun') walkTo(ptGoal(...doorXZ()),house); else travel('kebun',null).then(house); };
 export const tileScreen=(u,v,y=0)=>W.toScreen(...W.xz(u,v),y); // tests: where to tap (u right, v towards the viewer)
 
@@ -306,14 +326,26 @@ export function idleDialog(){
   d.classList.add('idle'); d.classList.remove('narr');
   d.replaceChildren($(`<div style="display:contents"><img class="portrait" alt="" src="${portrait(null,S.avatar)}"><div class="body"><div class="who">${esc(S.name)}</div><div class="txt">${esc(L10(msg)+away)}</div>${gl&&!S.pendingPlant&&!visiting?'<div class="row act"><button class="btn green" type="button" id="antar">'+esc(gl.buku?L10('Jalan ke sana ▸'):L10('Temui {0} ▸',[L10(gl.e?evName(gl.e):cerita.who(gl.c.c.temui).npc)]))+'</button></div>':''}</div></div>`));
   const an=document.getElementById('antar'); if(an) an.onclick=guide;
+  if(here()==='desa'&&fixed()>(S.perbaikan||0)) setTimeout(fixNews,60);   // the news waits until nobody is talking
 }
 
 /* ---------- interactions ---------- */
+/** things you can look at: one line each */
+const LOOK_AT={ lot:'Tanah ini masih kosong. Nanti ada rumah warga di sini.', shelf:'Dulu rak ini penuh buku. Sekarang tinggal beberapa, dan semuanya berdebu.', mihrab:'Ini mihrab, tempat imam berdiri saat memimpin salat. Hiasannya sudah banyak yang lepas.', bucket:'Atapnya bocor. Ada yang menaruh ember di sini supaya lantainya tidak basah.', broom:'Sapu tua. Sudah lama tidak ada yang memakainya.', mats:'Tikar yang digulung. Dulu, tikar ini dibentangkan saat banyak warga datang.', mat:'Sajadah keluarga, terlipat rapi. Siap dipakai untuk salat.', plant:'Tanaman ini tumbuh subur. Ada yang rajin menyiramnya.', drawer:'Laci kecil berisi baju yang dilipat rapi.' };
+/** the same things in the mushola once the villagers have repaired it */
+const LOOK_FIXED=[{},{broom:'Sapu ini dipakai lagi. Sekarang lantainya bersih.'},{broom:'Sapu ini dipakai lagi. Sekarang lantainya bersih.', shelf:'Rak ini penuh buku lagi. Warga ikut menyumbangkan buku mereka.', mihrab:'Ini mihrab, tempat imam berdiri saat memimpin salat. Sekarang hiasannya sudah lengkap lagi.', mats:'Ini tikar yang lama. Sekarang lantainya sudah memakai karpet baru.'}];
+const FIX_NEWS=['','Lihat, warga mulai memperbaiki mushola! Dindingnya dicat dan jendelanya sudah dibuka lagi.','Mushola sudah bagus lagi! Atapnya diperbaiki, dan di dalamnya ada karpet baru.'];
+/** the first time the player sees a new stage of the repairs */
+function fixNews(){ if(here()!=='desa'||visiting||stageCast||introActive||dlgBusy||!document.getElementById('farm')) return; const n=fixed(); if(n>(S.perbaikan||0)&&W.place.file==='desa'+n){ S.perbaikan=n; save(); sfx.good(); dialog(null,[FIX_NEWS[n]]); } }
 export function interact(o){
   if(o.type==='person'){ const p=o.p; if(p.story){ const c=cerita.current(); if(!c||!c.c) return; if(p.mark) dialog(p.npc,[L10('{n}, untung kamu datang.')],[['Ada apa? ▸',()=>cerita.tell(c),'green'],['Nanti dulu',idleDialog,'ghost']]); else dialog(p.npc,['Sebentar, {n}. Bicara dulu dengan yang bertanda seru (!).']); return; }
     if(p.ev) o={type:'npc'}; else if(p.no) o={type:'villager',no:p.no}; else if(p.kakek) return kakekTalk(); else if(p.adik) return dialog(QUEST[1],[S.solved[1]?QUEST[1].thanks:'Kak, ikannya bersembunyi di bawah daun teratai!']); else return; }
-  if(o.type==='exit') return;
-  if(o.type==='mushola') return mushola();
+  if(o.type==='exit'){ if(o.ex.door) enterDoor(o.ex); return; }
+  if(o.type==='lamp'||o.type==='shelf'&&!hasBook()) return mushola();
+  if(here()==='kamar'){ if(o.type==='shelf') return bookView(); if(o.type==='desk') return house();
+    if(o.type==='bed') return dialog(null,['Mau tidur sampai pagi? Tanaman yang sudah disiram akan tumbuh.'],[['Tidur sampai pagi 💤',sleep,'green'],['Nanti dulu',idleDialog,'ghost']]);
+    if(o.type==='basket'){ const n=SURAHS.filter(q=>S.basket[q]); return n.length?house():dialog(null,['Keranjang untuk hasil panen. Nanti panenmu juga disimpan di sini.']); } }
+  { const l=here()==='mushola'&&LOOK_FIXED[fixed()][o.type]||LOOK_AT[o.type]; if(l) return dialog(null,[l]); }
   if(o.type==='log') return dialog(KAKEK,[o.ex&&o.ex.to==='hutan'||here()==='desa'?'Jalan ke hutan tertutup batang berduri. Bantu Bima dulu. Mungkin nanti ada yang membersihkannya.':o.ex&&o.ex.to==='lahan'?'Di balik batang ini ada tanah baru yang luas. Jalannya dibuka setelah kamu ikut Lomba Mobil Desa.':here()==='hutan'?'Batang ini berat sekali, dan penuh duri. Belum ada yang bisa memindahkannya.':'Tanah di balik batang ini milik desa. Kalau kamu terus membantu warga, mungkin suatu hari tanah ini jadi milikmu, {n}.']);
   if(o.type==='npc'){ const e=activeEvent();
     if(typeof e==='string'){ const B=BOSS[e]; dialog(B.giver,B.ask,[['Ayo! ▸',()=>({boss1:chase,boss2:race,boss3:cartGame,boss4:pestGame})[e](),'green'],['Nanti',idleDialog,'ghost']]); return; }
@@ -324,7 +356,7 @@ export function interact(o){
   if(o.type==='fruit') { if(S.picked!==S.day){ const c=pick([2,3,5]); S.picked=S.day; S.coins+=c; save(); sfx.coin(); const el=document.getElementById('coins'); if(el) el.textContent=S.coins; dialog(KAKEK,[`Pohon buah hadiah Pak Kades. Kamu memetik buahnya dan menjualnya: +${c} koin.`]); } else dialog(KAKEK,['Buahnya sudah dipetik hari ini. Besok berbuah lagi!']); }
   if(o.type==='chest') openChest();
   if(o.type==='shop') shop();
-  if(o.type==='house') house();
+  if(o.type==='house') enterDoor(W.place.m.exits.find(e=>e.to==='kamar'));
   if(o.type==='well') well();
   if(o.type==='sign') dialog({npc:'Papan',portrait:portrait(KAKEK.look)},[`"Kebun ${S.name}". Hari ke-${S.day}. Semoga berkah!`]);
   if(o.type==='plot') plotAction(o.i);

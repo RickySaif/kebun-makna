@@ -16,22 +16,24 @@ const metas = {}; let propMeta = null; const props = new Map();
 const json = async n => (await (await fetch(BASE + n + '.json')).json());
 export const meta = n => metas[n];
 export let place = null;                                   // the place on screen: {name, bg, ids, m}
+/** which picture a place uses now (desa → desa1 once the mushola is being repaired); set by farm.js */
+let fileOf = n => n; export const setFiles = f => { fileOf = f; }; const made = {};
 async function load(name) {
-  const first = light()[0], [m, bg, id] = await Promise.all([metas[name] || json(name), img(BASE + name + SUF[first] + '.webp').catch(() => img(BASE + name + '.webp')), img(BASE + name + '.ids.png'), propMeta || json('props').then(p => { propMeta = p; })]); metas[name] = m;
+  const file = fileOf(name), m = made[file] || await json(file); made[file] = m; metas[name] = m; const first = m.inside ? 0 : light()[0], [bg, id] = await Promise.all([img(BASE + file + SUF[first] + '.webp').catch(() => img(BASE + file + '.webp')), img(BASE + file + '.ids.png'), propMeta || json('props').then(p => { propMeta = p; })]);
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data, ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; // give the memory back at once (iPhone)
-  return { name, m, ids, sun: { [first]: bg } };
+  return { name, file, m, ids, sun: { [first]: bg } };
 }
 /* ---------- the sun moves ----------
    Every picture exists in three lights: morning (shadows to the right), midday (short) and afternoon (to the left, warmer).
    In between, the next one is blended over the last, so shadows wander with the village clock. */
 const SUF = ['', '_siang', '_sore']; let hour = 6; export const setHour = h => { hour = h; };
 /** [light now, next light, how far 0..1] */
-export function light(h = hour) { return h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) / 4] : h < 13 ? [1, 1, 0] : h < 16.5 ? [1, 2, (h - 13) / 3.5] : [2, 2, 0]; }
+export function light(h = hour) { return place && place.m.inside || h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) / 4] : h < 13 ? [1, 1, 0] : h < 16.5 ? [1, 2, (h - 13) / 3.5] : [2, 2, 0]; }
 /** the place's picture in light i; asks for it when missing and gives the nearest one meanwhile */
-function sunBg(p, i) { const s = p.sun; if (s[i] === undefined) { s[i] = null; img(BASE + p.name + SUF[i] + '.webp').then(x => { s[i] = x; const keep = light(); for (const k of [0, 1, 2]) if (!keep.slice(0, 2).includes(k) && k !== i && s[k]) delete s[k]; }).catch(() => { s[i] = false; }); } return s[i] || null; }
+function sunBg(p, i) { const s = p.sun; if (s[i] === undefined) { s[i] = null; img(BASE + p.file + SUF[i] + '.webp').then(x => { s[i] = x; const keep = light(); for (const k of [0, 1, 2]) if (!keep.slice(0, 2).includes(k) && k !== i && s[k]) delete s[k]; }).catch(() => { s[i] = false; }); } return s[i] || null; }
 let ticket = 0;
 /** Load a place and make it current. Returns false when a newer request overtook this one. */
-export async function enter(name) { const my = ++ticket; if (place && place.name === name) return true; const p = await load(name); if (my !== ticket) return false; place = p; masks.clear(); view.snap = true; return true; }
+export async function enter(name) { const my = ++ticket; if (place && place.name === name && place.file === fileOf(name)) return true; const p = await load(name); if (my !== ticket) return false; place = p; masks.clear(); view.snap = true; return true; }
 /** a cut-out (house, crop, …); null while it is still loading */
 export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); img(BASE + name + '.webp').then(i => { props.set(name, i); masks.clear(); }).catch(() => { if (!/_(siang|sore)$/.test(name)) setTimeout(() => props.delete(name), 4000); }); return null; }
 export const propBox = name => propMeta && propMeta[name]; export const cropRow = k => propMeta && propMeta.crops ? propMeta.crops.indexOf(k) : -1;
@@ -81,6 +83,8 @@ function eraseIds(g, X0, Y0, w, h, front) { const { ids, m } = place, n = m.objs
   const t = eraseIds.c || (eraseIds.c = document.createElement('canvas')); t.width = w; t.height = h; t.getContext('2d').putImageData(im, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(t, 0, 0); g.globalCompositeOperation = 'source-over'; }
 /** cut-out placed at x,z, already cut by the trees in front of it (kept until the place changes) */
 function placed(s, l = 0) { const f = s.name + SUF[l], bx = l && propMeta[f] || s.box, key = f + '|' + (s.sx | 0) + '|' + s.x + '|' + s.z; let c = masks.get(key); if (c) return c; const im = prop(f); if (!im) return null; const [w, h, ox, oy] = bx, [X, Y] = px(s.x, s.z), X0 = Math.round(X - ox), Y0 = Math.round(Y - oy); c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, s.sx | 0, s.sy | 0, w, h, 0, 0, w, h); if (!s.flat) eraseIds(g, X0, Y0, w, h, f => s.x + s.z >= (f[0] + f[1] + f[2] + f[3]) / 2); c.X = X0; c.Y = Y0; masks.set(key, c); return c; }
+/** the thing itself without its soft shadow: only this hides people */
+function body(c) { if (c.body) return c.body; const b = document.createElement('canvas'), w = b.width = c.width, h = b.height = c.height, g = b.getContext('2d'), im = c.getContext('2d').getImageData(0, 0, w, h), d = im.data; for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 170 ? 255 : 0; g.putImageData(im, 0, 0); return c.body = b; }
 
 /* ---------- drawing ---------- */
 /** sprites: {name, x, z, box, fr, sx, sy, flat}; people: {x, z, look, dir, step, mark}; over(g): drawn on top in scene pixels; focus = the player */
@@ -92,7 +96,7 @@ export function draw(t, focus, sprites, people, over, tint) {
   const seen = people.filter(p => { const [X, Y] = px(p.x, p.z); p._X = X; p._Y = Y; return X > view.x - 80 && X < view.x + view.w + 80 && Y > view.y - 40 && Y < view.y + view.h + 150; }).sort((a, b) => a.x + a.z - b.x - b.z);
   const lean = Math.max(-1, Math.min(1, (hour - 12) / 4.5));
   for (const p of seen) { const f = p.path && p.path.length ? 1 + Math.floor(t / 130) % 4 : 0, im = person(p.look, p.dir | 0, f === 4 ? 0 : f), X0 = Math.round(p._X - SW / 2), Y0 = Math.round(p._Y - FOOT); tmp.width = SW; tmp.height = SH; const c = tmp.getContext('2d'); shadow(c, lean, hour > 18.5 ? .22 : .34); c.drawImage(im, 0, 0, SW, SH);
-    eraseIds(c, X0, Y0, SW, SH, q => inFront(p.x, p.z, q)); for (const { s, c: pic } of put) if (!s.flat && s.fr && pic.X < X0 + SW && pic.X + pic.width > X0 && pic.Y < Y0 + SH && pic.Y + pic.height > Y0 && !inFront(p.x, p.z, s.fr)) { c.globalCompositeOperation = 'destination-out'; c.drawImage(pic, pic.X - X0, pic.Y - Y0); c.globalCompositeOperation = 'source-over'; } g.drawImage(tmp, X0, Y0); }
+    eraseIds(c, X0, Y0, SW, SH, q => inFront(p.x, p.z, q)); for (const { s, c: pic } of put) if (!s.flat && s.fr && pic.X < X0 + SW && pic.X + pic.width > X0 && pic.Y < Y0 + SH && pic.Y + pic.height > Y0 && !inFront(p.x, p.z, s.fr)) { c.globalCompositeOperation = 'destination-out'; c.drawImage(body(pic), pic.X - X0, pic.Y - Y0); c.globalCompositeOperation = 'source-over'; } g.drawImage(tmp, X0, Y0); }
   if (tint) { g.fillStyle = tint; g.fillRect(view.x, view.y, view.w, view.h); } over && over(g); }
 /** a soft light (lamps at night, the mushola's lanterns) */
 export function glow(g, X, Y, r, a = 1) { const q = g.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, `rgba(255,214,120,${.75 * a})`); q.addColorStop(.35, `rgba(255,190,90,${.3 * a})`); q.addColorStop(1, 'rgba(255,170,60,0)'); g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(X - r, Y - r, r * 2, r * 2); g.globalCompositeOperation = 'source-over'; }

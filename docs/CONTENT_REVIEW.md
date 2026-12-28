@@ -35,6 +35,10 @@ Setelah satu surat dipelajari, dua atau tiga masalah antarwarga muncul di desa, 
 
 Catatan: cerita Al-Lahab tidak menyebut kematian Abu Lahab dan tidak menyebut Tono celaka; ia tetangga yang masih bisa berubah. Tafsir yang dibuka: Ibnu Katsir (ringkasan Inggris dan teks Arab) dan Al-Qurthubi (Arab) lewat api.quran.com.
 
+### Kalimat di dalam mushola dan rumah (2026-12-28, tanpa sumber, mohon diperiksa)
+- "Ini mihrab, tempat imam berdiri saat memimpin salat. Hiasannya sudah banyak yang lepas." (setelah diperbaiki: "Sekarang hiasannya sudah lengkap lagi.")
+- "Sajadah keluarga, terlipat rapi. Siap dipakai untuk salat."
+
 ## Bagian lain yang memakai sumber
 - **Beranda (kiriman anak/orang tua):** setiap kiriman wajib mengutip satu baris dari `sources` (dipilih dari pustaka, tidak diketik). Untuk hadis, kartu menampilkan *matan* (teks dalam kutipan setelah rantai perawi) jika bisa dipisahkan dengan pasti, dan teks lengkap beserta sanad di balik "Lihat lengkap".
 - **Lomba arti kata:** hanya memakai arti per kata dari blok `DATA` yang sudah ditinjau di game lama.

@@ -9,7 +9,7 @@ export const CELL = .5, GRID = 80; export let names = [], block = new Set(); let
 export function reset(seed = 7) { bins = { solid: [], leaf: [], water: [], glow: [] }; names = []; block = new Set(); cur = 0; pass = false; s = seed; }
 export function obj(name, fn, o = {}) { const was = cur; names.push({ name, fr: null, ...o }); cur = names.length; const q = names[cur - 1]; const r = fn(); if (o.r) { const c = o.at; mark(q, c.x - o.r, c.x + o.r, c.z - o.r, c.z + o.r); } cur = was; return r; }
 let muted = false, SC = null; export const mute = v => { muted = v; }, scaled = (o, k, f) => { SC = [o, k]; f(); SC = null; };
-export const seedAt = n => { s = n | 0; }, rowId = n => { cur = n; };   // js: areas made of tiles (niaga.js)
+export const seedNow = () => s, seedAt = n => { s = n | 0; }, rowId = n => { cur = n; };   // js: areas made of tiles (niaga.js)
 export const soft = fn => { const w = pass; pass = true; fn(); pass = w; };  // geometry that does not block the way
 const cell = v => Math.floor(v / CELL) + GRID / 2;
 function mark(q, x0, x1, z0, z1) { if (q) { const f = q.fr; q.fr = f ? [Math.min(f[0], x0), Math.max(f[1], x1), Math.min(f[2], z0), Math.max(f[3], z1)] : [x0, x1, z0, z1]; } for (let i = cell(x0 + .08); i <= cell(x1 - .08); i++) for (let j = cell(z0 + .08); j <= cell(z1 - .08); j++) block.add(i + ',' + j); }
@@ -28,12 +28,12 @@ export const b = (x, y, z, w, h, d, c, j, rot) => add(box, [x, y + h / 2, z], ro
 export const frame = (o, ry = 0) => { const c = Math.cos(ry), n = Math.sin(ry); return (x, y, z) => new T.Vector3(o.x + x * c + z * n, o.y + y, o.z - x * n + z * c); };
 const tile = (() => { const g = new T.CylinderGeometry(.13, .15, .34, 6, 1, true, -1.35, 2.7); g.rotateX(-Math.PI / 2); return g.toNonIndexed(); })();
 /** roof face: eave a→b, ridge c→d (c above a). Single tiles, each a little different. */
-export function roof(a, bb, c, d, col, tw = .23, tl = .27) {
+export function roof(a, bb, c, d, col, tw = .23, tl = .27, old = 0) {   // old: tiles missing, slipped and mossy
   const L = a.distanceTo(c), rows = Math.ceil(L / tl), up = c.clone().sub(a).add(d.clone().sub(bb)).normalize(), side = bb.clone().sub(a).normalize(), nrm = new T.Vector3().crossVectors(up, side).normalize(); if (nrm.y < 0) nrm.negate();
   const back = new T.BufferGeometry().setFromPoints([a, bb, d, a, d, c]); add(back, [0, 0, 0], null, null, '#5b2d1c', 0);
   const zz = up.clone(), yy = nrm, xx = new T.Vector3().crossVectors(yy, zz), rot = new T.Euler().setFromRotationMatrix(new T.Matrix4().makeBasis(xx, yy, zz));
   for (let r = 0; r < rows; r++) { const t = (r + .4) / rows, l = a.clone().lerp(c, t), m = bb.clone().lerp(d, t), w = l.distanceTo(m), n = Math.round(w / tw);
-    for (let i = 0; i <= n; i++) { const p = l.clone().lerp(m, n ? i / n : .5).addScaledVector(nrm, .02 + rnd() * .025); const moss = rnd() < .05; add(tile, p, [rot.x + rr(-.05, .05), rot.y, rot.z + rr(-.05, .05)], [1, 1, 1], moss ? '#8f7a48' : rnd() < .1 ? '#c9764c' : col, .065); } }
+    for (let i = 0; i <= n; i++) { const p = l.clone().lerp(m, n ? i / n : .5).addScaledVector(nrm, .02 + rnd() * .025); if (old && (rnd() < .07 || Math.sin(i * .55 + r * .4) * Math.cos(r * .7 - i * .2) > .86)) continue; const slip = old && rnd() < .12 ? rr(-.35, .35) : 0; if (old && rnd() < .24) { add(tile, p, [rot.x, rot.y + slip, rot.z], [1, 1, 1], pick(['#6f7a45', '#7f8a4e', '#5d6a3e', '#6b5a48']), .08); continue; } const moss = rnd() < .05; add(tile, p, [rot.x + rr(-.05, .05), rot.y, rot.z + rr(-.05, .05)], [1, 1, 1], moss ? '#8f7a48' : rnd() < .1 ? '#c9764c' : col, .065); } }
   for (let i = 0, n = Math.round(c.distanceTo(d) / .3); i <= n && n; i++) add(ball, c.clone().lerp(d, i / n).addScaledVector(new T.Vector3(0, 1, 0), .05), null, [.17, .12, .17], col, .08);
 }
 export function stones(f, x0, z0, x1, z1, h, col = '#b9ab93') { for (let y = 0; y < h - .05; y += .22) { const per = [[x0, z1, x1, z1], [x1, z0, x1, z1]]; per.forEach(([a, bb, c, d]) => { const L = Math.hypot(c - a, d - bb), al = d !== bb; for (let q = -rnd() * .2; q < L;) { const w = rr(.28, .55), m = Math.min(L, Math.max(0, q + w / 2)); const p = f(a + (c - a) * m / L, y + .11, bb + (d - bb) * m / L); add(peb, p, [rr(-.1, .1), rr(-.2, .2), rr(-.1, .1)], al ? [.13, .135, w * .56] : [w * .56, .135, .13], col, .1); q += w; } }); } }
