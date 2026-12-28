@@ -491,7 +491,7 @@ function introDialog(){
   dialog(KAKEK,[{t:'Alhamdulillah, kamu sudah pulang, {n}. Adikmu menunggumu sejak pagi.',mood:'senang'},'Ayah dan ibumu yang dulu mengenalkan Islam ke desa ini. Sekarang mereka sudah tiada, dan warga masih banyak bertanya.',{t:'Kakek ingin menjawab semuanya. Tapi Kakek sudah tua dan sering sakit.',mood:'sedih'},'Maukah kamu belajar Al-Qur\'an, lalu membantu warga? Kamu juga boleh merawat kebun ini.','Di mushola Desa ada Buku Makna, catatan Ayah, Ibu, dan Kakek. Ambillah buku itu dulu, ya. Ikuti tanda seru (!).'],[['Siap!',()=>{introActive=false;idleDialog();stepEvents();},'green']]);
 }
 /** Kakek rests in front of the house: he says what to do next and explains how things work. */
-function kakekTalk(){ const g=goal(), e=activeEvent();
+function kakekTalk(){ if(introActive) return introDialog(); const g=goal(), e=activeEvent();
   const next=g&&g.buku?'Buku Makna ada di mushola Desa. Ikuti jalan di kanan atas, ya.':g&&g.c&&g.c.c?L10(g.c.c.petunjuk):typeof e==='number'?`${QUEST[e].npc} menunggumu. Dengarkan masalahnya, lalu pelajari Surat ${BY[e].name}.`:typeof e==='string'?`${BOSS[e].giver.npc} butuh bantuanmu sekarang.`:'Rawat kebunmu dan ulangi ayat di sumur. Kakek bangga kepadamu.';
   dialog(KAKEK,[next],[['Terima kasih, Kek',idleDialog,'green'],['Cara bermain',()=>dialog(KAKEK,TUTOR),'ghost']]); }
 const TUTOR=['Di desa ini, benih dibeli dengan Koin Makna. Koin didapat saat kamu memahami arti ayat Al-Qur\'an untuk membantu warga.','Tanam benih, siram setiap hari dengan murajaah, lalu tidur. Besok pagi tanamanmu tumbuh!','Lihat jam di atas. Satu hari di desa sekitar 16 menit. Warga akan datang membawa masalah. Cari orang dengan tanda seru (!).'];

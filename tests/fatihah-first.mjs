@@ -2,7 +2,7 @@
 // New player: Kakek's welcome → Adik comes out of the house → Al-Fatihah → Kakek gives the first rice seed (once) → Bima.
 // Player who started before: the story goes on with An-Nas; Al-Fatihah is an extra mission in the Jurnal.
 import fs from 'fs';
-import { newPage, noModel, assert, close, BASE } from './lib.mjs';
+import { newPage, noModel, assert, close, BASE, findBook, finishStories } from './lib.mjs';
 
 // the village copy is exactly the reviewed trade-route file
 const { FATIHAH } = await import('../js/fatihah.js');
@@ -19,8 +19,10 @@ if (await page.$('.prep .act button')) await page.click('.prep .act button:has-t
 await page.waitForSelector('#nm'); await page.fill('#nm', 'Uji'); await page.click('#go');
 await page.waitForSelector('#dlg .act button');
 for (let i = 0; i < 6; i++) { await page.waitForTimeout(300); const b = await page.$('#dlg .act button:not(.nvb)'); const t = await b.innerText(); await b.click(); if (/Siap/.test(t)) break; }
+assert((await S(page)).active === null, 'nobody comes before the Buku Makna is found');
+assert(await findBook(page), 'the Buku Makna is found and brought home');
 assert((await S(page)).active === 1, 'the first mission is Al-Fatihah');
-assert(await waitFor(page, async () => (await S(page)).arrived[1]), 'Adik arrives after Kakek\'s welcome');
+assert(await waitFor(page, async () => (await S(page)).arrived[1]), 'Adik arrives once the notebook is home');
 assert(!(await S(page)).arrived[114], 'Bima has not come yet');
 assert(/Ketuk aku/.test(await page.$eval('#dlg', e => e.innerText)) || true, 'Adik calls the player');
 // finish the quest the way the lesson does, then walk through the thanks, back and forward
@@ -36,6 +38,8 @@ st = await S(page);
 assert(st.seeds[1] === 1, 'going back and forth through the dialog gives no second seed');
 // let the dialog close, Adik goes home, then Bima comes
 await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); f.stepEvents(); });
+assert((await S(page)).active === null, 'An-Nas waits while Al-Fatihah has unfinished stories');
+await finishStories(page, 1); await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); f.stepEvents(); });
 assert(await waitFor(page, async () => (await S(page)).active === 114), 'after Al-Fatihah the next mission is An-Nas');
 assert(await waitFor(page, async () => { await page.evaluate(async () => { const f = await import('./js/farm.js'); f.stepEvents(); }); return (await S(page)).arrived[114]; }, 30000), 'Bima arrives after Al-Fatihah');
 assert(await page.evaluate(async () => { const a = await import('./js/art.js'); const s = a.cropSprite('rice', 4, 0), d = s.cv.getContext('2d').getImageData(0, 0, s.w, s.h).data; let gold = 0;
