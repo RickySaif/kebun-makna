@@ -3,14 +3,14 @@
 Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.io/kebun-makna/ redirects)
 
 ## Continue the painted village on another computer
-- **Branch:** everything is on `desa-baru-lanjut`. `main` is the live game: every push to it reaches players at once, so do not merge until Ricky and the ustaz have approved.
+- **Branch:** `desa-baru-lanjut` was merged into `main` on 2026-12-28, after Ricky and the ustaz approved. `main` is the live game: every push to it reaches players at once.
 - **Get it:** `git clone https://github.com/RickySaif/kebun-makna`, then `git switch desa-baru-lanjut`.
 - **Play it:** `node tools/serve.mjs` in the repo, then open `http://localhost:8765/#/tamu` (guest mode, no account; works only on localhost). Not `python3 -m http.server`: it drops connections when the many pictures load at once.
 - **Tests and pictures** need Node and Google Chrome. In the repo: `npm i --no-save playwright@1.56.1 @supabase/supabase-js@2.45.4 three@0.170.0` (never commit `node_modules`). With the server running: `node tests/village-stories.mjs`. To render a place again: `DEPS=$PWD node tools/scenes/render.mjs place desa` (heavy: one render at a time, not beside tests).
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
 - **Next:** stories for the other eight surahs (Al-Falaq first), a real iPhone, the signed-in tests, the boss games' scenery. Approval still needed: rule 7 of CLAUDE.md, the parents' story, and stories blocking the next surah.
 
-## 2026-12-28 — Walking, depth, and going inside the mushola (branch `desa-baru-lanjut`, NOT live)
+## 2026-12-28 — Walking, depth, and going inside the mushola (live since 2026-12-28)
 From Ricky's first playtest of the painted village.
 - **Loose coloured dots removed** from all six places. They were meant as flowers, looked like stones, and each one blocked a walking cell, so the player zigzagged. Bushes and pots keep their flowers. (Perjalanan Dagang still has such dots; they never blocked anything there.)
 - **Mushola from outside looks neglected:** mossy roof with missing tiles, stained walls, bare bricks, boarded windows, weeds, dead leaves. Its door and steps moved right, clear of the banyan tree. The steps are their own object, so someone beside them is no longer drawn behind the building.
@@ -29,8 +29,8 @@ From Ricky's first playtest of the painted village.
 - **Question for Ricky:** which building next (the shop, villagers' homes)?
 - **Proposal, not done: retire the Akhlak chapter.** With village stories after every surah, a separate chapter at the end repeats the same idea. Only 3 of 11 surahs have village stories now, so the chapter stays; when the other eight get theirs, move each Akhlak story (and its hadith) to the surah it fits, then remove the chapter. Players who already finished some of them must keep `S.akhlak`.
 
-## 2026-12-28 — The painted village and the human stories (branch `desa-baru-lanjut`, NOT live)
-Direction from Nurul; design document: "Kebun Makna village design" (Claude doc). It changes rule 7 of CLAUDE.md (hadith and stories now come during the first 11 surahs) and some existing dialogue, so **Ricky has to approve before this goes to `main`**.
+## 2026-12-28 — The painted village and the human stories (live since 2026-12-28)
+Direction from Nurul; design document: "Kebun Makna village design" (Claude doc). It changes rule 7 of CLAUDE.md (hadith and stories now come during the first 11 surahs) and some existing dialogue, **approved by Ricky and the ustaz before the merge (2026-12-28)**.
 - **What players see:** six places instead of one tile map: Kebun, Desa (square, mushola, shop, well), Kampung (villagers' homes), Hutan, Lahan Baru, Tanah Pak Kades. One place at a time, with a short fade between them, so nothing is given away early. Closed ways are blocked by a thorny trunk. A round arrow and a button ("Temui Bima ▸") lead to whoever is waiting. Shadows move with the village clock.
 - **Opening:** the player comes home to Adik and Kakek Umar. The parents, who brought Islam to the village, have passed away (one gentle sentence). Kakek is a learned man but old and often ill, so he asks the player to learn and to help. The Buku Makna waits in the dusty mushola. Every surah whose stories are resolved lights a lantern there (at most five are drawn).
 - **Stories:** after a surah, two or three tensions between villagers, one at a time; each teaches a part of the surah again (choose the ayah, hear it, read it), then an ayah or hadith card. The next surah waits until they are resolved, also for players who are further along (extra missions). Written: Al-Fatihah (2), An-Nas (2), Al-Lahab (3). Surahs without a file in `content/cerita/` do not block.

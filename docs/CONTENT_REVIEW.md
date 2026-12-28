@@ -20,7 +20,7 @@ Bab ini terbuka setelah pemain menyelesaikan 10 surat dan game boss ke-4 (Serang
 | 7 | Sayur Bu Rahma (berbagi dengan tetangga) | `content/akhlak/tetangga.json` | `muslim:4758` (HR. Muslim no. 4758) | "Rasulullah ﷺ berpesan kepada Abu Dzar: kalau memasak kuah sayur, perbanyaklah airnya, dan berikan sebagiannya kepada tetanggamu." |
 | 8 | Pertandingan Bola (menahan marah) | `content/akhlak/marah.json` | `bukhari:5649` (HR. Bukhari no. 5649) | "Rasulullah ﷺ bersabda: orang yang kuat bukanlah yang pandai bergulat, tetapi orang yang dapat menahan dirinya ketika marah." |
 
-## Cerita warga setelah surat (2026-12-28, BELUM ditinjau ustaz, belum tayang)
+## Cerita warga setelah surat (2026-12-28, disetujui ustaz, tayang)
 Setelah satu surat dipelajari, dua atau tiga masalah antarwarga muncul di desa, dan sebagian surat diajarkan lagi di dalamnya. File: `content/cerita/1.json`, `114.json`, `111.json`. Teks sumber di `content/cerita/sumber.json` disalin apa adanya dari pustaka `sources` (`content/tools/snapshot-cerita.mjs`). Makna per ayat mengikuti riset Nurul (Google Doc "Link Video - Al-Quran Project"). Semua dialog adalah karangan.
 
 | cerita | ayat yang diulang | sumber yang ditampilkan | kalimat yang perlu diperiksa |
@@ -35,7 +35,7 @@ Setelah satu surat dipelajari, dua atau tiga masalah antarwarga muncul di desa, 
 
 Catatan: cerita Al-Lahab tidak menyebut kematian Abu Lahab dan tidak menyebut Tono celaka; ia tetangga yang masih bisa berubah. Tafsir yang dibuka: Ibnu Katsir (ringkasan Inggris dan teks Arab) dan Al-Qurthubi (Arab) lewat api.quran.com.
 
-### Kalimat di dalam mushola dan rumah (2026-12-28, tanpa sumber, mohon diperiksa)
+### Kalimat di dalam mushola dan rumah (2026-12-28, tanpa sumber, disetujui ustaz)
 - "Ini mihrab, tempat imam berdiri saat memimpin salat. Hiasannya sudah banyak yang lepas." (setelah diperbaiki: "Sekarang hiasannya sudah lengkap lagi.")
 - "Sajadah keluarga, terlipat rapi. Siap dipakai untuk salat."
 
