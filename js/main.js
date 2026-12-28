@@ -96,7 +96,7 @@ async function bootGame(skipModel) {
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
 async function bootGuest() {
   mode = 'guest';
-  const demo = isLocal && /^#\/tamu\/demo/.test(location.hash) ? (await import('./demo.js')).demoState() : null;
+  const demo = isLocal && /^#\/tamu\/demo/.test(location.hash) ? (await import('./demo.js')).demoState(+(location.hash.match(/demo\/(\d+)/) || [])[1] || 0) : null;
   setS(demo ? Object.assign(fresh(), demo) : fresh()); normalize(); setPersist(false);
   trialRibbon();
   bootGame(!!demo);

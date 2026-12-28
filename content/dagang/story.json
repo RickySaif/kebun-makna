@@ -24,7 +24,8 @@
         "hair": "#2B1D12",
         "shirt": "#F2F2F2",
         "pants": "#3A3A4A",
-        "hat": "#F2F2F2"
+        "hat": "#F2F2F2",
+        "face": "man"
       }
     },
     "kakek": {
@@ -43,7 +44,8 @@
         "hijab": "#3AA6A0",
         "shirt": "#E56B8A",
         "hair": "#2B1D12",
-        "pants": "#2F4F6F"
+        "pants": "#2F4F6F",
+        "face": "woman"
       }
     },
     "jajang": {
@@ -52,7 +54,8 @@
         "hair": "#2B1D12",
         "shirt": "#B8862B",
         "pants": "#5A3820",
-        "hat": "#6A4E36"
+        "hat": "#6A4E36",
+        "face": "man"
       }
     },
     "rt": {
@@ -61,7 +64,8 @@
         "hair": "#4A3B32",
         "shirt": "#3A78C9",
         "pants": "#2B2B3B",
-        "hat": "#1A1A1A"
+        "hat": "#1A1A1A",
+        "face": "man"
       }
     },
     "burhan": {
@@ -70,7 +74,8 @@
         "hair": "#1A1A1A",
         "shirt": "#8B1E1E",
         "pants": "#2B1D12",
-        "hat": "#1A1A1A"
+        "hat": "#1A1A1A",
+        "face": "man"
       }
     },
     "lastri": {
@@ -80,7 +85,8 @@
         "hijab": "#C8463A",
         "shirt": "#F4C430",
         "hair": "#2B1D12",
-        "pants": "#6B4A8A"
+        "pants": "#6B4A8A",
+        "face": "woman"
       }
     },
     "warga": {
@@ -88,7 +94,8 @@
       "look": {
         "hair": "#3B2A1A",
         "shirt": "#5FA85B",
-        "pants": "#2F3B52"
+        "pants": "#2F3B52",
+        "face": "man"
       }
     },
     "warti": {
@@ -98,7 +105,8 @@
         "hijab": "#7B3FA0",
         "shirt": "#F2F2F2",
         "hair": "#5A3820",
-        "pants": "#2F5E5B"
+        "pants": "#2F5E5B",
+        "face": "woman"
       }
     },
     "ujang": {
@@ -106,7 +114,8 @@
       "look": {
         "hair": "#2B1D12",
         "shirt": "#3B3B4A",
-        "pants": "#2A2A33"
+        "pants": "#2A2A33",
+        "face": "man"
       }
     },
     "kades": {
@@ -115,7 +124,8 @@
         "hair": "#6E6E6E",
         "shirt": "#F2F2F2",
         "pants": "#2B2B3B",
-        "hat": "#1A1A1A"
+        "hat": "#1A1A1A",
+        "face": "man"
       }
     },
     "karto": {
@@ -124,7 +134,8 @@
         "hair": "#6E6E6E",
         "shirt": "#C9A227",
         "pants": "#5A3820",
-        "hat": "#F2F2F2"
+        "hat": "#F2F2F2",
+        "face": "man"
       }
     },
     "basri": {
@@ -133,7 +144,8 @@
         "hair": "#2B1D12",
         "shirt": "#3A9D6A",
         "pants": "#2F3B52",
-        "hat": "#E8C15A"
+        "hat": "#E8C15A",
+        "face": "man"
       }
     },
     "anto": {
@@ -141,7 +153,8 @@
       "look": {
         "hair": "#5A3820",
         "shirt": "#E0702F",
-        "pants": "#3E5C8A"
+        "pants": "#3E5C8A",
+        "face": "man"
       }
     },
     "timbang": {
@@ -150,7 +163,8 @@
         "hair": "#2B1D12",
         "shirt": "#5B7FD9",
         "pants": "#3E5C8A",
-        "hat": "#F2F2F2"
+        "hat": "#F2F2F2",
+        "face": "man"
       }
     },
     "marni": {
@@ -160,7 +174,8 @@
         "hijab": "#F2A23A",
         "shirt": "#8D5BB5",
         "hair": "#2B1D12",
-        "pants": "#8A3B5A"
+        "pants": "#8A3B5A",
+        "face": "woman"
       }
     },
     "ratna": {
@@ -170,7 +185,8 @@
         "hijab": "#5FA85B",
         "shirt": "#F4C430",
         "hair": "#2B1D12",
-        "pants": "#2B4C7E"
+        "pants": "#2B4C7E",
+        "face": "woman"
       }
     },
     "haris": {
@@ -179,7 +195,8 @@
         "hair": "#2B1D12",
         "shirt": "#8B1E1E",
         "pants": "#2B1D12",
-        "hat": "#C9A227"
+        "hat": "#C9A227",
+        "face": "man"
       }
     },
     "soleh": {
@@ -188,7 +205,8 @@
         "hair": "#3B2A1A",
         "shirt": "#4A90D9",
         "pants": "#2F3B52",
-        "hat": "#F2F2F2"
+        "hat": "#F2F2F2",
+        "face": "man"
       }
     }
   },

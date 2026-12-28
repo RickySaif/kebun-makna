@@ -8,7 +8,8 @@
     "hijab": "#3A5A40",
     "shirt": "#A3B18A",
     "hair": "#2B1D12",
-    "pants": "#588157"
+    "pants": "#588157",
+    "face": "woman"
   },
   "ask": [
     "Assalamu'alaikum, {n}. Bu Rahma sedang memasak sayur sop.",

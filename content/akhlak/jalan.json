@@ -8,7 +8,8 @@
     "hijab": "#6D6875",
     "shirt": "#B5838D",
     "hair": "#F2F2F2",
-    "pants": "#6D6875"
+    "pants": "#6D6875",
+    "face": "woman"
   },
   "ask": [
     "Aduh, aduh… {n}, tolong Mbok sebentar.",

@@ -36,7 +36,7 @@ export const QUEST={
   ask:['Halo, {n}! Aku Bima, tetanggamu.','Kadang ada bisikan di hatiku: "Udah, bohong aja…" atau "Nanti aja shalatnya…". Aku harus gimana ya?','Kata Kakek, jawabannya ada di Surat An-Nas. Maukah kamu belajar artinya, lalu ceritakan padaku?'],
   done:['Jadi kita berlindung kepada Tuhan manusia, Raja manusia, sembahan manusia…','…dari kejahatan bisikan setan yang bersembunyi, yang membisikkan ke dalam dada manusia, dari golongan jin dan manusia!','Kalau bisikan itu datang lagi, aku baca An-Nas. Terima kasih, {n}! Toko Benih sekarang menjual Benih Wortel.'],
   thanks:'Aku sekarang membaca An-Nas kalau ada bisikan jahat. Terima kasih, {n}!'},
- 113:{npc:'Nenek Sari',look:{face:'old',girl:true,hijab:'#F2F2F2',shirt:'#8D5BB5',hair:'#F2F2F2',pants:'#6B4A8A'},crop:'sunflower',cropName:'Bunga Matahari',days:4,
+ 113:{npc:'Nenek Sari',look:{bust:'sari',face:'old',girl:true,hijab:'#F2F2F2',shirt:'#8D5BB5',hair:'#F2F2F2',pants:'#6B4A8A'},crop:'sunflower',cropName:'Bunga Matahari',days:4,
   ask:['Assalamu\'alaikum, {n}. Aku Nenek Sari.','Malam di desa gelap sekali, cucuku takut. Ada juga yang iri melihat kebun kami.','Surat Al-Falaq mengajarkan kita berlindung. Bantu Nenek memahaminya, ya?'],
   done:['MasyaAllah. Kita berlindung kepada Tuhan yang menguasai waktu subuh…','…dari kejahatan makhluk-Nya, dari malam yang gelap gulita, dari penyihir yang meniup buhul-buhul, dan dari orang yang dengki.','Cucuku jadi tenang. Benih Bunga Matahari sekarang ada di toko, untukmu.'],
   thanks:'Cucuku tidak takut gelap lagi. Barakallah, {n}.'},
@@ -44,7 +44,7 @@ export const QUEST={
   ask:['{n}! Temanku bertanya: "Allah itu ada berapa? Punya anak tidak? Mirip siapa?"','Aku bingung menjawabnya.','Kata Kakek Umar, Surat Al-Ikhlas menjawab semuanya. Ayo kita pelajari artinya!'],
   done:['Sekarang aku tahu! Allah itu Esa, tempat bergantung segala sesuatu.','Allah tidak beranak dan tidak diperanakkan, dan tidak ada seorang pun yang setara dengan-Nya.','Aku sudah menjawab temanku. Benih Melati sudah ada di toko!'],
   thanks:'Temanku sekarang hafal arti Al-Ikhlas juga!'},
- 111:{npc:'Juragan Tono',look:{moustache:1,face:'man',proud:1,eye:'green',hair:'#2B1D12',shirt:'#B8862B',pants:'#5A3820',hat:'#6A4E36'},crop:'chili',cropName:'Cabai',days:4,
+ 111:{npc:'Juragan Tono',look:{bust:'tono',moustache:1,hair:'#2B1D12',shirt:'#B8862B',pants:'#5A3820',hat:'#6A4E36'},crop:'chili',cropName:'Cabai',days:4,
   ask:['Oh, {n}. Aku Juragan Tono, pedagang paling sukses di desa ini.','Waktu kakekmu mengajak warga mengaji, aku malah mengejeknya di depan orang banyak. Istriku juga ikut menyebarkan gosip tentang beliau.','Kenapa harus dengar nasihatnya? Tokoku paling besar, hidupku sudah aman.','Tapi warga bilang aku mirip Abu Lahab di Surat Al-Lahab. Memangnya apa isi surat itu? Jelaskan padaku, {n}.'],
   done:['Abu Lahab memusuhi Nabi yang mengajak kepada kebaikan. Hartanya dan apa yang ia usahakan tidak berguna baginya.','Kelak ia masuk ke dalam api yang bergejolak. Begitu pula istrinya, si pembawa kayu bakar, yaitu penyebar fitnah.','Hartaku tidak bisa menyelamatkanku kalau aku menolak kebaikan dan menyebar fitnah. Tapi… mengubah kebiasaan itu susah, {n}.','Terima kasih sudah berani menjelaskan. Benih Cabai ada di toko.'],
   thanks:'Sekarang aku ikut mengaji bersama Kakek Umar setiap malam Jumat.'},
@@ -54,7 +54,7 @@ export const QUEST={
   thanks:'Ingat ya, saat menang kita bertasbih dan beristighfar.'}
 };
 Object.assign(QUEST,{
- 109:{npc:'Raka',look:{hair:'#2B1D12',shirt:'#C0392B',pants:'#2E2E2E',hat:'#F2F2F2'},crop:'tomato',cropName:'Tomat',days:4,
+ 109:{npc:'Raka',look:{kid:1,hair:'#2B1D12',shirt:'#C0392B',pants:'#2E2E2E',hat:'#F2F2F2'},crop:'tomato',cropName:'Tomat',days:4,
   ask:['Halo {n}, aku Raka.','Ada yang mengajakku: "Hari ini kamu ikut menyembah sembahan kami, besok kami ikut ibadahmu." Aku bingung, boleh tidak ya?','Kakek Umar bilang jawabannya ada di Surat Al-Kafirun. Bantu aku memahaminya!'],
   done:['Jadi kita katakan: aku tidak akan menyembah apa yang kamu sembah, dan kamu bukan penyembah apa yang aku sembah.','Untukmu agamamu, dan untukku agamaku. Kita tetap bersikap baik kepada semua orang, tapi ibadah kita hanya untuk Allah.','Sekarang aku tahu jawabannya. Terima kasih, {n}! Benih Tomat ada di toko.'],
   thanks:'Untukmu agamamu, untukku agamaku. Tapi kita tetap berteman baik!'},
@@ -100,13 +100,13 @@ export const HAMD_HARVEST={
  hadith:{id:'…alhamdulillah memenuhi timbangan…',en:'…al-Hamdu Lillah (all praise and gratitude is for Allah alone) fills the scale…',ref_id:'HR. Muslim no. 328 (penomoran Lidwa)',ref_en:'Sahih Muslim 223 (HR. Muslim no. 328, Lidwa numbering)'}};
 // Kakek Umar is the player's grandfather: he knows the religion well, but he is old and often ill, so villagers who come
 // to him with questions are sent to the player (Nurul, 2026-12-28).
-export const KAKEK={npc:'Kakek Umar',look:{hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A',beardC:'#F2F2F2',face:'old',skin:'#DBA273'}};
+export const KAKEK={npc:'Kakek Umar',look:{bust:'kakek',hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A',beardC:'#F2F2F2',face:'old',skin:'#DBA273'}};
 /* The human stories after a surah (js/cerita.js, content/cerita/<no>.json). A surah listed here blocks the next one until
    its stories are resolved. Add a surah's ids here when its file is written. */
 export const CERITA={1:['1-1','1-2'],114:['114-1','114-2'],111:['111-1','111-2','111-3']};
 export const CAST={adik:QUEST[1],bima:QUEST[114],sari:QUEST[113],tono:QUEST[111],
- wati:{npc:'Bu Wati',look:{girl:true,hijab:'#D0743F',shirt:'#5FA85B',pants:'#6B4A2A'}},
- butono:{npc:'Bu Tono',look:{girl:true,hijab:'#C8463A',shirt:'#B8862B',pants:'#5A3820',pin:true}},
+ wati:{npc:'Bu Wati',look:{girl:true,face:'woman',hijab:'#D0743F',shirt:'#5FA85B',pants:'#6B4A2A'}},
+ butono:{npc:'Bu Tono',look:{girl:true,face:'woman',hijab:'#C8463A',shirt:'#B8862B',pants:'#5A3820',pin:true}},
  joko:{npc:'Pak Joko',look:{hair:'#2B1D12',shirt:'#8A6A48',pants:'#5A4632',hat:'#E8C069',face:'man',skin:'#C98F60'}},
  fikri:{npc:'Fikri',look:{hair:'#3B2A1A',shirt:'#8D5BB5',pants:'#3B3B4A',style:2}}};
 export const THIEF={npc:'Maling Sayur',look:{hair:'#1A1A1A',shirt:'#3B3B4A',pants:'#2A2A33',mask:true}};

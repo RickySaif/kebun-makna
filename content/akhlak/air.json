@@ -7,7 +7,8 @@
     "hair": "#6E6E6E",
     "shirt": "#F2F2F2",
     "pants": "#2B2B3B",
-    "hat": "#2B2B3B"
+    "hat": "#2B2B3B",
+    "face": "man"
   },
   "ask": [
     "{n}, kemarau tahun ini panjang. Air sumur desa makin sedikit.",
