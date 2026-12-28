@@ -79,5 +79,5 @@ for (const sz of SIZES) {
   }
   await ctx.close();
 }
-await browser.close();
 assert(errors.length === 0, 'no page errors ' + errors.join(' | '));
+await Promise.race([browser.close(), new Promise(r => setTimeout(r, 3000))]); process.exit(process.exitCode || 0);

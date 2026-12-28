@@ -82,5 +82,6 @@ try {
   }
   assert(!errors.length, 'no page errors ' + errors.join(' | '));
 } finally {
-  await ctx.close(); fs.rmSync(tmp, { recursive: true, force: true });
+  await Promise.race([ctx.close(), new Promise(r => setTimeout(r, 3000))]); fs.rmSync(tmp, { recursive: true, force: true });
 }
+process.exit(process.exitCode || 0);
