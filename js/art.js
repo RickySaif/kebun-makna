@@ -241,6 +241,15 @@ export function buildGround(COLS, ROWS, isPath, o) {
   return cv;
 }
 
+/** A piece of plain meadow that repeats without end: the ground outside the map (js/view.js). */
+export const grassTile = () => bake('meadow', 256, 256, g => {
+  const rnd = rng(4242), n = 64; R(g, 0, 0, 256, 256, G1);
+  for (let i = 0; i < n * 1.1; i++) E(g, 18 + rnd() * 220 | 0, 10 + rnd() * 236 | 0, 5 + rnd() * 11 | 0, 3 + rnd() * 5 | 0, rnd() < .5 ? G2 : G3);
+  for (let i = 0; i < n * 3; i++) { const x = 3 + rnd() * 248 | 0, y = rnd() * 252 | 0; R(g, x, y, 1, 3, GD); R(g, x + 2, y + 1, 1, 2, GD); }
+  for (let i = 0; i < n * .6; i++) { const x = 4 + rnd() * 248 | 0, y = 4 + rnd() * 246 | 0, c = ['#FFFFFF', '#FFE98A', '#F7A8C0', '#CFE8FF'][rnd() * 4 | 0];
+    R(g, x - 1, y, 3, 1, c); R(g, x, y - 1, 1, 3, c); R(g, x, y, 1, 1, '#F4B400'); R(g, x, y + 2, 1, 2, GD); }
+}, true);
+
 /* ---------- nature ---------- */
 const TREES = [['#2E8B47', '#3FA654', '#5CC068', '#226C3A'], ['#2E8B47', '#3FA654', '#5CC068', '#226C3A'], ['#3C9440', '#58B04A', '#80CC5E', '#2C7434'], ['#267F56', '#35A06C', '#55BE86', '#1B6344']];
 /** 32×42, the tile is the bottom 32 rows. v: 0 plain, 1 red fruit, 2 light, 3 teal, 4 fruit tree (orange + red). */

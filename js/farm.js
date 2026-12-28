@@ -3,23 +3,25 @@ import { hooks } from './hooks.js';
 import { t as L10 } from './i18n.js';
 
 /* ---------- v2: read-only farm for visits (same renderer, no game input) ---------- */
-export function startVisitView(canvas,pos){ cv=canvas; fitCanvas();
+export function startVisitView(canvas,pos,host){ cv=canvas; stopFit(); stopFit=watchView(view,cv,host,onFit,Infinity);
   me.x=me.fx=pos.x; me.y=me.fy=pos.y; me.path=[]; me.onArrive=null; walkers=[]; selPlot=-1;
   cancelAnimationFrame(raf); lastT=performance.now(); loop(lastT); }
 export function visitWalk(x,y){ if(blocked(x,y)) return; const p=bfs(me.x,me.y,[[x,y]]); if(p){ me.path=p; me.onArrive=null; } }
-export const visitCam=()=>({camX,camY});
+export const visitTile=e=>tileAt(view,cv,e);
+export const tileScreen=(x,y)=>tileToScreen(view,cv,x,y); // tests: where to tap for a tile
 import { play, sfx, stopAudio, voice } from './audio.js';
 import { cartGame, chase, pestGame, race } from './bosses.js';
 import { AW, BOSS, BY, DATA, EVENTS, HOUSE_TIERS, KAKEK, LV_XP, ORDER, QUEST, SLV_NAMES, SURAHS, seedPrice } from './data.js';
 import { backBtn, celebrate, fwdBtn, lesson, lessonStart, makeQ, renderQ, suratUtuh } from './lesson.js';
 import { addReview, addXP, canBuild, flushNotes, journal, levelView, note, pLevel, perk, renoNext, renoOpen, renoReady, repXP } from './progress.js';
-import { CHESTPOS, COLS, WORLD_EXIT_Y, ENTRY, FRUIT, GATE, GATE2, ICON, LOTS, OBJ, PLOTS, ROWS, SPOT, T, VC, VR, adjacent, bfs, blocked, drawChest, drawCrop, drawGate, drawHedge, drawHouse, drawHut, drawKid, drawLot, drawPlotSoil, drawShop, drawSign, drawTree, drawTrophy, drawWell, eastOpen, evLook, evName, farOpen, giverNo, hitObject, homeOf, isNight, npcHere, portrait, px, stageOf, villagers } from './render.js';
+import { CHESTPOS, COLS, WORLD_EXIT_Y, ENTRY, FRUIT, GATE, GATE2, ICON, LOTS, OBJ, PLOTS, ROWS, SPOT, T, adjacent, bfs, blocked, drawChest, drawCrop, drawGate, drawHedge, drawHouse, drawHut, drawKid, drawLot, drawPlotSoil, drawShop, drawSign, drawTree, drawTrophy, drawWell, eastOpen, evLook, evName, farOpen, giverNo, hitObject, homeOf, isNight, npcHere, portrait, px, stageOf, villagers } from './render.js';
 import { blit, buildGround, canvasesOk, flushSprites, butterflySprite, cloudSprite, fenceSprite, gfxLite, glowSprite, hdCanvas, lowerCap, vignetteSprite } from './art.js';
+import { aim, drawGround, flushView, makeView, fitView, putForest, tileAt, tileToScreen, watchView } from './view.js';
 import { avatarBuilder } from './avatar.js';
 import { S, activeEvent, done, fill, fresh, lv, save, setS, surahDone, words } from './state.js';
 import { $, clockStr, closePanel, comboPop, confirmBox, esc, layer, panel, pick, root, toast } from './ui.js';
 
-export let camX=0,camY=0;
+const view=makeView();
 export let walkers=[];
 /* ---------- time: 1 game minute = 1 real second (Harvest Moon rule) ---------- */
 export const DAY_END=16*60; // 06:00 + 16h = 22:00
@@ -76,12 +78,11 @@ export function farm(){
       <button class="btn ghost icon" id="jrn" aria-label="Jurnal Misi">📜</button>
       <button class="btn ghost icon" id="book" aria-label="Buku Kata">📖</button>
       <button class="btn ghost icon" id="gear" aria-label="Pengaturan">⚙</button></div>
-    <div class="hud2"><div class="clock">Hari ${S.day} · <span id="clk">${clockStr()}</span></div>
+    <div class="hud2" data-ov="top"><div class="clock">Hari ${S.day} · <span id="clk">${clockStr()}</span></div>
       <div class="vbar"><span>Desa</span><div class="track"><div class="fillb" style="width:${vp.done/vp.total*100}%"></div></div><span>${vp.done}/${vp.total}</span></div></div>
-    <div class="stagebox"><div class="stage"><canvas id="farm" width="${VC*T}" height="${VR*T}" aria-label="Kebunmu. Ketuk tempat untuk berjalan."></canvas></div></div>
-    <div class="frame dialog" id="dlg"></div>
-    <p class="hint" style="color:#E9F7DF;text-shadow:1px 1px 0 #2B1D12;margin:8px 2px 0">Ketuk tanah untuk berjalan. Ketuk orang, toko, petak, peti, rumah, atau sumur untuk menghampirinya. Tidur di rumah untuk lompat ke pagi.</p></div>`));
-  cv=document.getElementById('farm'); fitCanvas(); fitObs.disconnect(); fitObs.observe(root.querySelector('.stagebox'));
+    <canvas id="farm" class="fullmap" aria-label="Kebunmu. Ketuk tempat untuk berjalan."></canvas>
+    <div class="frame dialog" id="dlg" data-ov="bottom"></div></div>`));
+  cv=document.getElementById('farm'); stopFit(); stopFit=watchView(view,cv,root.querySelector('.farmview'),onFit);
   cv.onclick=onTap;
   document.getElementById('gear').onclick=parentView;
   document.getElementById('book').onclick=bookView;
@@ -141,36 +142,33 @@ const PATHS=new Set(); { const a=(x,y)=>PATHS.add(x+','+y); for(let x=1;x<=25;x+
 const HUTROOF=['#C8463A','#3A78C9','#3A9D6A','#8D5BB5','#B8862B','#E0702F','#5B7FD9','#E56B8A','#8E6A3A','#3AA6A0'];
 const TREEV=[0,2,3,0,2,1];
 let ground=null, groundKey='', parts=[], tapFx=null, lastSmoke=0, slowFrames=0, emaDt=16, fxOff=false;
-// v4: the farm is exactly one screen tall (no page scroll). The map takes the height left after the HUD and the
-// dialog, keeping its shape; a ResizeObserver refits it whenever the dialog grows or the screen changes.
-export function fitCanvas(){ if(cv&&cv.isConnected){
-  const box=cv.closest('.stagebox'), st=cv.parentElement;
-  if(box&&st){ const r=box.getBoundingClientRect(), cs=getComputedStyle(st), b=parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);
-    const w=Math.max(150,Math.min(r.width,(r.height-b)*VC/VR+b)); if(Math.abs(parseFloat(st.style.width||0)-w)>.5) st.style.width=w+'px'; }
-  ctx=hdCanvas(cv,VC*T,VR*T); } }
-const fitObs=new ResizeObserver(()=>fitCanvas());
+// v5: the map fills the whole screen and never changes size with the text box (js/view.js). A resized canvas is empty
+// until something is drawn on it, so draw at once instead of showing one blank frame.
+let stopFit=()=>{};
+function onFit(c){ ctx=c; if(ground) draw(performance.now()); }
+export function fitCanvas(){ if(cv&&cv.isConnected) ctx=fitView(view,cv); }
 // Self-repair: if the browser dropped the cached ground/sprite canvases (iPhone, after the app sat in the background
 // or memory ran low), throw the caches away so everything is drawn again instead of staying blank or black.
 let hiddenAt=0;
-function healGraphics(){ flushSprites(); groundKey=''; ground=null; fitCanvas(); }
+function healGraphics(){ flushSprites(); flushView(); groundKey=''; ground=null; fitCanvas(); }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){ hiddenAt=Date.now(); return; } if(hiddenAt&&Date.now()-hiddenAt>3000||!canvasesOk()) healGraphics(); hiddenAt=0; });
 window.addEventListener('pageshow',e=>{ if(e.persisted||!canvasesOk()) healGraphics(); });
 let lastProbe=0;
-window.addEventListener('resize',fitCanvas); window.addEventListener('km-gfx',()=>{fxOff=false;fitCanvas();}); window.addEventListener('km-eyes',()=>{ if(document.getElementById('farm')&&!dlgBusy&&!introActive) idleDialog(); });
+window.addEventListener('km-gfx',()=>{fxOff=false;fitCanvas();}); window.addEventListener('km-eyes',()=>{ if(document.getElementById('farm')&&!dlgBusy&&!introActive) idleDialog(); });
 let fxSeed=7; const fxRnd=()=>(fxSeed=(fxSeed*16807)%2147483647)/2147483647; // own generator: effects must not consume the game's Math.random
 function puff(x,y,n,col,up){ if(parts.length>60) return; for(let i=0;i<n;i++) parts.push({x:x+fxRnd()*4-2,y:y+fxRnd()*2,vx:(fxRnd()-.5)*.012,vy:up?-.012-fxRnd()*.008:-.004,life:0,max:up?1600:420,col,s:up?2:1.5}); }
 function tag(c,X,Y,w,text,dark,light,t){ const b=Math.sin(t/260)>0?0:.5; c.fillStyle=dark; c.fillRect(X+.5,Y+b,w-1,9); c.fillRect(X,Y+b+.5,w,8); c.fillRect(X+w/2-2,Y+b+9,4,1); c.fillRect(X+w/2-1,Y+b+10,2,1);
   c.fillStyle=light; c.fillRect(X+1,Y+b+1,w-2,7); c.fillStyle='#fff'; c.font='bold 6.5px "Fredoka",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(L10(text),X+w/2,Y+b+4.8); c.textAlign='left'; c.textBaseline='alphabetic'; }
 function board(c,X,Y,w,text){ px(c,X,Y,w,14,'#6E4426'); px(c,X+1,Y+1,w-2,12,'#C98A52'); px(c,X+1,Y+1,w-2,1.5,'#E3A96C'); px(c,X+4,Y+14,2,4,'#6E4426'); px(c,X+w-6,Y+14,2,4,'#6E4426'); c.fillStyle='#2B1D12'; c.font='bold 6.5px "Fredoka",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(L10(text),X+w/2,Y+7.5); c.textAlign='left'; c.textBaseline='alphabetic'; }
 export function draw(t){
-  const c=ctx, k=cv._k||2, VW=VC*T, VH=VR*T;
-  const tx=me.fx*T+8-VW/2, ty=me.fy*T+8-VH/2;
-  camX=Math.round(Math.max(0,Math.min(COLS*T-VW,tx))*k)/k; camY=Math.round(Math.max(0,Math.min(ROWS*T-VH,ty))*k)/k;
+  const c=ctx, k=cv._k||2, VW=view.W, VH=view.H;
+  aim(view,COLS,ROWS,me.fx,me.fy,k); const camX=view.x, camY=view.y;
   c.setTransform(k,0,0,k,-camX*k,-camY*k); c.imageSmoothingEnabled=false;
-  const east=eastOpen(), far=farOpen(), night=isNight(), gk=''+east+far;
+  const east=eastOpen(), far=farOpen(), night=isNight(), out=!!(hooks.worldOpen&&hooks.worldOpen()), gk=''+east+far+out;
   if(gk!==groundKey){ groundKey=gk; const dim=[],locked=[]; if(!east){dim.push([12,1,8,10]);PLOTS.slice(6,12).forEach(p=>locked.push(p));} if(!far){dim.push([21,1,5,15]);PLOTS.slice(12).forEach(p=>locked.push(p));}
-    ground=buildGround(COLS,ROWS,(x,y)=>PATHS.has(x+','+y),{dim,locked}); }
-  c.drawImage(ground,camX*2,camY*2,VW*2,VH*2,camX,camY,VW,VH);
+    ground=buildGround(COLS,ROWS,(x,y)=>PATHS.has(x+','+y)||(out&&y===WORLD_EXIT_Y&&x>=COLS-1),{dim,locked}); }
+  const roads=out?[{x:COLS-1,y:WORLD_EXIT_Y,edge:'E'}]:[]; // the trade road runs on past the gate
+  drawGround(c,view,ground,COLS,ROWS,roads);
   const vis=(x,y,w,h)=>x<camX+VW&&x+w>camX&&y<camY+VH&&y+h>camY;
   const items=[], put=(b,f)=>items.push({b,f});
   // flat: plots
@@ -178,6 +176,7 @@ export function draw(t){
     if(p){ const st=stageOf(p); put(Y+31,()=>drawCrop(c,X,Y,QUEST[p.no].crop,st,t)); } });
   if(tapFx){ const a=(t-tapFx.t)/450; if(a>=1) tapFx=null; else { const X=tapFx.x*T,Y=tapFx.y*T,o=2+a*3; c.fillStyle=`rgba(255,255,255,${(.85*(1-a)).toFixed(2)})`; [[o,o],[14-o,o],[o,14-o],[14-o,14-o]].forEach(([x,y],q)=>{c.fillRect(X+x-(q%2?2:0),Y+y,3,1);c.fillRect(X+x+(q%2?0:0),Y+y-(q>1?2:0),1,3);}); } }
   // standing things, sorted by their feet
+  putForest(c,view,COLS,ROWS,roads,put);
   for(let x=0;x<COLS;x++){ const v=TREEV[(x*5)%6],v2=TREEV[(x*5+3)%6]; if(vis(x*T-1,-6,18,24)) put(15,()=>drawTree(c,x*T,0,v)); if(vis(x*T-1,(ROWS-1)*T-6,18,24)) put(ROWS*T-1,()=>drawTree(c,x*T,(ROWS-1)*T,v2)); }
   for(let y=1;y<ROWS-1;y++){ const v=TREEV[(y*3)%6],v2=TREEV[(y*3+2)%6]; if(vis(-1,y*T-6,18,24)) put(y*T+15,()=>drawTree(c,0,y*T,v)); if(y===WORLD_EXIT_Y&&hooks.worldOpen&&hooks.worldOpen()) continue; if(vis((COLS-1)*T-1,y*T-6,18,24)) put(y*T+15,()=>drawTree(c,(COLS-1)*T,y*T,v2)); }
   if(hooks.worldOpen&&hooks.worldOpen()) put(WORLD_EXIT_Y*T+14,()=>drawGate(c,COLS-1,WORLD_EXIT_Y,true));
@@ -246,7 +245,7 @@ export function draw(t){
 }
 export function walkTo(goals,then){const p=bfs(me.x,me.y,goals); if(p===null){toast('Tidak bisa ke sana.');return;} me.path=p; me.onArrive=then; if(!p.length){me.onArrive=null;then&&then();}}
 export function onTap(e){
-  const r=cv.getBoundingClientRect(); const x=Math.floor(((e.clientX-r.left)/r.width*VC*T+camX)/T), y=Math.floor(((e.clientY-r.top)/r.height*VR*T+camY)/T);
+  const [x,y]=tileAt(view,cv,e);
   const o=hitObject(x,y);
   if(o||!blocked(x,y)) tapFx={x,y,t:performance.now()};
   if(o){ const goal=o.type==='house'?[OBJ.house.door]:o.type==='shop'?[OBJ.shop.door]:adjacent(o.tiles); if(o.type==='plot') selPlot=o.i; walkTo(goal,()=>interact(o)); }
@@ -265,8 +264,11 @@ export function dialog(who,lines,actions){
     const last=i===lines.length-1;
     d.replaceChildren($(`<div style="display:contents"><img class="portrait" alt="" src="${who.portrait||portrait(who.look,who.av)}"><div class="body"><div class="who">${esc(who.npc)}</div><div class="txt"></div><div class="row act"></div></div></div>`));
     const txt=d.querySelector('.txt'), act=d.querySelector('.act'); const full=fill(L10(lines[i])); let k=0; clearInterval(typing);
-    typing=setInterval(()=>{k+=2;txt.textContent=full.slice(0,k);if(k>=full.length)clearInterval(typing);},22);
-    txt.onclick=()=>{clearInterval(typing);txt.textContent=full;};
+    const said=document.createElement('span'), rest=document.createElement('span'); rest.className='rest'; txt.append(said,rest); // the unsaid part is there but invisible: the box has its full size from the start
+    const type=n=>{said.textContent=full.slice(0,n);rest.textContent=full.slice(n);}; type(0);
+    typing=setInterval(()=>{k+=2;type(k);if(k>=full.length)clearInterval(typing);},22);
+    txt.onclick=()=>{clearInterval(typing);type(full.length);};
+    const more=()=>txt.classList.toggle('more',txt.scrollTop+txt.clientHeight<txt.scrollHeight-4); txt.onscroll=more; more(); // long text fades out at the bottom until it is scrolled to the end
     if(!last){const b=$(`<button class="btn">Lanjut ▸</button>`);b.onclick=()=>{i++;show();};act.append(b);}
     else{ (actions||[]).forEach(([label,fn,cls])=>{const b=$(`<button class="btn ${cls||''}">${esc(label)}</button>`);b.onclick=fn;act.append(b);}); if(!actions||!actions.length){const b=$(`<button class="btn ghost">Oke</button>`);b.onclick=idleDialog;act.append(b);} }
     if(i>0){const bk=$(`<button class="btn ghost nvb" aria-label="Kembali">◂</button>`);bk.onclick=()=>{i--;show();};act.append(bk);}   // house rule: back and forth

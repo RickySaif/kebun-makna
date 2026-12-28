@@ -156,7 +156,9 @@ async function bootPlayer(p) {
     S.name = String(p.display_name || '').slice(0, 16); S.avatar = p.avatar | 0;
     if (!eyesChosen() && typeof S.noEyes === 'boolean') setEyesOff(S.noEyes, false);
     await prepareScreen();
-    migrate(); await installChapters(); save(); if (window.kmScreen) window.kmScreen('kebun'); // anonymous step count (js/stats.js) intro();
+    migrate(); await installChapters(); save();
+    if (window.kmScreen) window.kmScreen('kebun'); // anonymous step count (js/stats.js)
+    intro();
   } else bootGame();
 }
 

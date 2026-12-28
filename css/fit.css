@@ -1,18 +1,63 @@
 /* fit.css — v4: every game screen fits the phone's visible height (no vertical page scroll).
-   Panels and pop-ups are fitted by fitAll() in js/ui.js; this file makes the farm exactly one screen tall. */
+   Panels and pop-ups are fitted by fitAll() in js/ui.js; this file makes the farm map fill the screen. */
 
-/* the farm: HUD, day bar, map, dialog in one screen; the map takes what's left (js/farm.js fitCanvas) */
-#root:has(> .farmview){height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden;
+/* the farm and a friend's farm: the map (js/view.js) fills the whole screen; the status bar and the text box float over
+   it. The map's size depends on the screen only, never on how much text there is. */
+#root:has(> .farmview){height:100vh;height:100dvh;max-width:none;box-sizing:border-box;overflow:hidden;
   padding-block:calc(6px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
-body.has-tabs #root:has(> .farmview){height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px));padding-bottom:6px}
+body.has-tabs #root:has(> .farmview){height:calc(100dvh - var(--tabs,64px) - env(safe-area-inset-bottom,0px));padding-bottom:6px}
+body.has-tabs:has(#root > .farmview){padding-bottom:0}
 body:has(#root > .farmview){overflow:hidden;overscroll-behavior:none}
-.farmview{height:100%;display:flex;flex-direction:column}
-.farmview > .hud,.farmview > .hud2,.farmview > .dialog,.farmview > .hint{flex:none}
-.farmview .stagebox{flex:1 1 auto;min-height:0;display:flex;justify-content:center;align-items:center}
-.farmview .stage{flex:none;max-width:100%}
-.farmview .dialog{margin-top:8px}
-/* the walking hint only when there is room for it (the intro dialog already explains it) */
-@media (max-height:800px){.farmview > .hint{display:none}}
+canvas.fullmap,canvas#farm.fullmap{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:#74C365;cursor:pointer;touch-action:manipulation}
+.farmview{height:100%;display:flex;flex-direction:column;pointer-events:none} /* taps between the floating parts reach the map */
+.farmview > *{pointer-events:auto;position:relative;z-index:1;flex:none}
+.farmview > .hud,.farmview > .hud2{pointer-events:none}
+.farmview > .hud > *{pointer-events:auto}
+.farmview > .hud > .grow{pointer-events:none;text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),1px 2px 0 var(--ink)}
+.farmview > .hud2 > .vbar > span{text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),1px 2px 0 var(--ink)}
+.farmview > .dialog,.farmview > .visitbox{margin:auto auto 0;width:100%;max-width:640px;max-height:min(50vh,340px)}
+/* long text scrolls inside the box, so its buttons always stay visible */
+.farmview > .dialog .body{display:flex;flex-direction:column;align-self:stretch}
+.farmview > .dialog{align-items:stretch}
+.farmview > .dialog .portrait{align-self:flex-start}
+.farmview > .dialog .txt{flex:0 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.farmview > .dialog .who,.farmview > .dialog .act{flex:none}
+.farmview > .dialog .txt.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)} /* there is more below */
+.dialog .txt .rest{visibility:hidden}
+/* messages appear under the status bar, not over the text box and the tabs */
+body:has(#root > .farmview):not(:has(.panel)) .toast{bottom:auto;top:calc(112px + env(safe-area-inset-top,0px));width:max-content}
+/* a friend's farm: what you can do there, in a compact box */
+.visitbox{padding:10px 12px;overflow-y:auto}
+.visitbox p.small{margin:0 0 8px}
+.visitbox .small:has(b){margin:10px 0 4px}
+.visitbox .salam{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.visitbox .salam .rx{flex:none}
+.visitbox .fb{margin:4px 0 0}
+.visitbox .fb:empty{display:none}
+.farmview.visit .hud a.icon{text-decoration:none}
+
+/* wider than tall (desktop, or a phone on its side): one status line, day on the left and buttons on the right */
+@media (orientation:landscape){
+  #root:has(> .farmview){padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+  .farmview:not(.visit){display:grid;grid-template:"day bar" auto ". ." 1fr "dlg dlg" auto / minmax(0,320px) minmax(0,1fr);column-gap:16px}
+  body:has(#root > .farmview):not(:has(.panel)) .toast{top:calc(64px + env(safe-area-inset-top,0px))}
+  .farmview > .hud2{grid-area:day;align-self:center;margin-bottom:0}
+  .farmview:not(.visit) > .hud{grid-area:bar;margin-bottom:0}
+  .farmview:not(.visit) > .hud > .grow{text-align:right}
+  .farmview:not(.visit) > .dialog{grid-area:dlg;margin:0 auto}
+}
+/* a phone on its side: little height, so a flat text box with its buttons beside the text, and flat tabs */
+@media (orientation:landscape) and (max-height:500px){
+  body:has(#root > .farmview){--tabs:36px}
+  body:has(#root > .farmview) .tabbar{border-top-width:3px}
+  body:has(#root > .farmview) .tabbar a{display:flex;justify-content:center;align-items:center;gap:6px;padding:0;height:33px;font-size:16px}
+  .farmview > .dialog,.farmview > .visitbox{max-width:720px;min-height:0;padding:8px 12px;max-height:46vh}
+  .farmview > .dialog .portrait{width:52px;height:52px}
+  .farmview > .dialog .body{display:grid;grid-template:"who act" auto "txt act" minmax(0,1fr) / minmax(0,1fr) auto;column-gap:12px}
+  .farmview > .dialog .who{grid-area:who}.farmview > .dialog .txt{grid-area:txt;margin-bottom:0}
+  .farmview > .dialog .act{grid-area:act;align-self:center;flex-wrap:nowrap}
+  .visitbox p.small:first-child{display:none}
+}
 
 /* panels: less dead space at the bottom (the fitter scales the rest) */
 .panel .wrap{padding-block:calc(8px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
@@ -102,16 +147,33 @@ body{margin:0}
 .practice.recording.surat .ayahbig{font-size:30px}
 .practice.recording #mic{font-size:22px;padding:16px}
 
-/* Perjalanan Dagang (js/dagang.js): map on top, dialog below, all on one screen */
-.jv{display:flex;flex-direction:column;gap:8px}
+/* Perjalanan Dagang (js/dagang.js): the map fills the screen, the bars and the dialog float over it */
+.panel:has(.jv){background:#74C365;overflow:hidden}
+.panel:has(.jv) > .wrap{height:100%;max-width:none;display:flex;flex-direction:column;pointer-events:none}
+.panel:has(.jv) .ptop{position:relative;z-index:1;margin-bottom:6px;width:100%;max-width:640px;margin-inline:auto}
+.panel:has(.jv) .ptop > *{pointer-events:auto}
+.panel:has(.jv) .ptop .t{color:var(--paper);text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),1px 2px 0 var(--ink)}
+.panel:has(.jv) .ptop .t :is(b,span){color:inherit;text-shadow:inherit}
+.panel:has(.jv) .pbody{flex:1;min-height:0;animation:none}
+.jv{height:100%;display:flex;flex-direction:column}
+.jv > .jtop,.jv > .jdlg{position:relative;z-index:1;pointer-events:auto;width:100%;max-width:640px;margin-inline:auto}
 .jv .jtop{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;background:#FFFAEA;border:3px solid var(--ink);border-radius:10px;padding:4px 10px}
-.jv .stage canvas{display:block;width:100%;height:auto;aspect-ratio:12/11;image-rendering:pixelated}
-.jv .jdlg{margin-top:0;min-height:112px}
+.jv .stage{position:absolute;inset:0;margin:0;border:0;border-radius:0;box-shadow:none;pointer-events:auto;z-index:0}
+.jv .stage canvas.fullmap{position:absolute}
+.jv .jdlg{margin-top:auto;min-height:112px;max-height:calc(100% - 48px);overflow-y:auto;overscroll-behavior:contain}
 .jv .jdlg .row.act{display:flex;gap:8px;flex-wrap:wrap}
-.jv .stage{position:relative}
-.jbanner{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#2B1D12;color:#FFF6CC;font-weight:700;font-size:15px;padding:6px 16px;border-radius:8px;border:2px solid #FFE07A;box-shadow:0 3px 0 rgba(0,0,0,.35);animation:jban 2.3s ease both;pointer-events:none;white-space:nowrap}
+@media (orientation:landscape){
+  .panel:has(.jv) .ptop{max-width:none}
+  .jv > .jtop{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto;min-width:240px;margin:0}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .jv .jdlg{max-width:720px;min-height:0;padding:8px 12px}
+  .jv .jdlg .portrait{width:52px;height:52px}
+  .jv .jdlg .body{display:grid;grid-template:"who act" auto "txt act" auto / minmax(0,1fr) auto;column-gap:12px}
+  .jv .jdlg .who{grid-area:who}.jv .jdlg .txt{grid-area:txt;margin-bottom:0}.jv .jdlg .act{grid-area:act;align-self:center}
+}
+.jbanner{position:absolute;left:50%;top:calc(116px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#2B1D12;color:#FFF6CC;font-weight:700;font-size:15px;padding:6px 16px;border-radius:8px;border:2px solid #FFE07A;box-shadow:0 3px 0 rgba(0,0,0,.35);animation:jban 2.3s ease both;pointer-events:none;white-space:nowrap}
 @keyframes jban{0%{opacity:0;transform:translate(-50%,-14px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
-.jv .stage canvas{cursor:pointer;touch-action:manipulation}
 .jv .jcart{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .jv .jcart b{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .jv .jveg{display:inline-flex;align-items:center;gap:1px;font-size:14px}

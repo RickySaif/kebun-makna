@@ -6,7 +6,7 @@ import { cv, draw, walkers } from './farm.js';
 import { S, activeEvent } from './state.js';
 import * as A from './art.js';
 
-export const T=16, COLS=27, ROWS=17, VC=12, VR=11;
+export const T=16, COLS=27, ROWS=17; // how much of it is visible depends on the screen: js/view.js
 export const eastOpen=()=>!!S.trophies.boss2;
 export const farOpen=()=>!!S.trophies.boss4;
 export function px(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h);}

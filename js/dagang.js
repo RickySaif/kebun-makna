@@ -11,7 +11,8 @@ import { S, save, fill } from './state.js';
 import { AA, BY, DATA, ORDER, QUEST, SURAHS } from './data.js';
 import { lesson, suratUtuh, makeQ, renderQ, celebrate } from './lesson.js';
 import { ICON, T, drawHut, drawKid, drawTree, portrait, px } from './render.js';
-import { bake, blit, buildGround, fenceSprite, hdCanvas, plantIcon } from './art.js';
+import { bake, blit, buildGround, fenceSprite, plantIcon } from './art.js';
+import { aim, drawGround, makeView, putForest, tileAt, watchView } from './view.js';
 import { buildArea, bfs, exitAt, key } from './dunia-grid.js';
 import { hooks } from './hooks.js';
 import { farm } from './farm.js';
@@ -96,7 +97,7 @@ async function enterWorld({ fromFarm }) {
 
 /* ---------- areas ---------- */
 const AREAS = {};
-const area = id => AREAS[id] || (AREAS[id] = (() => { const spec = ST.areas.find(a => a.id === id), g = buildArea(spec, ST.flat); return { spec, g, ground: buildGround(spec.cols, spec.rows, (x, y) => g.road.has(key(x, y)), {}) }; })());
+const area = id => AREAS[id] || (AREAS[id] = (() => { const spec = ST.areas.find(a => a.id === id), g = buildArea(spec, ST.flat); return { spec, g, ground: buildGround(spec.cols, spec.rows, (x, y) => g.road.has(key(Math.max(0, Math.min(spec.cols - 1, x)), Math.max(0, Math.min(spec.rows - 1, y)))), {}) }; })());
 // may the player enter this area now? Only areas on the way to the current quest, or ones already visited
 function allowed(id) {
   const d = D(), st = stopOf(d); if (id === 'desa' || !st || !st.area) return true;
@@ -111,7 +112,7 @@ function routeHint(from, to) {
 }
 
 /* ---------- the overworld: free walking, camera follows ---------- */
-const VW = 12 * T, VH = 11 * T;
+const view = makeView(); // the map fills the screen, the status bar and the text box float over it (js/view.js)
 function board(c, X, Y, w, text) { px(c, X, Y, w, 12, '#6E4426'); px(c, X + 1, Y + 1, w - 2, 10, '#C98A52'); px(c, X + 1, Y + 1, w - 2, 1.5, '#E3A96C'); c.fillStyle = '#2B1D12'; c.font = 'bold 5.5px "Fredoka",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(L10(text), X + w / 2, Y + 6.5); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
 function tag(c, X, Y, w, text, dark, light, t) { const b = Math.sin(t / 260) > 0 ? 0 : .5; c.fillStyle = dark; c.fillRect(X + .5, Y + b, w - 1, 9); c.fillRect(X, Y + b + .5, w, 8); c.fillRect(X + w / 2 - 2, Y + b + 9, 4, 1); c.fillRect(X + w / 2 - 1, Y + b + 10, 2, 1);
   c.fillStyle = light; c.fillRect(X + 1, Y + b + 1, w - 2, 7); c.fillStyle = '#fff'; c.font = 'bold 6.5px "Fredoka",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(L10(text), X + w / 2, Y + b + 4.8); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; }
@@ -121,12 +122,12 @@ async function worldView(quiet) {
   const d = D(); d.started = true; save();
   const A = area(d.pos.a);
   const p = panel(A.spec.name, 'Perjalanan Dagang', body => {
-    body.append($(`<div class="jv"><div class="jtop"><span class="jcart">🛒 <b id="jc"></b></span><span><img alt="" src="${ICON.coin}" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:-3px"> <b id="jco"></b></span></div>
-      <div class="stage"><canvas id="jmap" width="${VW * 2}" height="${VH * 2}" aria-label="Peta perjalanan. Ketuk tanah untuk berjalan."></canvas></div>
-      <div class="frame dialog jdlg"></div></div>`));
+    body.append($(`<div class="jv"><div class="jtop" data-ov="top"><span class="jcart">🛒 <b id="jc"></b></span><span><img alt="" src="${ICON.coin}" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:-3px"> <b id="jco"></b></span></div>
+      <div class="stage"><canvas id="jmap" class="fullmap" aria-label="Peta perjalanan. Ketuk tanah untuk berjalan."></canvas></div>
+      <div class="frame dialog jdlg" data-ov="bottom"></div></div>`));
   });
   const cv = p.querySelector('#jmap');
-  V = { p, cv, dlg: p.querySelector('.jdlg'), A, busy: !!quiet, me: null, cam: { x: 0, y: 0 }, fx: [], bump: 0, cartXY: null }; // a quiet view is rebuilt by a flow that is still running: no auto-triggers
+  V = { p, cv, dlg: p.querySelector('.jdlg'), A, busy: !!quiet, me: null, fx: [], bump: 0, cartXY: null }; // a quiet view is rebuilt by a flow that is still running: no auto-triggers
   startWorld(); chips();
   if (!quiet) { banner(A.spec.name); idle(); }
 }
@@ -144,18 +145,19 @@ function free(x, y) {
   const st = stopOf(d); if (st && st.area === V.A.spec.id && st.at && !st.auto && st.at[0] === x && st.at[1] === y) return false;
   return true;
 }
+// where a road leaves the area: it is drawn on past the edge of the map
+const roadEnds = ({ spec, g }) => [...g.road].map(s => s.split(',').map(Number)).flatMap(([x, y]) => { const e = exitAt(spec, g, x, y); return e ? [{ x, y, edge: e.edge }] : []; });
 function startWorld() {
   const d = D(), cv = V.cv, g = V.A.g, me = V.me = { x: d.pos.x, y: d.pos.y, fx: d.pos.x, fy: d.pos.y, path: [], dir: 3, onArrive: null };
   if (!g.base(me.x, me.y)) { me.x = me.fx = ST.spawn.x; me.y = me.fy = ST.spawn.y; }
   let raf = 0, last = performance.now(), ctx = null;
-  const fit = () => { ctx = hdCanvas(cv, VW, VH); };
-  fit(); window.addEventListener('resize', fit);
-  V.stop = () => { cancelAnimationFrame(raf); window.removeEventListener('resize', fit); window.removeEventListener('keydown', onKey); };
+  const roads = roadEnds(V.A);
+  const unfit = watchView(view, cv, V.p.querySelector('.jv'), c => { const first = !ctx; ctx = c; if (!first) paint(performance.now()); }); // a resized canvas is empty: paint at once
+  V.stop = () => { cancelAnimationFrame(raf); unfit(); window.removeEventListener('keydown', onKey); };
   const onKey = e => { if (!cv.isConnected || V.busy) return; const dd = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (!dd) return; e.preventDefault(); if (me.path.length) return; stepTo(me.x + dd[0], me.y + dd[1]); };
   window.addEventListener('keydown', onKey);
   cv.onclick = e => {
-    if (V.busy) return; const r = cv.getBoundingClientRect();
-    const tx = Math.floor(((e.clientX - r.left) / r.width * VW + V.cam.x) / T), ty = Math.floor(((e.clientY - r.top) / r.height * VH + V.cam.y) / T);
+    if (V.busy) return; const [tx, ty] = tileAt(view, cv, e);
     const st = stopOf(D()), npc = st && st.area === V.A.spec.id && st.at && !st.auto && st.at[0] === tx && st.at[1] === ty;
     const goals = npc ? [[tx + 1, ty], [tx - 1, ty], [tx, ty + 1], [tx, ty - 1]].filter(([x, y]) => free(x, y)) : free(tx, ty) ? [[tx, ty]] : [];
     if (!goals.length) return;
@@ -173,7 +175,7 @@ function startWorld() {
   V.tick = tick;
   const loop = t => {
     if (!cv.isConnected) return V.stop && V.stop(); raf = requestAnimationFrame(loop);
-    const dt = Math.min(100, t - last); last = t; const c = ctx, k = cv._k || 2;
+    const dt = Math.min(100, t - last); last = t;
     if (me.path.length && !V.busy) {
       const [nx, ny] = me.path[0], sp = .1 * dt / 16.7, ddx = nx - me.fx, ddy = ny - me.fy;
       if (!free(nx, ny)) me.path = []; else {
@@ -182,12 +184,15 @@ function startWorld() {
         if (Math.abs(me.fx - nx) < .01 && Math.abs(me.fy - ny) < .01) { me.fx = nx; me.fy = ny; me.x = nx; me.y = ny; me.path.shift(); save(); tick(); }
       }
     }
-    const A = V.A, d2 = D(), st = stopOf(d2), cam = V.cam;
-    cam.x = Math.round(Math.max(0, Math.min(A.spec.cols * T - VW, me.fx * T + 8 - VW / 2)) * k) / k;
-    cam.y = Math.round(Math.max(0, Math.min(A.spec.rows * T - VH, me.fy * T + 8 - VH / 2)) * k) / k;
+    paint(t);
+  };
+  function paint(t) {
+    const c = ctx, k = cv._k || 2, A = V.A, d2 = D(), st = stopOf(d2), cam = view;
+    aim(view, A.spec.cols, A.spec.rows, me.fx, me.fy, k);
     c.setTransform(k, 0, 0, k, -cam.x * k, -cam.y * k); c.imageSmoothingEnabled = false;
-    c.drawImage(A.ground, cam.x * 2, cam.y * 2, VW * 2, VH * 2, cam.x, cam.y, VW, VH);
-    const vis = (x, y, w, h) => x < cam.x + VW && x + w > cam.x && y < cam.y + VH && y + h > cam.y, items = [], put = (b, f) => items.push({ b, f });
+    drawGround(c, view, A.ground, A.spec.cols, A.spec.rows, roads);
+    const vis = (x, y, w, h) => x < cam.x + view.W && x + w > cam.x && y < cam.y + view.H && y + h > cam.y, items = [], put = (b, f) => items.push({ b, f });
+    putForest(c, view, A.spec.cols, A.spec.rows, roads, put);
     A.g.trees.forEach(tr => { if (vis(tr.x * T - 2, tr.y * T - 8, 20, 26)) put(tr.y * T + 15, () => drawTree(c, tr.x * T, tr.y * T, tr.v)); });
     A.g.huts.forEach((h, i) => { if (vis(h.x * T - 4, h.y * T - 16, 40, 52)) { put(h.y * T + 31, () => drawHut(c, h.x * T, h.y * T, HUTROOF[h.r % 10], null, 0, false)); if (h.label) put(h.y * T + 40, () => board(c, h.x * T + 16 - Math.max(24, h.label.length * 3.1 + 6) / 2, h.y * T + 34, Math.max(24, h.label.length * 3.1 + 6), h.label)); } });
     A.g.fences.forEach(f => { if (!d2.done[f.stop] && vis(f.x * T, f.y * T - 4, 16, 20)) put(f.y * T + 14, () => blit(c, fenceSprite(), f.x * T, f.y * T)); });
@@ -199,7 +204,7 @@ function startWorld() {
     drawFx(c, t);
     if (st && st.area === A.spec.id && st.at && !st.auto && !V.busy && !d2.arrived) tag(c, st.at[0] * T + 3, st.at[1] * T - 13, 10, '!', '#A8362B', '#E2483B', t);
     c.setTransform(k, 0, 0, k, 0, 0);
-  };
+  }
   raf = requestAnimationFrame(loop);
   setTimeout(triggers, 400); // a Kakek who waits at the entrance of an area calls out right away
 }

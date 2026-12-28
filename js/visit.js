@@ -3,8 +3,7 @@
 import { $, esc, root, toast } from './ui.js';
 import { S, fresh, setS, setSaveKey, setSaveHook } from './state.js';
 import { ORDER, QUEST, SURAHS } from './data.js';
-import { T, VC, VR } from './render.js';
-import { startVisitView, visitWalk, visitCam } from './farm.js';
+import { startVisitView, visitWalk, visitTile } from './farm.js';
 import { sb, session, friendly, logActivity } from './api.js';
 import { badgeFor, loadTiers } from './badges.js';
 import { tabBar } from './social.js';
@@ -47,21 +46,18 @@ export async function visitPage(id) {
   }
   if (!fp) { root.replaceChildren($(`<div class="dash"><h2>Kunjungan</h2><div class="banner">${esc(owner.display_name)} belum mulai berkebun.</div></div>`)); return; }
   setS(snapshotState(fp.snapshot || {}, session.profile.avatar));
-  const w = $(`<div class="dash"><div class="hud"><div class="grow">🏡 Kebun <b class="nm"></b><span class="bd"></span></div><span class="pill">Lv ${fp.level || 1}</span></div>
-    <div class="stage" style="margin-top:8px"><canvas id="farm" width="${VC * T}" height="${VR * T}" aria-label="Kebun teman"></canvas></div>
-    <div class="frame" style="margin-top:10px"><p class="small" style="margin:0 0 8px">Ketuk tanah untuk berjalan-jalan. Kamu tidak bisa mengubah kebun teman, tapi bisa menyiram satu tanaman sehari dan mengirim salam.</p>
+  // the friend's farm fills the screen; the name and the actions float over it (same layout as the player's own farm)
+  const w = $(`<div class="farmview visit"><div class="hud" data-ov="top"><a class="btn ghost icon" href="#/profil/${esc(id)}" aria-label="Kembali ke profil">◂</a><div class="grow">🏡 Kebun <b class="nm"></b><span class="bd"></span></div><span class="pill">Lv ${fp.level || 1}</span></div>
+    <canvas id="farm" class="fullmap" aria-label="Kebun teman"></canvas>
+    <div class="frame visitbox" data-ov="bottom"><p class="small">Ketuk tanah untuk berjalan-jalan. Kamu bisa menyiram satu tanaman sehari dan mengirim salam.</p>
       <button class="btn blue block" id="water">🌧️ Siram satu tanaman</button>
-      <div class="small" style="margin:12px 0 6px"><b>Kirim salam</b></div><div class="salam" style="display:flex;flex-wrap:wrap;gap:6px"></div>
-      <p class="fb" id="fb" aria-live="polite"></p>
-      <a class="linkbtn" href="#/profil/${esc(id)}">◂ Kembali ke profil</a></div></div>`);
+      <div class="small"><b>Kirim salam</b></div><div class="salam"></div>
+      <p class="fb" id="fb" aria-live="polite"></p></div></div>`);
   w.querySelector('.nm').textContent = owner.display_name; w.querySelector('.bd').innerHTML = badgeFor(owner);
   root.replaceChildren(w);
   const cv = w.querySelector('#farm');
-  startVisitView(cv, { x: 2, y: 4 });
-  cv.onclick = e => {
-    const r = cv.getBoundingClientRect(), { camX, camY } = visitCam();
-    visitWalk(Math.floor(((e.clientX - r.left) / r.width * VC * T + camX) / T), Math.floor(((e.clientY - r.top) / r.height * VR * T + camY) / T));
-  };
+  startVisitView(cv, { x: 2, y: 4 }, w);
+  cv.onclick = e => visitWalk(...visitTile(e));
   logActivity('visit', { owner: id, name: owner.display_name });
   const fb = w.querySelector('#fb');
   const thirsty = (fp.snapshot.plots || []).some(p => p && QUEST[p.no] && (p.days | 0) < QUEST[p.no].days);

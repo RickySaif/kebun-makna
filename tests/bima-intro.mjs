@@ -11,8 +11,7 @@ await page.waitForSelector('#nm');
 await page.fill('#nm', 'Uji'); await page.click('#go');
 await page.waitForSelector('#dlg .act button'); await page.waitForTimeout(800);
 // tap the sign (tile 5,2) while the welcome is open
-const bb = await (await page.$('#farm')).boundingBox();
-await page.mouse.click(bb.x + bb.width * 5.5 / 12, bb.y + bb.height * 2.5 / 11);
+await page.mouse.click(...await page.evaluate(async () => (await import('./js/farm.js')).tileScreen(5, 2)));
 await page.waitForFunction(() => /Papan/.test(document.getElementById('dlg').innerText), null, { timeout: 8000 });
 await page.click('#dlg .act button:has-text("Oke")');
 const back = await page.waitForFunction(() => /Ini kebunmu/.test(document.getElementById('dlg').innerText), null, { timeout: 5000 }).then(() => true, () => false);
