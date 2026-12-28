@@ -2,6 +2,10 @@
 
 Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.io/kebun-makna/ redirects)
 
+## 2026-12-28: Hadith cards in Perjalanan Dagang
+- **Bug:** on a hadith card "Lanjut" did nothing and "Lihat lengkap" skipped ahead without showing the text (`card()` in `js/dagang.js` took the first button it found, which belongs to the card itself). Cards with an ayah were fine.
+- **Fixed:** "Lanjut" goes on, "Lihat lengkap" opens the full hadith. Checked in guest mode at Pak Burhan's stop, before and after the fix.
+
 ## 2026-12-28 — Desktop is upright again: locked land no longer shows
 - **Why:** full screen on a desktop showed the whole village at once, with TANAH BARU, TANAH PAK KADES and all their plots, which spoiled the story.
 - **What players see:** never more than 12 tiles across. Desktop: the game sits in an upright frame in the middle (the farm, a friend's farm and Perjalanan Dagang). A phone held sideways: a square map on the left, the status bar and text box beside it. Phones held upright are unchanged.
