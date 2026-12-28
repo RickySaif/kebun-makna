@@ -5,7 +5,7 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 ## Continue the painted village on another computer
 - **Branch:** everything is on `desa-baru-lanjut`. `main` is the live game: every push to it reaches players at once, so do not merge until Ricky and the ustaz have approved.
 - **Get it:** `git clone https://github.com/RickySaif/kebun-makna`, then `git switch desa-baru-lanjut`.
-- **Play it:** `python3 -m http.server 8765` in the repo, then open `http://localhost:8765/#/tamu` (guest mode, no account; works only on localhost).
+- **Play it:** `node tools/serve.mjs` in the repo, then open `http://localhost:8765/#/tamu` (guest mode, no account; works only on localhost). Not `python3 -m http.server`: it drops connections when the many pictures load at once.
 - **Tests and pictures** need Node and Google Chrome. In the repo: `npm i --no-save playwright@1.56.1 @supabase/supabase-js@2.45.4 three@0.170.0` (never commit `node_modules`). With the server running: `node tests/village-stories.mjs`. To render a place again: `DEPS=$PWD node tools/scenes/render.mjs place desa` (heavy: one render at a time, not beside tests).
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
 - **Next:** stories for the other eight surahs (Al-Falaq first), a real iPhone, the signed-in tests, the boss games' scenery. Approval still needed: rule 7 of CLAUDE.md, the parents' story, and stories blocking the next surah.
