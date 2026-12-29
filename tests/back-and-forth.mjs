@@ -92,7 +92,7 @@ for (let round = 0; round < 40 && !finishedNow; round++) {
   const lv1 = await lvSum();
   seen.push({ stem, shownAfter });
   if (round >= 1) {
-    await backBtn.click();                                           // back to the previous question, quickly (before the auto-advance)
+    await backBtn.click();                                           // back to the previous question, quickly
     const prev = seen[round - 1];
     ok(await page.locator('#layer .qh').innerText() === prev.shownAfter, `round ${round + 1}: Back shows the previous question as it was left`);
     ok(await page.locator('#layer .qh .opt.good').count() === 1, `round ${round + 1}: its right answer is still marked`);
@@ -103,11 +103,11 @@ for (let round = 0; round < 40 && !finishedNow; round++) {
   const wc = +(await page.locator('#wc').innerText());
   const label = await page.locator('#layer .qnav .green').first().innerText();
   if (wc >= 3) { ok(/Selesai/.test(label), 'with three right answers the button says Selesai'); await page.locator('#layer .qnav .green').click(); finishedNow = true; }
-  else if (round === 0) await page.waitForTimeout(good ? 1000 : 1800);   // let the automatic advance run once
-  else await page.locator('#layer .qnav .green').click();                // or go on by hand
+  else { if (round === 0) { await page.waitForTimeout(2200); ok(await page.locator('#layer .qh').innerText() === shownAfter, 'an answered question stays until the player presses the button'); }
+    await page.locator('#layer .qnav .green').click(); }
 }
 await page.waitForTimeout(2200);
-ok(await G(() => window.__fin) === 1, 'the watering finishes exactly once, even with going back and forth and the timers');
+ok(await G(() => window.__fin) === 1, 'the watering finishes exactly once, even with going back and forth');
 await G(async () => (await import('./js/ui.js')).closePanel());
 
 // ======== 3. dialog lines ========

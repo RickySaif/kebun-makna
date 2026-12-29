@@ -22,7 +22,13 @@
     {
      "kata": "Tadi Kak Mira, kakakku, pergi sambil menangis. Katanya mau ke makam ayah dan ibumu.",
      "siapa": "dodi",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "dodi",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "pindah": "desa",
@@ -41,7 +47,26 @@
       -0.2,
       -4.8
      ],
-     "narasi": "Di Desa, Mira berdiri di dekat makam ayah dan ibumu. Suaranya bergetar."
+     "narasi": "Di Desa, Mira berdiri di dekat makam ayah dan ibumu. Suaranya bergetar.",
+     "gerak": [
+      {
+       "s": "kamu",
+       "ke": [
+        0.3,
+        -3.9
+       ],
+       "dari": [
+        0.4,
+        -2.4
+       ]
+      },
+      {
+       "s": "mira",
+       "dgn": "tunduk"
+      }
+     ],
+     "sorot": "mira",
+     "dekat": 1.25
     },
     {
      "kata": "Pak, Bu, kalian orang baik. Tolong, sembuhkan ibuku…",
@@ -49,12 +74,31 @@
      "rasa": "sedih"
     },
     {
-     "narasi": "Kamu tahu rasanya takut kehilangan ibu. Pelan-pelan kamu mendekati Mira."
+     "narasi": "Kamu tahu rasanya takut kehilangan ibu. Pelan-pelan kamu mendekati Mira.",
+     "gerak": [
+      {
+       "s": "kamu",
+       "ke": [
+        -0.2,
+        -5.1
+       ],
+       "lihat": "mira"
+      }
+     ],
+     "sorot": "mira",
+     "dekat": 1.3
     },
     {
      "kata": "{n}, aku bingung sekali. Ayah dan ibumu orang saleh. Kupikir, kalau aku berdoa kepada mereka, ibuku bisa sembuh.",
      "siapa": "mira",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "mira",
+       "dgn": "",
+       "lihat": "kamu"
+      }
+     ]
     },
     {
      "kata": "Aku mengerti, Kak Mira. Tapi Islam melarang kita berdoa kepada orang yang sudah meninggal, walaupun mereka orang baik.",
@@ -99,7 +143,13 @@
     {
      "kata": "Kalau begitu, aku berharap kepada dokter saja. Besok dokter dari kota datang. Dia pasti bisa menyembuhkan Ibu!",
      "siapa": "mira",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "mira",
+       "a": "ide"
+      }
+     ]
     },
     {
      "kata": "Kita memang perlu berobat, Kak. Tapi jangan gantungkan semua harapan kepada dokter. Dokter dan obat hanya jalan. Yang menyembuhkan itu Allah.",
@@ -136,7 +186,13 @@
     {
      "kata": "Rasulullah ﷺ berdoa seperti ini saat menjenguk orang sakit. Kita baca bersama, yuk.",
      "siapa": "kamu",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "kamu",
+       "a": "doa"
+      }
+     ]
     },
     {
      "kartu": "muslim:4062",
@@ -145,12 +201,28 @@
     {
      "kata": "Ya Allah, sembuhkanlah Ibu. Hanya Engkau yang bisa menyembuhkannya.",
      "siapa": "mira",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "kamu",
+       "a": "doa"
+      },
+      {
+       "s": "dodi",
+       "a": "doa"
+      }
+     ]
     },
     {
      "kata": "Kalau Ibu belum sembuh juga, bagaimana?",
      "siapa": "dodi",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "dodi",
+       "a": "tanya"
+      }
+     ]
     },
     {
      "kata": "Kita terus berobat dan terus berdoa, Dodi. Apa pun yang terjadi, Allah tempat kita berharap.",
@@ -178,17 +250,40 @@
       -0.6,
       -1.7
      ],
-     "narasi": "Beberapa hari kemudian. Dokter sudah datang, dan Ibu rajin minum obat."
+     "narasi": "Beberapa hari kemudian. Dokter sudah datang, dan Ibu rajin minum obat.",
+     "gerak": [
+      {
+       "s": "dodi",
+       "a": "lompat"
+      },
+      {
+       "s": "mira",
+       "a": "kilau",
+       "t": 300
+      }
+     ]
     },
     {
      "kata": "Alhamdulillah, Ibu sudah bisa berjalan lagi.",
      "siapa": "ibudodi",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "ibudodi",
+       "a": "kilau"
+      }
+     ]
     },
     {
      "kata": "Dokter menolong kita, dan Allah yang menyembuhkan. Terima kasih sudah mengingatkanku, {n}.",
      "siapa": "mira",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "mira",
+       "a": "hati"
+      }
+     ]
     }
    ],
    "selesai": "Ibu Dodi sudah sehat. Sekarang Mira ikut mendoakan ayah dan ibumu."
@@ -213,7 +308,18 @@
     {
      "kata": "Halo! Aku Anton. Ayahku pedagang dari kota. Kami datang naik gerobak sapi.",
      "siapa": "anton",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "anton",
+       "dari": [
+        2.2,
+        4.6
+       ],
+       "cepat": 1,
+       "a": "lompat"
+      }
+     ]
     },
     {
      "kata": "Aku mau bertanya. Allah punya anak, tidak? Punya ayah dan ibu?",
@@ -223,7 +329,13 @@
     {
      "kata": "Mmm… mungkin… sebentar, aku kira-kira dulu, ya.",
      "siapa": "dodi",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "dodi",
+       "a": "keringat"
+      }
+     ]
     },
     {
      "kata": "Jangan dikira-kira, Dodi. Tentang Allah, kita hanya mengatakan apa yang Allah dan Rasul-Nya ajarkan.",
@@ -276,7 +388,13 @@
     {
      "kata": "Satu lagi. Kalau Allah menciptakan semuanya, siapa yang menciptakan Allah?",
      "siapa": "anton",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "anton",
+       "a": "tanya"
+      }
+     ]
     },
     {
      "kata": "Tidak ada, Anton. Allah tidak diciptakan. Allah yang menciptakan segala sesuatu.",
@@ -294,7 +412,13 @@
     {
      "kata": "Kukira kalian akan marah karena aku banyak bertanya.",
      "siapa": "anton",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "anton",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Bertanya itu baik, Anton. Kita jadi belajar bersama.",
@@ -304,7 +428,13 @@
     {
      "kata": "Ayo hafalkan Al-Ikhlas bersamaku! Dulu ada sahabat Rasulullah ﷺ yang sangat suka membaca surat ini.",
      "siapa": "dodi",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "dodi",
+       "a": "lompat"
+      }
+     ]
     },
     {
      "kartu": "bukhari:6827",
@@ -313,7 +443,13 @@
     {
      "kata": "Aku juga suka! Nanti kubacakan untuk teman-temanku di kota.",
      "siapa": "anton",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "anton",
+       "a": "lompat"
+      }
+     ]
     }
    ],
    "selesai": "Beberapa minggu kemudian datang surat dari Anton. Ia sudah mengajarkan Al-Ikhlas kepada teman-temannya."

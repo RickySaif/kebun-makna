@@ -39,7 +39,13 @@
     {
      "kata": "Tentu saja! Untung banyak dan selamat di jalan, semua karena aku pintar.",
      "siapa": "budi",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "budi",
+       "a": "kilau"
+      }
+     ]
     },
     {
      "tanya": "Dulu ada juga pedagang yang sering bepergian. Pilih ayatnya.",
@@ -95,12 +101,32 @@
        ]
       ]
      ],
-     "narasi": "Bu Wati datang membeli beras. Budi buru-buru menutup salah satu karung."
+     "narasi": "Bu Wati datang membeli beras. Budi buru-buru menutup salah satu karung.",
+     "gerak": [
+      {
+       "s": "wati",
+       "dari": [
+        3.2,
+        4.4
+       ]
+      }
+     ]
     },
     {
      "kata": "Sst, {n}. Beras yang di bawah basah kena hujan. Tapi atasnya kering. Tidak akan ketahuan.",
      "siapa": "budi",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "budi",
+       "ke": [
+        -0.3,
+        3.7
+       ],
+       "a": "keringat",
+       "lihat": "kamu"
+      }
+     ]
     },
     {
      "kata": "Rasulullah ﷺ pernah menemukan makanan basah yang disembunyikan seperti ini.",
@@ -114,17 +140,39 @@
     {
      "kata": "Jadi itu menipu… Kukira itu namanya pintar.",
      "siapa": "budi",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "budi",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Bu Wati, maaf. Beras yang di bawah basah. Yang kering saja yang Ibu bayar.",
      "siapa": "budi",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "budi",
+       "ke": [
+        0.4,
+        3.3
+       ],
+       "lihat": "wati"
+      }
+     ]
     },
     {
      "kata": "Terima kasih sudah jujur, Budi. Besok Ibu belanja di sini lagi.",
      "siapa": "wati",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "wati",
+       "a": "hati"
+      }
+     ]
     },
     {
      "kata": "Itu untung yang sebenarnya, Budi. Rezeki kita dari Allah, jadi kita mencarinya dengan jujur.",
@@ -162,12 +210,23 @@
     {
      "kata": "{n}, kemarau tahun ini panjang. Air sumur tinggal sedikit.",
      "siapa": "kades",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "sorot": [
+      6.7,
+      3.4
+     ],
+     "dekat": 1.2
     },
     {
      "kata": "Tapi airnya kan gratis! Barusan kupakai seember untuk menyiram jalan.",
      "siapa": "fikri",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "fikri",
+       "a": "lompat"
+      }
+     ]
     },
     {
      "kata": "Aku pernah lewat di daerah yang kering. Di sana, air lebih berharga daripada uang.",
@@ -201,7 +260,13 @@
     {
      "kata": "Berarti seember air tadi… berlebihan, ya.",
      "siapa": "fikri",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "fikri",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Rasulullah ﷺ juga hemat air, bahkan saat berwudu.",
@@ -215,12 +280,24 @@
     {
      "kata": "Kalau untuk wudu saja hemat, apalagi untuk jalan! Aku tidak akan membuang air lagi.",
      "siapa": "fikri",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "fikri",
+       "a": "ide"
+      }
+     ]
     },
     {
      "kata": "Ayo kita atur bersama: untuk minum dulu, lalu wudu, lalu tanaman.",
      "siapa": "kades",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "kades",
+       "a": "ide"
+      }
+     ]
     }
    ],
    "selesai": "Air sumur cukup sampai hujan turun. Seluruh desa mengucapkan alhamdulillah."

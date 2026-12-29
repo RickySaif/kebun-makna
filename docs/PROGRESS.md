@@ -10,6 +10,13 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
 - **Next:** ustaz review of all new stories, a real iPhone, the signed-in tests, the boss games' scenery.
 
+## 2026-12-29 — Directed story scenes (live on main)
+- **What players see:** in all 24 village stories, the pesantren opening and the Buku Makna scene people walk, turn to each other and react (a jump, "!", "!!!", "?", "…", hearts, sparkles, sweat, anger), and the camera moves to the speaker or to what a line is about, a little closer. In the window story the player lifts the lamp and walks to the window. The texts, ayat and cards are unchanged.
+- **Kakek's morning recap:** the camera goes to each plant he mentions, the gift chest and a finished house, then back. It also shows a villager who arrives.
+- **Code:** `js/adegan.js` (the format is explained at the top: `gerak`, `sorot`, `dekat` on a step in `content/cerita/*.json` or `js/prolog.js`; a line without directions gets a fitting reaction by itself), `stage()`/`kamera()` in `js/farm.js`, zoom in `js/world.js`, poses lampu/buku/doa/tunduk in `js/sprite.js`. Positions are worked out from the start of a scene, so going back is always right. With "reduce motion" on, nobody walks or jumps and the camera does not zoom.
+- **Questions wait for the button:** an answered question in watering and with a Jalan Dagang customer stays until the player presses the button (it went on by itself before).
+- **Tests:** `tests/adegan.mjs` (new); `village-stories` waits for each step. Not tested: a real iPhone, signed in.
+
 ## 2026-12-29 — Watering scenes, green flash, opening texts (live on main)
 - **Watering you can see** (`js/menyiram.js`, poses in `js/sprite.js`): after the reading or the questions the plot is watered and saved, then one of the scenes plays (about 3–6 s, "Lewati" skips), then the reward. Four take turns (`S.siramN`): watering can along the plot, ladle and bucket, one big throw with a rainbow, together with Ara. When Penyiram Besar (level 2) waters more plots at once: the golden can, with rain on the others. Also on a friend's farm. Not shown to players whose phone asks for less motion.
 - **Fixed:** the ground markings were not drawn since the painted village: dark soil on watered plots, + on empty plots, the outline of a chosen plot, the ring of a tap (`W.draw` ignored them).

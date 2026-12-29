@@ -8,6 +8,7 @@ import { AW, BOSS, BY, CAST, CERITA, DATA, EVENTS, HOUSE_TIERS, KAKEK, LV_XP, OR
 import { backBtn, celebrate, fwdBtn, lesson, lessonStart, makeQ, renderQ, suratUtuh } from './lesson.js';
 import { addReview, addXP, canBuild, flushNotes, journal, levelView, note, pLevel, perk, renoNext, renoOpen, renoReady, repXP } from './progress.js';
 import { ICON, evLook, evName, giverNo, isNight, portrait, stageOf, villagers } from './render.js';
+import { otomatis, gerakan, tanda } from './adegan.js';
 import { butterflySprite, canvasesOk, flushSprites, gfxLite, lookOf } from './art.js';
 import * as W from './world.js';
 import { dirOf } from './sprite.js';
@@ -42,16 +43,16 @@ export function sleep(){
     save();
     f.textContent=`Hari ke-${S.day} · 06:00`;
     setTimeout(()=>{ f.classList.remove('on'); setTimeout(()=>f.remove(),600);
-      farm(); sparkles=grown.map(i=>({i,until:performance.now()+2500}));
+      farm(); sparkles=grown.map(i=>({i,until:performance.now()+2500})); const first=(S.plots.findIndex(p=>p&&p.no===1));
       if(grown.length) sfx.grow();
       const lines=[];
-      if(grown.length){ grown.forEach(i=>{const p=S.plots[i],Q=QUEST[p.no]; lines.push(p.days>=Q.days?`${Q.cropName}mu sudah siap dipanen!`:`${Q.cropName}mu tumbuh! ${Q.days-p.days} hari lagi sampai panen.`);}); }
+      if(grown.length){ grown.forEach(i=>{const p=S.plots[i],Q=QUEST[p.no]; lines.push({t:p.days>=Q.days?`${Q.cropName}mu sudah siap dipanen!`:`${Q.cropName}mu tumbuh! ${Q.days-p.days} hari lagi sampai panen.`,sorot:{plot:i},mood:p.days>=Q.days?'senang':'biasa'});}); }
       // the first rice: each morning recalls Rabb (growing little by little), and the harvest promises al-ḥamdu
-      if(!S.hamd&&grown.some(i=>S.plots[i].no===1)) lines.push(grown.some(i=>S.plots[i].no===1&&S.plots[i].days>=QUEST[1].days)?'Padimu sudah menguning! Ketuk petaknya: sebelum panen, kita buka Buku Makna tentang al-ḥamdu.':'Lihat, padimu tumbuh sedikit lagi. Begitulah makna Rabb: menumbuhkan sedikit demi sedikit.');
+      if(!S.hamd&&grown.some(i=>S.plots[i].no===1)) lines.push({t:grown.some(i=>S.plots[i].no===1&&S.plots[i].days>=QUEST[1].days)?'Padimu sudah menguning! Ketuk petaknya: sebelum panen, kita buka Buku Makna tentang al-ḥamdu.':'Lihat, padimu tumbuh sedikit lagi. Begitulah makna Rabb: menumbuhkan sedikit demi sedikit.',sorot:{plot:first}});
       else lines.push('Selamat pagi! Tanaman hanya tumbuh kalau disiram sehari sebelumnya.');
-      if(chest) lines.push('Ada peti hadiah di depan rumah! Hampiri dan buka.');
+      if(chest) lines.push({t:'Ada peti hadiah di depan rumah! Hampiri dan buka.',sorot:spotOf('peti')});
       gifts.forEach(x=>lines.push(x));
-      if(built){ lines.unshift(`Selamat pagi! Rumah barumu sudah jadi: ${built}!`); note(`${built} sudah jadi!`,'Tukang sudah selesai membangun rumahmu. Lihat di peta!',ICON.star); addXP(20); setTimeout(flushNotes,300); }
+      if(built){ lines.unshift({t:`Selamat pagi! Rumah barumu sudah jadi: ${built}!`,sorot:houseXZ(),mood:'senang'}); note(`${built} sudah jadi!`,'Tukang sudah selesai membangun rumahmu. Lihat di peta!',ICON.star); addXP(20); setTimeout(flushNotes,300); }
       dialog(KAKEK,lines);
     },900);
   },700);
@@ -99,7 +100,7 @@ export function villageProgress(){ const lab={boss1:'Tangkap maling sayur',boss2
   const list=EVENTS.map(e=>[typeof e==='number'?'Bantu '+QUEST[e].npc+' ('+BY[e].name+')':lab[e],done(e)]);
   return {list,done:list.filter(x=>x[1]).length,total:list.length}; }
 export function farm(){
-  stopAudio(); layer.replaceChildren(); stageCast=null; visiting=false; dlgBusy=false;
+  stopAudio(); layer.replaceChildren(); stageCast=null; visiting=false; dlgBusy=false; pulang=null; me.hold=me.act=''; me.em=null; me.lihat=null; me.laju=0; kamera(null);
   const vp=villageProgress();
   root.replaceChildren($(`<div class="farmview">
     <div class="hud"><div class="grow">${esc(S.name)}</div>
@@ -138,9 +139,44 @@ export async function travel(to,pos,quiet){
 let stepT=null;
 /** load the faces of the people who will speak next, so nobody appears late */
 function warmFaces(){ if(visiting) return; const g=goal(); if(g&&g.c&&g.c.c){ const m={}; g.c.c.langkah.forEach(l=>{ if(l.siapa&&l.siapa!=='kamu') (m[l.siapa]=m[l.siapa]||new Set()).add(l.rasa||'biasa'); }); Object.entries(m).forEach(([k,s])=>warm(cerita.who(k).look,[...s,'salam'])); } else if(g&&g.e) warm(evLook(g.e),['biasa','salam']); else if(here()==='kebun') warm(KAKEK.look,['biasa','senang']); }
-/** Story stage (js/cerita.js): be in this place, with these people standing there. */
-export async function stage({tempat,pemain,malam,benda,aku,tears}){ dawn=malam==='subuh'; night=!!malam&&!dawn; stageThings=benda||[]; stageTears=!!tears; const wasHere=here()===tempat&&!!stageCast; stageCast=Object.entries(pemain).map(([k,a])=>{ const [x,z]=W.xz(a[0],a[1]); return {k,x,z}; }); if(here()!==tempat) await travel(tempat,null); if(!stageCast) return; faceCast(); placeSolid(); if(aku){ if(!wasHere){ const c=W.near(...W.xz(...aku)); me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; me.path=[]; me.dir=0; W.view.snap=true; } return; } const mx=stageCast.reduce((s,a)=>s+a.x,0)/stageCast.length,mz=stageCast.reduce((s,a)=>s+a.z,0)/stageCast.length; if(Math.hypot(me.x-mx,me.z-mz)>3.4){ const c=W.near(mx+1.1,mz+1.1); if(c){ const p=W.route(me.x,me.z,[c]); if(p&&p.length<40) me.path=p; else { me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; } } } }
-function faceCast(){ const n=stageCast.length; stageCast.forEach((a,i)=>{ if(n===1){ a.dir=0; return; } const o=stageCast.filter((_,j)=>j!==i),tx=o.reduce((s,b)=>s+b.x,0)/o.length,tz=o.reduce((s,b)=>s+b.z,0)/o.length,[du,dv]=W.uv(tx-a.x,tz-a.z); a.dir=dirOf(du,Math.max(dv,.25*Math.abs(du))); }); }
+/** where the camera looks when it is not on the player: {at: () => [x,z], zoom}; null = the player */
+let cam=null, camSlow=0; const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function kamera(at,zoom=1.2){ if(!at&&!cam) return; cam=at?{at,zoom:calm()?1:zoom}:null; if(!at) camSlow=performance.now()+1400; W.view.zoomTo=cam?cam.zoom:1; if(!cam) W.view.raise=0; }
+/** what the camera is on now; also sets how slowly it moves */
+function focus(){ W.view.ease=cam?430:performance.now()<camSlow?300:170; if(!cam) return me; const [x,z]=cam.at(); return {x,z}; }
+/** Story stage (js/cerita.js, js/prolog.js): be in this place, with these people standing there. adegan = the directions of this line
+ *  (js/adegan.js): {baru: the scene opens here, mundur: stepped back, before, after, tangan, gerak, sorot, dekat, siapa, rasa, teks}. */
+let pulang=null;                                           // where the player stood before a story moved them
+export async function stage({tempat,pemain,malam,benda,aku,tears},adegan){
+  const A=adegan||{gerak:[],after:{...pemain,kamu:aku},before:{...pemain,kamu:aku},tangan:{}}, opens=!stageCast||A.baru&&!A.mundur, same=here()===tempat&&!!stageCast;
+  if(A.baru&&!A.mundur&&same&&!calm()){ const f=$('<div class="placefade"></div>'); document.body.append(f); requestAnimationFrame(()=>f.classList.add('on')); await new Promise(r=>setTimeout(r,240)); setTimeout(()=>{ f.classList.remove('on'); setTimeout(()=>f.remove(),260); },90); }
+  dawn=malam==='subuh'; night=!!malam&&!dawn; stageThings=benda||[]; stageTears=!!tears;
+  const old=stageCast||[], keys=Object.keys(pemain), fresh=opens||!same||keys.length!==old.length||keys.some(k=>!old.find(a=>a.k===k));
+  stageCast=keys.map(k=>{ const o=!fresh&&old.find(a=>a.k===k), [x,z]=W.xz(...A.before[k]); return o||{k,x,z,dir:0,path:[]}; });
+  if(here()!==tempat) await travel(tempat,null); if(!stageCast) return; placeSolid();
+  const put=(a,q)=>{ [a.x,a.z]=W.xz(...q); a.path=[]; }, putMe=q=>{ const c=W.near(...W.xz(...q)); me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; me.path=[]; me.dir=0; };
+  const go=(a,q,run)=>{ const [x,z]=W.xz(...q), c=W.near(x,z), p=c&&W.route(a.x,a.z,[c])||[]; if(a===me&&c&&Math.hypot((c[0]-39.5)*.5-x,(c[1]-39.5)*.5-z)>.4) a.path=p; else a.path=[...p.slice(0,-1),[x,z]]; a.laju=run?4.6:2.5; };
+  const moves=A.mundur||calm()?[]:A.gerak, mv=k=>moves.find(m=>m.s===k&&(m.ke||m.dari)), sit=(a,k,where)=>{ const m=mv(k), to=A.after[k]; a.hold=A.tangan[k]||''; a.act=''; a.em=null; a.lihat=null;
+    if(m){ if(m.dari) where(a,m.dari); else if(fresh&&A.before[k]) where(a,A.before[k]); if(to) go(a,to,m.cepat); } else if(to&&(fresh||A.mundur||!a.path.length&&Math.hypot(a.x-W.xz(...to)[0],a.z-W.xz(...to)[1])>.6)) where(a,to); };
+  stageCast.forEach(a=>sit(a,a.k,put));
+  if(A.after.kamu){ if(!pulang) pulang=[me.x,me.z]; sit(me,'kamu',(a,q)=>putMe(q)); }
+  else { me.hold=me.act=''; me.em=null; me.lihat=null; if(pulang&&!fresh){ [me.x,me.z]=pulang; me.path=[]; pulang=null; } const mx=stageCast.reduce((s,a)=>s+a.x,0)/stageCast.length,mz=stageCast.reduce((s,a)=>s+a.z,0)/stageCast.length; if(Math.hypot(me.x-mx,me.z-mz)>3.4){ const c=W.near(mx+1.1,mz+1.1); if(c){ const p=W.route(me.x,me.z,[c]); if(p&&p.length<40) me.path=p; else { me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; } } } }
+  // who looks at whom, the reactions, the camera
+  const actor=k=>k==='kamu'?me:stageCast.find(a=>a.k===k), all=[...stageCast,me], says=A.siapa&&actor(A.siapa), t0=performance.now();
+  const spot=q=>typeof q==='string'?(q==='padi'?(()=>{ const p=(W.place.m.plots||[]).find(([i])=>S.plots[i]&&S.plots[i].no===1); return p?()=>W.xz(p[1],p[2]):null; })():(a=>a&&(()=>[a.x,a.z]))(actor(q))):q?()=>W.xz(...q):null;
+  all.forEach(a=>{ const k=a===me?'kamu':a.k, m=A.gerak.find(m=>m.s===k&&m.lihat); a.lihat=m?spot(m.lihat):says&&says!==a?()=>[says.x,says.z]:null; if(!a.path.length) hadap(a); });
+  if(says){ const [em,pose]=otomatis(A.rasa,A.teks); if(em) says.em={k:em,t:t0+120}; if(pose) says.act=pose; }
+  A.gerak.forEach(m=>{ const a=actor(m.s); if(a&&m.a!==undefined&&!A.mundur) a.em=m.a?{k:m.a,t:m.ke||m.dari?Infinity:t0+(m.t||0)}:null; if(a&&['doa','tunduk'].includes(m.a)){ a.act=m.a; a.em=null; } });
+  if(all.some(a=>a.em&&a.em.k==='kaget')) sfx.pop();
+  const mid=()=>[all.reduce((s,a)=>s+a.x,0)/all.length,all.reduce((s,a)=>s+a.z,0)/all.length], on=spot(A.sorot), walker=!says&&A.gerak.find(m=>m.ke||m.dari), main=on||(says?()=>{ const [x,z]=mid(); return [says.x*.75+x*.25,says.z*.75+z*.25]; }:walker?spot(walker.s):mid);
+  if(fresh&&!calm()){ kamera(mid,1); W.view.snap=true; } kamera(main,A.dekat||(on?1.3:says?(A.rasa==='sedih'?1.26:1.16):walker?1.2:1.08));
+  W.view.raise=says?Math.min(250,Math.max(130,innerHeight*.31))*.5:0; }
+/** turn to the one this person listens to, or to the middle of the others; faces stay visible */
+function hadap(a){ if(!stageCast) return; let q=a.lihat&&a.lihat(); if(!q){ const o=[...stageCast,me].filter(b=>b!==a); if(a!==me&&stageCast.length===1){ a.dir=0; return; } q=[o.reduce((s,b)=>s+b.x,0)/o.length,o.reduce((s,b)=>s+b.z,0)/o.length]; } const [du,dv]=W.uv(q[0]-a.x,q[1]-a.z); if(Math.hypot(du,dv)>.1) a.dir=dirOf(du,a.lihat&&a===me?dv:Math.max(dv,.25*Math.abs(du))); }
+/** one frame of the scene: walking, and the reaction that waits for the end of a walk */
+function stageTick(dt,t){ for(const a of [...stageCast,me]){ if(a!==me&&a.path&&a.path.length) W.advance(a,dt,a.laju||2.5); if(a.path&&a.path.length){ a.walks=1; continue; } if(a.walks){ a.walks=0; hadap(a); } if(a.em&&a.em.t===Infinity){ a.em.t=t; if(a.em.k==='kaget') sfx.pop(); } } }
+/** how somebody is drawn now: pose, height of a jump, shaking */
+function gaya(a,t){ const [hop,sway]=a.em?gerakan(a.em.k,t-a.em.t):[0,0], walks=a.path&&a.path.length; return {pose:a.pose||(walks?(a.hold?a.hold+':'+(1+Math.floor(t/130)%4):null):a.act||a.hold||null),hop:calm()?0:hop,sway:calm()?0:sway}; }
 
 /* what is solid here besides the painted things */
 function placeSolid(){ const p=here(),b=[]; if(p==='kebun'){ b.push(houseFr()); const e=npcAt(); if(e){ const [x,z]=evXZ(); b.push([x-.2,x+.2,z-.2,z+.2]); } if(S.chest){ const [x,z]=spotOf('peti'); b.push([x-.4,x+.4,z-.3,z+.3]); } }
@@ -153,7 +189,7 @@ function placeSolid(){ const p=here(),b=[]; if(p==='kebun'){ b.push(houseFr()); 
 
 /** everybody on screen now, the player last */
 export function people(){ const p=here(),out=[],add=(look,xz,o)=>out.push({look,x:xz[0],z:xz[1],dir:0,...o}); if(!p) return out; if(pouring) out.push(...pouring.cast); me.look=lookOf(S.avatar);
-  if(stageCast){ stageCast.forEach(a=>out.push({look:cerita.who(a.k).look,x:a.x,z:a.z,dir:a.dir|0,cast:1})); out.push(me); return out; }
+  if(stageCast){ const t=performance.now(); stageCast.forEach(a=>out.push({look:cerita.who(a.k).look,x:a.x,z:a.z,dir:a.dir|0,path:a.path,cast:1,k:a.k,em:a.em,hold:a.hold,...gaya(a,t)})); out.push({...me,...gaya(me,t),aku:1}); return out; }
   if(visiting){ out.push(me); return out; }
   const g=goal(),c=g&&g.c&&g.c.c&&g.p===p?g.c.c:null,cast=c?Object.keys(c.pemain):[]; if(c) cast.forEach(k=>add(cerita.who(k).look,spotOf(c.pemain[k]),{story:k===c.temui?g.c:1,mark:k===c.temui,npc:cerita.who(k)}));
   if(p==='kebun'){ if(hasBook()||introActive||S.name){ if(!cast.includes('kakek')) add(KAKEK.look,[doorXZ()[0]+1.7,doorXZ()[1]+.2],{kakek:1,npc:KAKEK}); const e=npcAt(); if(e) add(evLook(e),evXZ(),{ev:e,mark:1}); if(hasBook()&&e!==1&&!cast.includes('adik')&&!walkers.some(w=>w.no===1)) add(QUEST[1].look,W.xz(-9.4,1.4),{adik:1,dir:7,npc:QUEST[1]}); } }
@@ -184,7 +220,7 @@ export function draw(t){
   if(home&&dawn) tint='rgba(255,150,90,.2)'; else if(home) tint=`rgba(24,22,70,${eve?.4:h>=17?.16:.03})`; else if(inside) tint=`rgba(14,12,30,${hasBook()?Math.max(.1,.42-.05*lampCount()).toFixed(2):.58})`;   // dark and dusty; every lamp makes it lighter
   const P=people(), g0=goal(), g0here=g0&&g0.p===here(), plots=(W.place.m.plots||[]);
   const beds=g=>{ if(pouring) pouring.ground(g); plots.forEach(([i,u,v])=>{ const [x,z]=W.xz(u,v),q=S.plots[i]; if(q&&q.watered&&!(pouring&&pouring.has(i))){ g.fillStyle='rgba(40,24,14,.38)'; quadPath(g,x,z,1.25,.95); g.fill(); } if(!q&&!visiting){ const [X,Y]=W.px(x,z,.2); g.fillStyle='rgba(255,246,222,.75)'; g.fillRect(X-15,Y-3.5,30,7); g.fillRect(X-3.5,Y-15,7,30); } if(i===selPlot){ g.strokeStyle='#FFE07A'; g.lineWidth=4; g.setLineDash([14,9]); g.lineDashOffset=-t/30; quadPath(g,x,z,1.45,1.15); g.stroke(); g.setLineDash([]); } }); if(tapFx){ const a=(t-tapFx.t)/450; if(a>=1) tapFx=null; else { g.strokeStyle=`rgba(255,255,255,${(.9*(1-a)).toFixed(2)})`; g.lineWidth=4; g.beginPath(); g.ellipse(tapFx.X,tapFx.Y,10+a*22,(10+a*22)*.64,0,0,7); g.stroke(); } } };
-  W.setHour(night?20:h); W.draw(t,me,things(),P,g=>{
+  W.setHour(night?20:h); W.draw(t,focus(),things(),P,g=>{
     const vis=(X,Y,r=60)=>X>W.view.x-r&&X<W.view.x+W.view.w+r&&Y>W.view.y-r&&Y<W.view.y+W.view.h+r;
     if(!lite&&!inside){ if(!dark) for(let i=0;i<4;i++){ const X=(300+i*520+Math.sin(t/2300+i*2)*150)%2160,Y=420+i*230+Math.sin(t/1700+i)*70,s=butterflySprite(['#FFFFFF','#FFD23F','#F7A8C0','#BFE3FF'][i],Math.floor(t/140+i)%2); if(vis(X,Y)) g.drawImage(s.cv,X,Y,s.w*2.6,s.h*2.6); } else for(let i=0;i<16;i++){ const X=(140+i*297)%2100+Math.sin(t/900+i)*26,Y=(330+i*187)%1200+Math.cos(t/1100+i*1.7)*22,a=.3+.7*Math.abs(Math.sin(t/500+i*1.3)); if(vis(X,Y)){ g.fillStyle=`rgba(255,240,140,${a.toFixed(2)})`; g.beginPath(); g.arc(X,Y,2.6,0,7); g.fill(); } } }
     if(home){ if(!dawn&&(eve||h>=17)) (W.place.m.lamps||[]).forEach(([u,v])=>{ const [X,Y]=W.px(...W.xz(u,v),1.2); W.glow(g,X,Y,(eve?330:170)*(1+Math.sin(t/300)*.04),.85); }); }
@@ -197,9 +233,10 @@ export function draw(t){
     // crops: how far they are, thirsty or ripe
     if(!stageCast) plots.forEach(([i,u,v])=>{ const q=S.plots[i]; if(!q) return; const [X,Y]=W.px(...W.xz(u,v),1.35),st=stageOf(q),need=QUEST[q.no].days; if(!vis(X,Y)) return; g.fillStyle='#3b2218'; g.beginPath(); g.roundRect(X-36,Y-8,72,15,7); g.fill(); g.fillStyle='#6b4a34'; g.beginPath(); g.roundRect(X-33,Y-5,66,9,4); g.fill(); const w=66*Math.min(1,q.days/need); if(w>3){ g.fillStyle=st===4?'#7CD35E':'#F4B400'; g.beginPath(); g.roundRect(X-33,Y-5,w,9,4); g.fill(); } if(st===4) W.sign(g,X,Y-14,'Panen',t+i*300,'#7CD35E','#1d3b12',21); else if(!q.watered){ const b=Math.sin(t/300+i)*3; g.fillStyle='#4A9BE8'; g.strokeStyle='#3b2218'; g.lineWidth=3; g.beginPath(); g.moveTo(X,Y-40+b); g.bezierCurveTo(X+13,Y-24+b,X+10,Y-14+b,X,Y-14+b); g.bezierCurveTo(X-10,Y-14+b,X-13,Y-24+b,X,Y-40+b); g.stroke(); g.fill(); } });
     sparkles.forEach(s=>{ if(s.until<t) return; const q=plots.find(a=>a[0]===s.i); if(!q) return; const [X,Y]=W.px(...W.xz(q[1],q[2]),.6); for(let k=0;k<9;k++){ const a=k/9*6.283+t/300,r=40+(t/12+k*9)%34; g.fillStyle=k%2?'#FFF6A0':'#FFFFFF'; g.beginPath(); g.arc(X+Math.cos(a)*r,Y+Math.sin(a)*r*.6,4,0,7); g.fill(); } });
-    if(stageCast&&stageTears) P.forEach(p=>{ if(p!==me&&p.look!==CAST.adik.look) return; for(let k=0;k<4;k++){ const a=(t/900+k*.25)%1; g.globalAlpha=1-a; g.fillStyle='#8fd0ff'; g.strokeStyle='#2f6fa8'; g.lineWidth=1.5; g.beginPath(); g.ellipse(p._X+(k%2?13:-13)+(k%2?1:-1)*a*7,p._Y-66+a*34,3.4,5,0,0,7); g.fill(); g.stroke(); g.globalAlpha=1; } });
+    if(stageCast&&stageTears) P.forEach(p=>{ if(!p.aku&&p.look!==CAST.adik.look) return; for(let k=0;k<4;k++){ const a=(t/900+k*.25)%1; g.globalAlpha=1-a; g.fillStyle='#8fd0ff'; g.strokeStyle='#2f6fa8'; g.lineWidth=1.5; g.beginPath(); g.ellipse(p._X+(k%2?13:-13)+(k%2?1:-1)*a*7,p._Y-66+a*34,3.4,5,0,0,7); g.fill(); g.stroke(); g.globalAlpha=1; } });
     if(pouring){ pouring.draw(g); return; }
-    if(visiting||stageCast) return;
+    if(stageCast){ P.forEach(p=>{ if(p.hold==='lampu') W.glow(g,p._X,p._Y-52,120*(1+Math.sin(t/260)*.05),.42); }); P.forEach(p=>{ if(p.em) tanda(g,p._X,p._Y-100-(p.hop||0),p.em.k,t-p.em.t); }); return; }
+    if(visiting) return;
     // signs over places and people
     W.place.m.exits.forEach(e=>{ const [X,Y]=W.px(...W.xz(...e.at),.5),k=X<300?1:X>1860?-1:0,want=g0&&!g0here&&hop(here(),g0.p)===e.to; if(!openTo(e)||e.need==='huni'&&!want&&Math.hypot(me.x-W.xz(...e.at)[0],me.z-W.xz(...e.at)[1])>3.4) return; if(want) W.sign(g,X+k*70,Y-(e.door?146:54),'!',t,'#a9432f','#fff6de',32); W.sign(g,X+k*70,Y-(e.door?100:8),NAMES[e.to],0,'#fff6de','#3b2218',22); });
     if(here()==='kamar'&&!dlgBusy){ const [X,Y]=W.px(-2.45,-2.25,1.5); W.sign(g,X,Y,'Tidur',0,'#fff6de','#3b2218',22); if(canBuild()){ const [X2,Y2]=W.px(1.9,-3.05,1.7); W.sign(g,X2,Y2,'BANGUN',t,'#3FAE4C','#fff',22); } }
@@ -207,7 +244,7 @@ export function draw(t){
     if(here()==='desa'&&!(g0here)){ if(anyNewSeed()){ const [X,Y]=W.px(...W.xz(-3.7,-1.9),3.2); W.sign(g,X,Y,'BARU',t,'#E2483B','#fff',22); } }
     if(here()==='kampung') villagers().forEach((v,i)=>{ if(renoReady(v.no)){ const [X,Y]=W.px(...lots()[i],4.1); W.sign(g,X,Y,'BANTU',t,'#5B95E0','#fff',22); } });
     if(g0here&&g0.buku){ const [X,Y]=W.px(-3.75,-1.2,2.3); W.sign(g,X,Y,'!',t,'#a9432f','#fff6de',32); }
-    { const a=aimAt(); if(a){ const [X,Y]=W.px(...a.xz,.7),v=W.view,x0=v.x+46,x1=v.x+v.w-46,y0=v.y+v.top+50,y1=v.y+v.h-Math.max(v.cover,v.bottom)-46; if(X<x0-20||X>x1+20||Y<y0-20||Y>y1+20){ const cx=Math.max(x0,Math.min(x1,X)),cy=Math.max(y0,Math.min(y1,Y)),an=Math.atan2(Y-cy,X-cx),b=Math.sin(t/200)*5; g.save(); g.translate(cx+Math.cos(an)*b,cy+Math.sin(an)*b); g.fillStyle='#a9432f'; g.strokeStyle='#3b2218'; g.lineWidth=5; g.beginPath(); g.arc(0,0,30,0,7); g.stroke(); g.fill(); g.rotate(an); g.fillStyle='#fff6de'; g.beginPath(); g.moveTo(19,0); g.lineTo(-9,-15); g.lineTo(-3,0); g.lineTo(-9,15); g.closePath(); g.fill(); g.restore(); } } }
+    { const a=(!cam||cam.ikut)&&aimAt(); if(a){ const [X,Y]=W.px(...a.xz,.7),v=W.view,x0=v.x+46,x1=v.x+v.w-46,y0=v.y+v.top+50,y1=v.y+v.h-Math.max(v.cover,v.bottom)-46; if(X<x0-20||X>x1+20||Y<y0-20||Y>y1+20){ const cx=Math.max(x0,Math.min(x1,X)),cy=Math.max(y0,Math.min(y1,Y)),an=Math.atan2(Y-cy,X-cx),b=Math.sin(t/200)*5; g.save(); g.translate(cx+Math.cos(an)*b,cy+Math.sin(an)*b); g.fillStyle='#a9432f'; g.strokeStyle='#3b2218'; g.lineWidth=5; g.beginPath(); g.arc(0,0,30,0,7); g.stroke(); g.fill(); g.rotate(an); g.fillStyle='#fff6de'; g.beginPath(); g.moveTo(19,0); g.lineTo(-9,-15); g.lineTo(-3,0); g.lineTo(-9,15); g.closePath(); g.fill(); g.restore(); } } }
     P.forEach(p=>{ if(p.mark) W.sign(g,p._X,p._Y-112,'!',t+p.x*99,typeof p.ev==='string'?'#F4B400':'#fff6de',typeof p.ev==='string'?'#3b2218':'#a9432f',30); });
   },tint,beds); }
 export const lampCount=()=>SURAHS.filter(n=>S.solved[n]&&(!CERITA[n]||storiesDone(n))).length+(S.buku?1:0);
@@ -218,10 +255,11 @@ export function loop(t){
   raf=requestAnimationFrame(loop);
   if(!document.getElementById('farm')){cancelAnimationFrame(raf);return;}
   const dt=Math.min(100,t-lastT); lastT=t; if(!visiting) tickClock(dt); if(!here()) return;
-  steer(); moving=me.path.length>0; if(moving){ const end=W.advance(me,dt,perk(6)?5.2:3.9); if(t-lastStep>230){ sfx.step(); lastStep=t; }
+  steer(); moving=me.path.length>0; if(moving){ const end=W.advance(me,dt,stageCast?me.laju||2.8:perk(6)?5.2:3.9); if(cam&&!stageCast&&!cam.ikut) kamera(null); if(t-lastStep>230){ sfx.step(); lastStep=t; }
     // walking into an exit leads to the next place
     if(!stageCast){ const ex=W.place.m.exits.find(e=>{ const [x,z]=W.xz(...e.at); return !e.door&&Math.hypot(me.x-x,me.z-z)<.95; }); if(ex&&sawExit!==ex){ sawExit=ex; if(visiting&&!['kebun','lahan','kades'].includes(ex.to)){ me.path=[]; } else if(openTo(ex)){ me.path=[]; me.onArrive=null; if(ex.to==='dagang'){ S.at={s:'desa',...backFrom(ex)}; save(); hooks.worldEnter&&hooks.worldEnter(); return; } travel(ex.to,here()); return; } } else if(!ex) sawExit=null; }
     if(end){ if(!visiting&&!stageCast&&!held.size){ S.at={s:here(),x:me.x,z:me.z}; save(); } const f=me.onArrive; me.onArrive=null; f&&f(); } }
+  if(stageCast) stageTick(dt,t);
   walkers.slice().forEach(w=>{ if(W.advance(w,dt,2.3)){ walkers=walkers.filter(x=>x!==w); w.done&&w.done(); } });
   // a full-screen panel (lesson, shop, boss) hides the village, so don't spend frames on it
   const top=layer.firstElementChild; if(top&&top.classList.contains('panel')) return;
@@ -250,11 +288,12 @@ export function stepEvents(){
   else if(e===1) dialog(KAKEK,['Itu adikmu. Sepertinya dia mau bertanya sesuatu kepadamu.']);
   else if(typeof e==='number') dialog(KAKEK,[`Lihat! Ada warga datang: ${name}. Sepertinya dia sedang punya masalah. Kakek perlu istirahat. Kamu bantu, ya.`]);
   else dialog(BOSS[e].giver,[`${S.name}! ${S.name}! Tunggu, aku datang!`]);
-  startWalker(evLook(e),from,evXZ(),{e,no:gn&&typeof e==='string'?gn:null},()=>{ S.arrived[e]=true; save(); sfx.coin(); placeSolid();
+  const w=startWalker(evLook(e),from,evXZ(),{e,no:gn&&typeof e==='string'?gn:null},()=>{ S.arrived[e]=true; save(); sfx.coin(); placeSolid();
     if(dlgBusy) return;
     if(e===1) dialog(QUEST[e],['Kak {n}! Sini sebentar. Ketuk aku, ya.']);
     else if(typeof e==='number') dialog(QUEST[e],[`Halo! Aku ${name}. Bisa ke sini sebentar? Ketuk aku, ya.`]);
     else dialog(BOSS[e].giver,[`${S.name}, cepat ke sini! Ada kejadian besar! Ketuk aku.`]); });
+  if(!cam&&!me.path.length&&!calm()&&!layer.children.length){ kamera(()=>[w.x,w.z],1.15); const mine=cam; mine.ikut=1; setTimeout(()=>{ if(cam===mine) kamera(null); },2800); } // the camera shows who is coming
 }
 
 /* ---------- taps ---------- */
@@ -298,7 +337,7 @@ export function dialog(who,lines,actions){
   const d=document.getElementById('dlg'); if(!d) return;
   let i=0;
   const show=()=>{
-    const last=i===lines.length-1, l=typeof lines[i]==='string'?{t:lines[i]}:lines[i], w=l.who||who;
+    const last=i===lines.length-1, l=typeof lines[i]==='string'?{t:lines[i]}:lines[i], w=l.who||who; if(!stageCast) sorot(l.sorot);
     speak(d,w,fill(L10(l.t)),l.mood); const act=d.querySelector('.act');
     if(!last){const b=$(`<button class="btn">Lanjut ▸</button>`);b.onclick=()=>{i++;show();};act.append(b);}
     else{ (actions||[]).forEach(([label,fn,cls])=>{const b=$(`<button class="btn ${cls||''}">${esc(label)}</button>`);b.onclick=fn;act.append(b);}); if(!actions||!actions.length){const b=$(`<button class="btn ghost">Oke</button>`);b.onclick=idleDialog;act.append(b);} }
@@ -306,6 +345,8 @@ export function dialog(who,lines,actions){
   };
   show();
 }
+/** the camera shows what a line is about: {plot: i} or a ground point [x,z]; nothing = back to the player */
+function sorot(q){ if(visiting||!here()) return; const p=q&&q.plot!==undefined?(W.place.m.plots||[]).find(([i])=>i===q.plot):null, xz=p?W.xz(p[1],p[2]):Array.isArray(q)?q:null; if(!xz){ kamera(null); return; } kamera(()=>xz,1.35); W.view.raise=Math.min(250,Math.max(130,innerHeight*.31))*.6; if(p) sparkles=[{i:p[0],until:performance.now()+2600}]; }
 /** Put a speaker and their words in the box: the large portrait stands on the box, the words are typed out. who = null: the narrator. */
 function speak(d,who,full,mood){
   d.classList.remove('idle'); d.classList.toggle('narr',!who);
@@ -323,6 +364,7 @@ export function sayBox(who,text,{mood,next,prev,label,duo,skip,surat}){ dlgBusy=
   if(duo) duo.forEach((w,i)=>{ const c=$(`<canvas class="portrait bust duo d${i}" aria-hidden="true"></canvas>`); d.prepend(c); live(c,w.look||lookOf(w.av),'sedih',()=>false,false); });
   const act=d.querySelector('.act'),b=$(`<button class="btn green">${esc(label)}</button>`); b.onclick=next; act.append(b); if(skip){ const s=$(`<button class="btn ghost nvb skip">Lewati</button>`); s.onclick=skip; act.append(s); } if(prev){ const bk=$(`<button class="btn ghost nvb" aria-label="Kembali">◂</button>`); bk.onclick=prev; act.append(bk); } }
 export function idleDialog(){
+  if(!stageCast&&cam&&!cam.ikut) kamera(null);
   // Kakek Umar's welcome must end with its "Siap!" button: that is what lets the first villager (Bima) walk in.
   // Anything that replaced it (tapping the sign, a tree, an empty plot) comes back here on "Oke", so show it again.
   if(introActive&&document.getElementById('dlg')) return introDialog();
@@ -503,8 +545,7 @@ export function waterQuiz(no,finish){
       if(ok){got++;streak++;S.lv[e.q.w.a]=Math.min(3,lv(e.q.w.a)+1);save();sfx.water();fb.className='fb good';fb.textContent=pick(['Benar!','Hebat!','Pintar!']); if(streak>=3&&streak%3===0){comboPop(streak);voice('combo');}}
       else {streak=0;sfx.bad();fb.className='fb bad';fb.textContent='Tidak apa-apa, lihat jawaban yang hijau.';}
       e.ans={n,text:fb.textContent,cls:fb.className};
-      frame.querySelector('#wc').textContent=got; nav();
-      setTimeout(()=>{ if(pos===i&&i===H.length-1) advance(); }, ok?700:1400); });
+      frame.querySelector('#wc').textContent=got; nav(); }); // the player goes on with the button, in their own time (Ricky)
     nav(); };
   advance();
 }

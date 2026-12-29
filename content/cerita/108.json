@@ -34,12 +34,33 @@
     {
      "kata": "Ini kebunmu, Laila? Kecil sekali! Kebunku dua puluh kali lebih besar.",
      "siapa": "lestari",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "lestari",
+       "lihat": [
+        2.7,
+        -2.9
+       ]
+      }
+     ],
+     "sorot": [
+      2.2,
+      -3
+     ],
+     "dekat": 1.3
     },
     {
      "kata": "{n}, kebunku memang kecil. Apa aku harus malu?",
      "siapa": "laila",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "laila",
+       "dgn": "tunduk",
+       "a": "diam"
+      }
+     ]
     },
     {
      "tanya": "Ayat mana yang menyebut nikmat yang banyak?",
@@ -64,13 +85,29 @@
     {
      "kata": "Stroberi yang manis. Ibu. Teman-teman yang suka datang. Mata, tangan, kaki… Eh, banyak sekali!",
      "siapa": "laila",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "laila",
+       "dgn": "",
+       "a": "seru"
+      }
+     ]
     },
     {
      "kartu": "quran:16:18"
     },
     {
-     "narasi": "Lestari diam. Ia menunduk memandangi kakinya."
+     "narasi": "Lestari diam. Ia menunduk memandangi kakinya.",
+     "gerak": [
+      {
+       "s": "lestari",
+       "dgn": "tunduk",
+       "a": "diam"
+      }
+     ],
+     "sorot": "lestari",
+     "dekat": 1.45
     },
     {
      "kata": "Kebunku besar, tapi tidak ada yang pernah datang. Aku selalu memetik stroberi sendirian.",
@@ -93,7 +130,19 @@
     {
      "kata": "Duduk sini, Lestari. Stroberiku cukup untuk kita bertiga.",
      "siapa": "laila",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "lestari",
+       "dgn": "",
+       "a": "kilau",
+       "t": 500
+      },
+      {
+       "s": "laila",
+       "a": "hati"
+      }
+     ]
     }
    ],
    "selesai": "Besoknya, Lestari mengundang anak-anak memetik stroberi di kebunnya yang besar."
@@ -114,12 +163,24 @@
     {
      "kata": "Huh, aku kesal! Dari pagi Ibu menyuruhku terus: angkat jemuran, beli garam, sapu lantai.",
      "siapa": "laila",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "laila",
+       "a": "marah"
+      }
+     ]
     },
     {
      "kata": "Tadi salatku juga cepat-cepat, supaya bisa langsung main.",
      "siapa": "laila",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "laila",
+       "a": "keringat"
+      }
+     ]
     },
     {
      "tanya": "Kita salat karena siapa? Pilih ayatnya.",
@@ -139,7 +200,13 @@
     {
      "kata": "Karena Tuhanmu… Jadi bukan supaya cepat selesai, ya.",
      "siapa": "laila",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "laila",
+       "a": "ide"
+      }
+     ]
     },
     {
      "kata": "Iya. Allah sudah memberi kita banyak nikmat. Coba lihat, nikmat apa yang paling dekat denganmu?",
@@ -163,7 +230,9 @@
       0,
       0.5
      ],
-     "narasi": "Malamnya, di rumah Laila. Semua orang sudah beristirahat, tapi Ibu masih melipat baju."
+     "narasi": "Malamnya, di rumah Laila. Semua orang sudah beristirahat, tapi Ibu masih melipat baju.",
+     "sorot": "ibulaila",
+     "dekat": 1.35
     },
     {
      "kata": "Eh, Laila. Tidurlah dulu. Tinggal sedikit lagi, kok.",
@@ -173,7 +242,13 @@
     {
      "kata": "Dari tadi aku cuma menghitung pekerjaanku. Aku tidak melihat pekerjaan Ibu.",
      "siapa": "laila",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "laila",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kartu": "bukhari:5514",
@@ -183,12 +258,33 @@
     {
      "kata": "Bu, duduklah. Biar aku yang melipat. Maaf, tadi aku cemberut.",
      "siapa": "laila",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "laila",
+       "ke": [
+        0.2,
+        -1.2
+       ],
+       "lihat": "ibulaila"
+      }
+     ]
     },
     {
      "kata": "Terima kasih, Nak. Kamu juga nikmat dari Allah untuk Ibu.",
      "siapa": "ibulaila",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "ibulaila",
+       "a": "hati"
+      },
+      {
+       "s": "laila",
+       "a": "kilau",
+       "t": 400
+      }
+     ]
     }
    ],
    "selesai": "Paginya, Laila salat Subuh bersama Ibu, pelan-pelan dan tidak terburu-buru.",

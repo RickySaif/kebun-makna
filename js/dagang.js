@@ -375,8 +375,7 @@ function customer(st, done) {
       if (e.ans) { renderQ(host.querySelector('.qh'), e.q, null, e.ans); nav(); return; }
       renderQ(host.querySelector('.qh'), e.q, (good, ms, fb, n) => {
         if (good) { ok++; sfx.good(); fb.className = 'fb good'; fb.textContent = 'Benar!'; } else { sfx.bad(); fb.className = 'fb bad'; fb.textContent = 'Hampir! Yang benar yang hijau. Kita coba pertanyaan lain.'; }
-        e.ans = { n, text: fb.textContent, cls: fb.className }; nav();
-        setTimeout(() => { if (pos === i && i === H.length - 1) next(); }, good ? 900 : 1500);
+        e.ans = { n, text: fb.textContent, cls: fb.className }; nav(); // the player goes on with the button, in their own time (Ricky)
       });
       nav();
     };

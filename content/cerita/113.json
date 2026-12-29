@@ -26,7 +26,13 @@
     {
      "kata": "Krek… krek… begitu, Kak. Aku takut.",
      "siapa": "sekar",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "sekar",
+       "a": "getar"
+      }
+     ]
     },
     {
      "kata": "Maukah kamu menemani Sekar sebentar malam ini?",
@@ -50,12 +56,33 @@
       0.1,
       1.2
      ],
-     "narasi": "Malamnya, di rumah Nenek Sari. Dari jendela terdengar suara: krek… krek…"
+     "narasi": "Malamnya, di rumah Nenek Sari. Dari jendela terdengar suara: krek… krek…",
+     "gerak": [
+      {
+       "s": "sekar",
+       "a": "getar"
+      }
+     ],
+     "sorot": [
+      -2.5,
+      -2.6
+     ],
+     "dekat": 1.2
     },
     {
      "kata": "Itu suaranya! Nenek sudah mengajariku Al-Falaq. Kalau aku sudah berlindung, kenapa malamnya masih gelap?",
      "siapa": "sekar",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "sekar",
+       "a": "kaget",
+       "lihat": [
+        -2.5,
+        -2.6
+       ]
+      }
+     ]
     },
     {
      "tanya": "Ayat mana yang menyebut malam yang gelap?",
@@ -89,20 +116,69 @@
     {
      "kata": "Nek, nanti kita baca juga sebelum tidur, ya.",
      "siapa": "sekar",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "sekar",
+       "a": "hati"
+      }
+     ]
     },
     {
      "kata": "Sekarang kita lihat sama-sama, suara apa itu. Kakak bawa lampunya.",
      "siapa": "kamu",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "kamu",
+       "dgn": "lampu",
+       "a": "ide"
+      }
+     ]
     },
     {
-     "narasi": "Kamu mengangkat lampu ke dekat jendela. Ternyata ada ranting yang menggesek jendela setiap kali angin bertiup."
+     "narasi": "Kamu mengangkat lampu ke dekat jendela. Ternyata ada ranting yang menggesek jendela setiap kali angin bertiup.",
+     "gerak": [
+      {
+       "s": "kamu",
+       "ke": [
+        -2,
+        -1.6
+       ],
+       "lihat": [
+        -2.5,
+        -2.6
+       ],
+       "a": "seru"
+      },
+      {
+       "s": "sekar",
+       "ke": [
+        -0.9,
+        -0.7
+       ],
+       "lihat": [
+        -2.5,
+        -2.6
+       ]
+      }
+     ],
+     "sorot": [
+      -2.5,
+      -2.6
+     ],
+     "dekat": 1.35
     },
     {
      "kata": "Cuma ranting! Aku masih takut sedikit… tapi sekarang aku bisa tidur.",
      "siapa": "sekar",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "sekar",
+       "a": "lompat"
+      }
+     ]
     },
     {
      "pindah": "rumahsari",
@@ -121,12 +197,31 @@
       0.1,
       1.2
      ],
-     "narasi": "Subuh datang. Cahaya pertama masuk lewat jendela."
+     "narasi": "Subuh datang. Cahaya pertama masuk lewat jendela.",
+     "sorot": [
+      -2.5,
+      -2.6
+     ],
+     "dekat": 1.2
     },
     {
      "kata": "Kak, gelapnya pergi! Semalam kita berlindung kepada Tuhan yang menguasai subuh ini, ya?",
      "siapa": "sekar",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "sekar",
+       "ke": [
+        -1.5,
+        -1.1
+       ],
+       "lihat": [
+        -2.5,
+        -2.6
+       ],
+       "a": "lompat"
+      }
+     ]
     },
     {
      "kata": "Iya, Sekar. Kepada-Nya kita berlindung, waktu gelap dan waktu terang.",
@@ -176,10 +271,24 @@
     {
      "kata": "Lihat bunga matahari Sekar, {n}! Paling tinggi di kampung ini.",
      "siapa": "sari",
-     "rasa": "senang"
+     "rasa": "senang",
+     "sorot": [
+      -4.1,
+      -3.7
+     ],
+     "dekat": 1.3
     },
     {
-     "narasi": "Di sebelahnya, bunga Adik masih kecil. Adik diam saja."
+     "narasi": "Di sebelahnya, bunga Adik masih kecil. Adik diam saja.",
+     "gerak": [
+      {
+       "s": "adik",
+       "dgn": "tunduk",
+       "a": "diam"
+      }
+     ],
+     "sorot": "adik",
+     "dekat": 1.4
     },
     {
      "pindah": "kampung",
@@ -218,20 +327,59 @@
      "aku": [
       -5.2,
       -1.7
-     ]
+     ],
+     "sorot": [
+      -2.6,
+      -4.4
+     ],
+     "dekat": 1.25
     },
     {
      "kata": "Kak, bungaku layu! Potnya ada di tempat yang gelap. Siapa yang memindahkannya?",
      "siapa": "sekar",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "sekar",
+       "a": "kaget"
+      }
+     ]
     },
     {
-     "narasi": "Adik menarik bajumu dan berbisik."
+     "narasi": "Adik menarik bajumu dan berbisik.",
+     "gerak": [
+      {
+       "s": "kamu",
+       "ke": [
+        -2.1,
+        -1.4
+       ],
+       "lihat": "adik"
+      },
+      {
+       "s": "adik",
+       "ke": [
+        -2.7,
+        -2
+       ],
+       "lihat": "kamu",
+       "a": "keringat"
+      }
+     ],
+     "sorot": "adik",
+     "dekat": 1.35
     },
     {
      "kata": "Aku yang memindahkannya, Kak. Aku cuma ingin punyaku juga dipuji.",
      "siapa": "adik",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "adik",
+       "a": "keringat",
+       "lihat": "kamu"
+      }
+     ]
     },
     {
      "tanya": "Ayat mana yang menyebut orang yang dengki?",
@@ -251,7 +399,13 @@
     {
      "kata": "Jadi… orang yang dengki itu aku?",
      "siapa": "adik",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "adik",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Rasa iri bisa datang kepada siapa saja. Tapi jangan diikuti sampai merugikan orang lain. Kalau rasa itu datang, mintalah kepada Allah.",
@@ -308,12 +462,28 @@
     {
      "kata": "Sekar, maaf. Aku yang memindahkan bungamu, karena aku iri.",
      "siapa": "adik",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "adik",
+       "ke": [
+        -3.8,
+        -2.7
+       ],
+       "lihat": "sekar"
+      }
+     ]
     },
     {
      "kata": "Aku tadi sedih sekali. Tapi terima kasih sudah jujur. Kita siram dua-duanya, yuk. Punyamu juga!",
      "siapa": "sekar",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "sekar",
+       "a": "ide"
+      }
+     ]
     },
     {
      "kartu": "bukhari:12"
@@ -321,7 +491,18 @@
     {
      "kata": "Kalau bunga Sekar tinggi, aku ikut senang. Nanti punyaku menyusul!",
      "siapa": "adik",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "adik",
+       "a": "lompat"
+      },
+      {
+       "s": "sekar",
+       "a": "hati",
+       "t": 300
+      }
+     ]
     }
    ],
    "selesai": "Beberapa hari kemudian, dua bunga matahari berdiri di dekat jendela rumah Nenek Sari.",

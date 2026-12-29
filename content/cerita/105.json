@@ -34,12 +34,29 @@
     {
      "kata": "{n}, lihat kebun semangkaku! Bondan dan gengnya menginjak-injaknya.",
      "siapa": "rina",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "rina",
+       "a": "diam"
+      }
+     ],
+     "sorot": [
+      6.4,
+      4.3
+     ],
+     "dekat": 1.3
     },
     {
      "kata": "Ayo kita balas! Kita rusak juga kebun mereka. Biar mereka tahu siapa yang paling kuat!",
      "siapa": "gilang",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "gilang",
+       "a": "marah"
+      }
+     ]
     },
     {
      "tanya": "Ayat mana yang menyebut pasukan bergajah?",
@@ -65,7 +82,13 @@
     {
      "kata": "Jadi kita diam saja?",
      "siapa": "gilang",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "gilang",
+       "a": "marah"
+      }
+     ]
     },
     {
      "kata": "Tidak. Kita ceritakan kepada Pak Kades, supaya kebun ini diperbaiki. Tapi kita tidak ikut merusak.",
@@ -76,17 +99,38 @@
      "kartu": "bukhari:5649"
     },
     {
-     "narasi": "Gilang menarik napas panjang. Sekali, dua kali. Tangannya tidak mengepal lagi."
+     "narasi": "Gilang menarik napas panjang. Sekali, dua kali. Tangannya tidak mengepal lagi.",
+     "gerak": [
+      {
+       "s": "gilang",
+       "dgn": "tunduk",
+       "a": "diam"
+      }
+     ],
+     "sorot": "gilang",
+     "dekat": 1.4
     },
     {
      "kata": "Menahan marah ternyata lebih susah daripada berkelahi.",
      "siapa": "gilang",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "gilang",
+       "dgn": ""
+      }
+     ]
     },
     {
      "kata": "Berarti kamu benar-benar kuat, Gilang. Temani aku ke rumah Pak Kades, ya.",
      "siapa": "rina",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "rina",
+       "a": "lompat"
+      }
+     ]
     }
    ],
    "selesai": "Pak Kades mendengarkan cerita Rina, lalu memanggil Bondan dan orang tuanya."
@@ -124,12 +168,21 @@
     {
      "kata": "{n}, geng Bondan sudah bubar. Sekarang tidak ada yang mau bermain dengannya.",
      "siapa": "rina",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "sorot": "bondan",
+     "dekat": 1.25
     },
     {
      "kata": "Dulu semua orang takut kepadaku. Sekarang tidak ada yang menyapaku.",
      "siapa": "bondan",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "bondan",
+       "dgn": "tunduk",
+       "a": "diam"
+      }
+     ]
     },
     {
      "tanya": "Ayat mana yang menceritakan akhir pasukan bergajah?",
@@ -166,17 +219,43 @@
     {
      "kata": "Assalamu'alaikum, Bondan.",
      "siapa": "rina",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "rina",
+       "ke": [
+        4.6,
+        3.6
+       ]
+      },
+      {
+       "s": "bondan",
+       "dgn": "",
+       "a": "seru"
+      }
+     ]
     },
     {
      "kata": "Wa'alaikumussalam… Rina, maaf. Aku merusak kebunmu supaya kelihatan kuat.",
      "siapa": "bondan",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "bondan",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Kalau begitu, pakai tenagamu untuk menanam lagi. Ayo!",
      "siapa": "rina",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "rina",
+       "a": "lompat"
+      }
+     ]
     },
     {
      "pindah": "hutan",
@@ -204,12 +283,34 @@
        ]
       ]
      ],
-     "narasi": "Kalian menanam lagi bersama-sama. Beberapa minggu kemudian…"
+     "narasi": "Kalian menanam lagi bersama-sama. Beberapa minggu kemudian…",
+     "gerak": [
+      {
+       "s": "bondan",
+       "a": "kilau"
+      },
+      {
+       "s": "rina",
+       "a": "kilau",
+       "t": 300
+      }
+     ],
+     "sorot": [
+      6.4,
+      4.3
+     ],
+     "dekat": 1.25
     },
     {
      "kata": "Lihat, semangkanya sudah besar! Sekarang aku yang menjaganya.",
      "siapa": "bondan",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "bondan",
+       "a": "lompat"
+      }
+     ]
     }
    ],
    "selesai": "Semangka pertama dibelah bersama-sama. Potongan paling besar untuk Bondan."

@@ -26,7 +26,13 @@
     {
      "kata": "Kita juara! Desa seberang payah. Panen mereka cuma sedikit!",
      "siapa": "agus",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "agus",
+       "a": "lompat"
+      }
+     ]
     },
     {
      "pindah": "desa",
@@ -58,12 +64,28 @@
        ]
       ]
      ],
-     "narasi": "Sebuah gerobak berhenti di alun-alun. Seorang petani dari desa seberang turun. Kepalanya menunduk."
+     "narasi": "Sebuah gerobak berhenti di alun-alun. Seorang petani dari desa seberang turun. Kepalanya menunduk.",
+     "gerak": [
+      {
+       "s": "rustam",
+       "dari": [
+        3.2,
+        3.8
+       ]
+      }
+     ],
+     "sorot": "rustam"
     },
     {
      "kata": "Assalamu'alaikum. Saya Pak Rustam. Tanaman kami rusak karena banjir. Boleh kami minta sedikit benih?",
      "siapa": "rustam",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "rustam",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Nah, benar, kan? Mereka memang tidak bisa bertani.",
@@ -94,7 +116,13 @@
     {
      "kata": "Jadi… aku menyombongkan sesuatu yang bukan buatanku?",
      "siapa": "agus",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "agus",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kartu": "quran:31:18"
@@ -102,7 +130,17 @@
     {
      "kata": "Pak Rustam, maafkan aku. Tadi aku mengejek desa Bapak.",
      "siapa": "agus",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "agus",
+       "ke": [
+        -0.4,
+        4.7
+       ],
+       "lihat": "rustam"
+      }
+     ]
     },
     {
      "kata": "Tidak apa-apa, Nak. Doakan panen kami berikutnya, ya.",
@@ -112,7 +150,18 @@
     {
      "kata": "Aamiin! Biar aku yang mengangkat karung benihnya ke gerobak.",
      "siapa": "agus",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "agus",
+       "ke": [
+        1.5,
+        4.5
+       ],
+       "cepat": 1,
+       "a": "lompat"
+      }
+     ]
     }
    ],
    "selesai": "Agus ikut ke desa seberang dan tinggal sehari untuk membantu menanam."
@@ -154,10 +203,33 @@
     {
      "kata": "Lihat pialanya, {n}! Di bawahnya akan kutulis: PAK KADES, PEMENANG LOMBA PANEN.",
      "siapa": "kades",
-     "rasa": "senang"
+     "rasa": "senang",
+     "sorot": [
+      -3,
+      4.7
+     ],
+     "dekat": 1.35
     },
     {
-     "narasi": "Pak Joko dan Bu Wati saling memandang. Mereka tidak berkata apa-apa."
+     "narasi": "Pak Joko dan Bu Wati saling memandang. Mereka tidak berkata apa-apa.",
+     "gerak": [
+      {
+       "s": "joko",
+       "a": "diam",
+       "lihat": "wati"
+      },
+      {
+       "s": "wati",
+       "a": "diam",
+       "lihat": "joko",
+       "t": 350
+      }
+     ],
+     "sorot": [
+      0.1,
+      4.5
+     ],
+     "dekat": 1.35
     },
     {
      "kata": "Pak Kades, siapa saja yang menanam dan memanen waktu itu?",
@@ -187,7 +259,13 @@
     {
      "kata": "Memohon ampun? Padahal aku sedang menang…",
      "siapa": "kades",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "kades",
+       "a": "tanya"
+      }
+     ]
     },
     {
      "kata": "Waktu menang, kita mudah lupa bahwa semuanya dari Allah. Rasulullah ﷺ mengamalkan ayat ini dalam salatnya.",
@@ -201,17 +279,44 @@
     {
      "kata": "Astagfirullah. Tadi aku ingin dipuji sendirian.",
      "siapa": "kades",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "kades",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Pak Joko, Bu Wati, panen ini hasil kerja kalian juga. Terima kasih.",
      "siapa": "kades",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "kades",
+       "ke": [
+        -1.5,
+        4.5
+       ],
+       "lihat": "joko"
+      }
+     ]
     },
     {
      "kata": "Sama-sama, Pak. Alhamdulillah, kita diberi panen yang baik.",
      "siapa": "joko",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "joko",
+       "a": "hati"
+      },
+      {
+       "s": "wati",
+       "a": "kilau",
+       "t": 300
+      }
+     ]
     }
    ],
    "selesai": "Di bawah piala itu sekarang tertulis: Alhamdulillah. Panen seluruh warga desa."

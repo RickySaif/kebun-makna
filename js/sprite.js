@@ -6,7 +6,7 @@ export const SW = 104, SH = 136, FOOT = 118;            // canvas size and the f
 const EL = 40 * Math.PI / 180, SI = Math.sin(EL), CO = Math.cos(EL), K = 74, INK = '#3b2218';
 const cache = new Map();
 /** Arms and the thing in the hands while watering (js/menyiram.js). bawa/tuang: watering can level/tilted (B = the big golden one);
- *  ciduk/lempar: a ladle dipped/flung; ember/ayunL,ayunR/buang: a bucket held, swung back on the left or right, emptied; sorak: arms up; lap: wiping the brow. */
+ *  ciduk/lempar: a ladle dipped/flung; ember/ayunL,ayunR/buang: a bucket held, swung back on the left or right, emptied; sorak: arms up; lap: wiping the brow. In the stories (js/adegan.js): lampu, buku, doa (hands raised in prayer), tunduk (head down). */
 function armsAndTool(pose, up, add, sleeve, skin) {
   const arm = (q, h) => { const a = [q * .22, .64 + up, .02]; add(a.map((v, i) => v + (h[i] - v) * .35), [.075, .1, .1], sleeve); add(a.map((v, i) => v + (h[i] - v) * .7), [.062, .07, .085], sleeve); add(h, [.06, .06, .06], skin); };
   const both = (x, y, z) => { arm(-1, [-x, y + up, z]); arm(1, [x, y + up, z]); };
@@ -16,6 +16,10 @@ function armsAndTool(pose, up, add, sleeve, skin) {
   else if (pose === 'ciduk' || pose === 'lempar') { const h = pose === 'ciduk' ? [.14, .36 + up, .32] : [.12, .8 + up, .4]; arm(-1, [-.27, .44 + up, .06]); arm(1, h); add([h[0], h[1] - .02, h[2] + .1], [.022, .022, .08], '#8a5a34'); add([h[0], h[1] - .04, h[2] + .2], [.08, .06, .08], '#B07A45'); if (pose === 'ciduk') add([h[0], h[1], h[2] + .2], [.055, .03, .055], '#5FB4F0'); }
   else if (/^(ember|ayun[LR]|buang)$/.test(pose)) { const sw = pose === 'ayunR' ? 1 : pose === 'ayunL' ? -1 : 0, [y, z, x] = pose === 'ember' ? [.44, .36, 0] : sw ? [.48, .02, .36 * sw] : [.72, .42, 0]; if (sw) { arm(-sw, [.12 * sw, y + .1 + up, .2]); arm(sw, [x - .04 * sw, y + .12 + up, z + .06]); } else both(.17, y + .04, z - .04);
     add([x, y + up, z], [.15, .14, .15], '#A9713D'); add([x, y + .03 + up, z], [.158, .03, .158], '#6E4426'); if (pose === 'buang') add([x, y + .03 + up, z + .1], [.11, .1, .07], '#4a2f1c'); else add([x, y + .12 + up, z], [.12, .035, .12], '#5FB4F0'); }
+  else if (pose === 'doa') both(.1, .7, .25);
+  else if (pose === 'tunduk') both(.1, .4, .2);
+  else if (pose === 'buku') { both(.15, .56, .27); add([0, .58 + up, .32], [.17, .035, .12], '#8a3f2e'); add([0, .605 + up, .32], [.145, .03, .1], '#F6EBCF'); }
+  else if (pose === 'lampu') { arm(-1, [-.27, .44 + up, .06]); arm(1, [.24, .86 + up, .24]); add([.24, .8 + up, .28], [.03, .05, .03], '#6E4426'); add([.24, .69 + up, .28], [.085, .1, .085], '#FFD36B'); add([.24, .6 + up, .28], [.085, .03, .085], '#6E4426'); }
   else if (pose === 'sorak') both(.42, 1.2, .04);
   else { arm(-1, [-.27, .44 + up, .06]); arm(1, [.19, 1.13 + up, .24]); }
 }
@@ -28,7 +32,7 @@ function parts(L, f) {
   add([0, .56 + up, 0], [.215, .25, .175], top); add([0, .5 + up, .02], [.2, .16, .175], top);
   if (pose) armsAndTool(pose, up, add, shade(top, -.05), skin); else for (const q of [-1, 1]) { const z = -q * s * .14; add([q * .24, .58 + up, z * .5 + .01], [.075, .15, .08], shade(top, -.05)); add([q * .28, .42 + up, z + .03], [.062, .062, .062], skin); }
   if (L.sash) add([0, .62 + up, .02], [.222, .05, .185], L.sash);
-  const hy = 1.03 + up; add([0, hy, 0], [.285, .275, .27], skin, { head: 1 });
+  const hy = (pose === 'tunduk' ? .93 : 1.03) + up; add([0, hy, 0], [.285, .275, .27], skin, { head: 1 });
   if (hij) { add([0, hy + .035, -.055], [.325, .325, .29], hij, { cap: 1 }); add([0, .77 + up, .02], [.285, .15, .235], hij, { cap: 1 }); if ((L.style | 0) === 1) add([0, .64 + up, 0], [.3, .2, .24], hij); }
   else if (L.hat) { add([0, hy + .03, -.05], [.3, .27, .275], hair, { cap: 1 }); }
   else { const cut = (L.style | 0) === 3 && !girl; add([0, hy + .055, -.05], cut ? [.295, .26, .275] : [.315, .285, .29], hair, { cap: 1 }); if (!girl && (L.style | 0) === 2) for (let i = 0; i < 7; i++) add([Math.cos(i * .9) * .2, hy + .2 + (i % 2) * .04, Math.sin(i * .9) * .2 - .03], [.11, .1, .11], hair);

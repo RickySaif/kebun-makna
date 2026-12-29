@@ -17,7 +17,13 @@
     {
      "kata": "{n}, aku sudah menyiapkan banyak makanan. Tapi anak-anak yatim itu tidak mau masuk.",
      "siapa": "darto",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "darto",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "pindah": "kampung",
@@ -36,12 +42,31 @@
       -0.1,
       -2.3
      ],
-     "narasi": "Kamu menemukan mereka berdiri jauh dari rumah Pak Darto."
+     "narasi": "Kamu menemukan mereka berdiri jauh dari rumah Pak Darto.",
+     "gerak": [
+      {
+       "s": "kamu",
+       "dari": [
+        2.4,
+        -1.7
+       ]
+      }
+     ]
     },
     {
      "kata": "Dulu Pak Darto membentak kami di depan orang banyak. Kami takut dibentak lagi.",
      "siapa": "udin",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "udin",
+       "a": "getar"
+      },
+      {
+       "s": "siti",
+       "a": "getar"
+      }
+     ]
     },
     {
      "kata": "Aku mengerti. Aku dan Ara juga yatim.",
@@ -82,12 +107,27 @@
       0.5,
       7.2
      ],
-     "narasi": "Kamu kembali dan menceritakannya kepada Pak Darto."
+     "narasi": "Kamu kembali dan menceritakannya kepada Pak Darto.",
+     "gerak": [
+      {
+       "s": "kamu",
+       "dari": [
+        1.9,
+        8
+       ]
+      }
+     ]
     },
     {
      "kata": "Jadi makanan saja tidak cukup. Mereka masih ingat wajahku yang marah.",
      "siapa": "darto",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "darto",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Kalau begitu, mulailah dari wajah Bapak.",
@@ -118,12 +158,36 @@
       0,
       -2.2
      ],
-     "narasi": "Pak Darto mendatangi mereka sendiri. Ia berjongkok, lalu tersenyum."
+     "narasi": "Pak Darto mendatangi mereka sendiri. Ia berjongkok, lalu tersenyum.",
+     "gerak": [
+      {
+       "s": "darto",
+       "dari": [
+        3.2,
+        -2.4
+       ]
+      },
+      {
+       "s": "udin",
+       "a": "getar"
+      },
+      {
+       "s": "siti",
+       "a": "getar"
+      }
+     ],
+     "sorot": "darto"
     },
     {
      "kata": "Nak, maafkan Bapak. Dulu Bapak kasar sekali. Maukah kalian makan bersama Bapak?",
      "siapa": "darto",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "darto",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Bapak tidak akan membentak lagi?",
@@ -160,7 +224,18 @@
       0.8,
       1.9
      ],
-     "narasi": "Sore itu, meja panjang Pak Darto ramai. Ara duduk di sebelah Siti."
+     "narasi": "Sore itu, meja panjang Pak Darto ramai. Ara duduk di sebelah Siti.",
+     "gerak": [
+      {
+       "s": "adik",
+       "a": "kilau"
+      },
+      {
+       "s": "udin",
+       "a": "kilau",
+       "t": 300
+      }
+     ]
     },
     {
      "kartu": "bukhari:5546"
@@ -168,12 +243,29 @@
     {
      "kata": "Pak, boleh tambah buburnya?",
      "siapa": "udin",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "udin",
+       "a": "lompat"
+      }
+     ]
     },
     {
      "kata": "Boleh! Tambah sebanyak yang kamu mau.",
      "siapa": "darto",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "darto",
+       "a": "hati"
+      },
+      {
+       "s": "siti",
+       "a": "lompat",
+       "t": 400
+      }
+     ]
     }
    ],
    "selesai": "Sejak hari itu, rumah Pak Darto tidak pernah sepi.",
@@ -207,7 +299,13 @@
     {
      "kata": "Wah, tidak bisa. Permisi, aku mau salat dulu. Mushola sedang ramai, biar semua melihat betapa rajinnya aku!",
      "siapa": "wiryo",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "wiryo",
+       "a": "kilau"
+      }
+     ]
     },
     {
      "tanya": "Ayat mana yang menyebut orang yang enggan membantu?",
@@ -235,7 +333,17 @@
     {
      "kata": "Ah, aku tidak begitu. Sudah, ya!",
      "siapa": "wiryo",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "wiryo",
+       "ke": [
+        1.4,
+        4.4
+       ],
+       "cepat": 1
+      }
+     ]
     },
     {
      "pindah": "desa",
@@ -259,7 +367,22 @@
        ]
       ]
      ],
-     "narasi": "Sorenya, jalan ke Kampung sepi. Ada ranting berduri di tengah jalan. Pak Wiryo datang sendirian."
+     "narasi": "Sorenya, jalan ke Kampung sepi. Ada ranting berduri di tengah jalan. Pak Wiryo datang sendirian.",
+     "gerak": [
+      {
+       "s": "wiryo",
+       "dari": [
+        -0.6,
+        5.7
+       ],
+       "a": "seru"
+      }
+     ],
+     "sorot": [
+      -0.9,
+      7.2
+     ],
+     "dekat": 1.25
     },
     {
      "kata": "Duri… Ini bisa melukai kaki orang. Tapi di sini sepi. Tidak ada yang akan memujiku.",
@@ -267,7 +390,22 @@
      "rasa": "biasa"
     },
     {
-     "narasi": "Pak Wiryo berdiri lama. Lalu ia membungkuk."
+     "narasi": "Pak Wiryo berdiri lama. Lalu ia membungkuk.",
+     "gerak": [
+      {
+       "s": "wiryo",
+       "ke": [
+        -1.4,
+        7.3
+       ],
+       "dgn": "tunduk"
+      }
+     ],
+     "sorot": [
+      -0.9,
+      7.2
+     ],
+     "dekat": 1.4
     },
     {
      "pindah": "desa",
@@ -291,12 +429,30 @@
        ]
       ]
      ],
-     "narasi": "Ranting itu sekarang ada di pinggir jalan. Baru setelah itu, Pak Wiryo melihatmu."
+     "narasi": "Ranting itu sekarang ada di pinggir jalan. Baru setelah itu, Pak Wiryo melihatmu.",
+     "sorot": [
+      -2.2,
+      7
+     ],
+     "dekat": 1.3
     },
     {
      "kata": "Pak Wiryo, Rasulullah ﷺ pernah bercerita tentang orang yang berbuat seperti Bapak barusan.",
      "siapa": "kamu",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "kamu",
+       "ke": [
+        -0.1,
+        6.4
+       ]
+      },
+      {
+       "s": "wiryo",
+       "a": "kaget"
+      }
+     ]
     },
     {
      "kartu": "bukhari:2292"
@@ -304,7 +460,13 @@
     {
      "kata": "Padahal tidak ada yang melihatnya memungut duri itu…",
      "siapa": "wiryo",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "wiryo",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Allah melihatnya, Pak. Itu sudah cukup.",
@@ -314,7 +476,13 @@
     {
      "kata": "Hatiku malah lebih tenang begini. Sekarang aku mau mengantar cangkul untuk Pak Joko.",
      "siapa": "wiryo",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "wiryo",
+       "a": "hati"
+      }
+     ]
     }
    ],
    "selesai": "Paginya, Pak Joko menemukan cangkul di depan rumahnya. Tidak ada nama di situ.",
@@ -361,7 +529,12 @@
     {
      "kata": "Ibu ingin mengantar sop. Tapi sopnya hanya cukup untuk keluarga Ibu.",
      "siapa": "rahma",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "sorot": [
+      -8.2,
+      6
+     ],
+     "dekat": 1.35
     },
     {
      "tanya": "Ayat mana yang menyebut memberi makan orang miskin?",
@@ -394,17 +567,40 @@
     {
      "kata": "Tambah airnya! Sederhana sekali. Sekarang cukup untuk dua rumah.",
      "siapa": "rahma",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "rahma",
+       "a": "lompat"
+      }
+     ],
+     "sorot": [
+      -8.6,
+      6
+     ],
+     "dekat": 1.35
     },
     {
      "kata": "Aku yang bawa mangkuknya! Pelan-pelan, supaya tidak tumpah.",
      "siapa": "adik",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "adik",
+       "a": "lompat"
+      }
+     ]
     },
     {
      "kata": "Aku ajak tetangga yang lain, ya. Siapa tahu ada yang punya nasi.",
      "siapa": "kamu",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "kamu",
+       "a": "ide"
+      }
+     ]
     }
    ],
    "selesai": "Malam itu, keluarga Pak Amin makan sop hangat. Besoknya, tetangga lain datang membawa nasi dan telur."

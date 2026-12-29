@@ -17,7 +17,13 @@
     {
      "kata": "Kak, tadi ada anak lain yang digandeng ayahnya pulang.",
      "siapa": "adik",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "adik",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Sekarang siapa yang menjaga kita, Kak?",
@@ -48,7 +54,9 @@
     {
      "kata": "Rabb itu yang merawat dan menumbuhkan sedikit demi sedikit. Padi kita dirawat-Nya. Kita juga.",
      "siapa": "kamu",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "sorot": "padi",
+     "dekat": 1.3
     },
     {
      "kata": "Ingat ar-Rāghib al-Aṣfahānī, ulama bahasa sekitar seribu tahun yang lalu? Ia menghubungkan kata Rabb dengan tarbiyah: menumbuhkan sedikit demi sedikit, sampai sempurna.",
@@ -63,7 +71,13 @@
     {
      "kata": "Kalau begitu, waktu kita sedang susah, Allah juga sedang menumbuhkan kita, Kak?",
      "siapa": "adik",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "adik",
+       "a": "tanya"
+      }
+     ]
     },
     {
      "kata": "Kakak percaya begitu, Dik. Padi juga kena panas dan hujan sebelum berisi. Kita boleh sedih, dan Allah tetap merawat kita.",
@@ -81,7 +95,13 @@
     {
      "kata": "Jadi Allah merawat kita. Dia juga memberi kita Kakek, dan Kakak.",
      "siapa": "adik",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "adik",
+       "a": "hati"
+      }
+     ]
     }
    ],
    "selesai": "Adik menggandeng tanganmu dan ikut menyiram kebun."
@@ -102,7 +122,15 @@
     {
      "kata": "Kak… aku sedih. Tapi aku tidak tahu kenapa.",
      "siapa": "adik",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "adik",
+       "dgn": "tunduk",
+       "a": "diam"
+      }
+     ],
+     "dekat": 1.35
     },
     {
      "kata": "Kalau ditanya, aku cuma bisa diam.",
@@ -112,7 +140,16 @@
     {
      "kata": "Tidak apa-apa. Tidak semua rasa harus bisa dijelaskan.",
      "siapa": "kamu",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "kamu",
+       "ke": [
+        -1.7,
+        -0.5
+       ]
+      }
+     ]
     },
     {
      "tanya": "Ayat mana yang bisa Adik ucapkan, walaupun ia tidak bisa menjelaskan sedihnya?",
@@ -137,7 +174,13 @@
     {
      "kata": "Jadi aku boleh bilang begitu saja kepada Allah?",
      "siapa": "adik",
-     "rasa": "biasa"
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "adik",
+       "dgn": ""
+      }
+     ]
     },
     {
      "kata": "Boleh. Allah Maha Mengetahui isi hatimu.",
@@ -197,7 +240,18 @@
     {
      "kata": "Aku tahu! Aku mau lari mengambil air, lalu mengantarkannya ke Kakek. Olahraga dan menolong sekaligus!",
      "siapa": "adik",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "adik",
+       "ke": [
+        -0.4,
+        0.5
+       ],
+       "cepat": 1,
+       "a": "lompat"
+      }
+     ]
     }
    ],
    "selesai": "Kakek senang menerima air dari Adik. Sorenya, Adik membentangkan sajadah Ayah di mushola. Satu lampu lagi menyala."

@@ -19,12 +19,45 @@
    },
    "langkah": [
     {
-     "narasi": "Pak Joko, petani yang kakinya penuh lumpur, duduk di sebelah Juragan Tono. Tono menyuruhnya pindah."
+     "narasi": "Pak Joko, petani yang kakinya penuh lumpur, duduk di sebelah Juragan Tono. Tono menyuruhnya pindah.",
+     "gerak": [
+      {
+       "s": "joko",
+       "ke": [
+        -2.4,
+        1.2
+       ],
+       "dari": [
+        -4,
+        2.3
+       ]
+      },
+      {
+       "s": "tono",
+       "a": "marah",
+       "t": 900
+      }
+     ],
+     "sorot": "joko"
     },
     {
      "kata": "Aku lebih baik dari dia. Lihat kakinya, penuh tanah!",
      "siapa": "tono",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "joko",
+       "ke": [
+        -3.1,
+        1.8
+       ],
+       "a": "diam"
+      },
+      {
+       "s": "tono",
+       "a": "marah"
+      }
+     ]
     },
     {
      "kata": "Juragan, ada yang pernah berkata begitu juga. Namanya Iblis.",
@@ -56,7 +89,16 @@
      ]
     },
     {
-     "narasi": "Juragan Tono diam. Ia memandangi karung-karung benihnya."
+     "narasi": "Juragan Tono diam. Ia memandangi karung-karung benihnya.",
+     "gerak": [
+      {
+       "s": "tono",
+       "dgn": "tunduk",
+       "a": "diam"
+      }
+     ],
+     "sorot": "tono",
+     "dekat": 1.4
     },
     {
      "kata": "Semua benihku… hidupnya dari tanah.",
@@ -69,12 +111,32 @@
     {
      "kata": "Pak Joko, maaf. Silakan duduk di sini, di sebelahku.",
      "siapa": "tono",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "tono",
+       "dgn": ""
+      },
+      {
+       "s": "joko",
+       "ke": [
+        -2.4,
+        1.2
+       ],
+       "lihat": "tono"
+      }
+     ]
     },
     {
      "kata": "Tidak apa-apa, Juragan. Tanah ini bisa dibersihkan, kok.",
      "siapa": "joko",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "joko",
+       "a": "hati"
+      }
+     ]
     }
    ],
    "selesai": "Juragan Tono membersihkan bangku itu, lalu duduk bersama Pak Joko."
@@ -103,12 +165,24 @@
     {
      "kata": "Bu Tono bilang, Nenek menyebutku orang yang pemalas!",
      "siapa": "wati",
-     "rasa": "khas"
+     "rasa": "khas",
+     "gerak": [
+      {
+       "s": "wati",
+       "a": "marah"
+      }
+     ]
     },
     {
      "kata": "Nenek tidak pernah bilang Bu Wati pemalas. Nenek hanya bilang Bu Wati jarang masak.",
      "siapa": "sari",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "sari",
+       "a": "kaget"
+      }
+     ]
     },
     {
      "kata": "Kata-katanya berubah di tengah jalan. Siapa yang membawanya?",
@@ -131,7 +205,15 @@
      ]
     },
     {
-     "narasi": "Kamu membuka Buku Makna. Di pinggir halamannya ada tulisan tangan Ayah."
+     "narasi": "Kamu membuka Buku Makna. Di pinggir halamannya ada tulisan tangan Ayah.",
+     "gerak": [
+      {
+       "s": "kamu",
+       "dgn": "buku"
+      }
+     ],
+     "sorot": "kamu",
+     "dekat": 1.4
     },
     {
      "kata": "Kata Al-Qurthubi, kayu yang basah itu banyak asapnya. Begitu juga omongan yang dibawa ke sana kemari.",
@@ -141,7 +223,17 @@
     {
      "kata": "Aku yang membawa kayunya. Biar aku juga yang memadamkannya.",
      "siapa": "butono",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "kamu",
+       "dgn": ""
+      },
+      {
+       "s": "butono",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Itu benar. Aku melebih-lebihkan kata-katanya, lalu menyebarkannya ke yang lain.",
@@ -154,12 +246,29 @@
     {
      "kata": "Nenek, maaf aku langsung percaya. Nanti sore aku masak. Nenek harus mencicipi!",
      "siapa": "wati",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "wati",
+       "ke": [
+        6.2,
+        4.5
+       ],
+       "lihat": "sari",
+       "a": "hati"
+      }
+     ]
     },
     {
      "kata": "Nenek tunggu, ya.",
      "siapa": "sari",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "sari",
+       "a": "hati"
+      }
+     ]
     }
    ],
    "selesai": "Bu Tono mendatangi rumah tetangga satu per satu untuk meluruskan ucapannya."
@@ -183,7 +292,14 @@
      "rasa": "khas"
     },
     {
-     "narasi": "Isinya buah-buahan dan uang. Juragan Tono sendiri tidak mau ikut."
+     "narasi": "Isinya buah-buahan dan uang. Juragan Tono sendiri tidak mau ikut.",
+     "gerak": [
+      {
+       "s": "tono",
+       "a": "geleng"
+      }
+     ],
+     "sorot": "tono"
     },
     {
      "kata": "Juragan, ayat kedua Surat Al-Lahab bunyinya apa?",
@@ -223,17 +339,44 @@
        -1.2
       ]
      },
-     "narasi": "Malam itu, Juragan Tono datang ke rumahmu dan menemui Kakek."
+     "narasi": "Malam itu, Juragan Tono datang ke rumahmu dan menemui Kakek.",
+     "gerak": [
+      {
+       "s": "tono",
+       "dari": [
+        -0.4,
+        0.5
+       ]
+      },
+      {
+       "s": "kakek",
+       "a": "seru",
+       "t": 500
+      }
+     ],
+     "sorot": "tono"
     },
     {
      "kata": "Aku yang salah. Maafkan aku.",
      "siapa": "tono",
-     "rasa": "sedih"
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "tono",
+       "a": "tunduk"
+      }
+     ]
     },
     {
      "kata": "Alhamdulillah, Allah Mahabaik. Kakek senang mendengar kamu sudah berubah jadi lebih baik.",
      "siapa": "kakek",
-     "rasa": "senang"
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "kakek",
+       "a": "hati"
+      }
+     ]
     },
     {
      "kata": "{n}, ini Benih Cabai. Bukan untuk membayar apa-apa. Ini hadiah.",
