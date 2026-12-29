@@ -28,7 +28,7 @@ async function load(name) {
    In between, the next one is blended over the last, so shadows wander with the village clock. */
 const SUF = ['', '_siang', '_sore']; let hour = 6; export const setHour = h => { hour = h; };
 /** [light now, next light, how far 0..1] */
-export function light(h = hour) { return place && place.m.inside || h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) / 4] : h < 13 ? [1, 1, 0] : h < 16.5 ? [1, 2, (h - 13) / 3.5] : [2, 2, 0]; }
+export function light(h = hour) { return place && (place.m.inside || place.m.tetap) || h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) / 4] : h < 13 ? [1, 1, 0] : h < 16.5 ? [1, 2, (h - 13) / 3.5] : [2, 2, 0]; }
 /** the place's picture in light i; asks for it when missing and gives the nearest one meanwhile */
 function sunBg(p, i) { const s = p.sun; if (s[i] === undefined) { s[i] = null; img(BASE + p.file + SUF[i] + '.webp').then(x => { s[i] = x; const keep = light(); for (const k of [0, 1, 2]) if (!keep.slice(0, 2).includes(k) && k !== i && s[k]) delete s[k]; }).catch(() => { s[i] = false; }); } return s[i] || null; }
 let ticket = 0;

@@ -1,5 +1,5 @@
 // Al-Fatihah is the first quest (2026-12-08). No account needed: node tests/fatihah-first.mjs
-// New player: Kakek's welcome → Adik comes out of the house → Al-Fatihah → Kakek gives the first rice seed (once) → Bima.
+// New player: Pak Umar's welcome → Adik comes out of the house → Al-Fatihah → Pak Umar gives the first rice seed (once) → Bima.
 // Player who started before: the story goes on with An-Nas; Al-Fatihah is an extra mission in the Jurnal.
 import fs from 'fs';
 import { newPage, noModel, assert, close, BASE, findBook, finishStories } from './lib.mjs';
@@ -17,7 +17,7 @@ await page.goto(BASE + '/#/tamu');
 await page.waitForSelector('#nm, .prep .act button', { timeout: 30000 });
 if (await page.$('.prep .act button')) await page.click('.prep .act button:has-text("Main tanpa latihan baca")');
 await page.waitForSelector('#nm'); await page.fill('#nm', 'Uji'); await page.click('#go');
-await page.waitForSelector('#dlg .act button');
+await page.waitForSelector('#dlg .act .skip'); await page.click('#dlg .act .skip'); await page.waitForFunction(() => /kalian sudah pulang/.test((document.querySelector('#dlg .txt') || {}).textContent || ''), null, { timeout: 20000 });
 for (let i = 0; i < 24; i++) { await page.waitForTimeout(300); const b = await page.$('#dlg .act button:not(.nvb)'); const t = await b.innerText(); await b.click(); if (/Siap/.test(t)) break; }
 assert((await S(page)).active === null, 'nobody comes before the Buku Makna is found');
 assert(await findBook(page), 'the Buku Makna is found and brought home');
@@ -29,9 +29,9 @@ assert(/Ketuk aku/.test(await page.$eval('#dlg', e => e.innerText)) || true, 'Ad
 await page.evaluate(async () => { const [{ S, save }, d, l] = await Promise.all([import('./js/state.js'), import('./js/data.js'), import('./js/lesson.js')]);
   d.BY[1].ayat.forEach(a => { S.ay[a.a] = true; }); S.whole[1] = true; S.solved[1] = true; S.leaving = { no: 1, from: [4, 4] }; save(); l.questDone(1); });
 for (let i = 0; i < 4; i++) { await page.waitForTimeout(250); const b = await page.$('#dlg .act button:not(.nvb)'); if (!b) break; const t = await b.innerText(); if (/Lanjut ▸/.test(t) && i < 3) { await b.click(); continue; } await b.click(); break; }
-await page.waitForFunction(() => /Kakek/.test(document.querySelector('#dlg .who').innerText), null, { timeout: 8000 }).catch(() => {});
+await page.waitForFunction(() => /Pak Umar/.test(document.querySelector('#dlg .who').innerText), null, { timeout: 8000 }).catch(() => {});
 let st = await S(page);
-assert(st.seeds[1] === 1 && st.pending === 1 && st.bought[1], 'Kakek gives one rice seed, ready to plant');
+assert(st.seeds[1] === 1 && st.pending === 1 && st.bought[1], 'Pak Umar gives one rice seed, ready to plant');
 // walk back into Adik's lines and forward again: the gift is not given twice
 const back = await page.$('#dlg .nvb'); if (back) { await back.click(); await page.waitForTimeout(200); }
 st = await S(page);

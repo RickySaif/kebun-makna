@@ -21,7 +21,7 @@ function dotsNav(bar,go,state){ bar.classList.add('nav'); [...bar.children].forE
 
 /* ---------- a quest is solved ----------
    The villager's thanks, then the seed is in the shop. Al-Fatihah (the first quest): Adik's thanks, then the player quotes the
-   hadith (muslim:598) and Kakek gives the first seed himself, so a new player can plant right away. The gift is given once,
+   hadith (muslim:598) and Pak Umar gives the first seed himself, so a new player can plant right away. The gift is given once,
    however often the dialog is walked through again (house rule). */
 export function questDone(no){
   if(no!==1) return dialog(QUEST[no],QUEST[no].done,[['Ke Toko Benih',shop,'green'],['Nanti',idleDialog,'ghost']]);

@@ -93,7 +93,7 @@
      "kartu": "muslim:598"
     },
     {
-     "kata": "Jadi Allah merawat kita. Dia juga memberi kita Kakek, dan Kakak.",
+     "kata": "Jadi Allah merawat kita. Dia juga memberi kita Pak Umar, dan Kakak.",
      "siapa": "adik",
      "rasa": "senang",
      "gerak": [
@@ -233,12 +233,12 @@
      "mulai": "Orang mukmin yang kuat"
     },
     {
-     "kata": "Dan kalau sedihnya tidak pergi-pergi, ceritakan kepada Kakak atau Kakek, ya. Kamu tidak sendirian.",
+     "kata": "Dan kalau sedihnya tidak pergi-pergi, ceritakan kepada Kakak atau Pak Umar, ya. Kamu tidak sendirian.",
      "siapa": "kamu",
      "rasa": "biasa"
     },
     {
-     "kata": "Aku tahu! Aku mau lari mengambil air, lalu mengantarkannya ke Kakek. Olahraga dan menolong sekaligus!",
+     "kata": "Aku tahu! Aku mau lari mengambil air, lalu mengantarkannya ke Pak Umar. Olahraga dan menolong sekaligus!",
      "siapa": "adik",
      "rasa": "senang",
      "gerak": [
@@ -254,7 +254,7 @@
      ]
     }
    ],
-   "selesai": "Kakek senang menerima air dari Adik. Sorenya, Adik membentangkan sajadah Ayah di mushola. Satu lampu lagi menyala."
+   "selesai": "Pak Umar senang menerima air dari Adik. Sorenya, Adik membentangkan sajadah Ayah di mushola. Satu lampu lagi menyala."
   }
  ]
 }

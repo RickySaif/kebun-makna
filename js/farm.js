@@ -67,12 +67,13 @@ const GRAVE=[-2.2,-5.9];
 const JATI=[-7,-1.2], roofBroken=()=>{ const on=stageCast&&stageThings.find(([n])=>n.startsWith('pondok')); return on?on[0]==='pondok0':!!(S.solved[109]&&storyDone('109-1')&&!storyDone('109-2')); };
 let stageThings=[], stageTears=false, dawn=false;
 let lastStep=0, moving=false, stageCast=null, night=false, slow=0, ema=16, fxOff=false, readyT=0, visiting=false, sawExit=null;
-export const NAMES={kebun:'Kebun',desa:'Desa',kampung:'Kampung',sungai:'Sungai',mataair:'Mata Air',hutan:'Hutan',lahan:'Lahan Baru',kades:'Tanah Pak Kades',dagang:'Jalan Dagang',mushola:'Mushola',kamar:'Rumah',rumahsari:'Rumah Nenek Sari',pesantren:'Pesantren',...HOME_NAMES};
+export const NAMES={kebun:'Kebun',desa:'Desa',kampung:'Kampung',sungai:'Sungai',mataair:'Mata Air',hutan:'Hutan',lahan:'Lahan Baru',kades:'Tanah Pak Kades',dagang:'Jalan Dagang',mushola:'Mushola',kamar:'Rumah',rumahsari:'Rumah Nenek Sari',pesantren:'Pesantren',rumahkota:'Kota',...HOME_NAMES};
 const here=()=>W.place&&W.place.name;
 const spotOf=(k,p=here())=>{ const m=W.meta(p), a=Array.isArray(k)?k:m&&m.spots[k]; return a?W.xz(a[0],a[1]):[0,0]; };
 /** how far the villagers have repaired the mushola: 0 neglected, 1 walls, door and windows, 2 the roof and the inside too */
 export const fixed=()=>{ const n=hasBook()?lampCount():0; return n>=6?2:n>=3?1:0; };
-W.setFiles(n=>n==='desa'||n==='mushola'?n+(visiting||!fixed()?'':fixed()):n==='kamar'?n+(Math.min(4,S.house|0)||''):n==='rumahdodi'?n+(S.solved[112]&&!storyDone('112-1')?1:''):n==='rumahsari'?n+(storyDone('113-2')?2:storyDone('113-1')?1:''):n);
+let kenang=0;                                              // a memory on the stage (js/prolog.js): the mushola in its good years, the mango tree still small
+W.setFiles(n=>kenang?(n==='mushola'||n==='desa'?n+'2':n==='mataair'?n+'0':n):n==='desa'||n==='mushola'?n+(visiting||!fixed()?'':fixed()):n==='kamar'?n+(Math.min(4,S.house|0)||''):n==='rumahdodi'?n+(S.solved[112]&&!storyDone('112-1')?1:''):n==='rumahsari'?n+(storyDone('113-2')?2:storyDone('113-1')?1:''):n);
 const HOUSE={kebun:[-7.6,-5]}, houseXZ=()=>W.xz(...HOUSE.kebun), houseFr=()=>{ const [x,z]=houseXZ(),w=S.house>=3?2.3:2.1,d=S.house>=3?1.95:1.75; return [x-w,x+w,z-d,z+d]; };
 const doorXZ=()=>{ const [x,z]=houseXZ(); return [x-.7,z+2.9]; };
 const evXZ=()=>spotOf('tamu','kebun');
@@ -83,7 +84,7 @@ const lots=()=>W.meta('kampung').lots.map(([u,v])=>W.xz(u,v));
 /** the footprint of house i in Kampung (every house has its own size): [x0,x1,z0,z1] */
 const kavFr=i=>{ const [x,z]=lots()[i],[a,b]=W.meta('kampung').kav[i]; return [x-a,x+a,z-b,z+b]; };
 export const npcAt=()=>{ const e=activeEvent(); return e&&S.arrived&&S.arrived[e]&&!walkers.some(w=>w.e===e)&&!stageCast?e:null; };
-/** What the player should do next: {p: place, at: ground point, who} — drives the '!' marks and Kakek's advice. */
+/** What the player should do next: {p: place, at: ground point, who} — drives the '!' marks and Pak Umar's advice. */
 export function goal(){ if(visiting) return null; if(!hasBook()) return introActive?null:{p:'mushola',spot:'rak',buku:1}; const c=cerita.current(()=>{ if(cv&&!dlgBusy&&!paused()) idleDialog(); }); if(c) return c.c?{p:c.c.tempat,spot:c.c.pemain[c.c.temui],c}:null; const e=activeEvent(); return e?{p:'kebun',spot:'tamu',e}:null; }
 const LINKS={kebun:['desa','lahan','kamar'],kamar:['kebun'],desa:['kebun','kampung','hutan','mushola'],sungai:['kampung','mataair'],mataair:['sungai'],mushola:['desa'],kampung:['desa','sungai','rumahsari',...Object.keys(HOME_NAMES)],rumahsari:['kampung'],...Object.fromEntries(Object.keys(HOME_NAMES).map(n=>[n,['kampung']])),hutan:['desa'],lahan:['kebun','kades'],kades:['lahan']};
 /** the next place on the way from a to b */
@@ -113,7 +114,7 @@ export function villageProgress(){ const lab={boss1:'Tangkap maling sayur',boss2
   const list=EVENTS.map(e=>[typeof e==='number'?'Bantu '+QUEST[e].npc+' ('+BY[e].name+')':lab[e],done(e)]);
   return {list,done:list.filter(x=>x[1]).length,total:list.length}; }
 export function farm(){
-  stopAudio(); layer.replaceChildren(); stageCast=null; visiting=false; dlgBusy=false; pulang=null; me.hold=me.act=''; me.em=null; me.lihat=null; me.laju=0; kamera(null);
+  stopAudio(); layer.replaceChildren(); stageCast=null; kenang=0; visiting=false; dlgBusy=false; pulang=null; me.hold=me.act=''; me.em=null; me.lihat=null; me.laju=0; kamera(null);
   const vp=villageProgress();
   root.replaceChildren($(`<div class="farmview">
     <div class="hud"><div class="grow">${esc(S.name)}</div>
@@ -160,7 +161,7 @@ function focus(){ W.view.ease=cam?430:performance.now()<camSlow?300:170; if(!cam
 /** Story stage (js/cerita.js, js/prolog.js): be in this place, with these people standing there. adegan = the directions of this line
  *  (js/adegan.js): {baru: the scene opens here, mundur: stepped back, before, after, tangan, gerak, sorot, dekat, siapa, rasa, teks}. */
 let pulang=null;                                           // where the player stood before a story moved them
-export async function stage({tempat,pemain,malam,benda,aku,tears},adegan){
+export async function stage({tempat,pemain,malam,benda,aku,tears,kenangan},adegan){ if(kenang!==(kenangan|0)){ kenang=kenangan|0; }
   const A=adegan||{gerak:[],after:{...pemain,kamu:aku},before:{...pemain,kamu:aku},tangan:{}}, opens=!stageCast||A.baru&&!A.mundur, same=here()===tempat&&!!stageCast;
   if(A.baru&&!A.mundur&&same&&!calm()){ const f=$('<div class="placefade"></div>'); document.body.append(f); requestAnimationFrame(()=>f.classList.add('on')); await new Promise(r=>setTimeout(r,240)); setTimeout(()=>{ f.classList.remove('on'); setTimeout(()=>f.remove(),260); },90); }
   dawn=malam==='subuh'; night=!!malam&&!dawn; stageThings=benda||[]; stageTears=!!tears;
@@ -236,8 +237,9 @@ const quadPath=(g,x,z,a,b)=>{ g.beginPath(); [[-a,-b],[a,-b],[a,b],[-a,b]].forEa
 export function draw(t){
   if(!here()) return; const h=6+S.min/60, inside=!!W.place.m.inside, dark=!inside&&(night||isNight()), lite=gfxLite()||fxOff; let tint=null;
   if(night) tint='rgba(22,28,92,.42)'; else if(h>=16&&h<18) tint=`rgba(255,140,40,${((h-16)/2*.18).toFixed(3)})`; else if(h>=18) tint=`rgba(24,30,96,${(.22+Math.min(1,(h-18)/4)*.22).toFixed(3)})`; else if(h<7) tint=`rgba(255,200,120,${((7-h)*.12).toFixed(3)})`;
-  const home=(here()in LIHAT||['kamar','rumahsari','pesantren'].includes(here())), eve=night||!dawn&&isNight();
+  const home=(here()in LIHAT||['kamar','rumahsari','pesantren','rumahkota'].includes(here())), eve=night||!dawn&&isNight();
   if(home&&dawn) tint='rgba(255,150,90,.2)'; else if(home) tint=`rgba(24,22,70,${eve?.4:h>=17?.16:.03})`; else if(inside) tint=`rgba(14,12,30,${hasBook()?Math.max(.1,.42-.05*lampCount()).toFixed(2):.58})`;   // dark and dusty; every lamp makes it lighter
+  if(kenang) tint=inside?'rgba(255,176,84,.2)':night?tint:'rgba(255,186,96,.24)'; // the warm colour of a memory
   const P=people(), g0=tujuan(), g0here=g0&&g0.p===here(), plots=(W.place.m.plots||[]);
   const beds=g=>{ airMengalir(g,t); if(!stageCast){ const to=g0&&!g0here&&hop(here(),g0.p); W.place.m.exits.forEach(e=>{ if(!openTo(e)||visiting&&!['kebun','lahan','kades'].includes(e.to)||e.door&&e.to!==to) return; const [X,Y]=W.px(...W.xz(...(e.door&&e.out||e.at))); if(X>W.view.x-150&&X<W.view.x+W.view.w+150&&Y>W.view.y-150&&Y<W.view.y+W.view.h+200) pusaran(g,X,Y,t,e.to===to); }); if(g0here&&g0.petak!==undefined){ const p=plots.find(([i])=>i===g0.petak); if(p){ g.strokeStyle=`rgba(255,214,92,${(.65+Math.sin(t/260)*.3).toFixed(2)})`; g.lineWidth=9; quadPath(g,...W.xz(p[1],p[2]),1.5,1.2); g.stroke(); } } } if(pouring) pouring.ground(g); plots.forEach(([i,u,v])=>{ const [x,z]=W.xz(u,v),q=S.plots[i]; if(q&&q.watered&&!(pouring&&pouring.has(i))){ g.fillStyle='rgba(40,24,14,.38)'; quadPath(g,x,z,1.25,.95); g.fill(); } if(!q&&!visiting){ const [X,Y]=W.px(x,z,.2); g.fillStyle='rgba(255,246,222,.75)'; g.fillRect(X-15,Y-3.5,30,7); g.fillRect(X-3.5,Y-15,7,30); } if(i===selPlot){ g.strokeStyle='#FFE07A'; g.lineWidth=4; g.setLineDash([14,9]); g.lineDashOffset=-t/30; quadPath(g,x,z,1.45,1.15); g.stroke(); g.setLineDash([]); } }); if(tapFx){ const a=(t-tapFx.t)/450; if(a>=1) tapFx=null; else { g.strokeStyle=`rgba(255,255,255,${(.9*(1-a)).toFixed(2)})`; g.lineWidth=4; g.beginPath(); g.ellipse(tapFx.X,tapFx.Y,10+a*22,(10+a*22)*.64,0,0,7); g.stroke(); } } };
   W.setHour(night?20:h); W.draw(t,focus(),things(),P,g=>{
@@ -306,7 +308,7 @@ export function stepEvents(){
   const gn=giverNo(e), home=e===1||e==='boss1', from=home?doorXZ():gateXZ(), name=evName(e);
   if(dlgBusy){ if(e!==1) toast(typeof e==='number'?`Ada warga datang: ${name}!`:`${name} berlari ke arahmu!`); }
   else if(e===1) dialog(KAKEK,['Itu adikmu. Sepertinya dia mau bertanya sesuatu kepadamu.']);
-  else if(typeof e==='number') dialog(KAKEK,[`Lihat! Ada warga datang: ${name}. Sepertinya dia sedang punya masalah. Kakek perlu istirahat. Kamu bantu, ya.`]);
+  else if(typeof e==='number') dialog(KAKEK,[`Lihat! Ada warga datang: ${name}. Sepertinya dia sedang punya masalah. Bapak perlu istirahat. Kamu bantu, ya.`]);
   else dialog(BOSS[e].giver,[`${S.name}! ${S.name}! Tunggu, aku datang!`]);
   const w=startWalker(evLook(e),from,evXZ(),{e,no:gn&&typeof e==='string'?gn:null},()=>{ S.arrived[e]=true; save(); sfx.coin(); placeSolid();
     if(dlgBusy) return;
@@ -385,10 +387,10 @@ export function sayBox(who,text,{mood,next,prev,label,duo,skip,surat}){ dlgBusy=
   const act=d.querySelector('.act'),b=$(`<button class="btn green">${esc(label)}</button>`); b.onclick=next; act.append(b); if(skip){ const s=$(`<button class="btn ghost nvb skip">Lewati</button>`); s.onclick=skip; act.append(s); } if(prev){ const bk=$(`<button class="btn ghost nvb" aria-label="Kembali">◂</button>`); bk.onclick=prev; act.append(bk); } }
 export function idleDialog(){
   if(!stageCast&&cam&&!cam.ikut) kamera(null);
-  // Kakek Umar's welcome must end with its "Siap!" button: that is what lets the first villager (Bima) walk in.
+  // Pak Umar's welcome must end with its "Siap!" button: that is what lets the first villager (Bima) walk in.
   // Anything that replaced it (tapping the sign, a tree, an empty plot) comes back here on "Oke", so show it again.
   if(introActive&&document.getElementById('dlg')) return introDialog();
-  // 22:00 and still awake (after a reload, or another dialog covered Kakek's call): the only way on is to sleep
+  // 22:00 and still awake (after a reload, or another dialog covered Pak Umar's call): the only way on is to sleep
   if(S.min>=DAY_END&&document.getElementById('dlg')) return dialog(KAKEK,['Sudah jam 10 malam. Waktunya tidur! Tanaman yang sudah disiram akan tumbuh besok pagi.'],[['Tidur 💤',sleep,'green']]);
   dlgBusy=false;
   const d=document.getElementById('dlg'); if(!d) return;
@@ -461,7 +463,7 @@ export function plotAction(i){
     if(owned.length){ dialog(KAKEK,['Petak ini kosong. Mau tanam benih apa?'],owned.map(n=>[`${QUEST[n].cropName} (${S.seeds[n]})`,()=>{S.pendingPlant=n;save();plotAction(i);},'green']).concat([['Batal',idleDialog,'ghost']])); return; }
     dialog(KAKEK,['Petak ini masih kosong. Benih dibeli di Toko Benih dengan Koin Makna.','Koin didapat dengan membantu warga: pelajari arti surat yang menjawab masalah mereka.']); return; }
   const Q=QUEST[p.no], st=stageOf(p);
-  // the first rice harvest: Kakek's lesson on Rabb and al-ḥamdu comes first (lesson.js), then the harvest itself
+  // the first rice harvest: Pak Umar's lesson on Rabb and al-ḥamdu comes first (lesson.js), then the harvest itself
   if(st===4&&p.no===1&&!S.hamd){ import('./lesson.js').then(l=>l.hamdHarvest(()=>{ S.hamd=true; save(); plotAction(i); })); return; }
   if(st===4){ const sl=S.slv[p.no]||0, gold=sl>=5, jumbo=Math.random()<(sl>=3?0.35:0.2); let coins=jumbo?30:15; if(gold) coins*=2; if(perk(4)) coins+=5; const qty=(jumbo?2:1)+(perk(4)?1:0);
     S.coins+=coins; S.basket[p.no]=(S.basket[p.no]||0)+qty; S.plots[i]=null; save(); sfx.fanfare(); voice('winner',200);
@@ -604,7 +606,7 @@ export let renoFx=null;
 export function onboarding(){
   root.replaceChildren($(`<div class="title"><h1>Kebun Makna</h1><p>Ayo bangun kebunmu!</p></div>`));
   const f=$(`<div class="frame"><img class="portrait" alt="" style="float:left;margin:0 12px 6px 0;width:64px;height:64px;border:3px solid var(--ink);image-rendering:pixelated" src="${portrait(KAKEK.look)}">
-    <div class="who" style="font-weight:700;color:var(--red)">Kakek Umar</div><p style="margin:2px 0 10px">Assalamu'alaikum, Nak! Akhirnya kamu pulang. Tulis namamu, ya, supaya Kakek tidak salah panggil.</p>
+    <div class="who" style="font-weight:700;color:var(--red)">Pak Umar</div><p style="margin:2px 0 10px">Assalamu'alaikum, Nak! Akhirnya kamu pulang. Tulis namamu, ya, supaya Bapak tidak salah panggil.</p>
     <div class="field" style="clear:both"><label for="nm"><b>Namamu</b></label><input id="nm" maxlength="16" autocomplete="off" placeholder="Tulis namamu" value="${esc(S.name)}"></div>
     <b>Buat tokohmu</b><div class="avslot" style="margin:6px 0 10px"></div><div class="hfslot" style="margin:0 0 10px"></div>
     <button class="btn green block" id="go">Mulai berkebun ▸</button><p class="hint" id="err" style="margin:8px 0 0"></p></div>`);
@@ -614,19 +616,19 @@ export function onboarding(){
   root.append(f);
 }
 /* The opening (Nurul, 2026-12-28): the player and Adik come home after five years at a pesantren. Their parents, who brought
-   Islam to this village, died five years ago; js/prolog.js shows how the two heard it. Nobody has cared for the mushola since. Kakek Umar is old and often ill, so he asks the player to
+   Islam to this village, died five years ago; js/prolog.js shows how the two heard it. Nobody has cared for the mushola since. Pak Umar is old and often ill, so he asks the player to
    learn and to help the villagers. The Buku Makna, the family's notebook, waits in the dusty mushola. */
 function introDialog(){
-  dialog(KAKEK,[{t:'Alhamdulillah, kalian sudah pulang, {n}! Lima tahun kamu dan Ara belajar di pesantren.',mood:'senang'},'Kakek ini orang desa sini. Dulu Kakek membantu pekerjaan ayah dan ibumu. Merekalah yang mengenalkan Islam kepada kami.','Sejak mereka tiada, tidak ada lagi yang mengajar. Kakek sendiri baru belajar sedikit. Desa kita jauh dari kota, dan hampir tidak ada buku.',{t:'Lima tahun ini mushola juga tidak terawat. Kakek sudah tua dan sering sakit, jadi tidak sanggup mengurusnya sendirian.',mood:'sedih'},'Kamu sudah lama belajar agama. Kalau warga bertanya, maukah kamu membantu mereka? Kamu juga boleh merawat kebun ini.','Ayah dan ibumu meninggalkan sebuah buku di mushola Desa: Buku Makna. Ambillah buku itu dulu, ya. Ikuti tanda seru (!).'],[['Siap!',()=>{introActive=false;idleDialog();stepEvents();},'green']]);
+  dialog(KAKEK,[{t:'Alhamdulillah, kalian sudah pulang, {n}! Lima tahun kamu dan Ara belajar di pesantren.',mood:'senang'},'Bapak ini orang desa sini. Dulu Bapak membantu pekerjaan ayah dan ibumu. Merekalah yang mengenalkan Islam kepada kami.','Sejak mereka tiada, tidak ada lagi yang mengajar. Bapak sendiri baru belajar sedikit. Desa kita jauh dari kota, dan hampir tidak ada buku.',{t:'Lima tahun ini mushola juga tidak terawat. Bapak sudah tua dan sering sakit, jadi tidak sanggup mengurusnya sendirian.',mood:'sedih'},'Kamu sudah lama belajar agama. Kalau warga bertanya, maukah kamu membantu mereka? Kamu juga boleh merawat kebun ini.','Ayah dan ibumu meninggalkan sebuah buku di mushola Desa: Buku Makna. Ambillah buku itu dulu, ya. Ikuti tanda seru (!).'],[['Siap!',()=>{introActive=false;idleDialog();stepEvents();},'green']]);
 }
-/** Kakek rests in front of the house: he says what to do next and explains how things work. */
+/** Pak Umar rests in front of the house: he says what to do next and explains how things work. */
 function kakekTalk(){ if(introActive) return introDialog(); const g=goal(), e=activeEvent();
-  const next=g&&g.buku?'Buku Makna ada di mushola Desa. Ikuti jalan di kanan atas, ya.':g&&g.c&&g.c.c?L10(g.c.c.petunjuk):typeof e==='number'?`${QUEST[e].npc} menunggumu. Dengarkan masalahnya, lalu pelajari Surat ${BY[e].name}.`:typeof e==='string'?`${BOSS[e].giver.npc} butuh bantuanmu sekarang.`:'Rawat kebunmu dan ulangi ayat di sumur. Kakek bangga kepadamu.';
-  dialog(KAKEK,[next],[['Terima kasih, Kek',idleDialog,'green'],['Cara bermain',()=>dialog(KAKEK,TUTOR),'ghost']]); }
+  const next=g&&g.buku?'Buku Makna ada di mushola Desa. Ikuti jalan di kanan atas, ya.':g&&g.c&&g.c.c?L10(g.c.c.petunjuk):typeof e==='number'?`${QUEST[e].npc} menunggumu. Dengarkan masalahnya, lalu pelajari Surat ${BY[e].name}.`:typeof e==='string'?`${BOSS[e].giver.npc} butuh bantuanmu sekarang.`:'Rawat kebunmu dan ulangi ayat di sumur. Bapak bangga kepadamu.';
+  dialog(KAKEK,[next],[['Terima kasih, Pak',idleDialog,'green'],['Cara bermain',()=>dialog(KAKEK,TUTOR),'ghost']]); }
 const TUTOR=['Di desa ini, benih dibeli dengan Koin Makna. Koin didapat saat kamu memahami arti ayat Al-Qur\'an untuk membantu warga.','Tanam benih, siram setiap hari dengan murajaah, lalu tidur. Besok pagi tanamanmu tumbuh!','Lihat jam di atas. Satu hari di desa sekitar 16 menit. Warga akan datang membawa masalah. Cari orang dengan tanda seru (!).'];
 /** The mushola: first the notebook is found; later it shows how many lamps burn again. */
 function mushola(){
-  if(!hasBook()) return import('./prolog.js').then(m=>m.janji(()=>{ S.buku=S.day; save(); farm(); sfx.chest(); addXP(10); travel('kebun',null).then(()=>{ dialog(KAKEK,[{t:'Kamu menemukannya! Simpan buku itu baik-baik, dan ini Al-Qur\'an untukmu.',mood:'senang'},...TUTOR],[['Mengerti, Kek!',()=>{idleDialog();stepEvents();},'green']]); }); },()=>farm()));
+  if(!hasBook()) return import('./prolog.js').then(m=>m.janji(()=>{ S.buku=S.day; save(); farm(); sfx.chest(); addXP(10); travel('kebun',null).then(()=>{ dialog(KAKEK,[{t:'Kamu menemukannya! Simpan buku itu baik-baik, dan ini Al-Qur\'an untukmu.',mood:'senang'},...TUTOR],[['Mengerti, Pak!',()=>{idleDialog();stepEvents();},'green']]); }); },()=>farm()));
   const n=lampCount(); dialog(null,[n>=SURAHS.length?'Semua lampu mushola menyala. Setiap malam, warga salat di sini bersama-sama.':L10('{0} lampu sudah menyala di mushola. Setiap surat yang selesai dengan ceritanya menyalakan satu lampu lagi.',[n])]); }
 export function intro(){ introActive=true; farm(); if(S.prolog) return; const d=document.getElementById('dlg'); if(d) d.replaceChildren();
   import('./prolog.js').then(m=>m.prolog(()=>{ S.prolog=1; S.at={s:'kebun'}; save(); farm(); })).catch(()=>introDialog()); }

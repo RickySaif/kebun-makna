@@ -285,3 +285,12 @@ Daftar cerita disetujui Ricky. Semua kartu disalin persis dari `sources` (`conte
 | 106-2 Sumur yang Hampir Kering | Quraisy 3–4 | `quran:7:31`, `bukhari:194` | "Makanan, air, dan rasa aman itu dari Allah. Kita menyembah-Nya, dan kita jaga pemberian-Nya." |
 | 105-1 Siapa yang Paling Kuat? | Al-Fil 1–2 | `bukhari:5649` | "Mereka kuat, tapi memakai kekuatannya untuk merusak. Akhirnya sia-sia." |
 | 105-2 Salam untuk Bondan | Al-Fil 3–5 | `muslim:81` | "Pasukan itu datang untuk menghancurkan Ka'bah. Bondan bukan mereka. Dia masih bisa berubah." |
+
+## Pembuka: tahun-tahun bahagia bersama Ayah dan Ibu (2026-12-29) — BELUM ditinjau ustaz
+Adegan kenangan sebelum surat dari Pak Umar (`js/prolog.js`). Kakek Umar sekarang dipanggil **Pak Umar**; dia menyebut dirinya "Bapak".
+
+| Adegan | Kalimat | Sumber |
+|---|---|---|
+| Mata Air, menanam mangga | "Kata Rasulullah ﷺ, tanaman kita yang dimakan orang, burung, atau hewan menjadi sedekah bagi kita." | menceritakan kembali `bukhari:2152` (juga `muslim:2901`, `muslim:2903`); tidak ada kartu sumber di adegan ini. **Mohon dicek** kalimatnya |
+| Rumah di kota | "…belum ada yang mengajarkan Al-Qur'an" di kampung itu | cerita, tanpa sumber |
+| Mushola | "Satu ayat sehari, pelan-pelan. Saya juga masih terus belajar." | cerita, tanpa sumber |

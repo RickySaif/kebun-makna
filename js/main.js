@@ -131,7 +131,7 @@ async function bootPlayer(p) {
   addTabs('kebun');
   import('./online.js').then(o => o.joinOnline()).catch(() => {});
   root.replaceChildren($(`<div class="title"><h1>Kebun Makna</h1><p>Memuat kebunmu…</p></div>`));
-  // A newer save from another device redraws the farm. If Kakek Umar's welcome is still open, redraw it too:
+  // A newer save from another device redraws the farm. If Pak Umar's welcome is still open, redraw it too:
   // a plain farm() would drop its "Siap!" button and leave introActive stuck, so no villager ever arrives.
   const r = await startCloud(p.id, { onReplace: () => { if (!document.getElementById('farm')) return; if (introActive) intro(); else farm(); } });
   if (r.legacy) {

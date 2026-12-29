@@ -1,5 +1,5 @@
 // faces.js — the sculpted portraits (img/people, made by tools/scenes/bust.js): the same light and painter's filter as the
-// village itself. A few people have their own sculpture (Kakek Umar, Nenek Sari, Juragan Tono, …). Everybody else, and
+// village itself. A few people have their own sculpture (Pak Umar, Nenek Sari, Juragan Tono, …). Everybody else, and
 // every look a player can design, is a neutral sculpture that is recoloured here to the wanted skin, hair, clothes and scarf.
 // One file holds a mood: the still picture (480×504) and, beside it, patches of the face for talking and blinking.
 // <name>_salam is the greeting of the first conversation: the person turns to you and nods (9 frames).

@@ -1,4 +1,4 @@
-// Al-Fatihah ayah 2 in the first story (Ricky, 2026-12-09): Kakek introduces al-ḥamdu and Rabb with the first seed; the
+// Al-Fatihah ayah 2 in the first story (Ricky, 2026-12-09): Pak Umar introduces al-ḥamdu and Rabb with the first seed; the
 // first rice harvest opens a short lesson (recall Rabb, the "which praise is ḥamd?" riddle, the three words + hadith),
 // walkable back and forth, shown once. No account needed: node tests/fatihah-hamd.mjs
 import { newPage, noModel, assert, close, BASE, client } from './lib.mjs';

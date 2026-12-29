@@ -287,7 +287,7 @@
    },
    "langkah": [
     {
-     "kata": "Antarkan ini. Ini untuk Kakek Umar. Sekarang kita sudah impas.",
+     "kata": "Antarkan ini. Ini untuk Pak Umar. Sekarang kita sudah impas.",
      "siapa": "tono",
      "rasa": "khas"
     },
@@ -339,7 +339,7 @@
        -1.2
       ]
      },
-     "narasi": "Malam itu, Juragan Tono datang ke rumahmu dan menemui Kakek.",
+     "narasi": "Malam itu, Juragan Tono datang ke rumahmu dan menemui Pak Umar.",
      "gerak": [
       {
        "s": "tono",
@@ -368,7 +368,7 @@
      ]
     },
     {
-     "kata": "Alhamdulillah, Allah Mahabaik. Kakek senang mendengar kamu sudah berubah jadi lebih baik.",
+     "kata": "Alhamdulillah, Allah Mahabaik. Bapak senang mendengar kamu sudah berubah jadi lebih baik.",
      "siapa": "kakek",
      "rasa": "senang",
      "gerak": [

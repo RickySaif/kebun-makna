@@ -23,7 +23,7 @@ let browser;
 export async function launch() { browser = browser || await chromium.launch({ channel: 'chrome' }); return browser; }
 /** Always the last line of a test: closes the browser and ends the process (an open connection must not keep it alive). */
 export async function close() { if (browser) await browser.close(); browser = null; setTimeout(() => process.exit(process.exitCode || 0), 200); }
-/** The opening after Kakek's "Siap!": walk to the mushola with the guide button, find the Buku Makna, come home. */
+/** The opening after Pak Umar's "Siap!": walk to the mushola with the guide button, find the Buku Makna, come home. */
 export async function findBook(page, there) {
   if (!there) await page.click('#antar'); await page.waitForSelector('#dlg.narr', { timeout: 30000 });
   for (let i = 0; i < 60; i++) { const c = await page.$('.panel .stepnav .btn.green'); if (c) { await c.click(); await page.waitForTimeout(250); continue; } const b = await page.$('#dlg .act button:not(.nvb)'); if (!b) { await page.waitForTimeout(300); continue; } const t = await b.innerText(); await b.click(); if (/Mengerti/.test(t)) return true; await page.waitForTimeout(/Pulang/.test(t) ? 1500 : 200); }

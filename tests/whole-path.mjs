@@ -1,4 +1,4 @@
-// The whole path of a new child, with taps only: name, Kakek's welcome, the Buku Makna, Al-Fatihah with Adik (every step
+// The whole path of a new child, with taps only: name, Pak Umar's welcome, the Buku Makna, Al-Fatihah with Adik (every step
 // of every ayah and Surat Utuh), the first seed, planting, Adik's two stories, sleeping, then An-Nas with Bima and his two
 // stories, and the forest opens. Whatever is on screen is answered the right way; nothing is skipped by script.
 // Guest mode on localhost, no account, no recogniser. Successor of phase0-playthrough.mjs (tile map).

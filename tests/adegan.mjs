@@ -1,5 +1,5 @@
 // The directed story scenes (js/adegan.js): in the window story the player lifts the lamp and walks to the window, the camera
-// goes along, stepping back puts everybody where they were, closing gives the camera back; Kakek's morning recap shows every plant
+// goes along, stepping back puts everybody where they were, closing gives the camera back; Pak Umar's morning recap shows every plant
 // he talks about; with "reduce motion" nobody walks or jumps. Also checks every direction in content/cerita. Guest demo, no account.
 // Run: serve the repo root on :8765, then  node adegan.mjs
 import { chromium } from 'playwright'; import { readdirSync, readFileSync } from 'node:fs'; import { BASE, INIT, noModel, assert } from './lib.mjs';

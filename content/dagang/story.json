@@ -29,7 +29,7 @@
       }
     },
     "kakek": {
-      "npc": "Kakek Umar",
+      "npc": "Pak Umar",
       "look": {
         "hair": "#F2F2F2",
         "shirt": "#7A9A3A",
@@ -243,7 +243,7 @@
             },
             [
               "kakek",
-              "Gerobakmu sudah Kakek isi. Gerbang desa terbuka, dan jalan ke wilayah baru menunggumu. Bismillah, berangkatlah!"
+              "Gerobakmu sudah Bapak isi. Gerbang desa terbuka, dan jalan ke wilayah baru menunggumu. Bismillah, berangkatlah!"
             ]
           ],
           "area": "desa",
@@ -518,17 +518,17 @@
         {
           "id": "telepon1",
           "type": "call",
-          "name": "Surat dari Kakek Umar",
+          "name": "Surat dari Pak Umar",
           "auto": true,
           "npc": "kakek",
           "lines": [
             [
               "me",
-              "Seorang kusir memberiku surat. Ini dari Kakek Umar!"
+              "Seorang kusir memberiku surat. Ini dari Pak Umar!"
             ],
             [
               "kakek",
-              "Assalamu'alaikum, {n}. Semoga daganganmu habis hari ini. Kakek bangga padamu."
+              "Assalamu'alaikum, {n}. Semoga daganganmu habis hari ini. Bapak bangga padamu."
             ],
             [
               "kakek",
@@ -691,7 +691,7 @@
         {
           "id": "takatsur_1",
           "type": "learn",
-          "name": "Beranda Rumah Kakek",
+          "name": "Beranda Rumah Pak Umar",
           "npc": "kakek",
           "surah": 102,
           "part": [
@@ -908,7 +908,7 @@
           "ask": [
             [
               "anto",
-              "Assalamu'alaikum! Pedagang sayur dari desa Kakek Umar, ya? Aku sering mendengar tentangmu."
+              "Assalamu'alaikum! Pedagang sayur dari desa Pak Umar, ya? Aku sering mendengar tentangmu."
             ],
             [
               "anto",
@@ -1355,7 +1355,7 @@
           "lines": [
             [
               "kakek",
-              "{n}, kali ini Kakek mau kamu belajar satu surat yang paling penting. Kamu membacanya di setiap rakaat salat."
+              "{n}, kali ini Bapak mau kamu belajar satu surat yang paling penting. Kamu membacanya di setiap rakaat salat."
             ],
             [
               "kakek",
@@ -1534,18 +1534,18 @@
         {
           "id": "selesai",
           "type": "call",
-          "name": "Surat dari Kakek Umar",
+          "name": "Surat dari Pak Umar",
           "auto": true,
           "npc": "kakek",
           "final": true,
           "lines": [
             [
               "me",
-              "Ada surat lagi dari Kakek Umar."
+              "Ada surat lagi dari Pak Umar."
             ],
             [
               "kakek",
-              "Assalamu'alaikum, {n}. Kakek sudah dengar dari Pak Ustaz."
+              "Assalamu'alaikum, {n}. Bapak sudah dengar dari Pak Ustaz."
             ],
             [
               "kakek",
@@ -1701,7 +1701,7 @@
           2,
           2,
           4,
-          "Rumah Kakek"
+          "Rumah Pak Umar"
         ],
         [
           11,

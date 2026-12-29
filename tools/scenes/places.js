@@ -2,7 +2,7 @@
 // meta: walk limits, exits, named spots, plots and house lots; page.html adds the walkable grid and the objects' footprints.
 import { P, obj, add, cyl, ball, leafG, blob, rnd, rr, pick, soft, tree, bush, palm, banana, G, blockBox, mute, seedNow, seedAt } from './kit.js';
 import { seg, mkGround, grass, ripples, mushola, stall, fence, pot, well, signpost, bed, log, rock, fern, shroom, scarecrow, hen, bridge, waterPlane, banks, terraces, house } from './parts.js';
-import { kampung } from './kampung.js'; import { sungai, mataair } from './alam.js'; import * as T from 'three'; import * as ROOMS from './inside.js';
+import { kampung } from './kampung.js'; import { sungai, mataair, mataair0 } from './alam.js'; import * as T from 'three'; import * as ROOMS from './inside.js';
 const none = () => 9, wob = (u, v) => Math.sin(u * 3 + v * 2) * .09, far = (u, v) => Math.abs(u) > 13.2 || v > 9.6 || v < -10.4;
 const T1 = (u, v, h, r, c) => { const p = P(u, v); obj('tree', () => tree(p, h || rr(1.9, 2.6), r || rr(1.1, 1.45), c)); }, B1 = (u, v, r, f) => { const p = P(u, v); obj('bush', () => bush(p, r || rr(.4, .6), f), { r: .3, at: p }); };
 const PALM = (u, v, h = 3.6) => { const p = P(u, v); obj('palm', () => palm(p, h, .7)); }, BAN = (u, v) => obj('banana', () => banana(P(u, v))), POT = (u, v, f, s = 1) => obj('pot', () => pot(P(u, v), s, f)), FEN = (a, b) => obj('fence', () => fence(P(...a), P(...b)));
@@ -57,5 +57,5 @@ const terr = () => obj('terasering', () => terraces(4, 19, -9.2));
 import { peb as peb0 } from './kit.js';
 /** Desa after the villagers' repairs of the mushola (1, 2): the same picture otherwise */
 let FIX = 0; const repaired = n => ({ ...desa, meta: { ...desa.meta }, build() { FIX = n; try { desa.build(); } finally { FIX = 0; } } });
-export const PLACES = { kebun, desa, desa1: repaired(1), desa2: repaired(2), kampung, sungai, mataair, hutan, lahan, kades, ...Object.fromEntries(Object.entries(ROOMS).filter(([, r]) => r.build)) };
+export const PLACES = { kebun, desa, desa1: repaired(1), desa2: repaired(2), kampung, sungai, mataair, mataair0, hutan, lahan, kades, ...Object.fromEntries(Object.entries(ROOMS).filter(([, r]) => r.build)) };
 for (const [k, s] of Object.entries(PLACES)) { s.name = k; s.plaza = s.plaza || none; s.meta.limit = s.meta.limit || [-12.9, 12.9, -9.8, 9.4]; }

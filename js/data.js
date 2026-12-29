@@ -26,10 +26,10 @@ export const EVENTS=[1,114,113,112,'boss1',111,110,'boss2',109,108,107,'boss3',1
 
 /* ---------- quests & crops (problem → surah → seed) ---------- */
 export const QUEST={
- // Al-Fatihah: Adik (the player's little brother, the same Adik as in the watering events). Sources: muslim:598 (Kakek's
- // line about Allah answering), listed in docs/CONTENT_REVIEW.md. Kakek gives the first seed when it is done (lesson.js).
+ // Al-Fatihah: Adik (the player's little brother, the same Adik as in the watering events). Sources: muslim:598 (Pak Umar's
+ // line about Allah answering), listed in docs/CONTENT_REVIEW.md. Pak Umar gives the first seed when it is done (lesson.js).
  1:{npc:'Adik',look:{hair:'#2B1D12',shirt:'#F4C430',pants:'#3E5C8A',young:1},crop:'rice',cropName:'Padi',days:3,
-  ask:['Kak {n}! Tadi waktu salat Magrib bersama Kakek, aku membaca Al-Fatihah cepat-cepat.','Habisnya kita membacanya terus, setiap rakaat. Memangnya artinya apa sih, Kak?','Kakak kan sudah lama belajar agama. Kita baca artinya kata per kata, lalu Kakak ceritakan kepadaku. Mau, ya?'],
+  ask:['Kak {n}! Tadi waktu salat Magrib bersama Pak Umar, aku membaca Al-Fatihah cepat-cepat.','Habisnya kita membacanya terus, setiap rakaat. Memangnya artinya apa sih, Kak?','Kakak kan sudah lama belajar agama. Kita baca artinya kata per kata, lalu Kakak ceritakan kepadaku. Mau, ya?'],
   done:['Oh, jadi di awal kita memuji Allah: segala puji bagi Allah, Tuhan seluruh alam, Yang Maha Pengasih, Maha Penyayang, Pemilik hari pembalasan.','Lalu kita berjanji: hanya kepada-Mu kami menyembah, dan hanya kepada-Mu kami mohon pertolongan. Terakhir kita meminta ditunjukkan jalan yang lurus.','Berarti aku tidak boleh membacanya cepat-cepat lagi. Aku kan sedang berbicara kepada Allah!'],
   thanks:'Sekarang aku membaca Al-Fatihah pelan-pelan, Kak. Aku ingat artinya.'},
  114:{npc:'Bima',look:{style:1,hair:'#2B1D12',shirt:'#E0702F',pants:'#3E5C8A'},crop:'carrot',cropName:'Wortel',days:3,
@@ -45,9 +45,9 @@ export const QUEST={
   done:['Sekarang aku tahu! Allah itu Esa, tempat bergantung segala sesuatu.','Allah tidak beranak dan tidak diperanakkan, dan tidak ada seorang pun yang setara dengan-Nya.','Aku sudah menjawab temanku. Benih Melati sudah ada di toko!'],
   thanks:'Temanku sekarang hafal arti Al-Ikhlas juga!'},
  111:{npc:'Juragan Tono',look:{bust:'tono',moustache:1,hair:'#2B1D12',shirt:'#B8862B',pants:'#5A3820',hat:'#6A4E36'},crop:'chili',cropName:'Cabai',days:4,
-  ask:['Oh, {n}. Aku Juragan Tono, pedagang paling sukses di desa ini.','Waktu Kakek Umar mengajak warga ikut mengaji dengan ayah dan ibumu, aku malah mengejeknya di depan orang banyak. Istriku juga ikut menyebarkan gosip tentang beliau.','Kenapa harus dengar nasihatnya? Tokoku paling besar, hidupku sudah aman.','Tapi warga bilang aku mirip Abu Lahab di Surat Al-Lahab. Memangnya apa isi surat itu? Jelaskan padaku, {n}.'],
+  ask:['Oh, {n}. Aku Juragan Tono, pedagang paling sukses di desa ini.','Waktu Pak Umar mengajak warga ikut mengaji dengan ayah dan ibumu, aku malah mengejeknya di depan orang banyak. Istriku juga ikut menyebarkan gosip tentang beliau.','Kenapa harus dengar nasihatnya? Tokoku paling besar, hidupku sudah aman.','Tapi warga bilang aku mirip Abu Lahab di Surat Al-Lahab. Memangnya apa isi surat itu? Jelaskan padaku, {n}.'],
   done:['Abu Lahab memusuhi Nabi yang mengajak kepada kebaikan. Hartanya dan apa yang ia usahakan tidak berguna baginya.','Kelak ia masuk ke dalam api yang bergejolak. Begitu pula istrinya, si pembawa kayu bakar, yaitu penyebar fitnah.','Hartaku tidak bisa menyelamatkanku kalau aku menolak kebaikan dan menyebar fitnah. Tapi… mengubah kebiasaan itu susah, {n}.','Terima kasih sudah berani menjelaskan. Benih Cabai ada di toko.'],
-  thanks:'Sekarang aku ikut mengaji bersamamu dan Kakek Umar setiap malam Jumat.'},
+  thanks:'Sekarang aku ikut mengaji bersamamu dan Pak Umar setiap malam Jumat.'},
  110:{npc:'Pak Kades',look:{face:'man',hair:'#6E6E6E',shirt:'#F2F2F2',pants:'#2B2B3B',hat:'#1A1A1A'},crop:'pumpkin',cropName:'Labu',days:5,
   ask:['{n}, desa kita menang lomba panen! Semua warga datang membantu.','Tapi apa yang sebaiknya kita lakukan saat berhasil?','Surat An-Nasr menjelaskannya. Pelajari artinya, lalu kita umumkan ke warga!'],
   done:['Saat datang pertolongan Allah dan kemenangan, dan orang-orang berbondong-bondong masuk agama Allah…','…kita bertasbih dengan memuji Tuhan dan memohon ampun kepada-Nya. Dia Maha Penerima tobat.','Kita bersyukur, tidak sombong. Benih Labu ada di toko untukmu, {n}!'],
@@ -76,11 +76,11 @@ Object.assign(QUEST,{
   thanks:'Allah Maha Kuat. Aku tidak takut pada orang sombong lagi.'}
 });
 export const USTAZ={npc:'Pak Ustaz',look:{hair:'#2B1D12',shirt:'#F2F2F2',pants:'#3A3A4A',hat:'#F2F2F2'}}; // v4: listens to the child's reading
-// Kakek closes the Al-Fatihah quest and gives the first seed. The second line quotes muslim:598 (Lidwa) word for word.
+// Pak Umar closes the Al-Fatihah quest and gives the first seed. The second line quotes muslim:598 (Lidwa) word for word.
 // Lines 3–4: the word rabb (Ricky, 2026-12-08). The definition is ar-Rāghib al-Aṣfahānī's (al-Mufradāt fī Gharīb
 // al-Qur'ān, d. ±502 H): الرب في الأصل التربية، وهو إنشاء الشيء حالًا فحالًا إلى حدّ التمام. Listed in CONTENT_REVIEW.md.
-export const FATIHAH_BENIH=['Kamu benar, Dik. Rasulullah ﷺ mengabarkan bahwa saat kita membaca Al-Fatihah dalam salat, Allah menjawab.','Apabila seorang hamba berkata, \'Segala puji bagi Allah Rabb semesta alam.\' Maka Allah berkata, \'HambaKu memujiKu.\'','Di ayat itu ada dua kata yang kita ucapkan di setiap rakaat: al-ḥamdu dan Rabb. Kita mulai dari Rabb dulu, ya.','Ulama bahasa Al-Qur\'an, ar-Rāghib al-Aṣfahānī, menjelaskan bahwa asal kata Rabb adalah tarbiyah: menumbuhkan sesuatu sedikit demi sedikit, sampai sempurna.',{k:1,t:'MasyaAllah, Kakek baru tahu artinya sedalam itu. {n}, ini benih padi pertamamu. Padi juga tumbuh sedikit demi sedikit.'},'Begitulah Allah, Rabb seluruh alam, merawat dan menumbuhkan kita, tahap demi tahap.',{k:1,t:'Tanam di petak yang kosong, lalu siram setiap hari dengan membaca Al-Fatihah.'},'Tentang al-ḥamdu, kita baca saat padinya dipanen nanti. Ada teka-tekinya!'];
-// The first rice harvest (lesson.js hamdHarvest): Kakek asks back what Rabb means, then a riddle on what ḥamd is (praise
+export const FATIHAH_BENIH=['Kamu benar, Dik. Rasulullah ﷺ mengabarkan bahwa saat kita membaca Al-Fatihah dalam salat, Allah menjawab.','Apabila seorang hamba berkata, \'Segala puji bagi Allah Rabb semesta alam.\' Maka Allah berkata, \'HambaKu memujiKu.\'','Di ayat itu ada dua kata yang kita ucapkan di setiap rakaat: al-ḥamdu dan Rabb. Kita mulai dari Rabb dulu, ya.','Ulama bahasa Al-Qur\'an, ar-Rāghib al-Aṣfahānī, menjelaskan bahwa asal kata Rabb adalah tarbiyah: menumbuhkan sesuatu sedikit demi sedikit, sampai sempurna.',{k:1,t:'MasyaAllah, Bapak baru tahu artinya sedalam itu. {n}, ini benih padi pertamamu. Padi juga tumbuh sedikit demi sedikit.'},'Begitulah Allah, Rabb seluruh alam, merawat dan menumbuhkan kita, tahap demi tahap.',{k:1,t:'Tanam di petak yang kosong, lalu siram setiap hari dengan membaca Al-Fatihah.'},'Tentang al-ḥamdu, kita baca saat padinya dipanen nanti. Ada teka-tekinya!'];
+// The first rice harvest (lesson.js hamdHarvest): Pak Umar asks back what Rabb means, then a riddle on what ḥamd is (praise
 // that can lie vs praise with love and thanks), then the three words. Sources in docs/CONTENT_REVIEW.md: ar-Rāghib
 // (Rabb), Ibnu Katsir on QS 1:2 and Ibnul Qayyim (ḥamd), muslim:328 quoted verbatim from `sources`.
 export const HAMD_HARVEST={
@@ -98,10 +98,10 @@ export const HAMD_HARVEST={
  cite:'Ibnu Katsir, tafsir QS. Al-Fatihah ayat 2 · Ibnul Qayyim',
  lines:['Al-ḥamdu lillāh: segala pujian seperti itu milik Allah, Rabb seluruh alam, yang menumbuhkan padimu sedikit demi sedikit.','Jadi alḥamdulillāh bukan basa-basi. Ucapkan dengan cinta, sambil berterima kasih kepada Allah.'],
  hadith:{id:'…alhamdulillah memenuhi timbangan…',en:'…al-Hamdu Lillah (all praise and gratitude is for Allah alone) fills the scale…',ref_id:'HR. Muslim no. 328 (penomoran Lidwa)',ref_en:'Sahih Muslim 223 (HR. Muslim no. 328, Lidwa numbering)'}};
-// Kakek Umar is a local who used to work for the player's parents; everybody calls him Kakek, he is not the player's
+// Pak Umar is a local who used to work for the player's parents; everybody calls him Pak Umar, he is not the player's
 // grandfather and never the one who explains the religion. The player studied it at a pesantren, and the parents' Buku
 // Makna holds the rest, so villagers with questions come to the player (Nurul, 2026-12-28). Adik's name is Ara.
-export const KAKEK={npc:'Kakek Umar',look:{bust:'kakek',hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A',beardC:'#F2F2F2',face:'old',skin:'#DBA273'}};
+export const KAKEK={npc:'Pak Umar',look:{bust:'kakek',hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A',beardC:'#F2F2F2',face:'old',skin:'#DBA273'}};
 /* The human stories after a surah (js/cerita.js, content/cerita/<no>.json). A surah listed here blocks the next one until
    its stories are resolved. Add a surah's ids here when its file is written. */
 export const CERITA={1:['1-1','1-2'],114:['114-1','114-2'],113:['113-1','113-2'],112:['112-1','112-2'],111:['111-1','111-2','111-3'],110:['110-1','110-2'],109:['109-1','109-2'],108:['108-1','108-2'],107:['107-1','107-2','107-3'],106:['106-1','106-2'],105:['105-1','105-2']};
@@ -125,6 +125,9 @@ export const CAST={adik:QUEST[1],bima:QUEST[114],sari:QUEST[113],dodi:QUEST[112]
  bondan:{npc:'Bondan',look:{hair:'#17120E',shirt:'#4A4A55',pants:'#2E2E2E',style:2}},
  gilang:{npc:'Gilang',look:{hair:'#1A1A1A',shirt:'#E63946',pants:'#1D3557',style:1}},
  sekar:{npc:'Sekar',look:{girl:true,style:2,hair:'#2B1D12',shirt:'#E58A9A',pants:'#8D5BB5',skin:'#D9A066',young:1}},
+ // the player's parents, only seen in the opening's memories (js/prolog.js)
+ ayah:{npc:'Ayah',look:{hair:'#2B1D12',shirt:'#4F7F8C',pants:'#5A4632',hat:'#2A2A34',face:'man',skin:'#D9A066'}},
+ ibu:{npc:'Ibu',look:{girl:true,face:'woman',hijab:'#E3B7A0',shirt:'#8C5A6B',pants:'#5A3A48'}},
  ustaz:{npc:'Ustaz Hamid',look:{hair:'#2B1D12',shirt:'#EDE6D6',pants:'#5A4632',hat:'#33333D',face:'man',skin:'#C98F60'}},
  fikri:{npc:'Fikri',look:{hair:'#3B2A1A',shirt:'#8D5BB5',pants:'#3B3B4A',style:2}}};
 export const THIEF={npc:'Maling Sayur',look:{hair:'#1A1A1A',shirt:'#3B3B4A',pants:'#2A2A33',mask:true}};
@@ -156,7 +159,7 @@ export const PERKS={2:'Penyiram Besar: sekali murajaah menyiram semua petak deng
 export const HOUSE_TIERS=[{name:'Gubuk kecil'},{name:'Rumah kayu',lv:2,cost:40},{name:'Rumah berpagar',lv:3,cost:60},{name:'Rumah dua lantai',lv:5,cost:100},{name:'Rumah besar bertaman',lv:7,cost:150}];
 export const VTIERS=[{name:'Rumah sederhana'},{name:'Rumah rapi berbunga',slv:2,cost:50},{name:'Rumah indah berlentera',slv:3,cost:80}];
 export const SLV_NAMES=['Belum','Kenal','Paham','Lancar','Kuat','Mahir'];
-export const MTITLE={1:'Pertanyaan Adik',114:'Bisikan di Hati Bima',113:'Malam yang Gelap',112:'Pertanyaan Teman Dodi',111:'Juragan Tono dan Kakek',110:'Saat Desa Menang',109:'Ajakan untuk Raka',108:'Laila Diejek',107:'Pesta Pak Darto',106:'Rezeki Pak Hasan',105:'Geng Anak Sombong',boss1:'Kejar Maling Sayur',boss2:'Lomba Gerobak Sapi',boss3:'Antar Bekal Anak Yatim',boss4:'Serangan Hama Ulat'};
+export const MTITLE={1:'Pertanyaan Adik',114:'Bisikan di Hati Bima',113:'Malam yang Gelap',112:'Pertanyaan Teman Dodi',111:'Juragan Tono dan Pak Umar',110:'Saat Desa Menang',109:'Ajakan untuk Raka',108:'Laila Diejek',107:'Pesta Pak Darto',106:'Rezeki Pak Hasan',105:'Geng Anak Sombong',boss1:'Kejar Maling Sayur',boss2:'Lomba Gerobak Sapi',boss3:'Antar Bekal Anak Yatim',boss4:'Serangan Hama Ulat'};
 export const EXPLAIN={
  1:{ayah:6,q:'{n}, ayat mana yang berisi permintaan kita kepada Allah?',yes:'Iya! Tunjukilah kami jalan yang lurus.'},
  114:{ayah:4,q:'{n}, ayat mana yang menjelaskan bisikan di hatiku itu?',yes:'Iya! Bisikan itu dari setan yang bersembunyi. Aku berlindung kepada Allah darinya.'},

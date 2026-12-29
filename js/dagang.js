@@ -57,7 +57,7 @@ const cartText = c => Object.entries(c).filter(([, v]) => v > 0).map(([k, v]) =>
 const cast = k => k === 'me' ? { npc: S.name || 'Kamu', portrait: portrait(null, S.avatar) } : ST.cast[k] || ST.cast.kakek;
 const NARR = () => ({ npc: 'Dagangan', portrait: ICON.coin });
 
-// Fill the cart from the harvest basket. If the basket is short, Kakek tops it up from the village store.
+// Fill the cart from the harvest basket. If the basket is short, Pak Umar tops it up from the village store.
 function loadCart(n) {
   const d = D(); d.cart = {}; let need = n, topped = 0, guard = 0;
   const have = SURAHS.filter(k => (S.basket[k] || 0) > 0);
@@ -219,7 +219,7 @@ function startWorld() {
     c.setTransform(k, 0, 0, k, 0, 0);
   }
   raf = requestAnimationFrame(loop);
-  setTimeout(triggers, 400); // a Kakek who waits at the entrance of an area calls out right away
+  setTimeout(triggers, 400); // a Pak Umar who waits at the entrance of an area calls out right away
 }
 /* ---------- the cart Amtar pushes, and wares/coins that fly when buying and selling ---------- */
 // dir: 0 down, 1 left, 2 up, 3 right. Walking: the cart is in front (pushed). Talking: it stands behind or beside him.
@@ -340,7 +340,7 @@ function card(id, next, back) {
 }
 function loadStep(n, next) {
   const topped = loadCart(n); sfx.coin(); chips(); animLoad();
-  say(NARR(), `Gerobak berisi: ${cartText(D().cart)}.${topped ? ` (Kakek menambah ${topped} dari lumbung desa karena keranjang panenmu belum cukup.)` : ''}`, [['Lanjut ▸', next, 'green']]);
+  say(NARR(), `Gerobak berisi: ${cartText(D().cart)}.${topped ? ` (Pak Umar menambah ${topped} dari lumbung desa karena keranjang panenmu belum cukup.)` : ''}`, [['Lanjut ▸', next, 'green']]);
 }
 function sellStep(n, next) {
   const r = sell(n); sfx.coin(); chips(); animSell(r); addXP(r.items ? 10 : 0); logActivity('dagang_sale', { items: r.items, coins: r.coins });

@@ -1,4 +1,4 @@
-// The first villager must arrive even when the child taps around during Kakek Umar's welcome. Since 2026-12-08 that is
+// The first villager must arrive even when the child taps around during Pak Umar's welcome. Since 2026-12-08 that is
 // Adik (Al-Fatihah); Bima (An-Nas) comes after it (tests/fatihah-first.mjs).
 // Bug (2026-12-07): tapping the sign replaced the welcome; its "Oke" went to the idle dialog, the "Siap!" button was
 // gone and no villager ever arrived. Runs as a guest (no account needed): node tests/bima-intro.mjs
@@ -11,10 +11,10 @@ await page.waitForSelector('#nm');
 await page.fill('#nm', 'Uji'); await page.click('#go');
 await page.waitForSelector('#dlg .skip', { timeout: 30000 }); await page.click('#dlg .skip'); // the opening scene: tests/opening.mjs
 await page.waitForFunction(() => /kalian sudah pulang/.test((document.querySelector('#dlg .txt') || {}).textContent || ''), null, { timeout: 15000 }); await page.waitForTimeout(800);
-// tap Kakek himself while the welcome is open: the welcome stays
+// tap Pak Umar himself while the welcome is open: the welcome stays
 await until(page, async () => !!(await import('./js/world.js')).place, null, { timeout: 10000 }); await page.waitForTimeout(600);
 await page.mouse.click(...await page.evaluate(async () => { const f = await import('./js/farm.js'), W = await import('./js/world.js'), k = f.people().find(p => p.kakek); return W.toScreen(k.x, k.z, .8); })); await page.waitForTimeout(1500);
-assert(/kalian sudah pulang/.test(await page.$eval('#dlg', e => e.innerText)), 'tapping Kakek during the welcome keeps the welcome');
+assert(/kalian sudah pulang/.test(await page.$eval('#dlg', e => e.innerText)), 'tapping Pak Umar during the welcome keeps the welcome');
 // tap the garden sign while the welcome is open (the player stands near it)
 await page.evaluate(async () => { const f = await import('./js/farm.js'), W = await import('./js/world.js'), [x, z] = W.xz(-3.4, -.4); f.me.x = x; f.me.z = z; f.me.path = []; W.view.snap = true; }); await page.waitForTimeout(400);
 await page.mouse.click(...await page.evaluate(async () => (await import('./js/farm.js')).tileScreen(-3.4, -2.6, .95)));
