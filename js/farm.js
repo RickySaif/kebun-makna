@@ -152,13 +152,13 @@ function placeSolid(){ const p=here(),b=[]; if(p==='kebun'){ b.push(houseFr()); 
   people().forEach(q=>{ if(q!==me&&!q.path) b.push([q.x-.2,q.x+.2,q.z-.2,q.z+.2]); }); W.setSolid(b); }
 
 /** everybody on screen now, the player last */
-export function people(){ const p=here(),out=[],add=(look,xz,o)=>out.push({look,x:xz[0],z:xz[1],dir:0,...o}); if(!p) return out; me.look=lookOf(S.avatar);
+export function people(){ const p=here(),out=[],add=(look,xz,o)=>out.push({look,x:xz[0],z:xz[1],dir:0,...o}); if(!p) return out; if(pouring) out.push(...pouring.cast); me.look=lookOf(S.avatar);
   if(stageCast){ stageCast.forEach(a=>out.push({look:cerita.who(a.k).look,x:a.x,z:a.z,dir:a.dir|0,cast:1})); out.push(me); return out; }
   if(visiting){ out.push(me); return out; }
   const g=goal(),c=g&&g.c&&g.c.c&&g.p===p?g.c.c:null,cast=c?Object.keys(c.pemain):[]; if(c) cast.forEach(k=>add(cerita.who(k).look,spotOf(c.pemain[k]),{story:k===c.temui?g.c:1,mark:k===c.temui,npc:cerita.who(k)}));
   if(p==='kebun'){ if(hasBook()||introActive||S.name){ if(!cast.includes('kakek')) add(KAKEK.look,[doorXZ()[0]+1.7,doorXZ()[1]+.2],{kakek:1,npc:KAKEK}); const e=npcAt(); if(e) add(evLook(e),evXZ(),{ev:e,mark:1}); if(hasBook()&&e!==1&&!cast.includes('adik')&&!walkers.some(w=>w.no===1)) add(QUEST[1].look,W.xz(-9.4,1.4),{adik:1,dir:7,npc:QUEST[1]}); } }
   if(p==='kampung') villagers().forEach((v,i)=>{ if(v.away||Object.entries(CAST).some(([k,q])=>cast.includes(k)&&q===QUEST[v.no])) return; const [x,z]=lots()[i]; add(QUEST[v.no].look,[x+.9,z+2.3],{no:v.no}); });
-  walkers.forEach(w=>out.push(w)); out.push(me); return out; }
+  walkers.forEach(w=>out.push(w)); out.push(me); return pouring&&pouring.cast.length?out.filter(p=>!p.adik):out; } // Ara is in one place at a time
 /** houses, crops, … that depend on the player's progress */
 function things(){ const p=here(),out=[],box=n=>W.propBox(n),put=(name,xz,o)=>{ if(box(name)) out.push({name,x:xz[0],z:xz[1],box:box(name),...o}); };
   if(p==='kebun'){ put('rumah'+Math.min(4,S.house|0),houseXZ(),{fr:houseFr()}); if(S.chest) put('peti',spotOf('peti'),{fr:[0,0,0,0]}); [['boss1','perak'],['boss2',S.bestRace===1?'emas':S.bestRace===2?'perak':'perunggu'],['boss3','hijau'],['boss4','zamrud']].forEach(([b,n],i)=>{ if(S.trophies[b]){ const [x,z]=W.xz(-10.6+i*.95,-1.7+i*.62); put(n,[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); } }); }
@@ -183,7 +183,7 @@ export function draw(t){
   const home=(here()in LIHAT||['kamar','rumahsari','pesantren'].includes(here())), eve=night||!dawn&&isNight();
   if(home&&dawn) tint='rgba(255,150,90,.2)'; else if(home) tint=`rgba(24,22,70,${eve?.4:h>=17?.16:.03})`; else if(inside) tint=`rgba(14,12,30,${hasBook()?Math.max(.1,.42-.05*lampCount()).toFixed(2):.58})`;   // dark and dusty; every lamp makes it lighter
   const P=people(), g0=goal(), g0here=g0&&g0.p===here(), plots=(W.place.m.plots||[]);
-  const beds=g=>{ plots.forEach(([i,u,v])=>{ const [x,z]=W.xz(u,v),q=S.plots[i]; if(q&&q.watered){ g.fillStyle='rgba(40,24,14,.38)'; quadPath(g,x,z,1.25,.95); g.fill(); } if(!q&&!visiting){ const [X,Y]=W.px(x,z,.2); g.fillStyle='rgba(255,246,222,.75)'; g.fillRect(X-15,Y-3.5,30,7); g.fillRect(X-3.5,Y-15,7,30); } if(i===selPlot){ g.strokeStyle='#FFE07A'; g.lineWidth=4; g.setLineDash([14,9]); g.lineDashOffset=-t/30; quadPath(g,x,z,1.45,1.15); g.stroke(); g.setLineDash([]); } }); if(tapFx){ const a=(t-tapFx.t)/450; if(a>=1) tapFx=null; else { g.strokeStyle=`rgba(255,255,255,${(.9*(1-a)).toFixed(2)})`; g.lineWidth=4; g.beginPath(); g.ellipse(tapFx.X,tapFx.Y,10+a*22,(10+a*22)*.64,0,0,7); g.stroke(); } } };
+  const beds=g=>{ if(pouring) pouring.ground(g); plots.forEach(([i,u,v])=>{ const [x,z]=W.xz(u,v),q=S.plots[i]; if(q&&q.watered&&!(pouring&&pouring.has(i))){ g.fillStyle='rgba(40,24,14,.38)'; quadPath(g,x,z,1.25,.95); g.fill(); } if(!q&&!visiting){ const [X,Y]=W.px(x,z,.2); g.fillStyle='rgba(255,246,222,.75)'; g.fillRect(X-15,Y-3.5,30,7); g.fillRect(X-3.5,Y-15,7,30); } if(i===selPlot){ g.strokeStyle='#FFE07A'; g.lineWidth=4; g.setLineDash([14,9]); g.lineDashOffset=-t/30; quadPath(g,x,z,1.45,1.15); g.stroke(); g.setLineDash([]); } }); if(tapFx){ const a=(t-tapFx.t)/450; if(a>=1) tapFx=null; else { g.strokeStyle=`rgba(255,255,255,${(.9*(1-a)).toFixed(2)})`; g.lineWidth=4; g.beginPath(); g.ellipse(tapFx.X,tapFx.Y,10+a*22,(10+a*22)*.64,0,0,7); g.stroke(); } } };
   W.setHour(night?20:h); W.draw(t,me,things(),P,g=>{
     const vis=(X,Y,r=60)=>X>W.view.x-r&&X<W.view.x+W.view.w+r&&Y>W.view.y-r&&Y<W.view.y+W.view.h+r;
     if(!lite&&!inside){ if(!dark) for(let i=0;i<4;i++){ const X=(300+i*520+Math.sin(t/2300+i*2)*150)%2160,Y=420+i*230+Math.sin(t/1700+i)*70,s=butterflySprite(['#FFFFFF','#FFD23F','#F7A8C0','#BFE3FF'][i],Math.floor(t/140+i)%2); if(vis(X,Y)) g.drawImage(s.cv,X,Y,s.w*2.6,s.h*2.6); } else for(let i=0;i<16;i++){ const X=(140+i*297)%2100+Math.sin(t/900+i)*26,Y=(330+i*187)%1200+Math.cos(t/1100+i*1.7)*22,a=.3+.7*Math.abs(Math.sin(t/500+i*1.3)); if(vis(X,Y)){ g.fillStyle=`rgba(255,240,140,${a.toFixed(2)})`; g.beginPath(); g.arc(X,Y,2.6,0,7); g.fill(); } } }
@@ -198,6 +198,7 @@ export function draw(t){
     if(!stageCast) plots.forEach(([i,u,v])=>{ const q=S.plots[i]; if(!q) return; const [X,Y]=W.px(...W.xz(u,v),1.35),st=stageOf(q),need=QUEST[q.no].days; if(!vis(X,Y)) return; g.fillStyle='#3b2218'; g.beginPath(); g.roundRect(X-36,Y-8,72,15,7); g.fill(); g.fillStyle='#6b4a34'; g.beginPath(); g.roundRect(X-33,Y-5,66,9,4); g.fill(); const w=66*Math.min(1,q.days/need); if(w>3){ g.fillStyle=st===4?'#7CD35E':'#F4B400'; g.beginPath(); g.roundRect(X-33,Y-5,w,9,4); g.fill(); } if(st===4) W.sign(g,X,Y-14,'Panen',t+i*300,'#7CD35E','#1d3b12',21); else if(!q.watered){ const b=Math.sin(t/300+i)*3; g.fillStyle='#4A9BE8'; g.strokeStyle='#3b2218'; g.lineWidth=3; g.beginPath(); g.moveTo(X,Y-40+b); g.bezierCurveTo(X+13,Y-24+b,X+10,Y-14+b,X,Y-14+b); g.bezierCurveTo(X-10,Y-14+b,X-13,Y-24+b,X,Y-40+b); g.stroke(); g.fill(); } });
     sparkles.forEach(s=>{ if(s.until<t) return; const q=plots.find(a=>a[0]===s.i); if(!q) return; const [X,Y]=W.px(...W.xz(q[1],q[2]),.6); for(let k=0;k<9;k++){ const a=k/9*6.283+t/300,r=40+(t/12+k*9)%34; g.fillStyle=k%2?'#FFF6A0':'#FFFFFF'; g.beginPath(); g.arc(X+Math.cos(a)*r,Y+Math.sin(a)*r*.6,4,0,7); g.fill(); } });
     if(stageCast&&stageTears) P.forEach(p=>{ if(p!==me&&p.look!==CAST.adik.look) return; for(let k=0;k<4;k++){ const a=(t/900+k*.25)%1; g.globalAlpha=1-a; g.fillStyle='#8fd0ff'; g.strokeStyle='#2f6fa8'; g.lineWidth=1.5; g.beginPath(); g.ellipse(p._X+(k%2?13:-13)+(k%2?1:-1)*a*7,p._Y-66+a*34,3.4,5,0,0,7); g.fill(); g.stroke(); g.globalAlpha=1; } });
+    if(pouring){ pouring.draw(g); return; }
     if(visiting||stageCast) return;
     // signs over places and people
     W.place.m.exits.forEach(e=>{ const [X,Y]=W.px(...W.xz(...e.at),.5),k=X<300?1:X>1860?-1:0,want=g0&&!g0here&&hop(here(),g0.p)===e.to; if(!openTo(e)||e.need==='huni'&&!want&&Math.hypot(me.x-W.xz(...e.at)[0],me.z-W.xz(...e.at)[1])>3.4) return; if(want) W.sign(g,X+k*70,Y-(e.door?146:54),'!',t,'#a9432f','#fff6de',32); W.sign(g,X+k*70,Y-(e.door?100:8),NAMES[e.to],0,'#fff6de','#3b2218',22); });
@@ -224,6 +225,7 @@ export function loop(t){
   walkers.slice().forEach(w=>{ if(W.advance(w,dt,2.3)){ walkers=walkers.filter(x=>x!==w); w.done&&w.done(); } });
   // a full-screen panel (lesson, shop, boss) hides the village, so don't spend frames on it
   const top=layer.firstElementChild; if(top&&top.classList.contains('panel')) return;
+  if(pouring) pouring.tick(dt);
   draw(t);
   // if frames stay slow, draw with fewer pixels, then drop the small effects
   ema+=(dt-ema)*.05; if(ema>26&&t-readyT>3000){ if(++slow>120){ slow=0; ema=16; if(!W.lower()) fxOff=true; } } else slow=0;
@@ -459,13 +461,24 @@ export function bookView(){
   });
 }
 
+/* ---------- the watering you see (js/menyiram.js) ---------- */
+let pouring=null;
+/** Play one of the watering scenes on these plots (already watered and saved). Always resolves; a tap on "Lewati" ends it. */
+export async function pourPlots(list){
+  const pl=((W.place&&W.place.m.plots)||[]).filter(([i])=>list.includes(i)).map(([i,u,v])=>[i,...W.xz(u,v)]).sort((a,b)=>list.indexOf(a[0])-list.indexOf(b[0]));
+  if(pouring||!pl.length||pl[0][0]!==list[0]||!document.getElementById('farm')||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let m; try{ m=await import('./menyiram.js'); }catch(e){ return; } if(pouring||!document.getElementById('farm')) return;
+  const usual=visiting?m.CARA.filter(c=>c!=='berdua'):m.CARA, n=S.siramN|0, cara=pl.length>1?'besar':usual[n%usual.length]; if(pl.length<2) S.siramN=n+1;
+  const d=document.getElementById('dlg'), o=$('<div class="siramfx"><button class="btn ghost">Lewati</button></div>'); if(d) d.style.visibility='hidden'; dlgBusy=true; selPlot=-1; me.path=[]; me.onArrive=null;
+  const p=pouring=m.siraman({me,plots:pl,cara,adik:visiting?null:CAST.adik.look,gold:!visiting&&perk(2)}); layer.append(o); o.querySelector('button').onclick=()=>p.skip();
+  const guard=setTimeout(()=>p.skip(),12000); await p.done; clearTimeout(guard); pouring=null; me.pose=null; o.remove(); if(d) d.style.visibility=''; dlgBusy=false; if(!visiting&&here()) S.at={s:here(),x:me.x,z:me.z}; save(); }
 /* ---------- watering = daily murajaah ---------- */
 // js/siram.js sets hooks.water: watering becomes reading the surah aloud (a ladder of less and less help), with a small
 // village event once a day. Without it (or when the recognizer can't run) watering is the classic 3-answer quiz below.
 export function water(i){
   const p=S.plots[i], no=p.no;
-  const finish=()=>{ p.watered=true; let extra=0; if(perk(2)) S.plots.forEach(q=>{ if(q&&q!==p&&q.no===no&&!q.watered&&stageOf(q)<4){q.watered=true;extra++;} }); save(); sfx.fanfare(); voice('you_win',150);
-    celebrate('Tanaman disiram!',`${QUEST[no].cropName} akan tumbuh besok pagi (${p.days}/${QUEST[no].days} hari).${extra?` Penyiram Besar ikut menyiram ${extra} petak lain!`:''} Tidur di rumah untuk lompat ke pagi.`,ICON.crop(no),()=>{closePanel();addReview(no);addXP(repXP('water'+no+'_'+i,10)||2);farm();}); };
+  const finish=()=>{ p.watered=true; let extra=0; const more=[]; if(perk(2)) S.plots.forEach((q,k)=>{ if(q&&q!==p&&q.no===no&&!q.watered&&stageOf(q)<4){q.watered=true;extra++;more.push(k);} }); save(); closePanel(); pourPlots([i,...more]).then(()=>{ sfx.fanfare(); voice('you_win',150);
+    celebrate('Tanaman disiram!',`${QUEST[no].cropName} akan tumbuh besok pagi (${p.days}/${QUEST[no].days} hari).${extra?` Penyiram Besar ikut menyiram ${extra} petak lain!`:''} Tidur di rumah untuk lompat ke pagi.`,ICON.crop(no),()=>{closePanel();addReview(no);addXP(repXP('water'+no+'_'+i,10)||2);farm();}); }); };
   if(hooks.water) return hooks.water({i,p,no,finish,quiz:()=>waterQuiz(no,finish)});
   waterQuiz(no,finish);
 }

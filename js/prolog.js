@@ -25,11 +25,11 @@ const LALU = [
   { t: 'Lima tahun yang lalu, di sebuah pesantren yang jauh dari desa…' },
   { t: 'Malam itu kamu dan adikmu, Ara, sedang belajar membaca Al-Qur\'an. Sepucuk surat datang untuk kalian.' },
   { w: 'ustaz', m: 'biasa', t: '{n}, Ara, ini surat dari Kakek Umar. Duduklah dulu, Nak, lalu bacalah bersama.' },
-  { t: 'Kamu membuka surat itu. Kamu dan Ara membacanya pelan-pelan.', surat: ['Untuk {n} dan Ara,', 'Assalamu\'alaikum. Kakek menulis surat ini dengan hati yang sedih.', 'Ayah dan ibu kalian mengalami kecelakaan di perjalanan. Keduanya sudah berpulang.', 'Kalian tidak sendirian, Nak. Belajarlah baik-baik di sana. Kakek menunggu kalian pulang.', 'Kakek Umar'] },
+  { t: 'Kamu membuka surat itu. Kamu dan Ara membacanya pelan-pelan.', surat: ['Untuk {n} dan Ara,', 'Assalamu\'alaikum. Kakek menulis surat ini dengan hati yang sedih.', 'Ayah dan ibu kalian mengalami kecelakaan di perjalanan. Keduanya sudah berpulang.', 'Kalian tidak sendirian, Nak. Kakek akan menjemput kalian untuk proses pemakaman.', 'Kakek Umar'] },
   { w: 'ustaz', m: 'sedih', t: 'Innā lillāhi wa innā ilaihi rāji\'ūn. Sesungguhnya kami milik Allah dan kepada-Nyalah kami kembali.' },
   { w: 'adik', m: 'sedih', t: 'Kak… jadi Ayah dan Ibu tidak akan menjemput kita?', tears: 1 },
   { duo: 1, tears: 1, t: 'Kamu memeluk Ara erat-erat. Malam itu, kalian berdua menangis bersama.' },
-  { w: 'kamu', m: 'sedih', t: 'Kakak di sini, Dik. Kita belajar sama-sama. Nanti kita pulang dan melanjutkan apa yang Ayah dan Ibu mulai.', tears: 1 }];
+  { w: 'kamu', m: 'sedih', t: 'Kakak di sini, Dik. Kita belajar sama-sama. Lima tahun lagi, sesudah Kakak lulus, kita kembali ke kampung untuk melanjutkan dakwah yang Ayah dan Ibu mulai dua tahun lalu.', tears: 1 }];
 export const prolog = done => play(LALU, { place: { tempat: 'pesantren', pemain: { adik: [-.9, .3], ustaz: [.9, -.5] }, malam: 1, aku: [-.1, 1.1] }, last: 'Lima tahun kemudian ▸', done, skip: 1 });
 
 // The promise is a hope, never a guarantee: "semoga" (listed for the ustaz in docs/CONTENT_REVIEW.md).

@@ -10,6 +10,13 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
 - **Next:** ustaz review of all new stories, a real iPhone, the signed-in tests, the boss games' scenery.
 
+## 2026-12-29 — Watering scenes, green flash, opening texts (live on main)
+- **Watering you can see** (`js/menyiram.js`, poses in `js/sprite.js`): after the reading or the questions the plot is watered and saved, then one of the scenes plays (about 3–6 s, "Lewati" skips), then the reward. Four take turns (`S.siramN`): watering can along the plot, ladle and bucket, one big throw with a rainbow, together with Ara. When Penyiram Besar (level 2) waters more plots at once: the golden can, with rain on the others. Also on a friend's farm. Not shown to players whose phone asks for less motion.
+- **Fixed:** the ground markings were not drawn since the painted village: dark soil on watered plots, + on empty plots, the outline of a chosen plot, the ring of a tap (`W.draw` ignored them).
+- **Fixed:** short green flashes in the opening: a new canvas size wiped the map after it was drawn (`fit()` in `js/world.js` now paints again at once).
+- **Opening (Ricky):** Kakek's letter says he will fetch the children for the funeral; Kakak's last line: five more years, then home to carry on the dakwah their parents began two years earlier.
+- Tests: `tests/menyiram.mjs` (new); `tests/siram-ladder.mjs` skips the opening now.
+
 ## 2026-12-29 — "Sudah hafal surat pendek?" (live on main)
 - **What players see:** a new player is asked whether they already know the short surahs by heart. "Sudah" + "Hafal sampai surat …" means: up to that surah no reading aloud and no ordering of words or ayat; watering asks meaning questions. Word meanings, village stories, crops and rewards stay. The surahs after it are as before. Always changeable in Pengaturan ("Latihan baca"), also for existing players.
 - **Code:** `js/hafal.js` (the choice), `S.hafal`, `isHafal()` and `readsNext()` in `js/state.js`, used in `lesson.js`, `recite.js`, `siram.js`, `farm.js`. When the next surah is known, the start does not wait for the recognizer (~90 MB); it downloads in the background.

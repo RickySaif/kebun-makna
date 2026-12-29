@@ -36,6 +36,9 @@ canvas.fullmap,canvas#farm.fullmap{position:fixed;inset:0;width:100%;height:100%
 @media (orientation:landscape) and (max-height:500px){.farmview > .dialog .portrait.bust{height:108px}}
 .placefade{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#1d2a1a;color:#FFF6DE;font-size:30px;opacity:0;transition:opacity .22s;pointer-events:none}
 .placefade.on{opacity:1}
+/* the watering scene (js/menyiram.js): the map stays in view, taps wait, one button skips */
+.siramfx{position:fixed;inset:0;z-index:25}.siramfx .btn{position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body.has-tabs .siramfx .btn{bottom:calc(var(--tabs,64px) + 12px + env(safe-area-inset-bottom,0px))}
 /* drawn portraits and figures are smooth, not pixel art */
 img[src^="data:image/svg"],canvas[data-av],.avb-prev canvas{image-rendering:auto!important}
 .cwords{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:rtl;margin-top:4px}

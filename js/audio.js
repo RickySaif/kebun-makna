@@ -16,6 +16,9 @@ export function voice(name,delay=0){ if(!S.voice) return; setTimeout(()=>{try{vp
 export let actx=null;
 export function tone(seq){ if(!S.sfx) return; try{actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const t0=actx.currentTime+.02;
   seq.forEach(([f,st,du,type='square',vol=.07])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t0+st);g.gain.exponentialRampToValueAtTime(.0001,t0+st+du);o.connect(g).connect(actx.destination);o.start(t0+st);o.stop(t0+st+du+.02);});}catch(e){} }
+/** water: a short rush of filtered noise */
+export function splash(len=.5,freq=2400,vol=.05,at=0){ if(!S.sfx) return; try{actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const n=Math.floor(actx.sampleRate*len),b=actx.createBuffer(1,n,actx.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.min(1,i/(n*.12),(n-i)/(n*.45));
+  const s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain(); s.buffer=b; f.type='bandpass'; f.frequency.value=freq; f.Q.value=.8; g.gain.value=vol; s.connect(f).connect(g).connect(actx.destination); s.start(actx.currentTime+.01+at); }catch(e){} }
 export const sfx={
   good:()=>tone([[784,0,.09],[1047,.08,.16]]),
   bad:()=>tone([[220,0,.18,'triangle',.12]]),

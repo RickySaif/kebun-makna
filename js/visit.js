@@ -3,7 +3,7 @@
 import { $, esc, root, toast } from './ui.js';
 import { S, fresh, setS, setSaveKey, setSaveHook } from './state.js';
 import { ORDER, QUEST, SURAHS } from './data.js';
-import { startVisitView } from './farm.js';
+import { startVisitView, pourPlots } from './farm.js';
 import { sb, session, friendly, logActivity } from './api.js';
 import { badgeFor, loadTiers } from './badges.js';
 import { tabBar } from './social.js';
@@ -71,7 +71,7 @@ export async function visitPage(id) {
       return;
     }
     // show it on screen: water the first growing plant
-    const i = S.plots.findIndex(p => p && p.days < QUEST[p.no].days && !p.watered); if (i >= 0) S.plots[i].watered = true;
+    const i = S.plots.findIndex(p => p && p.days < QUEST[p.no].days && !p.watered); if (i >= 0) { S.plots[i].watered = true; await pourPlots([i]); }
     fb.className = 'fb good'; fb.textContent = `Kamu menyiram kebun ${owner.display_name}. Tanamannya akan tumbuh lebih cepat!`;
     logActivity('water', { owner: id }); toast('🌧️ Disiram!');
   };

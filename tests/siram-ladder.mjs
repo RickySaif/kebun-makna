@@ -29,7 +29,7 @@ try {
   await page.waitForSelector('#nm', { timeout: 240000 }); // the model downloads and builds on the start-up screen
   await page.fill('#nm', 'Tes');
   await page.click('button:has-text("Mulai berkebun")');
-  await page.waitForSelector('#farm', { timeout: 20000 });
+  await page.waitForSelector('#dlg .skip', { timeout: 30000 }); await page.click('#dlg .skip'); await page.waitForTimeout(1500); // the opening
   await page.evaluate(async () => {
     const st = await import('./js/state.js'), dt = await import('./js/data.js'), S = st.S;
     S.solved[114] = true; dt.BY[114].ayat.forEach(a => S.ay[a.a] = true); S.plots[0] = { no: 114, days: 0, watered: false }; st.save();
@@ -38,6 +38,7 @@ try {
   const greens = async () => { // click through talk pages / events until the reading page or the end
     for (let i = 0; i < 30; i++) {
       if (await page.$('.celebrate .btn')) { await page.click('.celebrate .btn'); await page.waitForTimeout(250); continue; }
+      if (await page.$('.siramfx .btn')) { await page.click('.siramfx .btn').catch(() => {}); await page.waitForTimeout(150); continue; } // the watering scene (tests/menyiram.mjs)
       if (await page.$('.practice')) return 'practice';
       if (await page.$('.siram-goat')) { for (let k = 0; k < 3; k++) { await page.click('.siram-goat', { force: true }).catch(() => {}); await page.waitForTimeout(150); } continue; }
       if (await page.$('#layer .qh .opt')) { await page.click('#layer .qh .opt'); await page.waitForTimeout(200); await page.click('#nx'); continue; }
