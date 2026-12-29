@@ -19,8 +19,8 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Adab bertamu:** knock and salam at a door, once a day for each home.
 - **New story 106-3 "Sekar Belum Pulang"** after Quraisy: the player is a detective. Clues in any order in a notebook, things to find by tapping, a guess that is never punished. New story steps in `js/cerita.js`: `catatan` + `cabang`, `cari`, `tebak`; `malam:'sore'` = late afternoon; `hilang` = who must not be seen in the village while the story waits.
 - **Players already past Quraisy** get 106-3 as an extra mission; one mushola lamp goes out until they finish it.
-- **Tests:** new `jadwal`; `village-stories` also plays the detective steps. `phase0-playthrough` fails: it still looks for the old tile map and guest button; `whole-path` covers that ground. Not tested: a real iPhone, signed-in play, tests that need two accounts.
-- **Questions for Ricky:** (a) ustaz review of the opening, 106-3 and the adab at the door (`docs/CONTENT_REVIEW.md`). (b) Delete `phase0-playthrough`?
+- **Tests:** new `jadwal`; `village-stories` also plays the detective steps. `phase0-playthrough` (old tile map) is deleted; `whole-path` replaces it. Not tested: a real iPhone, signed-in play, tests that need two accounts.
+- **Questions for Ricky:** none. The ustaz has been asked to review the opening, 106-3 and the adab at the door (`docs/CONTENT_REVIEW.md`); no answer noted yet.
 
 ## 2026-12-29 — Glowing spots between places (live on main)
 - **Why:** a child could not get to Kampung: the way on was a small invisible circle under the name sign. With a seed in the hand the text sent him to Kampung for another mission instead of to an empty plot.

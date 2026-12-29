@@ -1,8 +1,7 @@
 // The whole path of a new child, with taps only: name, Pak Umar's welcome, the Buku Makna, Al-Fatihah with Adik (every step
 // of every ayah and Surat Utuh), the first seed, planting, Adik's two stories, sleeping, then An-Nas with Bima and his two
 // stories, and the forest opens. Whatever is on screen is answered the right way; nothing is skipped by script.
-// Guest mode on localhost, no account, no recogniser. Successor of phase0-playthrough.mjs (tile map).
-// Run: serve the repo root, then  node whole-path.mjs   (UNTIL=1 stops after Al-Fatihah's stories)
+// Guest mode on localhost, no account, no recogniser.// Run: serve the repo root, then  node whole-path.mjs   (UNTIL=1 stops after Al-Fatihah's stories)
 import { chromium } from 'playwright'; import { BASE, INIT, noModel, assert } from './lib.mjs';
 // HAFAL=114: the player knows the surahs up to An-Nas by heart (js/hafal.js)
 // UNTIL=end plays the whole arc: 11 surahs, their stories and the four boss games (about 15 minutes)
