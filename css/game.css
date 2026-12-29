@@ -116,6 +116,7 @@ h2{font-size:24px;margin:0 0 4px;font-weight:700;text-wrap:balance}
 .celebrate .frame{max-width:420px;width:100%;text-align:center}
 .celebrate .big{font-size:30px;font-weight:700;color:var(--red);line-height:1.15;margin:6px 0}
 .burst{width:120px;height:120px;margin:0 auto;image-rendering:pixelated}
+.burstbox{position:relative;width:120px;margin:0 auto}.burstbox .burst{display:block}.burstbox .face{position:absolute;left:14px;top:14px;width:92px;height:92px;border-radius:50%;border:3px solid var(--ink);box-sizing:border-box}
 .coinup{font-size:22px;font-weight:700;color:#9A6B00}
 .pop{animation:pop .45s ease-out}
 @keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.12)}100%{transform:scale(1)}}

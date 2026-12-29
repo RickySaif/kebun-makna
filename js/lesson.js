@@ -103,13 +103,15 @@ export function lesson(no,j,review,ctx){
   }
   go(0);
 }
-export function celebrate(title,sub,img,next,stars){
-  const c=$(`<div class="celebrate"><div class="frame pop"><canvas class="burst" width="40" height="40"></canvas>${stars?`<div class="stars">${[1,2,3].map(k=>k<=stars?'<b>★</b>':'☆').join('')}</div>`:''}<div class="big">${esc(title)}</div><p style="margin:0 0 12px">${esc(sub)}</p><button class="btn green block">Lanjut ▸</button></div></div>`);
+/** img = an icon, or a person's portrait (face): a portrait may still be on its way (a blank svg, js/faces.js), until then the star is shown */
+export function celebrate(title,sub,img,next,stars,face){
+  const c=$(`<div class="celebrate"><div class="frame pop"><div class="burstbox"><canvas class="burst" width="40" height="40"></canvas>${face?`<img class="face" alt="" src="${img}">`:''}</div>${stars?`<div class="stars">${[1,2,3].map(k=>k<=stars?'<b>★</b>':'☆').join('')}</div>`:''}<div class="big">${esc(title)}</div><p style="margin:0 0 12px">${esc(sub)}</p><button class="btn green block">Lanjut ▸</button></div></div>`);
   const cv2=c.querySelector('canvas'),g=cv2.getContext('2d');let t0=performance.now(),rid;
-  const im=img?Object.assign(new Image(),{src:img}):null;
+  const im=img&&!face?Object.assign(new Image(),{src:img}):null, fc=c.querySelector('.face');
   (function anim(t){rid=requestAnimationFrame(anim);const k=(t-t0)/1000;g.clearRect(0,0,40,40);
     for(let i=0;i<10;i++){const ang=i/10*Math.PI*2+k,r=8+((k*14)%10);px(g,Math.round(20+Math.cos(ang)*r)-1,Math.round(20+Math.sin(ang)*r)-1,2,2,i%2?'#F4B400':'#E56B8A');}
-    if(im&&im.complete) g.drawImage(im,4,4,32,32); else {px(g,14,10,12,20,'#F4B400');px(g,10,14,20,12,'#F4B400');px(g,16,12,3,16,'#FFE07A');}})(t0);
+    const ada=fc&&fc.complete&&fc.naturalWidth&&!fc.src.startsWith('data:image/svg'); if(fc) fc.style.visibility=ada?'visible':'hidden';
+    if(im&&im.complete) g.drawImage(im,4,4,32,32); else if(!ada) {px(g,14,10,12,20,'#F4B400');px(g,10,14,20,12,'#F4B400');px(g,16,12,3,16,'#FFE07A');}})(t0);
   c.querySelector('button').onclick=()=>{cancelAnimationFrame(rid);c.remove();next();};
   document.body.append(c); sfx.coin();
 }

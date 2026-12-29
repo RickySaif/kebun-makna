@@ -235,7 +235,7 @@ let bicara=null;
 function wargaTalk(p){ const a=p.warga; if(a.act==='tunduk') return dialog(null,['Mereka sedang salat. Tunggu sebentar, ya.']); if(p.kakek&&!a.ke) return kakekTalk(); if(p.no&&renoReady(p.no)) return villagerTalk(p.no); bicara=a; a.diam=performance.now()+2500; dialog(p.npc,[a.baris]); }
 /** houses, crops, … that depend on the player's progress */
 function things(){ const p=here(),out=[],box=n=>W.propBox(n),put=(name,xz,o)=>{ if(box(name)) out.push({name,x:xz[0],z:xz[1],box:box(name),...o}); };
-  if(p==='kebun'){ put('rumah'+Math.min(4,S.house|0),houseXZ(),{fr:houseFr()}); if(S.chest) put('peti',spotOf('peti'),{fr:[0,0,0,0]}); [['boss1','perak'],['boss2',S.bestRace===1?'emas':S.bestRace===2?'perak':'perunggu'],['boss3','hijau'],['boss4','zamrud']].forEach(([b,n],i)=>{ if(S.trophies[b]){ const [x,z]=W.xz(-10.6+i*.95,-1.7+i*.62); put(n,[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); } }); }
+  if(p==='kebun'){ put('rumah'+Math.min(4,S.house|0),houseXZ(),{fr:houseFr()}); if(S.chest){ const [x,z]=spotOf('peti'); put('peti',[x,z],{fr:[x-.4,x+.4,z-.3,z+.3]}); } [['boss1','perak'],['boss2',S.bestRace===1?'emas':S.bestRace===2?'perak':'perunggu'],['boss3','hijau'],['boss4','zamrud']].forEach(([b,n],i)=>{ if(S.trophies[b]){ const [x,z]=W.xz(-10.6+i*.95,-1.7+i*.62); put(n,[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); } }); }
   if(p==='desa'){ const [x,z]=W.xz(...GRAVE); put('makam',[x,z],{fr:[x-.9,x+.9,z-.6,z+.6]}); }
   if(p==='sungai'){ const [x,z]=W.xz(...W.place.m.roda),n='kincir'+(calm()?0:Math.floor(performance.now()/170)%6),q=box(n); if(q) out.push({name:n,x:x+.25,z:z+.25,box:q,slot:'roda',fr:[x-1.2,x+1.2,z-1.2,z+1.2]}); }
   if(p==='hutan'){ const [x,z]=W.xz(...JATI); put(roofBroken()?'pondok0':'pondok1',[x,z],{fr:[x-1.75,x+1.75,z-1.5,z+1.5]}); }
