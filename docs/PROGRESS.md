@@ -10,6 +10,12 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
 - **Next:** ustaz review of all new stories, a real iPhone, the signed-in tests, the boss games' scenery.
 
+## 2026-12-29 — Glowing spots between places (live on main)
+- **Why:** a child could not get to Kampung: the way on was a small invisible circle under the name sign. With a seed in the hand the text sent him to Kampung for another mission instead of to an empty plot.
+- **What players see:** every open path to another place ends in a glowing circle on the ground, gold when it is the way to the next goal, pale blue otherwise. It works from farther away (`ZONA` in `js/farm.js`), and tapping it while standing on it works too. The name sign floats higher, so it no longer covers the player.
+- **Seed in the hand:** planting comes first. Text, "!", arrow and the button "Jalan ke petak kosong" lead to an empty plot, which gets a gold outline. When every plot is taken the game no longer asks to tap an empty one.
+- **Tests:** `tests/pusaran.mjs` (new). Not tested: a real iPhone.
+
 ## 2026-12-29 — Directed story scenes (live on main)
 - **What players see:** in all 24 village stories, the pesantren opening and the Buku Makna scene people walk, turn to each other and react (a jump, "!", "!!!", "?", "…", hearts, sparkles, sweat, anger), and the camera moves to the speaker or to what a line is about, a little closer. In the window story the player lifts the lamp and walks to the window. The texts, ayat and cards are unchanged.
 - **Kakek's morning recap:** the camera goes to each plant he mentions, the gift chest and a finished house, then back. It also shows a villager who arrives.
