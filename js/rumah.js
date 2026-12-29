@@ -11,16 +11,18 @@ export const NAMA = {
   rumahlaila: 'Rumah Laila',
   rumahdarto: 'Rumah Pak Darto',
   rumahhasan: 'Rumah Pak Hasan',
-  rumahrina: 'Rumah Rina'
+  rumahrina: 'Rumah Rina',
+  warung: 'Warung Kopi'
 };
 const UMUM = { pelita: 'Lampu minyak. Malam di desa gelap, jadi setiap rumah punya satu.', jendela: 'Dari jendela ini kelihatan jalan di Kampung.' };
 /** the countryside: Sungai and Mata Air (tools/scenes/alam.js), and what stands outdoors in Kampung */
 export const ALAM = {
-  kampung: { rumahumar: 'Rumah Pak Umar. Beliau lahir dan besar di kampung ini.', ronda: 'Pos ronda. Malam hari, warga bergantian menjaga kampung dari sini.', beringin: 'Pohon besar yang teduh. Enak untuk duduk-duduk.' },
+  kampung: { rumahumar: 'Rumah Pak Umar. Beliau lahir dan besar di kampung ini.', warung: 'Warung kopi Bu Rahma. Paling ramai sesudah Isya.', ronda: 'Pos ronda. Malam hari, warga bergantian menjaga kampung dari sini.', beringin: 'Pohon besar yang teduh. Enak untuk duduk-duduk.' },
   sungai: { kincir: 'Kincir air dari bambu. Arus sungai memutarnya, dan tabung-tabungnya mengangkat air.', curug: 'Curug kecil. Airnya turun dari Mata Air di atas.', saung: 'Saung untuk beristirahat sesudah bekerja di kebun.', lumbung: 'Lumbung padi. Kakinya tinggi supaya padi tetap kering.', padi: 'Bibit padi. Sebentar lagi dipindahkan ke sawah.', plang: 'Kiri: Kampung. Naik tangga batu di samping curug: Mata Air.' },
   mataair: { sumber: 'Mata air. Airnya jernih dan dingin. Dari sinilah sungai bermula.', beringin: 'Beringin tua. Dulu Ayah sering mengajar warga di bawahnya.', batududuk: 'Batu-batu tempat duduk. Yang paling besar dulu tempat Ayah.', pohonkenangan: 'Pohon mangga yang ditanam Ayah dan Ibu waktu baru datang. Sekarang sudah berbuah.', ceruk: 'Ceruk batu. Di dalamnya kering, walaupun di luar hujan.' }
 };
 export const LIHAT = {
+  warung: { tungku: 'Tungku Bu Rahma. Air kopi di kiri, pisang goreng di kanan.', toples: 'Stoples kerupuk, kacang, dan kopi. Cangkirnya berjajar rapi di atas.', mejakopi: 'Meja panjang. Setiap malam warga duduk di sini dan bertukar kabar.', karung: 'Biji kopi dari kebun di lereng bukit.', sajadah: 'Sajadah Bu Rahma. Kalau waktu salat tiba, warung berhenti sebentar.', ...UMUM },
   rumahumar: { ...UMUM,
     kasur: 'Tempat tidur Pak Umar. Selimutnya terlipat rapi.',
     rehal: 'Al-Qur\'an di atas rehal. Pak Umar membacanya setiap habis Subuh.',
