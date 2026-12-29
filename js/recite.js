@@ -1,7 +1,7 @@
 // recite.js — on-device recitation recognition (Whisper, transformers.js) and the reading-practice pages in each lesson.
 // Model: tarteel-ai whisper-base-ar-quran (ONNX). Profiles and session options come from tes-whisper.html.
 import { $, esc, root, fitSoon } from './ui.js';
-import { S, save } from './state.js';
+import { S, save, isHafal } from './state.js';
 import { sfx, play, stopAudio } from './audio.js';
 import { AA, AW, USTAZ, partsOf } from './data.js';
 import { portraitURL } from './faces.js';
@@ -482,14 +482,14 @@ export function practice({ body, s, a, items, kind, next, ayat, opt = {} }) {
 // after Susun: the whole ayah (on murajaah only if it was never read aloud before)
 hooks.afterAyah = ({ body, bar, s, a, review, next }) => {
   S.recited = S.recited || {};
-  if (!FLAGS.recitationGate || (review && S.recited[a.a])) return next();
+  if (!FLAGS.recitationGate || isHafal(s.no) || (review && S.recited[a.a])) return next();
   [...bar.children].forEach(x => x.className = 'past');
   practice({ body, s, a, items: [a.w], kind: 'ayat', next });
 };
 
 // end of Surat Utuh (after the story, the order of the ayat and "jelaskan"): read the surah, one full ayah per page
 hooks.afterWhole = ({ body, bar, s, review, next }) => {
-  if (!FLAGS.recitationGate) return next();
+  if (!FLAGS.recitationGate || isHafal(s.no)) return next();
   [...bar.children].forEach(x => x.className = 'past');
   // Ricky (2026-11-14): each ayah was already read after its lesson, so here the whole surah is read at once:
   // one page, one recording (longer limit, and a pause between ayat does not stop it)

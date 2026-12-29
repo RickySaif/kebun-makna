@@ -5,7 +5,7 @@ import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, FATIHAH_BENIH, HAMD_HARVEST, 
 import { dialog, farm, idleDialog, shop, well } from './farm.js';
 import { addReview, addXP, checkSurahLevels, repXP } from './progress.js';
 import { SPOT, portrait, px } from './render.js';
-import { S, bump, fill, lv, save, surahDone } from './state.js';
+import { S, bump, fill, isHafal, lv, save, surahDone } from './state.js';
 import { $, closePanel, esc, panel, pick, praiseLine, shuffle } from './ui.js';
 import { lang } from './i18n.js';
 
@@ -71,7 +71,7 @@ export function lessonStart(no){ if(surahDone(no)&&!S.solved[no]) return suratUt
 // ctx (optional, used by the trade-route chapter in dagang.js): {sub, back, after(j)} — the lesson then reports back to
 // the caller instead of walking the farm story; the farm's own quests never pass it.
 export function lesson(no,j,review,ctx){
-  const s=BY[no],a=s.ayat[j]; const steps=['Dengar','Kenali','Cocokkan','Susun'];
+  const s=BY[no],a=s.ayat[j]; const steps=[dengar,kenali,cocokkan,...(isHafal(no)?[]:[susun])];   // known by heart: no putting the words in order
   if (window.kmScreen) window.kmScreen('pelajaran'); // anonymous step count (js/stats.js)
   const p=panel(`${s.name} · Ayat ${a.n} dari ${s.ayat.length}`,review?'Murajaah':ctx?ctx.sub:`Membantu ${QUEST[no].npc}`,()=>{},ctx&&ctx.back);
   const body=p.querySelector('.pbody');
@@ -80,7 +80,7 @@ export function lesson(no,j,review,ctx){
   const views=[], passed=new Set(), st={cur:0,furthest:0,locked:false};
   function go(n){ stopAudio(); st.cur=n; st.furthest=Math.max(st.furthest,n);
     [...bar.children].forEach((x,k)=>x.className=k===n?'on':k<=st.furthest?'past':'');
-    const v=views[n]||(views[n]=[dengar,kenali,cocokkan,susun][n](s,a,()=>{ passed.add(n); if(n<3) go(n+1); else { st.locked=true; bar.classList.add('locked'); hooks.afterAyah?hooks.afterAyah({body,bar,s,a,review,next:finish}):finish(); } },mist));
+    const v=views[n]||(views[n]=steps[n](s,a,()=>{ passed.add(n); if(n<steps.length-1) go(n+1); else { st.locked=true; bar.classList.add('locked'); hooks.afterAyah?hooks.afterAyah({body,bar,s,a,review,next:finish}):finish(); } },mist));
     if(passed.has(n)){ const x=v.querySelector('#nx'); if(x) x.disabled=false; }     // a step passed earlier never blocks the way forward
     body.replaceChildren(v,stepNav(n>0&&backBtn(()=>go(n-1)))); p.scrollTop=0; }
   dotsNav(bar,go,st);
@@ -203,12 +203,13 @@ export function suratUtuh(no,review,ctx){
   const s=BY[no], Q=ctx?ctx.Q:QUEST[no];
   const pn=panel(`Surat Utuh · ${s.name}`,review?'Murajaah surat utuh':`Langkah terakhir membantu ${Q.npc}`,()=>{},ctx&&ctx.back);
   const body=pn.querySelector('.pbody');
-  const bar=$(`<div class="steps"><i></i><i></i><i></i></div>`); body.before(bar);
+  const steps=isHafal(no)?[cerita,jelaskan]:[cerita,urutan,jelaskan];
+  const bar=$(`<div class="steps">${steps.map(()=>'<i></i>').join('')}</div>`); body.before(bar);
   let mist=0;
   const views=[], passed=new Set(), st={cur:0,furthest:0,locked:false};
   const go=n=>{ stopAudio(); st.cur=n; st.furthest=Math.max(st.furthest,n);
     [...bar.children].forEach((x,k)=>x.className=k===n?'on':k<=st.furthest?'past':'');
-    const v=views[n]||(views[n]=[cerita,urutan,jelaskan][n](()=>{ passed.add(n); if(n<2) go(n+1); else { st.locked=true; bar.classList.add('locked'); hooks.afterWhole?hooks.afterWhole({body,bar,s,review,next:finish}):finish(); } }));
+    const v=views[n]||(views[n]=steps[n](()=>{ passed.add(n); if(n<steps.length-1) go(n+1); else { st.locked=true; bar.classList.add('locked'); hooks.afterWhole?hooks.afterWhole({body,bar,s,review,next:finish}):finish(); } }));
     if(passed.has(n)){ const x=v.querySelector('#nx'); if(x){ x.hidden=false; x.disabled=false; } }
     body.replaceChildren(v,stepNav(n>0&&backBtn(()=>go(n-1)))); pn.scrollTop=0; };
   dotsNav(bar,go,st);

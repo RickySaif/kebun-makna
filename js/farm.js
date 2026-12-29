@@ -15,7 +15,8 @@ import * as cerita from './cerita.js';
 import { live, warm } from './faces.js';
 import { avatarBuilder } from './avatar.js';
 import { NAMA as HOME_NAMES, LIHAT, IBU_SAKIT, MAKAM, RUMAH_JATI } from './rumah.js';
-import { S, activeEvent, done, fill, fresh, hasBook, lv, save, setS, storyDone, surahDone, words } from './state.js';
+import { S, activeEvent, done, fill, fresh, hasBook, lv, save, setS, storyDone, surahDone, words, isHafal } from './state.js';
+import { hafalPicker } from './hafal.js';
 import { $, clockStr, closePanel, comboPop, confirmBox, esc, layer, panel, pick, root, toast } from './ui.js';
 
 /* ---------- time: 1 game minute = 1 real second (Harvest Moon rule) ---------- */
@@ -391,7 +392,7 @@ export function plotAction(i){
   const p=S.plots[i];
   if(!p){
     if(S.pendingPlant){ const no=S.pendingPlant; S.plots[i]={no,days:(perk(8)&&QUEST[no].days>1)?1:0,watered:false}; S.seeds[no]--; S.pendingPlant=null; save(); sfx.plant();
-      dialog(KAKEK,[`Benih ${QUEST[no].cropName} sudah tertanam! Butuh ${QUEST[no].days} hari untuk panen.`,(hooks.water?`Siram setiap hari dengan membaca Surat ${BY[no].name}. Makin hari bantuannya makin sedikit, sampai kamu bisa membacanya sendiri. Tanaman yang disiram tumbuh besok pagi.`:`Siram setiap hari dengan murajaah: jawab arti kata dari ${BY[no].name}. Tanaman yang disiram tumbuh besok pagi. Tidur di rumah untuk lompat ke pagi.`)],[['Siram sekarang',()=>water(i),'blue'],['Nanti',idleDialog,'ghost']]); return; }
+      dialog(KAKEK,[`Benih ${QUEST[no].cropName} sudah tertanam! Butuh ${QUEST[no].days} hari untuk panen.`,(hooks.water&&!isHafal(no)?`Siram setiap hari dengan membaca Surat ${BY[no].name}. Makin hari bantuannya makin sedikit, sampai kamu bisa membacanya sendiri. Tanaman yang disiram tumbuh besok pagi.`:`Siram setiap hari dengan murajaah: jawab arti kata dari ${BY[no].name}. Tanaman yang disiram tumbuh besok pagi. Tidur di rumah untuk lompat ke pagi.`)],[['Siram sekarang',()=>water(i),'blue'],['Nanti',idleDialog,'ghost']]); return; }
     const owned=SURAHS.filter(n=>S.seeds[n]>0);
     if(owned.length){ dialog(KAKEK,['Petak ini kosong. Mau tanam benih apa?'],owned.map(n=>[`${QUEST[n].cropName} (${S.seeds[n]})`,()=>{S.pendingPlant=n;save();plotAction(i);},'green']).concat([['Batal',idleDialog,'ghost']])); return; }
     dialog(KAKEK,['Petak ini masih kosong. Benih dibeli di Toko Benih dengan Koin Makna.','Koin didapat dengan membantu warga: pelajari arti surat yang menjawab masalah mereka.']); return; }
@@ -402,7 +403,7 @@ export function plotAction(i){
     S.coins+=coins; S.basket[p.no]=(S.basket[p.no]||0)+qty; S.plots[i]=null; save(); sfx.fanfare(); voice('winner',200);
     celebrate(gold?`${Q.cropName} EMAS!`:jumbo?`${Q.cropName} JUMBO!`:`Panen ${Q.cropName}!`,`+${coins} Koin Makna, ${qty} hasil panen${jumbo?' (panen jumbo!)':''}${gold?' (tanaman emas karena kamu Mahir Surat '+BY[p.no].name+')':''}. Beli benih lagi di toko untuk menanam ulang.`,ICON.crop(p.no),()=>{addXP(10);farm();}); return; }
   if(p.watered){ dialog(KAKEK,[`${Q.cropName} sudah disiram hari ini (${p.days}/${Q.days} hari). Besok pagi tumbuh. Tidur di rumah untuk lompat ke pagi.`],[['Pulang tidur',goHome,'green'],['Oke',idleDialog,'ghost']]); return; }
-  dialog(KAKEK,[hooks.water?`${Q.cropName} (${p.days}/${Q.days} hari) belum disiram hari ini. Siram dengan membaca Surat ${BY[p.no].name}?`:`${Q.cropName} (${p.days}/${Q.days} hari) belum disiram hari ini. Siram dengan murajaah ${BY[p.no].name}?`],[['Siram',()=>water(i),'blue'],['Nanti',idleDialog,'ghost']]);
+  dialog(KAKEK,[hooks.water&&!isHafal(p.no)?`${Q.cropName} (${p.days}/${Q.days} hari) belum disiram hari ini. Siram dengan membaca Surat ${BY[p.no].name}?`:`${Q.cropName} (${p.days}/${Q.days} hari) belum disiram hari ini. Siram dengan murajaah ${BY[p.no].name}?`],[['Siram',()=>water(i),'blue'],['Nanti',idleDialog,'ghost']]);
 }
 
 export const isNewSeed=no=>!!S.solved[no]&&!(S.bought&&S.bought[no]);
@@ -477,7 +478,7 @@ export function waterQuiz(no,finish){
   // as it was left (no sound, no scoring); forward goes on through H, and only at the end is a new question drawn.
   const H=[];
   const finishOnce=()=>{ if(done) return; done=true; finish(); };
-  const advance=()=>{ if(got>=need) return finishOnce(); H.push({q:makeQ([no],['meaning','meaning','listen','next'])}); show(H.length-1); };
+  const advance=()=>{ if(got>=need) return finishOnce(); H.push({q:makeQ([no],isHafal(no)?['meaning','meaning','listen']:['meaning','meaning','listen','next'])}); show(H.length-1); };
   const nav=()=>{ const e=H[pos], bs=[];
     if(pos<H.length-1) bs.push(fwdBtn(()=>show(pos+1)));
     else if(e.ans) bs.push(fwdBtn(advance,got>=need?'Selesai ▸':'Soal berikutnya ▸'));
@@ -531,9 +532,10 @@ export function onboarding(){
   const f=$(`<div class="frame"><img class="portrait" alt="" style="float:left;margin:0 12px 6px 0;width:64px;height:64px;border:3px solid var(--ink);image-rendering:pixelated" src="${portrait(KAKEK.look)}">
     <div class="who" style="font-weight:700;color:var(--red)">Kakek Umar</div><p style="margin:2px 0 10px">Assalamu'alaikum, Nak! Akhirnya kamu pulang. Tulis namamu, ya, supaya Kakek tidak salah panggil.</p>
     <div class="field" style="clear:both"><label for="nm"><b>Namamu</b></label><input id="nm" maxlength="16" autocomplete="off" placeholder="Tulis namamu" value="${esc(S.name)}"></div>
-    <b>Buat tokohmu</b><div class="avslot" style="margin:6px 0 10px"></div>
+    <b>Buat tokohmu</b><div class="avslot" style="margin:6px 0 10px"></div><div class="hfslot" style="margin:0 0 10px"></div>
     <button class="btn green block" id="go">Mulai berkebun ▸</button><p class="hint" id="err" style="margin:8px 0 0"></p></div>`);
   f.querySelector('.avslot').append(avatarBuilder(S.avatar,v=>{S.avatar=v;},{eyes:true,eyesNote:false})); // v3: avatar builder (the look is packed into S.avatar)
+  f.querySelector('.hfslot').append(hafalPicker());
   f.querySelector('#go').onclick=()=>{const n=f.querySelector('#nm').value.trim(); if(!n){f.querySelector('#err').textContent='Tulis namamu dulu, ya.';return;} const isNew=!S.name; S.name=n; save(); window.dispatchEvent(new Event('km-name')); window.dispatchEvent(new Event('km-avatar')); sfx.fanfare(); voice('ready'); isNew?intro():farm();};
   root.append(f);
 }

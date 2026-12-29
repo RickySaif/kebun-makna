@@ -11,7 +11,7 @@
 // Every Arabic word, meaning and audio comes from DATA; nothing here is new religious text.
 import { hooks } from './hooks.js';
 import { $, esc, panel, pick, shuffle } from './ui.js';
-import { S, save, fill } from './state.js';
+import { S, save, fill, isHafal } from './state.js';
 import { BY, DATA, KAKEK, ORDER, PART_SURAHS, QUEST, SURAHS, partsOf } from './data.js';
 import { makeQ, renderQ, celebrate } from './lesson.js';
 import { practice, model } from './recite.js';
@@ -190,7 +190,7 @@ function siram({ no, finish, quiz }) {
   migrate();
   // Even when the recognizer isn't ready on this phone (still downloading, crashed last time, error), the reading page
   // opens: it says why and offers "Coba lagi". Leaving it without a checked reading waters with the classic quiz.
-  if (!FLAGS.recitationGate) return quiz();
+  if (!FLAGS.recitationGate || isHafal(no)) return quiz(); // known by heart: meaning questions instead
   // the day's village event needs a checked reading: don't use it up when this watering falls back to the quiz
   const st = L(no), ev = model.status === 'ready' ? eventFor(no) : null, wasSiap = isSiap(no);
   const pn = panel(`Menyiram ${QUEST[no].cropName}`, `Membaca Surat ${BY[no].name} · Tingkat ${st.lv}`, () => {});

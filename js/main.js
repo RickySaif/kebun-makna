@@ -1,9 +1,10 @@
 // main.js — boot: route between login screen, signed-in game (cloud save), trial (nothing saved), old device save.
 import { farm, onboarding, intro, introActive } from './farm.js';
 import { checkSurahLevels } from './progress.js';
-import { S, save, setS, fresh, normalize, setPersist } from './state.js';
+import { S, save, setS, fresh, normalize, setPersist, readsNext } from './state.js';
 import { $, esc, root, toast } from './ui.js';
 import { hooks } from './hooks.js';
+import { hafalBox, hafalScreen } from './hafal.js';
 import { loadLang, langSwitch, LANGS, lang, quranSource, t as L10 } from './i18n.js';
 import { wantsHub, hubPage, onPlatform, hubUrl } from './platform.js';
 import { sb, session, loadProfile, signOut, updateMyAvatar, updateMyName, friendly } from './api.js';
@@ -73,7 +74,7 @@ function langBox() {
   if (onPlatform()) { const a = $(`<a class="btn ghost" style="margin-top:10px;display:inline-block"></a>`); a.href = hubUrl(); a.textContent = L10('Semua permainan Hikma'); b.append(a); }
   return b;
 }
-hooks.atur = box => { accountBox(box); box.prepend(settingsBox()); box.prepend(displayBox()); box.prepend(langBox()); };
+hooks.atur = box => { accountBox(box); box.prepend(settingsBox()); box.prepend(hafalBox()); box.prepend(displayBox()); box.prepend(langBox()); };
 
 // The chapters and the read-aloud watering plug into the farm. Every way into the game must install them (a brand-new
 // account used to skip this and water with the old quiz for its whole first session).
@@ -83,7 +84,7 @@ function installChapters() {
 }
 async function bootGame(skipModel) {
   if (!eyesChosen() && typeof S.noEyes === 'boolean') setEyesOff(S.noEyes, false); // adopt the account's choice on a new device
-  if (!skipModel) await prepareScreen(); // the recitation recognizer is downloaded and built before the game starts
+  if (!skipModel && readsNext()) await prepareScreen(); // the recitation recognizer is downloaded and built before the game starts
   migrate();
   installChapters();
   if (window.kmScreen) window.kmScreen('kebun'); // anonymous step count (js/stats.js)
@@ -152,9 +153,10 @@ async function bootPlayer(p) {
   // (with a time limit: offline with an expired token this request would hang the start for a minute)
   try { const v = await import('./visit.js'); const { note } = await import('./progress.js'); await Promise.race([v.applyVisits(note), new Promise(r => setTimeout(r, navigator.onLine ? 6000 : 1000))]); } catch (e) {}
   if (!S.name) {
+    await hafalScreen(); // before the name is set: a reload here asks again and still starts with the opening
     S.name = String(p.display_name || '').slice(0, 16); S.avatar = p.avatar | 0;
     if (!eyesChosen() && typeof S.noEyes === 'boolean') setEyesOff(S.noEyes, false);
-    await prepareScreen();
+    if (readsNext()) await prepareScreen(); // else it keeps downloading in the background, for the first surah that is read aloud
     migrate(); await installChapters(); save();
     if (window.kmScreen) window.kmScreen('kebun'); // anonymous step count (js/stats.js)
     intro();

@@ -33,6 +33,10 @@ export function save(){if(persist){try{localStorage.setItem(saveKey,JSON.stringi
 export const fill=t=>t.replaceAll('{n}',S.name||'kamu');
 export const lv=k=>S.lv[k]||0;
 export const bump=(k,t)=>{if(lv(k)<t){S.lv[k]=t;save();}};
+/** Surahs the player already knows by heart (S.hafal = the last one, js/hafal.js): no reading aloud and no ordering, only meanings. */
+export const isHafal=no=>!!S.hafal&&SURAHS.includes(no)&&SURAHS.indexOf(no)<=SURAHS.indexOf(S.hafal);
+/** Does the surah the player is on (or the trade route after the last one) use reading aloud? If not, the start need not wait for the recognizer. */
+export const readsNext=()=>{ const no=SURAHS.find(n=>!S.solved[n]); return no===undefined||!isHafal(no); };
 export const surahDone=no=>BY[no].ayat.every(a=>S.ay[a.a]);
 export const done=e=>typeof e==='number'?!!S.solved[e]:!!S.trophies[e];
 /** A player who started before Al-Fatihah became the first quest (2026-12-08): Bima already came, or a surah of the

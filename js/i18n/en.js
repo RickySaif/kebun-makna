@@ -2065,5 +2065,11 @@ export default {
  "Siti": "Siti",
  "Pak Wiryo": "Mr. Wiryo",
  "Budi": "Budi",
- "Bondan": "Bondan"
+ "Bondan": "Bondan",
+ "Sudah hafal surat pendek?": "Do you already know the short surahs by heart?",
+ "Belum, saya mau latihan baca juga": "Not yet, I want to practise reciting too",
+ "Sudah, saya mau belajar artinya": "Yes, I want to learn what they mean",
+ "Hafal sampai surat": "I know them up to",
+ "Sampai surat itu tidak ada latihan membaca dan menyusun ayat. Arti kata, cerita warga, dan kebun tetap ada. Bisa diubah kapan saja di Pengaturan.": "Up to that surah there is no practice in reciting or putting ayat in order. Word meanings, village stories and the garden stay. You can change this any time in Settings.",
+ "Latihan baca": "Reciting practice"
 };

@@ -10,6 +10,11 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
 - **Next:** ustaz review of all new stories, a real iPhone, the signed-in tests, the boss games' scenery.
 
+## 2026-12-29 — "Sudah hafal surat pendek?" (live on main)
+- **What players see:** a new player is asked whether they already know the short surahs by heart. "Sudah" + "Hafal sampai surat …" means: up to that surah no reading aloud and no ordering of words or ayat; watering asks meaning questions. Word meanings, village stories, crops and rewards stay. The surahs after it are as before. Always changeable in Pengaturan ("Latihan baca"), also for existing players.
+- **Code:** `js/hafal.js` (the choice), `S.hafal`, `isHafal()` and `readsNext()` in `js/state.js`, used in `lesson.js`, `recite.js`, `siram.js`, `farm.js`. When the next surah is known, the start does not wait for the recognizer (~90 MB); it downloads in the background.
+- **Tests:** `tests/hafal.mjs`; `HAFAL=114 node tests/whole-path.mjs`. Not tested: signed in, real iPhone.
+
 ## 2026-12-28 — New opening, Kakek's new role, Al-Falaq stories, Nenek Sari's home (merged to `main` 2026-12-29 at Ricky's request; the ustaz has not reviewed the new stories yet)
 - **Period:** before TV, radio and the internet. News comes by letter.
 - **Opening** (`js/prolog.js`): `prolog()` "Lima tahun yang lalu" at the pesantren (new place `pesantren`): the children open and read Kakek's letter about the accident themselves, then cry together. "Lewati" skips it. Plays once (`S.prolog`), only for new players. Then Kakek's welcome explains the five years, the neglected mushola and why villagers cannot learn alone.
