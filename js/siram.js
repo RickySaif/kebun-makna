@@ -27,8 +27,8 @@ export const LEVELS = [null,
   { name: 'Kata pertama', lead: 'Hanya kata pertama tiap ayat, dan artinya di bawah. Baca dari ingatan. Lupa? Ketuk ••• untuk 💡 intip.' },
   { name: 'Hafalan', lead: 'Hafalan! Baca dari ingatan. Lupa? Ketuk ••• untuk 💡 intip.' },
 ];
-const IBU = { npc: 'Ibu', look: { girl: true, hijab: '#3A9D6A', shirt: '#3A9D6A', hair: '#2B1D12', pants: '#2F4F6F' } };
-const ADIK = { npc: 'Adik', look: { hair: '#2B1D12', shirt: '#F4C430', pants: '#3E5C8A' } };
+const IBU = { npc: 'Ibu', look: { girl: true, face: 'woman', raut: 'ibu', skin: '#DBA577', hijab: '#3A9D6A', shirt: '#3A9D6A', hair: '#2B1D12', pants: '#2F4F6F' } };
+const ADIK = { npc: 'Adik', look: { hair: '#2B1D12', shirt: '#F4C430', pants: '#3E5C8A', style: 1, raut: 'b1', skin: '#D9A066', young: 1 } };
 
 /* ---------- state ---------- */
 // S.ladder[no] = {lv, down (failed waterings in a row), n (waterings), mean (meaning answers right), part, okp {part: true}}

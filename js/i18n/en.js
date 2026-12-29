@@ -529,7 +529,7 @@ export default {
  "Buat grup": "Make group",
  "Buat grup baru": "Make a new group",
  "Buat ruang lomba": "Make a race room",
- "Buat tokohmu": "Make your character",
+ "Pilih tokohmu": "Choose your character",
  "Buka halaman Trakteer. Di sana dukungan dihitung dalam satuan": "Open the Trakteer page. There, support is counted in",
  "Buka semua misi tanpa urutan (termasuk boss)": "Unlock all missions in any order (including bosses)",
  "Buka semua misi?": "Unlock all missions?",

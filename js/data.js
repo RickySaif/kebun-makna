@@ -28,11 +28,11 @@ export const EVENTS=[1,114,113,112,'boss1',111,110,'boss2',109,108,107,'boss3',1
 export const QUEST={
  // Al-Fatihah: Adik (the player's little brother, the same Adik as in the watering events). Sources: muslim:598 (Pak Umar's
  // line about Allah answering), listed in docs/CONTENT_REVIEW.md. Pak Umar gives the first seed when it is done (lesson.js).
- 1:{npc:'Adik',look:{hair:'#2B1D12',shirt:'#F4C430',pants:'#3E5C8A',young:1},crop:'rice',cropName:'Padi',days:3,
+ 1:{npc:'Adik',look:{hair:'#2B1D12',shirt:'#F4C430',pants:'#3E5C8A',young:1,style:1,raut:'b1',skin:'#D9A066'},crop:'rice',cropName:'Padi',days:3,
   ask:['Kak {n}! Tadi waktu salat Magrib bersama Pak Umar, aku membaca Al-Fatihah cepat-cepat.','Habisnya kita membacanya terus, setiap rakaat. Memangnya artinya apa sih, Kak?','Kakak kan sudah lama belajar agama. Kita baca artinya kata per kata, lalu Kakak ceritakan kepadaku. Mau, ya?'],
   done:['Oh, jadi di awal kita memuji Allah: segala puji bagi Allah, Tuhan seluruh alam, Yang Maha Pengasih, Maha Penyayang, Pemilik hari pembalasan.','Lalu kita berjanji: hanya kepada-Mu kami menyembah, dan hanya kepada-Mu kami mohon pertolongan. Terakhir kita meminta ditunjukkan jalan yang lurus.','Berarti aku tidak boleh membacanya cepat-cepat lagi. Aku kan sedang berbicara kepada Allah!'],
   thanks:'Sekarang aku membaca Al-Fatihah pelan-pelan, Kak. Aku ingat artinya.'},
- 114:{npc:'Bima',look:{style:1,hair:'#2B1D12',shirt:'#E0702F',pants:'#3E5C8A'},crop:'carrot',cropName:'Wortel',days:3,
+ 114:{npc:'Bima',look:{hair:'#2B1D12',shirt:'#E0702F',pants:'#3E5C8A',style:3,raut:'b3',skin:'#B98055'},crop:'carrot',cropName:'Wortel',days:3,
   ask:['Halo, {n}! Aku Bima, tetanggamu.','Kadang ada bisikan di hatiku: "Udah, bohong aja…" atau "Nanti aja shalatnya…". Aku harus gimana ya?','Dulu ayahmu pernah bilang, jawabannya ada di Surat An-Nas. Tapi aku tidak tahu artinya. Maukah kamu membacanya, lalu ceritakan padaku?'],
   done:['Jadi kita berlindung kepada Tuhan manusia, Raja manusia, sembahan manusia…','…dari kejahatan bisikan setan yang bersembunyi, yang membisikkan ke dalam dada manusia, dari golongan jin dan manusia!','Kalau bisikan itu datang lagi, aku baca An-Nas. Terima kasih, {n}! Toko Benih sekarang menjual Benih Wortel.'],
   thanks:'Aku sekarang membaca An-Nas kalau ada bisikan jahat. Terima kasih, {n}!'},
@@ -40,7 +40,7 @@ export const QUEST={
   ask:['Assalamu\'alaikum, {n}. Aku Nenek Sari.','Malam di desa gelap sekali, cucuku takut. Ada juga yang iri melihat kebun kami.','Surat Al-Falaq mengajarkan kita berlindung. Bantu Nenek memahaminya, ya?'],
   done:['MasyaAllah. Kita berlindung kepada Tuhan yang menguasai waktu subuh…','…dari kejahatan makhluk-Nya, dari malam yang gelap gulita, dari penyihir yang meniup buhul-buhul, dan dari orang yang dengki.','Cucuku jadi tenang. Benih Bunga Matahari sekarang ada di toko, untukmu.'],
   thanks:'Cucuku tidak takut gelap lagi. Barakallah, {n}.'},
- 112:{npc:'Dodi',look:{style:2,hair:'#5A3820',shirt:'#3A9D6A',pants:'#2F4F6F'},crop:'jasmine',cropName:'Melati',days:4,
+ 112:{npc:'Dodi',look:{style:2,hair:'#5A3820',shirt:'#3A9D6A',pants:'#2F4F6F',raut:'b2',skin:'#A86F48'},crop:'jasmine',cropName:'Melati',days:4,
   ask:['{n}! Temanku bertanya: "Allah itu ada berapa? Punya anak tidak? Mirip siapa?"','Aku bingung menjawabnya.','Dulu ibumu pernah bilang, Surat Al-Ikhlas menjawab semuanya. Ayo kita baca artinya!'],
   done:['Sekarang aku tahu! Allah itu Esa, tempat bergantung segala sesuatu.','Allah tidak beranak dan tidak diperanakkan, dan tidak ada seorang pun yang setara dengan-Nya.','Aku sudah menjawab temanku. Benih Melati sudah ada di toko!'],
   thanks:'Temanku sekarang hafal arti Al-Ikhlas juga!'},
@@ -48,34 +48,34 @@ export const QUEST={
   ask:['Oh, {n}. Aku Juragan Tono, pedagang paling sukses di desa ini.','Waktu Pak Umar mengajak warga ikut mengaji dengan ayah dan ibumu, aku malah mengejeknya di depan orang banyak. Istriku juga ikut menyebarkan gosip tentang beliau.','Kenapa harus dengar nasihatnya? Tokoku paling besar, hidupku sudah aman.','Tapi warga bilang aku mirip Abu Lahab di Surat Al-Lahab. Memangnya apa isi surat itu? Jelaskan padaku, {n}.'],
   done:['Abu Lahab memusuhi Nabi yang mengajak kepada kebaikan. Hartanya dan apa yang ia usahakan tidak berguna baginya.','Kelak ia masuk ke dalam api yang bergejolak. Begitu pula istrinya, si pembawa kayu bakar, yaitu penyebar fitnah.','Hartaku tidak bisa menyelamatkanku kalau aku menolak kebaikan dan menyebar fitnah. Tapi… mengubah kebiasaan itu susah, {n}.','Terima kasih sudah berani menjelaskan. Benih Cabai ada di toko.'],
   thanks:'Sekarang aku ikut mengaji bersamamu dan Pak Umar setiap malam Jumat.'},
- 110:{npc:'Pak Kades',look:{face:'man',hair:'#6E6E6E',shirt:'#F2F2F2',pants:'#2B2B3B',hat:'#1A1A1A'},crop:'pumpkin',cropName:'Labu',days:5,
+ 110:{npc:'Pak Kades',look:{face:'man',hair:'#6E6E6E',shirt:'#F2F2F2',pants:'#2B2B3B',hat:'#1A1A1A',raut:'mp3',skin:'#C98F60'},crop:'pumpkin',cropName:'Labu',days:5,
   ask:['{n}, desa kita menang lomba panen! Semua warga datang membantu.','Tapi apa yang sebaiknya kita lakukan saat berhasil?','Surat An-Nasr menjelaskannya. Pelajari artinya, lalu kita umumkan ke warga!'],
   done:['Saat datang pertolongan Allah dan kemenangan, dan orang-orang berbondong-bondong masuk agama Allah…','…kita bertasbih dengan memuji Tuhan dan memohon ampun kepada-Nya. Dia Maha Penerima tobat.','Kita bersyukur, tidak sombong. Benih Labu ada di toko untukmu, {n}!'],
   thanks:'Ingat ya, saat menang kita bertasbih dan beristighfar.'}
 };
 Object.assign(QUEST,{
- 109:{npc:'Raka',look:{kid:1,hair:'#2B1D12',shirt:'#C0392B',pants:'#2E2E2E',hat:'#F2F2F2'},crop:'tomato',cropName:'Tomat',days:4,
+ 109:{npc:'Raka',look:{kid:1,hair:'#2B1D12',shirt:'#C0392B',pants:'#2E2E2E',hat:'#F2F2F2',raut:'b0p',skin:'#D9A066'},crop:'tomato',cropName:'Tomat',days:4,
   ask:['Halo {n}, aku Raka.','Ada yang mengajakku: "Hari ini kamu ikut menyembah sembahan kami, besok kami ikut ibadahmu." Aku bingung, boleh tidak ya?','Dulu ayahmu pernah bilang, jawabannya ada di Surat Al-Kafirun. Bantu aku memahaminya!'],
   done:['Jadi kita katakan: aku tidak akan menyembah apa yang kamu sembah, dan kamu bukan penyembah apa yang aku sembah.','Untukmu agamamu, dan untukku agamaku. Kita tetap bersikap baik kepada semua orang, tapi ibadah kita hanya untuk Allah.','Sekarang aku tahu jawabannya. Terima kasih, {n}! Benih Tomat ada di toko.'],
   thanks:'Untukmu agamamu, untukku agamaku. Tapi kita tetap berteman baik!'},
- 108:{npc:'Laila',look:{flower:1,girl:true,hijab:'#3AA6A0',shirt:'#F4C430',hair:'#2B1D12',pants:'#8A3B5A'},crop:'strawberry',cropName:'Stroberi',days:4,
+ 108:{npc:'Laila',look:{flower:1,girl:true,pita:'#3AA6A0',shirt:'#F4C430',hair:'#2B1D12',pants:'#8A3B5A',raut:'g1',skin:'#C98F60'},crop:'strawberry',cropName:'Stroberi',days:4,
   ask:['{n}, aku Laila. Tadi ada yang mengejekku: "Kebunmu kecil, kamu tidak punya apa-apa!"','Aku jadi sedih. Apa yang harus kulakukan?','Kata Ibu, Allah menghibur Nabi Muhammad saat beliau diejek, dengan Surat Al-Kautsar. Ayo kita pelajari!'],
   done:['Sesungguhnya Allah telah memberi nikmat yang banyak!','Maka kita laksanakan salat karena Allah dan berkurban. Dan orang yang membenci Nabi, dialah yang terputus.','Aku tidak sedih lagi. Aku mau bersyukur dengan salat. Benih Stroberi ada di toko untukmu!'],
   thanks:'Nikmat Allah itu banyak sekali. Aku bersyukur dengan salat.'},
- 107:{npc:'Pak Darto',look:{face:'man',hair:'#2B1D12',shirt:'#8B1E1E',pants:'#2B1D12',hat:'#1A1A1A'},crop:'corn',cropName:'Jagung',days:5,
+ 107:{npc:'Pak Darto',look:{face:'man',hair:'#2B1D12',shirt:'#8B1E1E',pants:'#2B1D12',hat:'#1A1A1A',raut:'mp',skin:'#D9A066'},crop:'corn',cropName:'Jagung',days:5,
   ask:['{n}, sini sebentar. Aku Pak Darto. Beberapa hari lalu aku mengadakan pesta syukuran di rumah.','Waktu pesta, ada anak yatim dan orang miskin datang meminta-minta makanan di depan tamu-tamuku. Aku malu, jadi kubentak mereka dan kusuruh pergi.','Sekarang warga menegurku. Katanya aku tidak boleh berkata kasar kepada anak yatim dan orang miskin. Padahal aku baik kepada semua orang, dan aku rajin salat!','Aku kesal sekali. Pantas kan aku marah? Kata warga, jawabannya ada di Surat Al-Ma\'un. Benarkah? Coba jelaskan padaku, {n}.'],
   done:['Hmm… jadi orang yang mendustakan agama itu adalah yang menghardik anak yatim, dan tidak mengajak memberi makan orang miskin.','Dan celakalah orang yang salat tapi lalai terhadap salatnya, yang berbuat riya, dan enggan memberi bantuan.','Ternyata rajin salat saja tidak cukup kalau aku membentak anak yatim. Warga benar, aku yang salah.','Aku akan minta maaf kepada mereka dan mengundang mereka makan. Terima kasih, {n}. Benih Jagung ada di toko untukmu.','Satu lagi, {n}. Ayo kita jangan enggan membantu sesama. Mulai sekarang kamu bisa membantu memperbaiki rumah warga di kampung, kalau kamu sudah paham surat mereka. Cari tanda BANTU di atas rumah!'],
   thanks:'Anak-anak yatim sekarang sering main ke rumahku. Rumahku jadi ramai, {n}!'},
- 106:{npc:'Pak Hasan',look:{face:'man',hair:'#2B1D12',shirt:'#C9A227',pants:'#6B4A2A',hat:'#F2F2F2'},crop:'eggplant',cropName:'Terong',days:5,
+ 106:{npc:'Pak Hasan',look:{face:'man',hair:'#2B1D12',shirt:'#C9A227',pants:'#6B4A2A',hat:'#F2F2F2',raut:'mp2',skin:'#B98055'},crop:'eggplant',cropName:'Terong',days:5,
   ask:['Salam, {n}! Aku Pak Hasan, pedagang keliling.','Setiap musim aku berdagang jauh, dan selalu pulang dengan selamat dan cukup makan. Kepada siapa aku harus bersyukur?','Surat Quraisy bercerita tentang para pedagang seperti aku. Bantu aku memahaminya!'],
   done:['Dulu suku Quraisy biasa berdagang dengan perjalanan di musim dingin dan musim panas.','Maka hendaklah mereka menyembah Tuhan pemilik rumah ini, Ka\'bah: Dia yang memberi mereka makan dari kelaparan dan mengamankan mereka dari ketakutan.','Jadi aku bersyukur dan menyembah Allah. Benih Terong ada di toko untukmu!'],
   thanks:'Rezeki dan rasa aman itu dari Allah. Alhamdulillah.'},
- 105:{npc:'Rina',look:{girl:true,hijab:'#7B3FA0',shirt:'#7CD35E',hair:'#5A3820',pants:'#2F5E5B'},crop:'watermelon',cropName:'Semangka',days:5,
+ 105:{npc:'Rina',look:{girl:true,pita:'#7B3FA0',shirt:'#7CD35E',hair:'#5A3820',pants:'#2F5E5B',raut:'g4',skin:'#D9A066'},crop:'watermelon',cropName:'Semangka',days:5,
   ask:['{n}, aku Rina. Ada geng anak besar yang sombong. Mereka bilang: "Kami paling kuat, kami bisa menghancurkan apa saja!"','Aku jadi takut.','Kata Ayah, Surat Al-Fil bercerita tentang pasukan yang sangat kuat tapi sombong. Ayo kita pelajari!'],
   done:['Dulu pasukan bergajah datang untuk menghancurkan Ka\'bah. Tapi Allah menjadikan tipu daya mereka sia-sia.','Allah mengirim burung yang berbondong-bondong, melempari mereka dengan batu dari tanah liat yang dibakar, sampai mereka seperti daun yang dimakan ulat.','Sekuat apa pun orang sombong, Allah lebih kuat. Aku tidak takut lagi! Benih Semangka ada di toko.'],
   thanks:'Allah Maha Kuat. Aku tidak takut pada orang sombong lagi.'}
 });
-export const USTAZ={npc:'Pak Ustaz',look:{hair:'#2B1D12',shirt:'#F2F2F2',pants:'#3A3A4A',hat:'#F2F2F2'}}; // v4: listens to the child's reading
+export const USTAZ={npc:'Pak Ustaz',look:{hair:'#2B1D12',shirt:'#F2F2F2',pants:'#3A3A4A',hat:'#F2F2F2',raut:'mp2',skin:'#D9A066'}}; // v4: listens to the child's reading
 // Pak Umar closes the Al-Fatihah quest and gives the first seed. The second line quotes muslim:598 (Lidwa) word for word.
 // Lines 3–4: the word rabb (Ricky, 2026-12-08). The definition is ar-Rāghib al-Aṣfahānī's (al-Mufradāt fī Gharīb
 // al-Qur'ān, d. ±502 H): الرب في الأصل التربية، وهو إنشاء الشيء حالًا فحالًا إلى حدّ التمام. Listed in CONTENT_REVIEW.md.
@@ -106,30 +106,30 @@ export const KAKEK={npc:'Pak Umar',look:{bust:'kakek',hair:'#F2F2F2',shirt:'#7A9
    its stories are resolved. Add a surah's ids here when its file is written. */
 export const CERITA={1:['1-1','1-2'],114:['114-1','114-2'],113:['113-1','113-2'],112:['112-1','112-2'],111:['111-1','111-2','111-3'],110:['110-1','110-2'],109:['109-1','109-2'],108:['108-1','108-2'],107:['107-1','107-2','107-3'],106:['106-1','106-2','106-3'],105:['105-1','105-2']};
 export const CAST={adik:QUEST[1],bima:QUEST[114],sari:QUEST[113],dodi:QUEST[112],tono:QUEST[111],kades:QUEST[110],raka:QUEST[109],laila:QUEST[108],darto:QUEST[107],hasan:QUEST[106],rina:QUEST[105],
- wati:{npc:'Bu Wati',look:{girl:true,face:'woman',hijab:'#D0743F',shirt:'#5FA85B',pants:'#6B4A2A'}},
- butono:{npc:'Bu Tono',look:{girl:true,face:'woman',hijab:'#C8463A',shirt:'#B8862B',pants:'#5A3820',pin:true}},
+ wati:{npc:'Bu Wati',look:{girl:true,face:'woman',hijab:'#D0743F',shirt:'#5FA85B',pants:'#6B4A2A',raut:'ibu',skin:'#C98F60'}},
+ butono:{npc:'Bu Tono',look:{girl:true,face:'woman',hijab:'#C8463A',shirt:'#B8862B',pants:'#5A3820',pin:true,raut:'ibu2',skin:'#E0AE7C'}},
  joko:{npc:'Pak Joko',look:{hair:'#2B1D12',shirt:'#8A6A48',pants:'#5A4632',hat:'#E8C069',face:'man',skin:'#C98F60'}},
- mira:{npc:'Mira',look:{girl:true,hijab:'#4F7FB0',shirt:'#E6C06A',hair:'#5A3820',pants:'#3E4F6F'}},
- ibudodi:{npc:'Ibu Dodi',look:{girl:true,face:'woman',hijab:'#8FBF9F',shirt:'#A8685A',pants:'#5A4632'}},
- anton:{npc:'Anton',look:{hair:'#7A4A24',shirt:'#C98A3A',pants:'#4A3A2A',style:1}},
- agus:{npc:'Agus',look:{hair:'#1F1712',shirt:'#2F8F8A',pants:'#3B3B4A',style:2}},
- rustam:{npc:'Pak Rustam',look:{hair:'#4A4038',shirt:'#7A8A5A',pants:'#5A4632',hat:'#C9A86A',face:'man'}},
- jati:{npc:'Jati',look:{hair:'#3B2A1A',shirt:'#6A8FC0',pants:'#5A4632',style:1}},
- lestari:{npc:'Lestari',look:{girl:true,hijab:'#D8729A',shirt:'#F0E2C0',hair:'#2B1D12',pants:'#8A5B7A'}},
- ibulaila:{npc:'Ibu Laila',look:{girl:true,face:'woman',hijab:'#C9A24A',shirt:'#3F7F7A',pants:'#4A3A2A'}},
- udin:{npc:'Udin',look:{hair:'#2B1D12',shirt:'#B08A5A',pants:'#5A4A3A',style:2,young:1}},
- siti:{npc:'Siti',look:{girl:true,hijab:'#A8B87A',shirt:'#C98A6A',hair:'#2B1D12',pants:'#6A5A4A',young:1}},
- wiryo:{npc:'Pak Wiryo',look:{hair:'#5A5048',shirt:'#6A6F9A',pants:'#2B2B3B',hat:'#F2F2F2',face:'man'}},
- rahma:{npc:'Bu Rahma',look:{girl:true,face:'woman',hijab:'#3A5A40',shirt:'#A3B18A',pants:'#588157'}},
- budi:{npc:'Budi',look:{hair:'#2B1D12',shirt:'#A8553A',pants:'#4A3A2A',style:1}},
- bondan:{npc:'Bondan',look:{hair:'#17120E',shirt:'#4A4A55',pants:'#2E2E2E',style:2}},
- gilang:{npc:'Gilang',look:{hair:'#1A1A1A',shirt:'#E63946',pants:'#1D3557',style:1}},
- sekar:{npc:'Sekar',look:{girl:true,style:2,hair:'#2B1D12',shirt:'#E58A9A',pants:'#8D5BB5',skin:'#D9A066',young:1}},
+ mira:{npc:'Mira',look:{girl:true,pita:'#4F7FB0',shirt:'#E6C06A',hair:'#5A3820',pants:'#3E4F6F',raut:'g3',skin:'#E0AE7C'}},
+ ibudodi:{npc:'Ibu Dodi',look:{girl:true,face:'woman',hijab:'#8FBF9F',shirt:'#A8685A',pants:'#5A4632',raut:'ibu2',skin:'#A86F48'}},
+ anton:{npc:'Anton',look:{hair:'#7A4A24',shirt:'#C98A3A',pants:'#4A3A2A',style:0,raut:'b0',skin:'#EBC09A'}},
+ agus:{npc:'Agus',look:{hair:'#1F1712',shirt:'#2F8F8A',pants:'#3B3B4A',style:2,raut:'b2',skin:'#C98F60'}},
+ rustam:{npc:'Pak Rustam',look:{hair:'#4A4038',shirt:'#7A8A5A',pants:'#5A4632',hat:'#C9A86A',face:'man',raut:'mt',skin:'#B07A4E'}},
+ jati:{npc:'Jati',look:{hair:'#3B2A1A',shirt:'#6A8FC0',pants:'#5A4632',style:1,raut:'b1',skin:'#C98F60'}},
+ lestari:{npc:'Lestari',look:{girl:true,pita:'#D8729A',shirt:'#F0E2C0',hair:'#2B1D12',pants:'#8A5B7A',raut:'g0',skin:'#EBC09A'}},
+ ibulaila:{npc:'Ibu Laila',look:{girl:true,face:'woman',hijab:'#C9A24A',shirt:'#3F7F7A',pants:'#4A3A2A',raut:'ibu',skin:'#C98F60'}},
+ udin:{npc:'Udin',look:{hair:'#2B1D12',shirt:'#B08A5A',pants:'#5A4A3A',style:2,young:1,raut:'b2',skin:'#B07A4E'}},
+ siti:{npc:'Siti',look:{girl:true,pita:'#A8B87A',shirt:'#C98A6A',hair:'#2B1D12',pants:'#6A5A4A',young:1,raut:'g2',skin:'#B07A4E'}},
+ wiryo:{npc:'Pak Wiryo',look:{hair:'#5A5048',shirt:'#6A6F9A',pants:'#2B2B3B',hat:'#F2F2F2',face:'man',raut:'mp',skin:'#A86F48'}},
+ rahma:{npc:'Bu Rahma',look:{girl:true,face:'woman',hijab:'#3A5A40',shirt:'#A3B18A',pants:'#588157',raut:'ibu3',skin:'#B98055'}},
+ budi:{npc:'Budi',look:{hair:'#2B1D12',shirt:'#A8553A',pants:'#4A3A2A',style:3,raut:'b3',skin:'#C98F60'}},
+ bondan:{npc:'Bondan',look:{hair:'#17120E',shirt:'#4A4A55',pants:'#2E2E2E',style:3,raut:'b3',skin:'#A86F48'}},
+ gilang:{npc:'Gilang',look:{hair:'#1A1A1A',shirt:'#E63946',pants:'#1D3557',style:0,raut:'b0',skin:'#D9A066'}},
+ sekar:{npc:'Sekar',look:{girl:true,style:2,hair:'#2B1D12',shirt:'#E58A9A',pants:'#8D5BB5',skin:'#D9A066',young:1,raut:'g2',pita:'#F4C430'}},
  // the player's parents, only seen in the opening's memories (js/prolog.js)
- ayah:{npc:'Ayah',look:{hair:'#2B1D12',shirt:'#4F7F8C',pants:'#5A4632',hat:'#2A2A34',face:'man',skin:'#D9A066'}},
- ibu:{npc:'Ibu',look:{girl:true,face:'woman',hijab:'#E3B7A0',shirt:'#8C5A6B',pants:'#5A3A48'}},
- ustaz:{npc:'Ustaz Hamid',look:{hair:'#2B1D12',shirt:'#EDE6D6',pants:'#5A4632',hat:'#33333D',face:'man',skin:'#C98F60'}},
- fikri:{npc:'Fikri',look:{hair:'#3B2A1A',shirt:'#8D5BB5',pants:'#3B3B4A',style:2}}};
+ ayah:{npc:'Ayah',look:{hair:'#2B1D12',shirt:'#4F7F8C',pants:'#5A4632',hat:'#2A2A34',face:'man',skin:'#D9A066',raut:'mp2'}},
+ ibu:{npc:'Ibu',look:{girl:true,face:'woman',hijab:'#E3B7A0',shirt:'#8C5A6B',pants:'#5A3A48',raut:'ibu',skin:'#DBA577'}},
+ ustaz:{npc:'Ustaz Hamid',look:{hair:'#2B1D12',shirt:'#EDE6D6',pants:'#5A4632',hat:'#33333D',face:'man',skin:'#C98F60',raut:'mp'}},
+ fikri:{npc:'Fikri',look:{hair:'#3B2A1A',shirt:'#8D5BB5',pants:'#3B3B4A',style:1,raut:'b1',skin:'#E0AE7C'}}};
 export const THIEF={npc:'Maling Sayur',look:{hair:'#1A1A1A',shirt:'#3B3B4A',pants:'#2A2A33',mask:true}};
 export const BOSS={
  boss1:{giver:KAKEK,title:'Kejar Maling Sayur',

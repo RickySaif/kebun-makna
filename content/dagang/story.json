@@ -21,6 +21,8 @@
     "ustaz": {
       "npc": "Pak Ustaz",
       "look": {
+        "raut": "mp2",
+        "skin": "#D9A066",
         "hair": "#2B1D12",
         "shirt": "#F2F2F2",
         "pants": "#3A3A4A",
@@ -121,6 +123,8 @@
     "kades": {
       "npc": "Pak Kades",
       "look": {
+        "raut": "mp3",
+        "skin": "#C98F60",
         "hair": "#6E6E6E",
         "shirt": "#F2F2F2",
         "pants": "#2B2B3B",

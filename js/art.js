@@ -64,32 +64,13 @@ export function setEyesOff(v, remember = true) {
   window.dispatchEvent(new Event('km-eyes'));
 }
 
-/* ---------- avatar: a look packed into the existing small integer ---------- */
-export const SKIN = ['#FAD9B5', '#F1C27D', '#D9A066', '#A56B3F'];
-export const HAIRC = ['#2B1D12', '#3B2A1A', '#5A3820', '#8A5A33', '#1A1A22', '#6E4A2A', '#B5793C', '#4A3B32'];
-export const HIJABC = ['#E56B8A', '#F2F2F2', '#3AA6A0', '#7B3FA0', '#3A78C9', '#F2A23A', '#5FA85B', '#C8463A'];
-export const SHIRTC = ['#3A78C9', '#F2A23A', '#E2483B', '#3A9D6A', '#8D5BB5', '#F4C430', '#F2F2F2', '#E56B8A'];
-export const PANTSC = ['#2B4C7E', '#5A3820', '#3B3B4A', '#2F5E5B'];
-export const SKIRTC = [null, '#F2F2F2', '#2B4C7E', '#8A3B5A'];   // null = same colour as the dress
-export const STYLES = { boy: ['Rapi', 'Poni', 'Ikal', 'Cepak'], girl: ['Jilbab', 'Jilbab panjang', 'Kuncir dua', 'Rambut panjang'] };
-const CUSTOM = 1 << 14;   // profiles.avatar is a smallint: 14 bits of look + this flag. 0 and 1 are the two classic characters.
-export const packLook = o => CUSTOM | (o.girl ? 1 : 0) | (o.skin & 3) << 1 | (o.style & 3) << 3 | (o.col & 7) << 5 | (o.shirt & 7) << 8 | (o.pants & 3) << 11 | (o.hat ? 1 : 0) << 13;
-export function unpackLook(av) {
-  av |= 0;
-  if (!(av & CUSTOM)) return av % 2 ? { girl: 1, skin: 1, style: 0, col: 0, shirt: 1, pants: 0, hat: 0 } : { girl: 0, skin: 1, style: 0, col: 1, shirt: 0, pants: 0, hat: 0 };
-  return { girl: av & 1, skin: av >> 1 & 3, style: av >> 3 & 3, col: av >> 5 & 7, shirt: av >> 8 & 7, pants: av >> 11 & 3, hat: av >> 13 & 1 };
-}
-const lookMemo = new Map();
-/** Avatar integer → concrete look (colours), the same shape the villagers use. */
-export function lookOf(av) {
-  av |= 0; let L = lookMemo.get(av); if (L) return L;
-  const o = unpackLook(av), hijab = o.girl && o.style < 2;
-  L = { girl: !!o.girl, skin: SKIN[o.skin], style: o.style, shirt: SHIRTC[o.shirt] };
-  if (hijab) L.hijab = HIJABC[o.col]; else L.hair = HAIRC[o.col];
-  if (o.girl) { L.skirt = SKIRTC[o.pants] || L.shirt; L.pin = !!o.hat; } else { L.pants = PANTSC[o.pants]; L.peci = !!o.hat; }
-  lookMemo.set(av, L); return L;
-}
-export const randomLook = girl => ({ girl: girl ? 1 : 0, skin: Math.random() * 4 | 0, style: Math.random() * 4 | 0, col: Math.random() * 8 | 0, shirt: Math.random() * 8 | 0, pants: Math.random() * 4 | 0, hat: Math.random() < .3 ? 1 : 0 });
+/* ---------- the player: one of two fixed characters (Ricky, 2026-12-30) ---------- */
+// profiles.avatar and S.avatar are numbers: even = the boy, odd = the girl. Looks designed in the old builder (bit 0 was
+// "girl" there too) become the boy or the girl.
+const TOKOH = [
+  { raut: 'rafa', girl: false, skin: '#D29A6A', hair: '#231611', shirt: '#2F6FB3', pants: '#D9CBA8', style: 0, tas: 1, sulam: '#F2CF7A' },
+  { raut: 'nisa', girl: true, skin: '#DBA577', hair: '#3A2015', shirt: '#E2708F', skirt: '#E2708F', style: 2, tas: 1, sulam: '#FFF1E2', pita: '#E2708F', bando: '#E2708F' }];
+export const lookOf = av => TOKOH[(av | 0) & 1];
 
 /* ---------- characters (24×36 HD box, feet on the bottom edge) ---------- */
 export const CW = 24, CH = 36;

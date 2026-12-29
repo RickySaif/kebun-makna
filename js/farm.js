@@ -14,7 +14,7 @@ import * as W from './world.js';
 import { dirOf } from './sprite.js';
 import * as cerita from './cerita.js';
 import { live, warm } from './faces.js';
-import { avatarBuilder } from './avatar.js';
+import { avatarPick, eyesToggle } from './avatar.js';
 import { JADWAL, MAGRIB, SALAT, posisi, siapaDi } from './jadwal.js';
 import { NAMA as HOME_NAMES, LIHAT, ALAM, IBU_SAKIT, MAKAM, RUMAH_JATI } from './rumah.js';
 import { S, activeEvent, done, fill, fresh, hasBook, lv, save, setS, storyDone, surahDone, words, isHafal } from './state.js';
@@ -645,9 +645,9 @@ export function onboarding(){
   const f=$(`<div class="frame"><img class="portrait" alt="" style="float:left;margin:0 12px 6px 0;width:64px;height:64px;border:3px solid var(--ink);image-rendering:pixelated" src="${portrait(KAKEK.look)}">
     <div class="who" style="font-weight:700;color:var(--red)">Pak Umar</div><p style="margin:2px 0 10px">Assalamu'alaikum, Nak! Akhirnya kamu pulang. Tulis namamu, ya, supaya Bapak tidak salah panggil.</p>
     <div class="field" style="clear:both"><label for="nm"><b>Namamu</b></label><input id="nm" maxlength="16" autocomplete="off" placeholder="Tulis namamu" value="${esc(S.name)}"></div>
-    <b>Buat tokohmu</b><div class="avslot" style="margin:6px 0 10px"></div><div class="hfslot" style="margin:0 0 10px"></div>
+    <b>Pilih tokohmu</b><div class="avslot" style="margin:6px 0 10px"></div><div class="hfslot" style="margin:0 0 10px"></div>
     <button class="btn green block" id="go">Mulai berkebun ▸</button><p class="hint" id="err" style="margin:8px 0 0"></p></div>`);
-  f.querySelector('.avslot').append(avatarBuilder(S.avatar,v=>{S.avatar=v;},{eyes:true,eyesNote:false})); // v3: avatar builder (the look is packed into S.avatar)
+  S.avatar=(S.avatar|0)&1; f.querySelector('.avslot').append(avatarPick(S.avatar,v=>{S.avatar=v;}),eyesToggle(false));
   f.querySelector('.hfslot').append(hafalPicker());
   f.querySelector('#go').onclick=()=>{const n=f.querySelector('#nm').value.trim(); if(!n){f.querySelector('#err').textContent='Tulis namamu dulu, ya.';return;} const isNew=!S.name; S.name=n; save(); window.dispatchEvent(new Event('km-name')); window.dispatchEvent(new Event('km-avatar')); sfx.fanfare(); voice('ready'); isNew?intro():farm();};
   root.append(f);

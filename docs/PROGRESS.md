@@ -10,6 +10,15 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
 - **Next:** ustaz review of all new stories, a real iPhone, the signed-in tests, the boss games' scenery.
 
+## 2026-12-30 — New faces for everyone, and two fixed players (live on main since 2026-12-30, approved by Ricky)
+- **Portraits remodelled** (Ricky: the old ones looked scary; style reference: the film *Jumbo*, own designs): real eyeballs under lids, full U-shaped jaws, thick necks, shaped ears, fine hair, soft skin light, a slight head turn. Every sculpture has its own bones (`BONES` in `tools/scenes/bust.js`). Pictures are in `img/wajah` (720×756, sharper; `img/people` is gone).
+- **The player is a boy or a girl, both fixed;** the start screen asks only that and the name. The look builder is removed. Looks made earlier become the boy or the girl (bit 0 of `S.avatar`).
+- **Women's hijab covers the chest; little girls have their own hairstyles** (Ricky). Their old scarf colour is now `pita` (ribbon).
+- **`js/wajah.js`** decides the face, skin, hairstyle and build of a person, for the portrait and the walking figure alike. A look can name its face with `raut`.
+- **Walking figures redrawn** (Ricky): `js/sprite.js` now computes real 3D solids per pixel, so noses, ears, hair and arms are right from all 8 directions, and everybody has their portrait's jaw, neck and hair. A new picture takes about 12 ms on the Mac and is then kept; when many are needed at once, people keep their last picture for a moment (`km-orang`).
+- **Tests:** all guest-mode tests pass (`fit-height` and `full-map` only when the Mac is calm). `practice-lock` fails the same way on the previous commit (it needs `word.wav` and the voice model). Not tested: a real iPhone, signed-in play.
+- **Render again:** `DEPS=… node tools/scenes/render.mjs bust <name>` and `clip <name>` (about an hour for everybody).
+
 ## 2026-12-29 — A living village (live on main since 2026-12-29, approved by Ricky)
 - **New map:** Kampung, Sungai (river, small waterfall, water wheel, rice barn) and Mata Air. Pak Kades has a joglo, with carved pillars and a gong inside. Pak Umar has his own home.
 - **Vanishing house:** fixed in the code. The bug was not reproduced on Ricky's phone, so please watch for it.

@@ -1,5 +1,5 @@
-// v3 visual pass: the avatar builder packs a look into S.avatar, the "tanpa mata" choice sticks and removes only
-// the eyes, and the farm draw stays cheap under a 4× CPU throttle. No backend needed. Serve the repo root first.
+// The two fixed players (a boy and a girl, no look builder), old designed looks become one of them, every person's portrait
+// exists, the "tanpa mata" choice sticks and removes only the eyes, and the farm draw stays cheap under a 4× CPU throttle. No backend needed.
 import { chromium } from 'playwright';
 import { noModel, startGuest } from './lib.mjs';
 const BASE = process.env.BASE || 'http://127.0.0.1:8765';
@@ -18,10 +18,20 @@ const px = await page.evaluate(async () => { const A = await import('./js/art.js
   const off = read(); A.setEyesOff(false, false); const on = read(); A.setEyesOff(true, false); return { off, on }; });
 ok(px.on.eye !== px.off.eye && px.on.mouth === px.off.mouth, `tanpa mata removes the eyes and keeps the mouth (${JSON.stringify(px)})`);
 await startGuest(page); await page.fill('#nm', 'Uji');
-await page.click('.seg[data-k=girl] button[data-v="1"]'); await page.click('.avb-tabs [data-tab=col]'); await page.click('.sws[data-k=col] button[data-v="2"]'); await page.click('#go');
+ok(await page.locator('.tokoh button').count() === 2 && await page.locator('.avb,.sws').count() === 0, 'start screen: a boy and a girl, no builder');
+await page.waitForFunction(() => [...document.querySelectorAll('.tokoh img')].every(i => /^data:image\/(webp|png)/.test(i.src) && i.naturalWidth > 600), null, { timeout: 20000 });
+ok(true, 'start screen: both pictures are shown'); await page.screenshot({ path: process.env.SHOT || '/dev/null', type: 'png' }).catch(() => {});
+await page.click('.tokoh button[data-av="1"]'); await page.click('#go');
 await page.waitForSelector('#farm'); await page.waitForTimeout(800);
-const S = await page.evaluate(() => JSON.parse(localStorage.getItem('kebun-makna-v3:beta-guest')));
-ok(S.avatar === (16384 | 1 | 1 << 1 | 2 << 5 | 0), `builder: girl + third jilbab colour packs into avatar (${S.avatar})`);
+const S = await page.evaluate(async () => { const { S } = await import('./js/state.js'); return { avatar: S.avatar, noEyes: S.noEyes }; });
+ok(S.avatar === 1, `the girl is saved (${S.avatar})`);
+const old = await page.evaluate(async () => { const { lookOf } = await import('./js/art.js'); return [0, 1, 16384 | 2 | 5 << 5, 16384 | 1 | 7 << 8].map(a => lookOf(a).raut).join(); });
+ok(old === 'rafa,nisa,rafa,nisa', `looks from the old builder become the boy or the girl (${old})`);
+const people = await page.evaluate(async () => { const D = await import('./js/data.js'), { sculpture } = await import('./js/faces.js'), st = await (await fetch('content/dagang/story.json')).json(), { lookOf } = await import('./js/art.js');
+  const looks = [lookOf(0), lookOf(1), ...[...Object.values(D.QUEST), ...Object.values(D.CAST), ...Object.values(st.cast), D.KAKEK].filter(q => q && q.look).map(q => q.look)], names = [...new Set(looks.map(L => sculpture(L)[0]))], miss = [];
+  for (const n of names) for (const m of ['biasa', 'senang', 'sedih', 'khas']) for (const e of ['', '_n']) if (!(await fetch(`img/wajah/${n}_${m}${e}.webp`, { method: 'HEAD' })).ok) miss.push(n + m + e);
+  const kids = looks.filter(L => L.girl && !L.face && L.hijab).length; return { n: names.length, miss, kids }; });
+ok(!people.miss.length && people.kids === 0, `every person has all portraits (${people.n} faces), little girls wear no hijab (${JSON.stringify(people)})`);
 ok(S.noEyes === true, 'the eyes choice rides along in the save');
 const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 const ms = await page.evaluate(async () => { const f = await import('./js/farm.js'); const t0 = performance.now(); for (let i = 0; i < 200; i++) f.draw(performance.now()); return (performance.now() - t0) / 200; });

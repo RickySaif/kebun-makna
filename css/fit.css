@@ -40,7 +40,7 @@ canvas.fullmap,canvas#farm.fullmap{position:fixed;inset:0;width:100%;height:100%
 .siramfx{position:fixed;inset:0;z-index:25}.siramfx .btn{position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 body.has-tabs .siramfx .btn{bottom:calc(var(--tabs,64px) + 12px + env(safe-area-inset-bottom,0px))}
 /* drawn portraits and figures are smooth, not pixel art */
-img[src^="data:image/svg"],canvas[data-av],.avb-prev canvas{image-rendering:auto!important}
+img[src^="data:image/svg"],canvas[data-av]{image-rendering:auto!important}
 .cwords{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:rtl;margin-top:4px}
 .cwords .cw{display:grid;justify-items:center;padding:2px 9px;border:2px solid #C9A227;border-radius:9px;background:#FFF8E0}
 .cwords .cw .ar{font-size:22px;line-height:1.7}.cwords .cw .small{direction:ltr}
@@ -82,11 +82,12 @@ body:has(#root > .farmview):not(:has(.panel)) .toast{bottom:auto;top:calc(112px 
 .panel:not(.scrolly){overflow-y:hidden}
 .celebrate.scrolly{overflow-y:auto;place-items:start center}
 
-/* avatar builder: one option group at a time */
-.avb-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
-.avb-tabs button{font-size:14px;font-weight:700;padding:6px 4px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.avb-tabs button.on{background:var(--gold)}
-.avb-rows .avb-row{min-height:76px;align-content:center}
+/* start screen: a boy or a girl */
+.tokoh{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tokoh button{display:grid;justify-items:center;padding:4px 4px 8px;border:3px solid var(--ink);border-radius:14px;background:linear-gradient(#CFEAF2,#DDEFC9);box-shadow:0 3px 0 rgba(0,0,0,.25);font-size:16px;font-weight:700;color:var(--ink);overflow:hidden}
+.tokoh img{width:100%;height:clamp(130px,23vh,200px);object-fit:cover;object-position:50% 100%;pointer-events:none}
+.tokoh button.on{background:linear-gradient(#FFE9A8,#FFD45A);outline:4px solid var(--gold);outline-offset:1px}
+.avslot .eyesopt{margin-top:8px}
 
 /* the browser's default 8px body margin made every screen 16px too tall */
 body{margin:0}
@@ -101,8 +102,6 @@ body{margin:0}
 #root:has(#nm) .title{padding-top:0}
 #root:has(#nm) .title h1{font-size:34px}
 #root:has(#nm) .title p{margin:0 0 8px}
-.avb-rows .avb-row{min-height:46px}
-.avb-tabs{margin-bottom:4px}
 
 /* reading practice: Pak Ustaz thinks while the reading is checked; everything else is locked */
 .ustaz-think{display:flex;gap:12px;align-items:center;background:#FFF6D6;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;margin:8px 0}
