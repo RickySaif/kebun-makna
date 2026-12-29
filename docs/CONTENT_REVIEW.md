@@ -298,4 +298,4 @@ Adegan kenangan sebelum surat dari Pak Umar (`js/prolog.js`). Kakek Umar sekaran
 
 ## Adab di pintu rumah orang, dan jalan harian warga (2026-12-29) — BELUM ditinjau ustaz
 - **Di pintu:** pemain mengetuk, memberi salam, dan dijawab sebelum masuk, sekali sehari untuk setiap rumah (`js/farm.js`, `enterDoor()`). Dasarnya `quran:24:27`; ayatnya tidak ditampilkan.
-- **Azan Magrib dan Isya:** warga berjalan ke mushola dan salat bersama (`js/jadwal.js`). Kalimat warga di jalan dan di warung kopi adalah cerita, tanpa sumber.
+- **Azan Magrib:** warga berjalan ke mushola dan salat bersama (`js/jadwal.js`). Kalimat warga di jalan dan di warung kopi adalah cerita, tanpa sumber.
