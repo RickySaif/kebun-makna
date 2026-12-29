@@ -87,7 +87,7 @@ Ricky: "the game should be smooth enough for a mid level Android phone". Measure
 - **Tests:** all guest-mode tests pass (`fit-height` and `full-map` only when the Mac is calm). `practice-lock` fails the same way on the previous commit (it needs `word.wav` and the voice model). Not tested: a real iPhone, signed-in play.
 - **Render again:** `DEPS=… node tools/scenes/render.mjs bust <name>` and `clip <name>` (about an hour for everybody).
 
-## 2026-12-29 — km.generasimerdeka.com sends players to hikma.web.app (on the branch, waits for Ricky's yes)
+## 2026-12-29 — km.generasimerdeka.com sends players to hikma.web.app (live on main since 2026-12-31, approved by Ricky after checking hikma.web.app on the iPhone)
 - A small script at the top of `index.html` opens `hikma.web.app/?g=kebun-makna` and keeps the rest of the link. GitHub Pages must keep serving the old address (`CNAME` stays), and `monitor-km` is not affected.
 - **Stays on the old address for now:** a device with progress not yet sent to the cloud, or an old save without an account. It moves on a later visit, once that is solved. `privasi.html` and `syarat.html` do not redirect.
 - **Players notice:** sign in once more, choose the language again, and download the recitation recognizer (~90 MB) again, because a browser keeps these per address. An icon on the home screen still opens the old address first.

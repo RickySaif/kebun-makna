@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <script>/* the old address still serves the files: send players to the real one (keeps ?query#hash) */
-if(location.hostname==='rickysaif.github.io')location.replace('https://km.generasimerdeka.com'+location.pathname.replace(/^\/kebun-makna/,'')+location.search+location.hash);</script>
+if(location.hostname==='rickysaif.github.io')location.replace('https://km.generasimerdeka.com'+location.pathname.replace(/^\/kebun-makna/,'')+location.search+location.hash);
+/* since 2026-12-29 the game lives on hikma.web.app (Ricky). Each address has its own storage, so a device stays here for now when
+   it holds progress the account does not have yet: a save not sent to the cloud, or an old save without an account (offered after sign-in) */
+if(location.hostname==='km.generasimerdeka.com'){var tetap=false;try{var L=localStorage,o=JSON.parse(L.getItem('kebun-makna-v3')||'null');tetap=!L.getItem('kebun-makna-auth')&&!!(o&&o.name);
+for(var i=0;i<L.length;i++){var k=L.key(i);if(/^kebun-makna-v3:.+:meta$/.test(k)&&JSON.parse(L.getItem(k)||'{}').dirty)tetap=true;}}catch(e){}
+if(!tetap){window.kmPindah=1;location.replace('https://hikma.web.app/'+(/[?&]g=/.test(location.search)?location.search:'?g=kebun-makna'+location.search.replace(/^\?/,'&'))+location.hash);}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#8FD3F4">

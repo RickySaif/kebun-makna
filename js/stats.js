@@ -11,7 +11,7 @@
   // Umami records the hostname, so the dashboard can filter one address. localhost tests, the old github.io address
   // and Firebase preview channels stay out of the stats.
   var HOSTS = { 'km.generasimerdeka.com': 1, 'hikma.web.app': 1, 'hikma.firebaseapp.com': 1 };
-  if (!HOSTS[location.hostname]) return;
+  if (!HOSTS[location.hostname] || window.kmPindah) return; // kmPindah: index.html is sending this visit to hikma.web.app, it is counted there
   var HIKMA = location.hostname !== 'km.generasimerdeka.com';
 
   var COLLECTOR = 'https://monitor-km.generasimerdeka.com';
