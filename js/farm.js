@@ -68,11 +68,12 @@ const GRAVE=[-2.2,-5.9];
 const JATI=[-7,-1.2], roofBroken=()=>{ const on=stageCast&&stageThings.find(([n])=>n.startsWith('pondok')); return on?on[0]==='pondok0':!!(S.solved[109]&&storyDone('109-1')&&!storyDone('109-2')); };
 let stageThings=[], stageTears=false, dawn=false;
 let lastStep=0, moving=false, stageCast=null, night=false, slow=0, ema=16, fxOff=false, readyT=0, visiting=false, sawExit=null;
-export const NAMES={kebun:'Kebun',desa:'Desa',kampung:'Kampung',sungai:'Sungai',mataair:'Mata Air',hutan:'Hutan',lahan:'Lahan Baru',kades:'Tanah Pak Kades',dagang:'Jalan Dagang',mushola:'Mushola',kamar:'Rumah',rumahsari:'Rumah Nenek Sari',pesantren:'Pesantren',rumahkota:'Kota',...HOME_NAMES};
+export const NAMES={kebun:'Kebun',desa:'Desa',kampung:'Kampung',sungai:'Sungai',mataair:'Mata Air',hutan:'Hutan',lahan:'Lahan Baru',kades:'Tanah Pak Kades',dagang:'Jalan Dagang',mushola:'Mushola',kamar:'Rumah',rumahsari:'Rumah Nenek Sari',pesantren:'Pesantren',rumahkota:'Kota',dalamlumbung:'Lumbung',...HOME_NAMES};
 const here=()=>W.place&&W.place.name;
 const spotOf=(k,p=here())=>{ const m=W.meta(p), a=Array.isArray(k)?k:m&&m.spots[k]; return a?W.xz(a[0],a[1]):[0,0]; };
 /** how far the villagers have repaired the mushola: 0 neglected, 1 walls, door and windows, 2 the roof and the inside too */
 export const fixed=()=>{ const n=hasBook()?lampCount():0; return n>=6?2:n>=3?1:0; };
+let senja=false, cariT=null, jejakT=null;                               // a scene late in the afternoon; the thing the player has to find in a scene
 let kenang=0;                                              // a memory on the stage (js/prolog.js): the mushola in its good years, the mango tree still small
 W.setFiles(n=>kenang?(n==='mushola'||n==='desa'?n+'2':n==='mataair'?n+'0':n):n==='desa'||n==='mushola'?n+(visiting||!fixed()?'':fixed()):n==='kamar'?n+(Math.min(4,S.house|0)||''):n==='rumahdodi'?n+(S.solved[112]&&!storyDone('112-1')?1:''):n==='rumahsari'?n+(storyDone('113-2')?2:storyDone('113-1')?1:''):n);
 const HOUSE={kebun:[-7.6,-5]}, houseXZ=()=>W.xz(...HOUSE.kebun), houseFr=()=>{ const [x,z]=houseXZ(),w=S.house>=3?2.3:2.1,d=S.house>=3?1.95:1.75; return [x-w,x+w,z-d,z+d]; };
@@ -168,7 +169,7 @@ let pulang=null;                                           // where the player s
 export async function stage({tempat,pemain,malam,benda,aku,tears,kenangan},adegan){ if(kenang!==(kenangan|0)){ kenang=kenangan|0; }
   const A=adegan||{gerak:[],after:{...pemain,kamu:aku},before:{...pemain,kamu:aku},tangan:{}}, opens=!stageCast||A.baru&&!A.mundur, same=here()===tempat&&!!stageCast;
   if(A.baru&&!A.mundur&&same&&!calm()){ const f=$('<div class="placefade"></div>'); document.body.append(f); requestAnimationFrame(()=>f.classList.add('on')); await new Promise(r=>setTimeout(r,240)); setTimeout(()=>{ f.classList.remove('on'); setTimeout(()=>f.remove(),260); },90); }
-  dawn=malam==='subuh'; night=!!malam&&!dawn; stageThings=benda||[]; stageTears=!!tears;
+  dawn=malam==='subuh'; senja=malam==='sore'; night=!!malam&&!dawn&&!senja; cariT=jejakT=null; stageThings=benda||[]; stageTears=!!tears;
   const old=stageCast||[], keys=Object.keys(pemain), fresh=opens||!same||keys.length!==old.length||keys.some(k=>!old.find(a=>a.k===k));
   stageCast=keys.map(k=>{ const o=!fresh&&old.find(a=>a.k===k), [x,z]=W.xz(...A.before[k]); return o||{k,x,z,dir:0,path:[]}; });
   if(here()!==tempat) await travel(tempat,null); if(!stageCast) return; placeSolid();
@@ -216,7 +217,7 @@ export function people(){ const p=here(),out=[],add=(look,xz,o)=>out.push({look,
 /* ---------- everybody's own day (js/jadwal.js) ---------- */
 const hidup=new Map(); let wargaDi='', wargaMin=0;
 /** may k walk around now? People a story or an event needs wait at their own spot instead */
-function adaWarga(k){ if(!hasBook()) return false; const g=goal(); if(g&&g.c&&g.c.c&&k in g.c.c.pemain) return false; const no=JADWAL[k].no; if(!no) return true; if(k!=='sekar'&&walkers.some(w=>w.no===no)) return false; const e=activeEvent(); if(typeof e==='string'&&k!=='sekar'&&giverNo(e)===no) return false; const v=villagers().find(v=>v.no===no); return !!v&&!v.away; }
+function adaWarga(k){ if(!hasBook()) return false; const g=goal(); if(g&&g.c&&g.c.c&&(k in g.c.c.pemain||(g.c.c.hilang||[]).includes(k))) return false; const no=JADWAL[k].no; if(!no) return true; if(k!=='sekar'&&walkers.some(w=>w.no===no)) return false; const e=activeEvent(); if(typeof e==='string'&&k!=='sekar'&&giverNo(e)===no) return false; const v=villagers().find(v=>v.no===no); return !!v&&!v.away; }
 const pintuKe=to=>{ const e=W.place.m.exits.find(x=>x.to===to); return e?W.xz(...(e.door&&e.out||e.at)):null; };
 function jalanKe(a,to){ const c=W.near(...to), p=c&&W.route(a.x,a.z,[c])||[]; a.path=p.length||c?[...p.slice(0,-1),to]:[to]; }
 function wargaTick(dt,t){
@@ -259,12 +260,12 @@ function airMengalir(g,t){ const m=W.place.m; if(!m.arus||calm()) return; const 
 const quadPath=(g,x,z,a,b)=>{ g.beginPath(); [[-a,-b],[a,-b],[a,b],[-a,b]].forEach(([p,q],i)=>g[i?'lineTo':'moveTo'](...W.px(x+p,z+q,.12))); g.closePath(); };
 export function draw(t){
   if(!here()) return; const h=6+S.min/60, inside=!!W.place.m.inside, dark=!inside&&(night||isNight()), lite=gfxLite()||fxOff; let tint=null;
-  if(night) tint='rgba(22,28,92,.42)'; else if(h>=16&&h<18) tint=`rgba(255,140,40,${((h-16)/2*.18).toFixed(3)})`; else if(h>=18) tint=`rgba(24,30,96,${(.22+Math.min(1,(h-18)/4)*.22).toFixed(3)})`; else if(h<7) tint=`rgba(255,200,120,${((7-h)*.12).toFixed(3)})`;
+  if(night) tint='rgba(22,28,92,.42)'; else if(stageCast&&senja) tint='rgba(255,132,40,.24)'; else if(h>=16&&h<18) tint=`rgba(255,140,40,${((h-16)/2*.18).toFixed(3)})`; else if(h>=18) tint=`rgba(24,30,96,${(.22+Math.min(1,(h-18)/4)*.22).toFixed(3)})`; else if(h<7) tint=`rgba(255,200,120,${((7-h)*.12).toFixed(3)})`;
   const home=(here()in LIHAT||['kamar','rumahsari','pesantren','rumahkota'].includes(here())), eve=night||!dawn&&isNight();
   if(home&&dawn) tint='rgba(255,150,90,.2)'; else if(here()==='warung') tint=eve?'rgba(255,150,60,.13)':null; else if(home) tint=`rgba(24,22,70,${eve?.4:h>=17?.16:.03})`; else if(inside) tint=`rgba(14,12,30,${hasBook()?Math.max(.1,.42-.05*lampCount()).toFixed(2):.58})`;   // dark and dusty; every lamp makes it lighter
   if(kenang) tint=inside?'rgba(255,176,84,.2)':night?tint:'rgba(255,186,96,.24)'; // the warm colour of a memory
   const P=people(), g0=tujuan(), g0here=g0&&g0.p===here(), plots=(W.place.m.plots||[]);
-  const beds=g=>{ airMengalir(g,t); if(!stageCast){ const to=g0&&!g0here&&hop(here(),g0.p); W.place.m.exits.forEach(e=>{ if(!openTo(e)||visiting&&!['kebun','lahan','kades'].includes(e.to)||e.door&&e.to!==to) return; const [X,Y]=W.px(...W.xz(...(e.door&&e.out||e.at))); if(X>W.view.x-150&&X<W.view.x+W.view.w+150&&Y>W.view.y-150&&Y<W.view.y+W.view.h+200) pusaran(g,X,Y,t,e.to===to); }); if(g0here&&g0.petak!==undefined){ const p=plots.find(([i])=>i===g0.petak); if(p){ g.strokeStyle=`rgba(255,214,92,${(.65+Math.sin(t/260)*.3).toFixed(2)})`; g.lineWidth=9; quadPath(g,...W.xz(p[1],p[2]),1.5,1.2); g.stroke(); } } } if(pouring) pouring.ground(g); plots.forEach(([i,u,v])=>{ const [x,z]=W.xz(u,v),q=S.plots[i]; if(q&&q.watered&&!(pouring&&pouring.has(i))){ g.fillStyle='rgba(40,24,14,.38)'; quadPath(g,x,z,1.25,.95); g.fill(); } if(!q&&!visiting){ const [X,Y]=W.px(x,z,.2); g.fillStyle='rgba(255,246,222,.75)'; g.fillRect(X-15,Y-3.5,30,7); g.fillRect(X-3.5,Y-15,7,30); } if(i===selPlot){ g.strokeStyle='#FFE07A'; g.lineWidth=4; g.setLineDash([14,9]); g.lineDashOffset=-t/30; quadPath(g,x,z,1.45,1.15); g.stroke(); g.setLineDash([]); } }); if(tapFx){ const a=(t-tapFx.t)/450; if(a>=1) tapFx=null; else { g.strokeStyle=`rgba(255,255,255,${(.9*(1-a)).toFixed(2)})`; g.lineWidth=4; g.beginPath(); g.ellipse(tapFx.X,tapFx.Y,10+a*22,(10+a*22)*.64,0,0,7); g.stroke(); } } };
+  const beds=g=>{ airMengalir(g,t); if(jejakT&&stageCast) jejak(g,...W.px(...W.xz(...jejakT.di)),jejakT.benda,t,cariT); if(!stageCast){ const to=g0&&!g0here&&hop(here(),g0.p); W.place.m.exits.forEach(e=>{ if(!openTo(e)||visiting&&!['kebun','lahan','kades'].includes(e.to)||e.door&&e.to!==to) return; const [X,Y]=W.px(...W.xz(...(e.door&&e.out||e.at))); if(X>W.view.x-150&&X<W.view.x+W.view.w+150&&Y>W.view.y-150&&Y<W.view.y+W.view.h+200) pusaran(g,X,Y,t,e.to===to); }); if(g0here&&g0.petak!==undefined){ const p=plots.find(([i])=>i===g0.petak); if(p){ g.strokeStyle=`rgba(255,214,92,${(.65+Math.sin(t/260)*.3).toFixed(2)})`; g.lineWidth=9; quadPath(g,...W.xz(p[1],p[2]),1.5,1.2); g.stroke(); } } } if(pouring) pouring.ground(g); plots.forEach(([i,u,v])=>{ const [x,z]=W.xz(u,v),q=S.plots[i]; if(q&&q.watered&&!(pouring&&pouring.has(i))){ g.fillStyle='rgba(40,24,14,.38)'; quadPath(g,x,z,1.25,.95); g.fill(); } if(!q&&!visiting){ const [X,Y]=W.px(x,z,.2); g.fillStyle='rgba(255,246,222,.75)'; g.fillRect(X-15,Y-3.5,30,7); g.fillRect(X-3.5,Y-15,7,30); } if(i===selPlot){ g.strokeStyle='#FFE07A'; g.lineWidth=4; g.setLineDash([14,9]); g.lineDashOffset=-t/30; quadPath(g,x,z,1.45,1.15); g.stroke(); g.setLineDash([]); } }); if(tapFx){ const a=(t-tapFx.t)/450; if(a>=1) tapFx=null; else { g.strokeStyle=`rgba(255,255,255,${(.9*(1-a)).toFixed(2)})`; g.lineWidth=4; g.beginPath(); g.ellipse(tapFx.X,tapFx.Y,10+a*22,(10+a*22)*.64,0,0,7); g.stroke(); } } };
   W.setHour(night?20:h); W.draw(t,focus(),things(),P,g=>{
     const vis=(X,Y,r=60)=>X>W.view.x-r&&X<W.view.x+W.view.w+r&&Y>W.view.y-r&&Y<W.view.y+W.view.h+r;
     if(!lite&&!inside){ if(!dark) for(let i=0;i<4;i++){ const X=(300+i*520+Math.sin(t/2300+i*2)*150)%2160,Y=420+i*230+Math.sin(t/1700+i)*70,s=butterflySprite(['#FFFFFF','#FFD23F','#F7A8C0','#BFE3FF'][i],Math.floor(t/140+i)%2); if(vis(X,Y)) g.drawImage(s.cv,X,Y,s.w*2.6,s.h*2.6); } else for(let i=0;i<16;i++){ const X=(140+i*297)%2100+Math.sin(t/900+i)*26,Y=(330+i*187)%1200+Math.cos(t/1100+i*1.7)*22,a=.3+.7*Math.abs(Math.sin(t/500+i*1.3)); if(vis(X,Y)){ g.fillStyle=`rgba(255,240,140,${a.toFixed(2)})`; g.beginPath(); g.arc(X,Y,2.6,0,7); g.fill(); } } }
@@ -280,7 +281,7 @@ export function draw(t){
     sparkles.forEach(s=>{ if(s.until<t) return; const q=plots.find(a=>a[0]===s.i); if(!q) return; const [X,Y]=W.px(...W.xz(q[1],q[2]),.6); for(let k=0;k<9;k++){ const a=k/9*6.283+t/300,r=40+(t/12+k*9)%34; g.fillStyle=k%2?'#FFF6A0':'#FFFFFF'; g.beginPath(); g.arc(X+Math.cos(a)*r,Y+Math.sin(a)*r*.6,4,0,7); g.fill(); } });
     if(stageCast&&stageTears) P.forEach(p=>{ if(!p.aku&&p.look!==CAST.adik.look) return; for(let k=0;k<4;k++){ const a=(t/900+k*.25)%1; g.globalAlpha=1-a; g.fillStyle='#8fd0ff'; g.strokeStyle='#2f6fa8'; g.lineWidth=1.5; g.beginPath(); g.ellipse(p._X+(k%2?13:-13)+(k%2?1:-1)*a*7,p._Y-66+a*34,3.4,5,0,0,7); g.fill(); g.stroke(); g.globalAlpha=1; } });
     if(pouring){ pouring.draw(g); return; }
-    P.forEach(p=>{ if(p.hold==='lampu') W.glow(g,p._X,p._Y-52,120*(1+Math.sin(t/260)*.05),.42); }); if(stageCast){ P.forEach(p=>{ if(p.em) tanda(g,p._X,p._Y-100-(p.hop||0),p.em.k,t-p.em.t); }); return; }
+    P.forEach(p=>{ if(p.hold==='lampu') W.glow(g,p._X,p._Y-52,120*(1+Math.sin(t/260)*.05),.42); }); P.forEach(p=>{ if(p.pose==='tidur') for(let i=0;i<3;i++){ const a=(t/2600+i/3)%1; g.save(); g.globalAlpha=Math.sin(a*Math.PI); g.font=`700 ${16+a*16}px Fredoka, sans-serif`; g.textAlign='center'; g.lineWidth=5; g.lineJoin='round'; g.strokeStyle='#3b2218'; g.fillStyle='#fffaf0'; const x=p._X-24-a*22+Math.sin(a*6)*5,y=p._Y-46-a*56; g.strokeText('z',x,y); g.fillText('z',x,y); g.restore(); } }); if(stageCast){ P.forEach(p=>{ if(p.em) tanda(g,p._X,p._Y-100-(p.hop||0),p.em.k,t-p.em.t); }); return; }
     if(visiting) return;
     // signs over places and people
     W.place.m.exits.forEach(e=>{ const [X,Y]=W.px(...W.xz(...e.at),.5),k=X<300?1:X>1860?-1:0,want=g0&&!g0here&&hop(here(),g0.p)===e.to; if(!openTo(e)||e.door&&here()==='kampung'&&!want&&Math.hypot(me.x-W.xz(...e.at)[0],me.z-W.xz(...e.at)[1])>3.4) return; const up=Math.max(e.door?100:120,0), y1=Math.max(Y-up,W.view.y+W.view.top+112); if(want) W.sign(g,X+k*70,y1-46,'!',t,'#a9432f','#fff6de',32); W.sign(g,X+k*70,y1,NAMES[e.to],0,'#fff6de','#3b2218',22); });
@@ -355,6 +356,7 @@ export function hit(e){ const q=W.under(e),P=people(), dekatnya=o=>{ if(o[1]) re
   return null; }
 export function walkTo(goals,then){ const p=W.route(me.x,me.z,goals); if(!p){ toast('Tidak bisa ke sana.'); return; } me.path=p.filter((q,i)=>i||Math.hypot(q[0]-me.x,q[1]-me.z)>.05); me.onArrive=then||null; if(!me.path.length){ me.onArrive=null; then&&then(); } }
 export function onTap(e){
+  if(cariT&&stageCast){ const q=W.under(e),[X,Y]=W.px(...W.xz(...cariT.di)); if(Math.hypot(q.X-X,q.Y-Y)<95){ const f=cariT.done; cariT=null; sfx.good(); f(); } else { sfx.step(); tapFx={X:q.X,Y:q.Y,t:performance.now()}; } return; }
   if(!here()||stageCast) return; guiding=false; const o=hit(e), q=W.under(e); if(o&&o.p&&o.p.warga) o.p.warga.diam=performance.now()+6000; selPlot=-1; tapFx={X:q.X,Y:q.Y,t:performance.now()};
   if(visiting){ if(!o||o.type==='exit'){ const c=o?null:W.near(...q.at,3); const g=o?o.goals:c?[c]:[]; if(g.length) walkTo(g,null); } return; }
   if(o){ if(o.type==='plot') selPlot=o.i; if(!o.goals.length) return; walkTo(o.goals,()=>{ if(o.p){ const [du,dv]=W.uv(o.p.x-me.x,o.p.z-me.z); me.dir=dirOf(du,dv); } interact(o); }); return; }
@@ -405,10 +407,21 @@ function speak(d,who,full,mood){
   txt.onclick=()=>{clearInterval(typing);talking=false;type(full.length);};
   const more=()=>txt.classList.toggle('more',txt.scrollTop+txt.clientHeight<txt.scrollHeight-4); txt.onscroll=more; more(); // long text fades out at the bottom until it is scrolled to the end
 }
-/** One story line with forward and back (js/cerita.js). */
-export function sayBox(who,text,{mood,next,prev,label,duo,skip,surat}){ dlgBusy=true; const d=document.getElementById('dlg'); if(!d) return; speak(d,who,fill(L10(text)),mood); if(surat){ const p=$(`<div class="surat"></div>`); surat.forEach(l=>{ const q=document.createElement('p'); q.textContent=fill(L10(l)); p.append(q); }); d.prepend(p); }
+/** Something small to find in a scene (js/cerita.js, step `cari`): {benda, di: [u,v]}. done = what a tap on it does; without done it just lies there */
+export function cari(s,done){ jejakT=s; cariT=done?{...s,done,t:performance.now()}:null; }
+/** what has to be found now (tests) */
+export const dicari=()=>cariT;
+/** the things a detective finds, drawn on the ground; after a while a ring helps to find them */
+function jejak(g,X,Y,k,t,c){ g.save(); g.translate(X,Y); g.scale(.74,.74); g.lineJoin=g.lineCap='round'; const o=(x,y,a,b,r,f,w=3)=>{ g.beginPath(); g.ellipse(x,y,a,b,r,0,7); g.fillStyle=f; g.fill(); if(w){ g.strokeStyle='#3b2218'; g.lineWidth=w; g.stroke(); } };
+  if(c&&t-c.t>5000){ const p=(t/1300)%1; g.strokeStyle=`rgba(255,214,92,${(1-p).toFixed(2)})`; g.lineWidth=6; g.beginPath(); g.ellipse(0,0,24+p*46,(24+p*46)*.62,0,0,7); g.stroke(); }
+  if(k==='sandal'){ o(0,2,24,13,-.35,'#e58a9a'); o(1,-1,18,8.5,-.35,'#f6c6cf',0); g.strokeStyle='#b8405a'; g.lineWidth=5; g.beginPath(); g.moveTo(-5,9); g.quadraticCurveTo(6,-14,12,-3); g.moveTo(-9,-3); g.quadraticCurveTo(4,-15,12,-3); g.stroke(); o(9,-7,4.5,4,0,'#ffffff',2); }
+  else if(k==='kulit'){ for(const [x,y,r] of [[-15,3,.4],[6,-5,-.5],[14,8,.2]]){ o(x,y,13,6.5,r,'#e8a03a'); o(x+1,y-2,8,2.8,r,'#f7d27a',0); } }
+  else for(const [x,y,r,f] of [[-34,12,.3,'#e8596b'],[-20,2,-.6,'#f7b8c4'],[-6,9,.9,'#e8596b'],[7,-4,-.2,'#f7b8c4'],[19,5,.5,'#e8596b'],[30,-9,-.8,'#f7b8c4']]) o(x,y,8.5,5,r,f,2);
+  if(c){ const s=9*Math.abs(Math.sin(t/420)); g.strokeStyle='#fff7d0'; g.lineWidth=3; g.beginPath(); g.moveTo(20,-20-s); g.lineTo(20,-20+s); g.moveTo(20-s,-20); g.lineTo(20+s,-20); g.stroke(); } g.restore(); }
+/** One story line with forward and back (js/cerita.js). next null = something in the scene has to be tapped first; tombol = choices [[text, action]] */
+export function sayBox(who,text,{mood,next,prev,label,duo,skip,surat,tombol}){ dlgBusy=true; const d=document.getElementById('dlg'); if(!d) return; speak(d,who,fill(L10(text)),mood); if(surat){ const p=$(`<div class="surat"></div>`); surat.forEach(l=>{ const q=document.createElement('p'); q.textContent=fill(L10(l)); p.append(q); }); d.prepend(p); }
   if(duo) duo.forEach((w,i)=>{ const c=$(`<canvas class="portrait bust duo d${i}" aria-hidden="true"></canvas>`); d.prepend(c); live(c,w.look||lookOf(w.av),'sedih',()=>false,false); });
-  const act=d.querySelector('.act'),b=$(`<button class="btn green">${esc(label)}</button>`); b.onclick=next; act.append(b); if(skip){ const s=$(`<button class="btn ghost nvb skip">Lewati</button>`); s.onclick=skip; act.append(s); } if(prev){ const bk=$(`<button class="btn ghost nvb" aria-label="Kembali">◂</button>`); bk.onclick=prev; act.append(bk); } }
+  const act=d.querySelector('.act'),b=$(`<button class="btn green">${esc(label)}</button>`); if(next){ b.onclick=next; act.append(b); } (tombol||[]).forEach(([s,f])=>{ const x=$(`<button class="btn blue pilih">${esc(L10(s))}</button>`); x.onclick=f; act.append(x); }); if(skip){ const s=$(`<button class="btn ghost nvb skip">Lewati</button>`); s.onclick=skip; act.append(s); } if(prev){ const bk=$(`<button class="btn ghost nvb" aria-label="Kembali">◂</button>`); bk.onclick=prev; act.append(bk); } }
 export function idleDialog(){
   if(!stageCast&&cam&&!cam.ikut) kamera(null);
   // Pak Umar's welcome must end with its "Siap!" button: that is what lets the first villager (Bima) walk in.

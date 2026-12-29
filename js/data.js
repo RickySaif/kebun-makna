@@ -104,7 +104,7 @@ export const HAMD_HARVEST={
 export const KAKEK={npc:'Pak Umar',look:{bust:'kakek',hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A',beardC:'#F2F2F2',face:'old',skin:'#DBA273'}};
 /* The human stories after a surah (js/cerita.js, content/cerita/<no>.json). A surah listed here blocks the next one until
    its stories are resolved. Add a surah's ids here when its file is written. */
-export const CERITA={1:['1-1','1-2'],114:['114-1','114-2'],113:['113-1','113-2'],112:['112-1','112-2'],111:['111-1','111-2','111-3'],110:['110-1','110-2'],109:['109-1','109-2'],108:['108-1','108-2'],107:['107-1','107-2','107-3'],106:['106-1','106-2'],105:['105-1','105-2']};
+export const CERITA={1:['1-1','1-2'],114:['114-1','114-2'],113:['113-1','113-2'],112:['112-1','112-2'],111:['111-1','111-2','111-3'],110:['110-1','110-2'],109:['109-1','109-2'],108:['108-1','108-2'],107:['107-1','107-2','107-3'],106:['106-1','106-2','106-3'],105:['105-1','105-2']};
 export const CAST={adik:QUEST[1],bima:QUEST[114],sari:QUEST[113],dodi:QUEST[112],tono:QUEST[111],kades:QUEST[110],raka:QUEST[109],laila:QUEST[108],darto:QUEST[107],hasan:QUEST[106],rina:QUEST[105],
  wati:{npc:'Bu Wati',look:{girl:true,face:'woman',hijab:'#D0743F',shirt:'#5FA85B',pants:'#6B4A2A'}},
  butono:{npc:'Bu Tono',look:{girl:true,face:'woman',hijab:'#C8463A',shirt:'#B8862B',pants:'#5A3820',pin:true}},

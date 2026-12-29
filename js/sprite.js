@@ -20,6 +20,7 @@ function armsAndTool(pose, up, add, sleeve, skin) {
   else if (pose === 'tunduk') both(.1, .4, .2);
   else if (pose === 'buku') { both(.15, .56, .27); add([0, .58 + up, .32], [.17, .035, .12], '#8a3f2e'); add([0, .605 + up, .32], [.145, .03, .1], '#F6EBCF'); }
   else if (pose === 'lampu') { arm(-1, [-.27, .44 + up, .06]); arm(1, [.24, .86 + up, .24]); add([.24, .8 + up, .28], [.03, .05, .03], '#6E4426'); add([.24, .69 + up, .28], [.085, .1, .085], '#FFD36B'); add([.24, .6 + up, .28], [.085, .03, .085], '#6E4426'); }
+  else if (pose === 'tidur') both(.13, .62, .2);
   else if (pose === 'sorak') both(.42, 1.2, .04);
   else { arm(-1, [-.27, .44 + up, .06]); arm(1, [.19, 1.13 + up, .24]); }
 }
@@ -62,7 +63,7 @@ export function person(L, dir = 0, f = 0) {
   else if (seen) { g.save(); g.beginPath(); g.ellipse(fx, fy, fw, fh, 0, 0, 7); g.clip(); draw(head); g.fillStyle = 'rgba(90,40,20,.2)'; g.fillRect(fx - fw, fy - fh, fw * 2, fh * .34); g.restore(); g.strokeStyle = 'rgba(59,34,24,.55)'; g.lineWidth = 1.3; g.beginPath(); g.ellipse(fx, fy, fw, fh, 0, 0, 7); g.stroke(); }
   if (seen) { const on = (x, y, z = .262) => { const q = rot([x, y, z]); return [SW / 2 + q[0] * K, FOOT - (q[1] * CO - q[2] * SI) * K, q[2]]; };
     if (W.mask) { const [x, y] = on(0, W.hy + .01); g.fillStyle = '#1b1b22'; g.beginPath(); g.ellipse(x, y, 17 * (.6 + .4 * face), 6.5, 0, 0, 7); g.fill(); }
-    if (!ne) for (const q of [-1, 1]) { const [x, y, z] = on(q * .105, W.hy + .005, .245); if (z < .02) continue; const w = 2.7 * Math.min(1, .45 + z * 2.4); g.fillStyle = W.mask ? '#fff' : '#2b1a12'; g.beginPath(); g.ellipse(x, y, w, 4.6, 0, 0, 7); g.fill(); if (!W.mask) { g.fillStyle = '#fff'; g.beginPath(); g.arc(x - .8, y - 1.8, 1.15, 0, 7); g.fill(); } }
+    if (!ne) for (const q of [-1, 1]) { const [x, y, z] = on(q * .105, W.hy + .005, .245); if (z < .02) continue; if (f === 'tidur') { g.strokeStyle = '#2b1a12'; g.lineWidth = 1.8; g.beginPath(); g.arc(x, y - 1, 4, .3, 2.84); g.stroke(); continue; } const w = 2.7 * Math.min(1, .45 + z * 2.4); g.fillStyle = W.mask ? '#fff' : '#2b1a12'; g.beginPath(); g.ellipse(x, y, w, 4.6, 0, 0, 7); g.fill(); if (!W.mask) { g.fillStyle = '#fff'; g.beginPath(); g.arc(x - .8, y - 1.8, 1.15, 0, 7); g.fill(); } }
     for (const q of [-1, 1]) { const [x, y, z] = on(q * .165, W.hy - .075, .2); if (z < .05) continue; g.fillStyle = 'rgba(232,110,90,.42)'; g.beginPath(); g.ellipse(x, y, 4, 2.4, 0, 0, 7); g.fill(); }
     if (W.mous) { const [x, y, z] = on(0, W.hy - .085, .275); if (z > .05) { g.fillStyle = W.hair; g.beginPath(); g.ellipse(x, y, 9 * (.5 + .5 * face), 2.7, 0, 0, 7); g.fill(); } } else if (!W.beard) { const [x, y, z] = on(0, W.hy - .105, .262); if (z > .08) { g.strokeStyle = '#9c4b3c'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y - 1.5, 2.8, .35, 2.8); g.stroke(); } } }
   above.sort((p, q) => p.p[1] - q.p[1] || p.d - q.d).forEach(e => { if (e.front && !seen) return; edge([e]); draw(e); });
