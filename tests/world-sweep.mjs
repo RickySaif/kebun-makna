@@ -16,11 +16,11 @@ const check = async (name, house, solved) => { const r = await G(async ([name, h
   return { file: W.place.file, bad }; }, [name, house, solved]); assert(!r.bad.length, r.file + ' (house ' + house + ') all reachable ' + r.bad.join(', ')); return r.file; };
 const all = [1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105], seen = new Set();
 for (const solved of [[], [1, 114], all]) for (const n of ['desa', 'mushola']) seen.add(await check(n, 0, solved));
-for (let h = 0; h < 5; h++) for (const n of ['kebun', 'kamar']) seen.add(await check(n, h, all)); for (const n of ['kampung', 'hutan', 'lahan', 'kades']) seen.add(await check(n, 4, all));
+for (let h = 0; h < 5; h++) for (const n of ['kebun', 'kamar']) seen.add(await check(n, h, all)); for (const n of ['kampung', 'sungai', 'mataair', 'hutan', 'lahan', 'kades']) seen.add(await check(n, 4, all));
 assert(['desa', 'desa1', 'desa2', 'mushola', 'mushola1', 'mushola2', 'kamar', 'kamar1', 'kamar4'].every(x => seen.has(x)), 'every variant was shown: ' + [...seen].join(' '));
 // random walking, with one to three arrows at a time, and taps
 const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-for (const n of ['kebun', 'desa', 'kamar', 'mushola', 'kampung', 'hutan']) { await G(async n => { const f = await import('./js/farm.js'); await f.travel(n, null); f.idleDialog(); }, n);
+for (const n of ['kebun', 'desa', 'kamar', 'mushola', 'kampung', 'sungai', 'mataair', 'hutan']) { await G(async n => { const f = await import('./js/farm.js'); await f.travel(n, null); f.idleDialog(); }, n);
   for (let i = 0; i < 14; i++) { const k = keys.filter(() => rnd() < .45); for (const x of k) await p.keyboard.down(x); await p.waitForTimeout(220); for (const x of k) await p.keyboard.up(x); if (i % 4 === 3) { await p.touchscreen.tap(60 + rnd() * 270, 180 + rnd() * 330); await p.waitForTimeout(150); } }
   const ok = await G(async () => { const f = await import('./js/farm.js'), W = await import('./js/world.js'), [i, j] = W.cellOf(f.me.x, f.me.z); (await import('./js/ui.js')).closePanel(); f.idleDialog(); const near = W.near(f.me.x, f.me.z, 1); return Number.isFinite(f.me.x) && !!near; }); assert(ok, n + ': still on walkable ground after random walking'); }
 // English in the room

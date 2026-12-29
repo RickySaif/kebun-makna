@@ -1,13 +1,11 @@
 // Things the game places itself, because they change with the player's progress. Each stands on (0,0,0).
-import * as T from 'three'; import { P, add, box, ball, peb, cyl, cone, rnd, rr, pick, frame, blob, leafG, G, soft, roof, bush } from './kit.js'; import { house, pot, fence, log } from './parts.js'; import { sunflower } from './inside.js';
+import * as T from 'three'; import { P, add, box, ball, peb, cyl, cone, rnd, rr, pick, frame, blob, leafG, G, soft, roof, bush } from './kit.js'; import { house, pot, fence, log } from './parts.js'; import { sunflower } from './inside.js'; import { HOMES3D } from './kampung.js'; import { roda } from './alam.js';
 const O = new T.Vector3(), V = (x, y, z) => new T.Vector3(x, y, z);
-export const HUTROOF = ['#c0603a', '#4f7fa8', '#4f8f6c', '#8a68a6', '#b98a3e', '#d0743f', '#6a86b8', '#cf7d92', '#94724a', '#4f9a94'];
 const lantern = (x, z, h = 1.9) => { add(cyl, [x, h / 2, z], null, [.05, h, .05], '#6b4427'); add(box, [x, h + .16, z], null, [.26, .32, .26], '#ffd98a', 0, 'glow'); add(cone, [x, h + .42, z], null, [.26, .2, .26], '#6b4427'); };
 const PLAYER = [() => house(O, 3.3, 2.8, 1.8, '#c9a878', '#b39a55'), () => house(O, 3.9, 3.2, 2.1, '#b98a5a', '#c0603a', 1),
   () => { house(O, 3.9, 3.2, 2.1, '#b98a5a', '#c0603a', 1); fence(V(-2.7, 0, 3), V(-1.7, 0, 3)); fence(V(.2, 0, 3), V(2.9, 0, 3)); fence(V(2.9, 0, 3), V(2.9, 0, -1.6)); },
   () => big(), () => { big(); lantern(-2, 3); lantern(.4, 3); [[1.4, 3, '#e8596b'], [2.2, 3, '#f3c743'], [2.8, 2, '#ffffff'], [2.8, .9, '#e8596b'], [2.8, -.2, '#f3c743']].forEach(([x, z, c]) => soft(() => bush(V(x, 0, z), .4, c))); }];
 function big() { house(O, 4.3, 3.5, 2.2, '#c08f5e', '#4f7fa8', 1); const o = V(-.1, 2.55, -.1); house(o, 3.1, 2.6, 1.75, '#dcb27c', '#4f7fa8', 1); }
-const HUT = (i, t) => { house(O, 3.2, 2.7, 1.9, ['#d9c39a', '#f0e2c0', '#f6ead0'][t], HUTROOF[i], t > 0); if (t > 0) { pot(V(1.95, 0, 1.75), .9, '#e8596b'); pot(V(1.95, 0, .9), .9, '#f3c743'); soft(() => bush(V(.9, 0, 1.95), .3, '#ffffff')); } if (t > 1) { lantern(-1.7, 2); add(box, [0, 2.36, 1.5], null, [3.3, .1, .06], '#e6b84a'); add(box, [1.75, 2.36, 0], null, [.06, .1, 2.8], '#e6b84a'); } };
 const lot = () => { for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283; add(peb, [Math.cos(a) * 1.4, .04, Math.sin(a) * 1.2], [0, rnd() * 6, 0], [.13, .08, .11], '#b9ab93', .08); } add(cyl, [0, .5, 0], null, [.06, 1, .06], '#7a4f2e'); add(box, [0, 1, .05], [0, .4, 0], [.9, .55, .08], '#c08a52', .02); for (const s of [-1, 1]) add(leafG, [.05, .95, .12], [-1.2, .4 + s * .9, 0], [.2, .05, .28], '#6f9a45', .03, 'leaf'); };
 const chest = () => { add(box, [0, .25, 0], null, [.85, .5, .55], '#a5713f', .04); add(cyl, [0, .5, 0], [0, 0, Math.PI / 2], [.28, .86, .28], '#b98048', .04); for (const x of [-.32, .32]) add(cyl, [x, .5, 0], [0, 0, Math.PI / 2], [.3, .1, .3], '#e0b04a', .02); add(box, [0, .45, .3], null, [.18, .22, .06], '#ffd45a', 0); };
 /* two plain graves side by side: a low mound edged with stones, a simple wooden marker, no writing */
@@ -44,6 +42,7 @@ const CROP = { rice: (x, z, s) => { for (let i = 0; i < 15; i++) L(x, .12, z, -1
 export const CROPS = Object.keys(CROP);
 const crop = (k, st) => { const s = [.12, .45, .75, 1][st]; const big = k === 'pumpkin' || k === 'watermelon'; for (let r = 0; r < 4; r++) for (let i = 0; i < 6; i++) { if (big && (r + i) % 2) continue; CROP[k](-1.02 + i * .41, -.7 + r * .47, s); } };
 export const PROPS = {};
-PLAYER.forEach((f, i) => PROPS['rumah' + i] = f); for (let i = 0; i < 10; i++) for (let t = 0; t < 3; t++) PROPS[`huni${i}_${t}`] = () => HUT(i, t);
+PLAYER.forEach((f, i) => PROPS['rumah' + i] = f); for (let i = 0; i < 10; i++) for (let t = 0; t < 3; t++) PROPS[`huni${i}_${t}`] = () => HOMES3D[i](t);
 Object.assign(PROPS, { kavling: lot, peti: chest, perak: () => cup('#cfd4da'), emas: () => cup('#f2bd32'), perunggu: () => cup('#c98246'), hijau: () => cup('#7cc35e'), zamrud: () => cup('#3a9d6a'), makam, karung: sacks, gerobak: cartP, ranting: thorn, kuali: stew, stroberi: berries, semangka0: () => melons(0), semangka1: () => melons(1), pondok0: () => hutJ(1), pondok1: () => hutJ(0), matahariA: () => sunflower(0, 0, 1.45, 1.25), matahariK: () => sunflower(0, 0, .3, .65), matahariL: () => sunflower(0, 0, 1.3, 1.1, 1), batangA: () => log(P(-1.5, 0), P(1.5, 0)), batangB: () => log(P(0, -1.6), P(0, 1.6)) });
 export const CROPJOBS = CROPS.flatMap(k => [0, 1, 2, 3].map(st => [k, st, () => crop(k, st)]));
+for (let k = 0; k < 6; k++) PROPS['kincir' + k] = () => roda(k);   // the water wheel of Sungai, one paddle step in six pictures

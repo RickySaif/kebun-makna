@@ -2,6 +2,7 @@
 // each thing in it that can be tapped (the key is the object's name in the picture). Nenek Sari's home changes with her
 // stories and is described in js/farm.js. A home opens when its owner has moved to Kampung (exits with need:'huni').
 export const NAMA = {
+  rumahumar: 'Rumah Pak Umar',
   rumahbima: 'Rumah Bima',
   rumahdodi: 'Rumah Dodi',
   rumahtono: 'Rumah Juragan Tono',
@@ -13,7 +14,19 @@ export const NAMA = {
   rumahrina: 'Rumah Rina'
 };
 const UMUM = { pelita: 'Lampu minyak. Malam di desa gelap, jadi setiap rumah punya satu.', jendela: 'Dari jendela ini kelihatan jalan di Kampung.' };
+/** the countryside: Sungai and Mata Air (tools/scenes/alam.js), and what stands outdoors in Kampung */
+export const ALAM = {
+  kampung: { rumahumar: 'Rumah Pak Umar. Beliau lahir dan besar di kampung ini.', ronda: 'Pos ronda. Malam hari, warga bergantian menjaga kampung dari sini.', beringin: 'Pohon besar yang teduh. Enak untuk duduk-duduk.' },
+  sungai: { kincir: 'Kincir air dari bambu. Arus sungai memutarnya, dan tabung-tabungnya mengangkat air.', curug: 'Curug kecil. Airnya turun dari Mata Air di atas.', saung: 'Saung untuk beristirahat sesudah bekerja di kebun.', lumbung: 'Lumbung padi. Kakinya tinggi supaya padi tetap kering.', padi: 'Bibit padi. Sebentar lagi dipindahkan ke sawah.', plang: 'Kiri: Kampung. Naik tangga batu di samping curug: Mata Air.' },
+  mataair: { sumber: 'Mata air. Airnya jernih dan dingin. Dari sinilah sungai bermula.', beringin: 'Beringin tua. Dulu Ayah sering mengajar warga di bawahnya.', batududuk: 'Batu-batu tempat duduk. Yang paling besar dulu tempat Ayah.', pohonkenangan: 'Pohon mangga yang ditanam Ayah dan Ibu waktu baru datang. Sekarang sudah berbuah.', ceruk: 'Ceruk batu. Di dalamnya kering, walaupun di luar hujan.' }
+};
 export const LIHAT = {
+  rumahumar: { ...UMUM,
+    kasur: 'Tempat tidur Pak Umar. Selimutnya terlipat rapi.',
+    rehal: 'Al-Qur\'an di atas rehal. Pak Umar membacanya setiap habis Subuh.',
+    kursi: 'Kursi goyang Pak Umar. Bunyinya kriet, kriet.',
+    alat: 'Cangkul dan caping Pak Umar. Sudah tua, tetapi masih kuat.',
+    surat: 'Surat-suratmu dan Ara dari pesantren. Pak Umar menyimpan semuanya.' },
   rumahbima: { ...UMUM,
     kasur: 'Tempat tidur Bima. Selimutnya belum dirapikan.',
     layangan: 'Layang-layang buatan Bima. Ekornya dari kain bekas.',

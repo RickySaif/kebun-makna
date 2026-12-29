@@ -8,7 +8,7 @@ let bins = { solid: [], leaf: [], water: [], glow: [] };
 export const CELL = .5, GRID = 80; export let names = [], block = new Set(); let cur = 0, pass = false;
 export function reset(seed = 7) { bins = { solid: [], leaf: [], water: [], glow: [] }; names = []; block = new Set(); cur = 0; pass = false; s = seed; }
 export function obj(name, fn, o = {}) { const was = cur; names.push({ name, fr: null, ...o }); cur = names.length; const q = names[cur - 1]; const r = fn(); if (o.r) { const c = o.at; mark(q, c.x - o.r, c.x + o.r, c.z - o.r, c.z + o.r); } cur = was; return r; }
-let muted = false, SC = null; export const mute = v => { muted = v; }, scaled = (o, k, f) => { SC = [o, k]; f(); SC = null; };
+let muted = false, SC = null, SH = null; export const shift = (o, f) => { SH = o; f(); SH = null; }; export const mute = v => { muted = v; }, scaled = (o, k, f) => { SC = [o, k]; f(); SC = null; };
 export const seedNow = () => s, seedAt = n => { s = n | 0; }, rowId = n => { cur = n; };   // js: areas made of tiles (niaga.js)
 export const soft = fn => { const w = pass; pass = true; fn(); pass = w; };  // geometry that does not block the way
 const cell = v => Math.floor(v / CELL) + GRID / 2;
@@ -19,7 +19,7 @@ export function add(g, pos, rot, scl, col, j = .06, bin = 'solid') {
   g = g.index ? g.toNonIndexed() : g.clone(); g.deleteAttribute('uv'); Qn.setFromEuler(E.set(...(rot || [0, 0, 0]))); const S = scl || [1, 1, 1];
   g.applyMatrix4(M.compose(pos.isVector3 ? pos : new T.Vector3(...pos), Qn, new T.Vector3(...S))); g.computeVertexNormals();
   C.set(col); const h = {}; C.getHSL(h); C.setHSL(h.h + rr(-j, j) * .12, Math.min(1, h.s * (1 + rr(-j, j) * 2)), Math.max(0, Math.min(1, h.l * (1 + rr(-j, j) * 2.2))));
-  if (SC) { const [o, q] = SC, P3 = g.attributes.position; for (let i = 0; i < P3.count; i++) P3.setXYZ(i, o.x + (P3.getX(i) - o.x) * q, o.y + (P3.getY(i) - o.y) * q, o.z + (P3.getZ(i) - o.z) * q); } const n = g.attributes.position.count, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) { a[i * 4] = C.r; a[i * 4 + 1] = C.g; a[i * 4 + 2] = C.b; a[i * 4 + 3] = 1; } g.setAttribute('color', new T.BufferAttribute(a, 4)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(n * 2), 2)); g.setAttribute('oid', new T.BufferAttribute(new Float32Array(n).fill(cur), 1));
+  if (SH) g.translate(SH.x, SH.y, SH.z); if (SC) { const [o, q] = SC, P3 = g.attributes.position; for (let i = 0; i < P3.count; i++) P3.setXYZ(i, o.x + (P3.getX(i) - o.x) * q, o.y + (P3.getY(i) - o.y) * q, o.z + (P3.getZ(i) - o.z) * q); } const n = g.attributes.position.count, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) { a[i * 4] = C.r; a[i * 4 + 1] = C.g; a[i * 4 + 2] = C.b; a[i * 4 + 3] = 1; } g.setAttribute('color', new T.BufferAttribute(a, 4)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(n * 2), 2)); g.setAttribute('oid', new T.BufferAttribute(new Float32Array(n).fill(cur), 1));
   if (bin === 'solid' && !pass) { g.computeBoundingBox(); const q = g.boundingBox; if (q.min.y < 1 && q.max.y > .24) mark(names.length ? names[cur - 1] : null, q.min.x, q.max.x, q.min.z, q.max.z); }
   bins[bin].push(g); }
 export const box = new T.BoxGeometry(1, 1, 1), ball = new T.IcosahedronGeometry(1, 2), peb = new T.IcosahedronGeometry(1, 1), cyl = new T.CylinderGeometry(1, 1, 1, 12), cone = new T.ConeGeometry(1, 1, 10);
