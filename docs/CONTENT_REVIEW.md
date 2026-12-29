@@ -283,6 +283,7 @@ Daftar cerita disetujui Ricky. Semua kartu disalin persis dari `sources` (`conte
 | 107-3 Sop Bu Rahma | Al-Ma'un 3 | `muslim:4758` | "Kita diajak saling mengingatkan untuk memberi makan orang miskin." |
 | 106-1 Beras yang Basah | Quraisy 1–2 | `quran:28:78`, `muslim:147` | Budi dibandingkan dengan Karun: "Ia juga berkata begitu." |
 | 106-2 Sumur yang Hampir Kering | Quraisy 3–4 | `quran:7:31`, `bukhari:194` | "Makanan, air, dan rasa aman itu dari Allah. Kita menyembah-Nya, dan kita jaga pemberian-Nya." |
+| 106-3 Sekar Belum Pulang (2026-12-29) | Quraisy 4 | `bukhari:2262` | "Betul. Allah yang memberi rasa aman." · "Rasulullah ﷺ mengajarkan kita membantu kebutuhan saudara kita." Kartu mulai dari "Seorang muslim adalah saudara" |
 | 105-1 Siapa yang Paling Kuat? | Al-Fil 1–2 | `bukhari:5649` | "Mereka kuat, tapi memakai kekuatannya untuk merusak. Akhirnya sia-sia." |
 | 105-2 Salam untuk Bondan | Al-Fil 3–5 | `muslim:81` | "Pasukan itu datang untuk menghancurkan Ka'bah. Bondan bukan mereka. Dia masih bisa berubah." |
 
@@ -294,3 +295,7 @@ Adegan kenangan sebelum surat dari Pak Umar (`js/prolog.js`). Kakek Umar sekaran
 | Mata Air, menanam mangga | "Kata Rasulullah ﷺ, tanaman kita yang dimakan orang, burung, atau hewan menjadi sedekah bagi kita." | menceritakan kembali `bukhari:2152` (juga `muslim:2901`, `muslim:2903`); tidak ada kartu sumber di adegan ini. **Mohon dicek** kalimatnya |
 | Rumah di kota | "…belum ada yang mengajarkan Al-Qur'an" di kampung itu | cerita, tanpa sumber |
 | Mushola | "Satu ayat sehari, pelan-pelan. Saya juga masih terus belajar." | cerita, tanpa sumber |
+
+## Adab di pintu rumah orang, dan jalan harian warga (2026-12-29) — BELUM ditinjau ustaz
+- **Di pintu:** pemain mengetuk, memberi salam, dan dijawab sebelum masuk, sekali sehari untuk setiap rumah (`js/farm.js`, `enterDoor()`). Dasarnya `quran:24:27`; ayatnya tidak ditampilkan.
+- **Azan Magrib dan Isya:** warga berjalan ke mushola dan salat bersama (`js/jadwal.js`). Kalimat warga di jalan dan di warung kopi adalah cerita, tanpa sumber.

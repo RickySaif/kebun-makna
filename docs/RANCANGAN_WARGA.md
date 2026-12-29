@@ -1,6 +1,6 @@
-# Rancangan: warga yang hidup (usulan, 2026-12-29)
+# Rancangan: warga yang hidup (2026-12-29)
 
-Belum dibangun. Pelajarannya dari Harvest Moon: Back to Nature (lihat CATATAN_HARVEST_MOON.md): setiap orang punya pekerjaan, rumah, jalan harian, dan masalah yang menyangkut orang lain.
+**Sudah dibangun** di branch `desa-baru-lanjut`: jalan harian (`js/jadwal.js`), warung kopi, adab bertamu, dan cerita 106-3. Belum dibangun: mantri / tukang jamu, dan tanda "Di sini!". Kambing di lumbung (petunjuk 106-3) tidak dipakai. Pelajarannya dari Harvest Moon: Back to Nature (lihat CATATAN_HARVEST_MOON.md): setiap orang punya pekerjaan, rumah, jalan harian, dan masalah yang menyangkut orang lain.
 
 ## Pekerjaan dan jalan harian
 | warga | peran | pagi–siang | sore | sesudah Isya |

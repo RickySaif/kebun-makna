@@ -45,7 +45,7 @@ export const LIHAT = {
     peti: 'Peti harta Juragan Tono. Dulu ia membanggakannya kepada semua orang.',
     cabai: 'Cabai yang sedang dikeringkan. Mencium baunya saja sudah pedas!',
     hadiah: 'Tiga keranjang buah untuk dibagikan kepada warga. Tidak ada yang perlu membayar.' },
-  rumahkades: { ...UMUM,
+  rumahkades: { ...UMUM, tiang: 'Tiang ukir pendopo. Kuat, karena menahan atap bersama-sama.', gong: 'Gong kecil. Dibunyikan untuk mengumpulkan warga kalau ada musyawarah.',
     kasur: 'Tempat tidur Pak Kades.',
     peta: 'Peta desa. Ada sungai, jalan, dan sawah.',
     meja: 'Meja kerja Pak Kades. Surat-surat warga tersusun rapi.',

@@ -2262,5 +2262,8 @@ export default {
   "Terima kasih, {n}. Terima kasih, semuanya. Kalian sudah menolong Nenek.": "Thank you, {n}. Thank you, everyone. You helped me.",
   "Rasulullah ﷺ mengajarkan kita membantu kebutuhan saudara kita.": "The Messenger of Allah ﷺ taught us to help our brothers and sisters in need.",
   "Besok giliranku yang jaga. Aku janji tidak akan tidur!": "Tomorrow it's my turn to seek. I promise I won't fall asleep!",
-  "Sekar pulang dengan selamat. Sejak hari itu, anak-anak selalu berpamitan sebelum bermain.": "Sekar is home safe. Since that day, the children always say where they're going before they play."
+  "Sekar pulang dengan selamat. Sejak hari itu, anak-anak selalu berpamitan sebelum bermain.": "Sekar is home safe. Since that day, the children always say where they're going before they play.",
+  // Pak Kades's hall
+  "Tiang ukir pendopo. Kuat, karena menahan atap bersama-sama.": "The carved pillars of the hall. They are strong because they hold up the roof together.",
+  "Gong kecil. Dibunyikan untuk mengumpulkan warga kalau ada musyawarah.": "A small gong. It is struck to call the villagers together for a meeting."
 };
