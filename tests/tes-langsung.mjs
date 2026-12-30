@@ -24,6 +24,13 @@ await p.evaluate(() => { window.R.onerror({ error: 'service-not-allowed' }); });
 await again(); await p.evaluate(() => window.R.onerror({ error: 'not-allowed' })); cek('mic refused is explained', /belum diizinkan/.test(await p.textContent('#st')), true);
 await again(); await send(['قل هو الله أحد الله الصمد لم يلد ولم يولد ولم يقول له']); cek('misheard word is yellow first', (await marks())[11], 'y');
 await send(['قل هو الله أحد الله الصمد لم يلد ولم يولد ولم يكن له']); cek('and green as soon as the phone corrects it', (await marks())[11], 'g');
+// Amtar's reading on an iPhone (2026-12-30): "qul" was never heard, everything after it was
+await again(); await send(['الله']); cek('Amtar: one loose word lights nothing', await marks(), '-'.repeat(15));
+await send(['الله أحد']); cek('Amtar: two clear words are enough to go on', await marks(), 'yygg' + '-'.repeat(11));
+for (const t of ['الله أحد الله', 'الله أحد الله الله الصمد', 'هو الله أحد الله الصمد', 'هو الله أحد الله الصمد لم', 'هو الله أحد الله الصمد لم يلد', 'هو الله أحد الله الصمد لم يلد ولم يولد ولم يكن له كفوا']) await send([t]);
+cek('Amtar: all but the first and the last word', await marks(), 'y' + 'g'.repeat(13) + '-');
+await again(); await send(['قل هو الله الصمد']); cek('samad instead of ahad: ahad is not green', (await marks()).slice(0, 4) !== 'gggg', true);
+console.log('     (qul huwallahu samad gives ' + await marks() + ')');
 await p.click('#ulang'); const warna = () => p.evaluate(() => getComputedStyle(document.querySelector('.w')).color); cek('the ayah is black from the start', await warna(), 'rgb(27, 26, 23)');
 await p.click('#lihat'); cek('and can be hidden', await warna(), 'rgba(0, 0, 0, 0)'); await p.click('#lihat');
 cek('no page errors', errs, []); cek('no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth), 390);

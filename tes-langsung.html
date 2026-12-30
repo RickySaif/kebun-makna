@@ -20,6 +20,7 @@
   #page { direction: rtl; font-family: 'Scheherazade New', serif; font-size: 34px; line-height: 1.75; text-align: center; }
   .w { display: inline-block; margin: 2px 4px; padding: 0 5px; border-radius: 8px; border-bottom: 3px dashed #CDBB8A; color: transparent; }
   .show .w { color: #1B1A17; border-color: transparent; }
+  .wait { opacity: .35; }
   .w.ok { color: #14532D; background: #CDEFC2; border-color: transparent; }
   .w.skip { color: #7A4B00; background: #FBE3A8; border-color: transparent; }
   .n { font: 700 14px system-ui; color: #A07A1E; border: 1.5px solid #D9B65A; border-radius: 50%; display: inline-grid; place-items: center; width: 26px; height: 26px; vertical-align: middle; }
@@ -74,6 +75,10 @@ function walk(p, text) {
     else if (T[i + 1] && fits(words[p], t + T[i + 1])) { out[p++] = 'ok'; i++; }
     else if (p + 1 < words.length && exact(words[p] + words[p + 1], t)) { out[p++] = 'ok'; out[p++] = 'ok'; }
     else if (p + 1 < words.length && weight(words[p + 1]) > 1 && exact(words[p + 1], t) && !(p && fits(words[p - 1], t))) { out[p++] = 'skip'; out[p++] = 'ok'; }
+    else { // up to three words missed (often the very first, before the microphone was on): go on when two words in a row are clear
+      const k = [1, 2, 3].find(k => p + k + 1 < words.length && T[i + 1] && exact(words[p + k], t) && exact(words[p + k + 1], T[i + 1]));
+      if (k) { for (let q = 0; q < k; q++) out[p++] = 'skip'; out[p++] = 'ok'; }
+    }
   }
   return { p, out };
 }
@@ -97,7 +102,7 @@ const WHY = { 'not-allowed': 'Mikrofon belum diizinkan. Izinkan mikrofon untuk h
 function listen() {
   const r = rec = new SR(); base = cur; lastText = '';
   r.lang = 'ar-SA'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
-  r.onaudiostart = () => { if (r === rec) { log('mikrofon aktif'); say('🎤 Mendengarkan…'); } };
+  r.onaudiostart = () => { if (r === rec) { log('mikrofon aktif'); say('🟢 Baca sekarang!'); $('page').classList.remove('wait'); } };
   r.onspeechstart = () => { if (r === rec) log('suara mulai terdengar'); };
   r.onresult = e => { if (r === rec && on) hear(e); };
   r.onerror = e => { if (r !== rec) return; log('error: ' + e.error); if (WHY[e.error]) { stop(); say(WHY[e.error]); } };
@@ -105,13 +110,13 @@ function listen() {
     if (++empty > 5) { stop(); say('Belum ada suara yang terdengar. Ketuk Mulai lagi.'); return; } setTimeout(() => { if (on && r === rec) listen(); }, 200); };
   try { r.start(); } catch (e) { log('gagal mulai: ' + e.name); stop(); say('Pengenal suara tidak bisa dimulai. Coba lagi.'); }
 }
-function stop() { on = false; const r = rec; rec = null; if (r) try { r.stop(); } catch (e) {} $('go').className = 'go'; $('go').textContent = cur && cur < words.length ? '🎤 Lanjut membaca' : '🎤 Mulai membaca'; }
+function stop() { on = false; $('page').classList.remove('wait'); const r = rec; rec = null; if (r) try { r.stop(); } catch (e) {} $('go').className = 'go'; $('go').textContent = cur && cur < words.length ? '🎤 Lanjut membaca' : '🎤 Mulai membaca'; }
 function reset() { stop(); cur = 0; st.fill(''); lines = []; t0 = 0; $('log').textContent = ''; $('heard').textContent = ''; paint(); $('go').textContent = '🎤 Mulai membaca'; say('Ketuk Mulai, lalu baca Al-Ikhlas.'); }
 $('go').onclick = () => {
   if (on) { log('dihentikan'); stop(); say('Berhenti. Ketuk Lanjut untuk meneruskan.'); return; }
   if (cur >= words.length) reset();
   if (!t0) { t0 = performance.now(); log(navigator.userAgent); }
-  on = true; empty = 0; $('go').className = 'go on'; $('go').textContent = '⏸️ Berhenti'; say('Menyalakan mikrofon…'); listen();
+  on = true; empty = 0; $('go').className = 'go on'; $('go').textContent = '⏸️ Berhenti'; say('⏳ Tunggu sebentar, mikrofon sedang menyala…'); $('page').classList.add('wait'); listen();
 };
 $('lihat').onclick = () => { const s = $('page').classList.toggle('show'); $('lihat').textContent = s ? '🙈 Sembunyikan' : '👁️ Lihat ayat'; };
 $('lewat').onclick = () => { if (cur >= words.length) return; log('dilewati: ' + (cur + 1) + '. ' + words[cur]); st[cur++] = 'skip'; paint();
