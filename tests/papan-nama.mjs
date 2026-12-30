@@ -3,7 +3,7 @@
 import { chromium } from 'playwright'; import { BASE, INIT, noModel, assert } from './lib.mjs';
 const b = await chromium.launch({ channel: 'chrome' }), p = await (await b.newContext({ viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.addInitScript(INIT); await noModel(p);
-await p.addInitScript(() => { window.tulis = {}; const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y) { if (this.canvas.id === 'farm') (window.tulis[s] = window.tulis[s] || []).push([x, y]); return f.apply(this, arguments); }; });
+await p.addInitScript(() => { window.tulis = {}; const C = CanvasRenderingContext2D.prototype, f = C.fillText, d = C.drawImage; C.fillText = function (s) { if (this.canvas.id !== 'farm') this.canvas._s = s; return f.apply(this, arguments); }; C.drawImage = function (c, x, y, w) { if (this.canvas.id === 'farm' && c._s) (window.tulis[c._s] = window.tulis[c._s] || []).push([x + (w || c.width) / 2, y + 40]); return d.apply(this, arguments); }; });
 await p.goto(BASE + '/#/tamu/demo'); await p.waitForSelector('#farm'); await p.waitForTimeout(1500);
 await p.evaluate(async () => { document.querySelectorAll('.celebrate').forEach(x => x.remove()); });
 for (const to of ['kebun', 'desa', 'kampung', 'hutan', 'sungai', 'mataair']) {

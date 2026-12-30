@@ -315,3 +315,25 @@ File: `js/mengaji.js`. Pemain mengajar anak-anak desa, satu huruf setiap pertemu
 | ض (ḍad) | Waktu membaca ḍad, tepi lidah menempel pada gigi geraham atas, dan bunyinya tebal. Dal (د) memakai ujung lidah, dan bunyinya tipis. |
 
 Kalimat lain yang perlu diperiksa: "Dalam bahasa Arab, qalb artinya hati. Kalau qaf-nya dibaca kaf, jadi kalb. Artinya anjing." · "Kalau terasa geli, biasanya tempatnya sudah benar." (dzal)
+
+## Salat lima waktu di mushola (2026-12-30, belum ditinjau ustaz)
+File: `js/salat.js`. Tidak ada ayat atau hadis yang dikutip. **Mohon ustaz memeriksa cara salat ditampilkan:**
+- Teks di layar waktu azan hanya "Allahu Akbar… Allahu Akbar…", tanpa suara.
+- Gerakan dipersingkat menjadi satu rakaat: berdiri bersedekap, rukuk, iktidal, sujud, duduk, sujud, duduk. Tidak ada keterangan jumlah rakaat atau bacaan, dan wudu tidak ditampilkan.
+- Pak Umar menjadi imam. Laki-laki di depan, anak laki-laki di belakangnya, perempuan di belakang sekat dengan mukena putih.
+- Sesudah Magrib, warga (laki-laki dan perempuan) duduk melingkar dan mengobrol sampai Isya. Obrolannya cerita, tanpa sumber:
+
+| obrolan | kalimat |
+|---|---|
+| bertiga | "Dulu, habis Magrib begini, mushola ini penuh. Ada yang mengaji, ada yang cuma numpang mengobrol." · "Memangnya boleh, Pak, numpang mengobrol?" · "Boleh. Asal suaranya jangan lebih keras daripada azan." · "Sekarang yang datang masih sedikit…" · "Sedikit itu cukup untuk mulai. Besok kita ajak satu orang lagi." |
+| perut | "Kak, tadi waktu salat perutku bunyi. Keras sekali." · "Oh, itu perutmu? Bapak kira petir." · "Aduh, malu aku…" · "Tidak usah malu. Besok makan dulu sedikit sebelum berangkat, supaya perutmu tenang." · "Dan supaya Pak Umar tidak mencari payung." |
+| nyamuk | "Pak, tadi ada nyamuk di hidungku waktu salat." · "Lalu?" · "Kutahan. Lama sekali." · "Hebat. Bapak tadi juga digigit." · "Nyamuk yang sama?" · "Mungkin. Kenyang betul dia malam ini." |
+| suara | "Pak Umar, kalau Bapak sakit, siapa yang azan?" · "Nah, itu yang Bapak pikirkan setiap hari." · "Aku mau belajar! Tapi suaraku kecil." · "Dulu suara Bapak juga kecil. Ayam saja tidak bangun." · "Besok kita latihan di sawah, Dik. Burung-burung jadi pendengar pertamamu." |
+| sandal | "Pak Umar, kemarin Bapak pulang memakai sandal siapa?" · "Sandal Bapak sendiri. Kanan dan kiri." · "Yang kanan itu sandal saya." · "Pantas jalan Bapak miring terus!" · "Mata kita sudah sama-sama tua. Besok sandal saya diberi pita merah saja." · "Hahaha! Nanti Pak Umar pulang memakai sandal berpita!" |
+| kambing | "sari" · "Semalam saya mengejar bayangan hitam di dekat pos ronda. Larinya cepat sekali." · "Astaghfirullah. Pencuri, Pak Wiryo?" · "Kambing." · "Kambingnya tertangkap?" · "Saya yang tertangkap. Ditanduk sampai masuk parit." · "Yang penting kampung kita aman." · "Aman, Nek. Sekarang kambingnya ikut ronda." |
+| kopi | "rahma" · "Pak Wiryo, kopi yang tiga hari lalu belum dibayar, lho." · "Kan sudah saya bayar dengan doa, Bu." · "Doanya saya terima. Tapi gulanya tetap harus dibeli, Pak." · "Hehe. Baik, besok pagi saya lunasi. Punya utang memang bikin tidur tidak enak." · "Nah. Menjaga janji sendiri itu juga ronda." |
+| padi | "rahma" · "Padi saya lambat sekali tumbuhnya. Sampai saya ajak bicara setiap pagi." · "Padinya menjawab, Pak Joko?" · "Tidak. Tapi rumputnya tumbuh subur. Mungkin yang mendengarkan malah rumputnya." · "Hahaha!" · "Sabar, Joko. Padi tidak bisa ditarik supaya cepat tinggi. Mendidik anak juga begitu." · "Betul, Pak. Besok saya cabut rumputnya, tanpa pamit." |
+| ngorok | "dodi" · "Pak Umar, tadi sore aku ketiduran di mushola." · "Bapak tahu. Ngoroknya terdengar sampai sumur." · "Itu bukan aku. Aku bangun justru karena suara itu!" · "Ehem. Orang ronda juga perlu istirahat…" · "Jadi yang menjaga kampung tadi siapa?" · "Kambingnya, Pak!" |
+| kain | "joko" · "Tadi di pasar ada yang menawar kain saya setengah harga." · "Pak Hasan kasih?" · "Saya kasih. Setengah kainnya." · "Hahaha! Pembelinya marah?" · "Malah tertawa. Akhirnya ia membeli satu helai penuh." · "Berdagang itu enak kalau dua-duanya pulang dengan senang." |
+| uang | "rahma" · "Dulu saya menghitung uang sampai lupa makan." · "Kalau sekarang, Juragan?" · "Sekarang saya makan dulu, baru menghitung." · "Wah, itu kemajuan." · "Masalahnya, habis makan saya mengantuk. Uangnya tidak pernah selesai dihitung." · "Berarti cukup, Juragan. Yang bisa tidur nyenyak itu yang merasa cukup." |
+| meja | "rahma" · "Pak Darto, meja di rumah Bapak panjang sekali. Ujungnya masih di kampung kita, kan?" · "Dulu saya buat panjang supaya tamu kagum, Pak Kades." · "Kalau sekarang?" · "Sekarang supaya semua kebagian tempat duduk. Ternyata makannya jadi lebih enak." · "Kalau begitu, besok saya periksa mejanya. Sekitar jam makan siang." |

@@ -16,25 +16,35 @@ import { dirOf, hangatkan } from './sprite.js';
 import * as cerita from './cerita.js';
 import { live, warm } from './faces.js';
 import { avatarPick, eyesToggle } from './avatar.js';
-import { JADWAL, MAGRIB, SALAT, posisi, siapaDi, ucapan } from './jadwal.js';
+import { JADWAL, JAMAAH, SALAT, posisi, siapaDi, ucapan } from './jadwal.js';
 import { NAMA as HOME_NAMES, LIHAT, ALAM, IBU_SAKIT, MAKAM, RUMAH_JATI } from './rumah.js';
 import { S, activeEvent, done, fill, fresh, hasBook, lv, save, setS, storyDone, surahDone, words, isHafal, perluKeliling } from './state.js';
 import { hafalPicker } from './hafal.js';
 import { setorAktif, setorItem } from './setor.js';
 import * as ngaji from './mengaji.js';
+import * as salat from './salat.js';
 import { $, clockStr, closePanel, comboPop, confirmBox, esc, layer, panel, pick, root, toast } from './ui.js';
 
 /* ---------- time: 1 game minute = 1 real second (Harvest Moon rule) ---------- */
-export const DAY_END=16*60; // 06:00 + 16h = 22:00
+export const DAY_END=15*60; // 06:00 + 15h = 21:00
 export function paused(){ return layer.children.length>0 || !!document.querySelector('.celebrate,.sleepfade') || !document.getElementById('farm'); }
 export function tickClock(dt){
   if(paused()) return;
   if(S.min>=DAY_END) return;
-  S.min=Math.min(DAY_END,S.min+dt/1000);
+  const tadi=S.min; S.min=Math.min(DAY_END,S.min+dt/1000); azan(tadi,S.min);
   const el=document.getElementById('clk'); if(el) el.textContent=clockStr();
-  if(S.min>=DAY_END){ save(); dialog(KAKEK,['Sudah jam 10 malam. Waktunya tidur! Tanaman yang sudah disiram akan tumbuh besok pagi.'],[['Tidur 💤',sleep,'green']]); }
+  if(S.min>=DAY_END){ save(); dialog(KAKEK,['Sudah jam 9 malam. Waktunya tidur! Tanaman yang sudah disiram akan tumbuh besok pagi.'],[['Tidur 💤',sleep,'green']]); }
 }
+/** the hour of a prayer passes: remember it (also through a reload) and go as soon as the player is free (js/salat.js) */
+function azan(a,b){ if(visiting||!hasBook()||introActive||salat.sedangSalat()) return; for(const n in salat.WAKTU){ const w=salat.WAKTU[n]; if(a<w-14&&b>=w-14) salat.siapkan(); if(a<w&&b>=w) S.azan={d:S.day,n}; } }
+function azanKini(){ const z=S.azan; if(!z||!z.n) return; if(z.d!==S.day){ delete S.azan; return; } if(paused()||dlgBusy||stageCast||visiting||introActive||salat.sedangSalat()||pouring||!hasBook()||S.min>=DAY_END) return; held.clear(); lepasTuas(); guiding=false; me.path=[]; me.onArrive=null; me.lari=false; S.at={s:here(),x:me.x,z:me.z}; walkers=[]; salat.mulai(z.n); }
+/** who comes to the prayers: one more with every lamp (js/jadwal.js), and only people who live here already */
+export const ikutSalat=k=>{ if(JAMAAH.indexOf(k)<0||JAMAAH.indexOf(k)>lampCount()) return false; const no=JADWAL[k].no; return !no||villagers().some(v=>v.no===no&&!v.away); };
+/** the people on the stage now */
+export const pemeran=()=>stageCast||[];
 setInterval(()=>save(),10000);
+let kabarKebun=null;
+function ceritaKebun(){ const k=kabarKebun; if(!k) return; if(k.d!==S.day||!k.L.length){ kabarKebun=null; return; } if(here()!=='kebun') return; if(dlgBusy||guiding||stageCast||paused()||salat.sedangSalat()){ setTimeout(ceritaKebun,900); return; } kabarKebun=null; sparkles=k.grown.map(i=>({i,until:performance.now()+2500})); dialog(KAKEK,k.L); }
 export function sleep(){
   const f=$(`<div class="sleepfade">💤</div>`); document.body.append(f); requestAnimationFrame(()=>f.classList.add('on'));
   setTimeout(()=>{
@@ -45,9 +55,7 @@ export function sleep(){
     let built=null; if(S.building){ S.house=S.building.tier; built=HOUSE_TIERS[S.house].name; S.building=null; }
     const gifts=[]; ORDER.forEach(n=>{ const t=(S.vh||{})[n]||0; if(t&&Math.random()<0.5){ const c=(2+Math.floor(Math.random()*4))*t; S.coins+=c; gifts.push(`${QUEST[n].npc} memberimu ${c} koin sebagai terima kasih.`);} });
     save();
-    f.textContent=`Hari ke-${S.day} · 06:00`;
-    setTimeout(()=>{ f.classList.remove('on'); setTimeout(()=>f.remove(),600);
-      farm(); sparkles=grown.map(i=>({i,until:performance.now()+2500})); const first=(S.plots.findIndex(p=>p&&p.no===1));
+    const pagi=()=>{ farm(); sparkles=grown.map(i=>({i,until:performance.now()+2500})); const first=(S.plots.findIndex(p=>p&&p.no===1));
       if(grown.length) sfx.grow();
       const lines=[];
       if(grown.length){ grown.forEach(i=>{const p=S.plots[i],Q=QUEST[p.no]; lines.push({t:p.days>=Q.days?`${Q.cropName}mu sudah siap dipanen!`:`${Q.cropName}mu tumbuh! ${Q.days-p.days} hari lagi sampai panen.`,sorot:{plot:i},mood:p.days>=Q.days?'senang':'biasa'});}); }
@@ -59,8 +67,13 @@ export function sleep(){
       if(ngaji.adaKelas()) lines.push('Hari ini kamu mengajar anak-anak mengaji di mushola, sampai sebelum Magrib. Mereka sudah menunggumu.');
       gifts.forEach(x=>lines.push(x));
       if(built){ lines.unshift({t:`Selamat pagi! Rumah barumu sudah jadi: ${built}!`,sorot:houseXZ(),mood:'senang'}); note(`${built} sudah jadi!`,'Tukang sudah selesai membangun rumahmu. Lihat di peta!',ICON.star); addXP(20); setTimeout(flushNotes,300); }
-      dialog(KAKEK,lines);
-    },900);
+      if(here()==='kebun'||S.at.s==='kebun') return dialog(KAKEK,lines);
+      // outside the mushola: what there is to see on the farm is told there, when the player arrives
+      kabarKebun={d:S.day,L:lines.filter(l=>l.sorot),grown}; const L=lines.filter(l=>!l.sorot); if(kabarKebun.L.length&&!L.some(l=>/Selamat pagi/.test(l))) L.unshift({t:'Selamat pagi, {n}! Ayo kita lihat kebunmu.',mood:'senang'}); dialog(KAKEK,L);
+    };
+    // the day begins with Subuh in the mushola (js/salat.js); before the Buku Makna is found, at home
+    if(hasBook()){ S.at={s:'mushola'}; farm(); setTimeout(()=>f.remove(),900); salat.subuh(pagi); return; }
+    f.textContent=`Hari ke-${S.day} · 06:00`; setTimeout(()=>{ f.classList.remove('on'); setTimeout(()=>f.remove(),600); pagi(); },900);
   },700);
 }
 
@@ -121,14 +134,14 @@ function pusaran(g,X,Y,t,gold){ if(calm()) t=600; const c=gold?'255,214,92':'190
 /** a building's door: entered by tapping it (or with the guide), never by just walking past. Someone's home: knock and greet first
  *  (quran:24:27), once a day for every home; there is always someone who answers. */
 function enterDoor(ex){ if(visiting||stageCast||!openTo(ex)) return; me.path=[]; me.onArrive=null; const masuk=()=>travel(ex.to,here()); if(!/^rumah/.test(ex.to)||S.salam&&S.salam.d===S.day&&S.salam[ex.to]) return masuk();
-  const ada=siapaDi(ex.to,S.min,lampCount(),hop,adaWarga)[0], L=[{t:'Tok, tok, tok… Kamu mengetuk pintu dan memberi salam: "Assalamu\'alaikum!"'},ada?{who:cerita.who(ada.k),t:'Wa\'alaikumussalam, {n}! Silakan masuk.',mood:'senang'}:{t:'Dari dalam ada yang menjawab, "Wa\'alaikumussalam. Silakan masuk!"'}];
+  const ada=siapaDi(ex.to,S.min,lampCount(),hop,adaWarga,S.subuh===S.day)[0], L=[{t:'Tok, tok, tok… Kamu mengetuk pintu dan memberi salam: "Assalamu\'alaikum!"'},ada?{who:cerita.who(ada.k),t:'Wa\'alaikumussalam, {n}! Silakan masuk.',mood:'senang'}:{t:'Dari dalam ada yang menjawab, "Wa\'alaikumussalam. Silakan masuk!"'}];
   if(!S.salam) L.unshift({who:KAKEK,t:'Sebelum masuk ke rumah orang, kita minta izin dan memberi salam dulu, ya.'}); dialog(null,L,[['Masuk ▸',()=>{ if(!S.salam||S.salam.d!==S.day) S.salam={d:S.day}; S.salam[ex.to]=1; save(); masuk(); },'green']]); }
 /* ---------- farm screen ---------- */
 export function villageProgress(){ const lab={boss1:'Tangkap maling sayur',boss2:'Ikut Lomba Gerobak Sapi',boss3:'Antar bekal anak yatim',boss4:'Usir hama ulat'};
   const list=EVENTS.map(e=>[typeof e==='number'?'Bantu '+QUEST[e].npc+' ('+BY[e].name+')':lab[e],done(e)]);
   return {list,done:list.filter(x=>x[1]).length,total:list.length}; }
 export function farm(){
-  stopAudio(); layer.replaceChildren(); stageCast=null; kenang=0; visiting=false; dlgBusy=false; pulang=null; me.hold=me.act=''; me.em=null; me.lihat=null; me.laju=0; kamera(null);
+  stopAudio(); layer.replaceChildren(); stageCast=null; kenang=0; visiting=false; dlgBusy=false; pulang=null; me.hold=me.act=''; me.em=null; me.lihat=null; me.laju=0; me.pose=me.look2=null; kamera(null);
   const vp=villageProgress();
   root.replaceChildren($(`<div class="farmview">
     <div class="hud"><div class="grow">${esc(S.name)}</div>
@@ -164,8 +177,8 @@ export async function travel(to,pos,quiet){
     await W.ready([...new Set(things().filter(s=>s.name!=='crops').map(s=>s.name))]); placeSolid(); const c=W.near(p[0],p[1])||W.near(0,0); me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; me.path=[]; me.onArrive=null; baruKeluar=typeof pos==='string'&&W.meta(to).exits.find(e=>e.door&&e.to===pos)||null; sawExit=typeof pos==='string'&&W.meta(to).exits.find(e=>!e.door&&Math.hypot(me.x-W.xz(...e.at)[0],me.z-W.xz(...e.at)[1])<ZONA)||null; W.view.snap=true; readyT=performance.now();
     if(!visiting&&!stageCast){ S.at={s:to,x:me.x,z:me.z}; save(); } walkers=[]; const el=document.getElementById('plc'); if(el) el.textContent=L10(NAMES[to]); W.fit(); if(!dlgBusy&&!introActive&&cv&&document.getElementById('dlg')) idleDialog();
     hangatkan(lookOf(S.avatar)); menuju=''; if(!visiting) setTimeout(()=>{ if(here()===to&&!stageCast&&!menuju) W.siapkan(tetangga(),bendaDi); if(to==='desa') fetch(new URL('../img/niaga/kecil/desa.webp',import.meta.url)).catch(()=>{}); },1000);
-    warmFaces(); clearTimeout(stepT); stepT=setTimeout(()=>{ stepEvents(); fixNews(); },500); if(guiding) setTimeout(()=>{ if(guiding&&here()===to&&!stageCast) guide(); },350); }
-  else if(here()&&!visiting){ sawExit=null; clearTimeout(stepT); stepT=setTimeout(stepEvents,500); }
+    warmFaces(); clearTimeout(stepT); stepT=setTimeout(()=>{ if(salat.sedangSalat()) return; stepEvents(); fixNews(); ceritaKebun(); },500); if(guiding) setTimeout(()=>{ if(guiding&&here()===to&&!stageCast) guide(); },350); }
+  else if(here()&&!visiting){ sawExit=null; clearTimeout(stepT); stepT=setTimeout(()=>{ if(!salat.sedangSalat()) stepEvents(); },500); }
   if(f){ let n=4; const t0=performance.now(), buka=()=>{ if(--n>0||!W.lengkap()&&performance.now()-t0<1500) return requestAnimationFrame(buka); f.classList.remove('on'); setTimeout(()=>f.remove(),260); }; requestAnimationFrame(buka); } // the first, heavy frames stay behind the fade
   return ok; }
 let stepT=null;
@@ -214,14 +227,14 @@ function gaya(a,t){ const [hop,sway]=a.em?gerakan(a.em.k,t-a.em.t):[0,0], walks=
 function placeSolid(){ const p=here(),b=[]; if(p==='kebun'){ b.push(houseFr()); const e=npcAt(); if(e){ const [x,z]=evXZ(); b.push([x-.2,x+.2,z-.2,z+.2]); } if(S.chest){ const [x,z]=spotOf('peti'); b.push([x-.4,x+.4,z-.3,z+.3]); } }
   if(p==='desa'){ const [x,z]=W.xz(...GRAVE); b.push([x-.9,x+.9,z-.6,z+.6]); }
   if(p==='hutan'){ const [x,z]=W.xz(...JATI); b.push([x-1.75,x+1.75,z-1.5,z+1.5]); }
-  if(stageCast) stageThings.forEach(([n,a])=>{ if(n.startsWith('pondok')) return; const [x,z]=W.xz(...a); b.push([x-.3,x+.3,z-.3,z+.3]); });
+  if(stageCast) stageThings.forEach(([n,a])=>{ if(/^(pondok|sekat|sajadah)/.test(n)) return; const [x,z]=W.xz(...a); b.push([x-.3,x+.3,z-.3,z+.3]); });
   if(p==='kampung') lots().forEach(([x,z],i)=>{ if(villagers()[i]) b.push(kavFr(i)); else if(i===villagers().length) b.push([x-.2,x+.2,z-.2,z+.2]); });
   W.place.m.exits.forEach(e=>{ if(e.log&&!openTo(e)){ const [a,c]=e.log.map(q=>W.xz(...q)); for(let i=0;i<=8;i++){ const x=a[0]+(c[0]-a[0])*i/8,z=a[1]+(c[1]-a[1])*i/8; b.push([x-.25,x+.25,z-.25,z+.25]); } } });
   people().forEach(q=>{ if(q!==me&&!q.path) b.push([q.x-.2,q.x+.2,q.z-.2,q.z+.2]); }); W.setSolid(b); }
 
 /** everybody on screen now, the player last */
 export function people(){ const p=here(),out=[],add=(look,xz,o)=>out.push({look,x:xz[0],z:xz[1],dir:0,...o}); if(!p) return out; if(pouring) out.push(...pouring.cast); me.look=lookOf(S.avatar);
-  if(stageCast){ const t=performance.now(); stageCast.forEach(a=>out.push({look:cerita.who(a.k).look,x:a.x,z:a.z,dir:a.dir|0,path:a.path,cast:1,k:a.k,em:a.em,hold:a.hold,...gaya(a,t)})); out.push({...me,...gaya(me,t),aku:1}); return out; }
+  if(stageCast){ const t=performance.now(); stageCast.forEach(a=>out.push({look:a.look2||cerita.who(a.k).look,x:a.x,z:a.z,dir:a.dir|0,path:a.path,cast:1,k:a.k,em:a.em,hold:a.hold,...gaya(a,t)})); out.push({...me,look:me.look2||me.look,...gaya(me,t),aku:1}); return out; }
   if(visiting){ out.push(me); return out; }
   const g=goal(),c=g&&g.c&&g.c.c&&g.p===p?g.c.c:null,cast=c?Object.keys(c.pemain):[]; if(c) cast.forEach(k=>add(cerita.who(k).look,spotOf(c.pemain[k]),{story:k===c.temui?g.c:1,mark:k===c.temui,npc:cerita.who(k)}));
   if(p==='kebun'){ if(hasBook()||introActive||S.name){ if(!cast.includes('kakek')&&!hidup.has('kakek')&&(!hasBook()||introActive||!hidup.siap)) add(KAKEK.look,[doorXZ()[0]+1.7,doorXZ()[1]+.2],{kakek:1,npc:KAKEK,mark:!!(g&&g.tur)}); const e=npcAt(); if(e) add(evLook(e),evXZ(),{ev:e,mark:1}); if(hasBook()&&e!==1&&!cast.includes('adik')&&!ngaji.adaKelas()&&!walkers.some(w=>w.no===1)) add(QUEST[1].look,W.xz(-9.4,1.4),{adik:1,dir:7,npc:QUEST[1]}); } }
@@ -236,8 +249,7 @@ const pintuKe=to=>{ const e=W.place.m.exits.find(x=>x.to===to); return e?W.xz(..
 function jalanKe(a,to){ const c=W.near(...to), p=c&&W.route(a.x,a.z,[c])||[]; a.path=p.length||c?[...p.slice(0,-1),to]:[to]; }
 function wargaTick(dt,t){
   if(stageCast||visiting||!hasBook()||introActive){ hidup.clear(); hidup.siap=0; return; } if(wargaDi!==here()||Math.abs(S.min-wargaMin)>30){ hidup.clear(); wargaDi=here(); } wargaMin=S.min; hidup.siap=1; const lamps=lampCount(), h=6+S.min/60, sholat=here()==='mushola'&&h>=SALAT[0]&&h<SALAT[1];
-  if(h>=MAGRIB&&h<MAGRIB+.4&&S.azan!==S.day&&!dlgBusy&&!layer.firstElementChild){ S.azan=S.day; toast('Azan Magrib terdengar dari mushola. Warga berjalan ke sana.'); }
-  for(const k in JADWAL){ let a=hidup.get(k); const q=adaWarga(k)?posisi(k,S.min,lamps,hop):null; if(!q||q.p!==here()){ if(a) hidup.delete(k); continue; }
+  for(const k in JADWAL){ let a=hidup.get(k); const q=adaWarga(k)?posisi(k,S.min,lamps,hop,S.subuh===S.day&&!(k==='kakek'&&perluKeliling())):null; if(!q||q.p!==here()){ if(a) hidup.delete(k); continue; }
     const tuju=q.ke?pintuKe(q.ke):q.uv==='pintu'?[doorXZ()[0]+1.7,doorXZ()[1]+.2]:W.xz(...q.uv); if(!tuju){ hidup.delete(k); continue; }
     if(!a){ const asal=q.since<40&&(q.dari?pintuKe(q.dari):q.ke?q.uv==='pintu'?[doorXZ()[0]+1.7,doorXZ()[1]+.2]:W.xz(...q.uv):null); a={k,x:(asal||tuju)[0],z:(asal||tuju)[1],dir:0,path:[]}; hidup.set(k,a); if(asal){ jalanKe(a,tuju); W.advance(a,q.since*1000,2.1); } }
     else if(a.key!==q.key){ a.hilang=0; jalanKe(a,tuju); }
@@ -258,7 +270,7 @@ function things(){ const p=here(),out=[],box=n=>W.propBox(n),put=(name,xz,o)=>{ 
   if(p==='sungai'){ const [x,z]=W.xz(...W.place.m.roda),n='kincir'+(calm()?0:Math.floor(performance.now()/170)%6),q=box(n); if(q) out.push({name:n,x:x+.25,z:z+.25,box:q,slot:'roda',fr:[x-1.2,x+1.2,z-1.2,z+1.2]}); }
   if(p==='hutan'){ const [x,z]=W.xz(...JATI); put(roofBroken()?'pondok0':'pondok1',[x,z],{fr:[x-1.75,x+1.75,z-1.5,z+1.5]}); }
   if(p==='kampung') lots().forEach(([x,z],i)=>{ const v=villagers()[i],n=v&&!walkers.some(w=>w.no===v.no)?`huni${i}_${Math.min(2,(S.vh||{})[v.no]||0)}`:null; if(n) put(n,[x,z],{fr:kavFr(i),slot:'huni'+i}); else if(i<=villagers().length) put('kavling',[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); });
-  if(stageCast) stageThings.forEach(([n,a])=>{ if(n.startsWith('pondok')) return; const [x,z]=W.xz(...a); put(n,[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); });
+  if(stageCast) stageThings.forEach(([n,a])=>{ if(n.startsWith('pondok')) return; const [x,z]=W.xz(...a); put(n,[x,z],{fr:n==='sekat'?[x-.55,x+.55,z-.04,z+.04]:n==='sajadah'?[x-.05,x+.05,z-.95,z-.9]:[x-.3,x+.3,z-.3,z+.3]}); });
   W.place.m.exits.forEach(e=>{ if(e.log&&!openTo(e)){ const [a,c]=e.log,xz=W.xz((a[0]+c[0])/2,(a[1]+c[1])/2); put(Math.abs(a[0]-c[0])>1?'batangA':'batangB',xz,{fr:[xz[0]-.6,xz[0]+.6,xz[1]-.6,xz[1]+.6]}); } });
   (W.place.m.plots||[]).forEach(([i,u,v])=>{ const q=S.plots[i]; if(!q) return; const r=W.cropRow(QUEST[q.no].crop),st=[0,1,1,2,3][stageOf(q)],xz=W.xz(u,v); if(r>=0) out.push({name:'crops',x:xz[0],z:xz[1],box:[260,230,130,152],sx:st*260,sy:r*230,fr:[xz[0]-1.4,xz[0]+1.4,xz[1]-1.1,xz[1]+1.1]}); });
   return out; }
@@ -319,8 +331,8 @@ export function loop(t){
   raf=requestAnimationFrame(loop);
   if(!document.getElementById('farm')){cancelAnimationFrame(raf);return;}
   const dt=Math.min(100,t-lastT); lastT=t; if(!visiting) tickClock(dt); if(!here()) return;
-  steer(); moving=me.path.length>0; if(moving&&!visiting&&!stageCast&&t-cekT>400){ cekT=t; const ex=W.place.m.exits.filter(e=>e.to!==here()&&LINKS[e.to]&&openTo(e)&&jarak(e)<7).sort((a,b)=>jarak(a)-jarak(b))[0]; if(ex&&ex.to!==menuju){ menuju=ex.to; W.siapkan([ex.to,...tetangga().filter(n=>n!==ex.to)],bendaDi,true); } }
-  if(moving){ const end=W.advance(me,dt,stageCast?me.laju||2.8:(perk(6)?5.2:3.9)*(tuasJalan?.55+.45*arah.m:1)); if(cam&&!stageCast&&!cam.ikut) kamera(null); if(t-lastStep>230){ sfx.step(); lastStep=t; }
+  steer(); moving=me.path.length>0; langkah(t); azanKini(); if(moving&&!visiting&&!stageCast&&t-cekT>400){ cekT=t; const ex=W.place.m.exits.filter(e=>e.to!==here()&&LINKS[e.to]&&openTo(e)&&jarak(e)<7).sort((a,b)=>jarak(a)-jarak(b))[0]; if(ex&&ex.to!==menuju){ menuju=ex.to; W.siapkan([ex.to,...tetangga().filter(n=>n!==ex.to)],bendaDi,true); } }
+  if(moving){ const end=W.advance(me,dt,stageCast?me.laju||2.8:(me.lari?3.9:2.3)*(perk(6)?1.33:1)*(tuasJalan?.55+.45*arah.m:1)); if(cam&&!stageCast&&!cam.ikut) kamera(null); if(t-lastStep>(me.lari||stageCast&&me.laju>4?170:260)){ sfx.step(); lastStep=t; }
     // walking into an exit leads to the next place
     if(!stageCast){ const ex=W.place.m.exits.find(e=>{ const [x,z]=W.xz(...e.at); return !e.door&&Math.hypot(me.x-x,me.z-z)<ZONA; }); if(ex&&sawExit!==ex){ sawExit=ex; if(leave(ex)) return; } else if(!ex) sawExit=null; }
     if(end){ if(!visiting&&!stageCast&&!held.size){ S.at={s:here(),x:me.x,z:me.z}; save(); } const f=me.onArrive; me.onArrive=null; f&&f(); } }
@@ -399,6 +411,12 @@ function kemudi(){ const on=arah.m>.22; if(!on){ if(tuasJalan){ tuasJalan=false;
 let baruKeluar=null;
 function pintuArah(u,v,mentok){ const l=Math.hypot(u,v)||1; for(const k of W.place.m.exits){ if(!k.door||!openTo(k)) continue; const [x,z]=W.xz(...k.at),d=Math.hypot(me.x-x,me.z-z); if(baruKeluar===k){ if(d<1.3) continue; baruKeluar=null; } if(d>=.8||v>=0) continue; const [a,b]=W.uv(x-me.x,z-me.z); if(mentok||d<.2||(a*u+b*v)/(d*l)>.8) return k; } return null; }
 const ARAH8=d=>{ const a=d*Math.PI/4; return [-Math.sin(a),Math.cos(a)]; };
+/** Walking turns into running after 2 seconds in the same direction, and stays running through every turn until the player stops (Ricky, 2026-12-30).
+    A tapped place counts as one direction, however the way there winds. */
+let sejak=0, berhenti=0, arahLama=null;
+function langkah(t){ const tahan=!stageCast&&(held.size||tuasJalan||guiding&&(me.lari||!moving)); /* "Temui …": going on in the next place is not stopping */ if(stageCast||!moving&&!tahan){ if(!berhenti) berhenti=t; if(stageCast||t-berhenti>200){ me.lari=false; sejak=0; } return; } berhenti=0; if(me.lari) return;
+  let u=0,v=0; held.forEach(k=>{ u+=ARROW[k][0]; v+=ARROW[k][1]; }); const a=held.size?Math.atan2(v,u):tuasJalan?Math.atan2(arah.v,arah.u):null;
+  const belok=(a===null)!==(arahLama===null)||a!==null&&Math.cos(a-arahLama)<.75; if(!sejak||belok||!moving&&!guiding){ sejak=t; arahLama=a; } else if(t-sejak>=2000) me.lari=true; }
 const NAMA_AKSI={person:['💬','Bicara'],plot:['🌱','Petak'],exit:['🚪','Masuk'],house:['🚪','Masuk'],villager:['🚪','Ketuk'],bed:['🛏️','Tidur'],shop:['🛒','Toko'],well:['💧','Sumur'],chest:['🎁','Buka'],lot:['🏡','Lihat']};
 /** the person or thing right in front of the player, found the same way as under a finger */
 function didepan(){ if(!canSteer()||visiting) return null; const dekat=o=>o.goals.some(([i,j])=>Math.hypot((i-39.5)*.5-me.x,(j-39.5)*.5-me.z)<1.15), [du,dv]=ARAH8(me.dir|0), [fx,fz]=W.xz(du,dv);
@@ -415,8 +433,12 @@ function steer(){ kemudi(); if(!held.size) return; if(!canSteer()){ held.clear()
   const from=turn||!end?[me.x,me.z]:end, tries=u&&v?[[u*.7,v*.7],[u,0],[0,v]]:u?[[u,0],[u*.7,-.7],[u*.7,.7]]:[[0,v],[-.7,v*.7],[.7,v*.7]];
   for(const [a,b] of tries) for(const k of [.75,.45]){ const [x,z]=W.xz(a*k,b*k),c=W.near(from[0]+x,from[1]+z,k<.5?1:0); if(!c) continue; const p=W.route(from[0],from[1],[c]); if(!p||p.length>2) continue; const l=p[p.length-1],[du,dv]=W.uv(l[0]-from[0],l[1]-from[1]); if(du*a+dv*b<.15) continue; me.path=turn||!end?p:[...me.path,...p]; me.onArrive=null; steered=way; return; }
   if(v<0&&!end){ const ex=pintuArah(u,v,true); if(ex){ held.clear(); enterDoor(ex); } } }
-window.addEventListener('keydown',e=>{ if(!ARROW[e.key]||!canSteer()||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||'')) return; e.preventDefault(); if(held.has(e.key)) return; held.add(e.key); guiding=false; steered=''; steer(); });
-window.addEventListener('keyup',e=>{ if(!held.delete(e.key)) return; steered=''; if(!held.size&&!me.path.length&&!visiting&&canSteer()){ S.at={s:here(),x:me.x,z:me.z}; save(); } }); window.addEventListener('blur',()=>held.clear());
+/* keyboard: arrows or WASD walk; Shift or Space does what a tap on the stick does (talk, use, go on in a conversation) */
+const HURUF={w:'ArrowUp',a:'ArrowLeft',s:'ArrowDown',d:'ArrowRight'}, tombol=e=>HURUF[String(e.key).toLowerCase()]||e.key;
+window.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||'')) return; const kk=tombol(e);
+  if(e.key==='Shift'||e.key===' '){ if(visiting||paused()||!here()||e.key===' '&&e.target.matches&&e.target.matches('button:focus-visible,a:focus-visible')) return; e.preventDefault(); if(!e.repeat) aksiTuas(); return; }
+  if(!ARROW[kk]||!canSteer()) return; e.preventDefault(); if(held.has(kk)) return; held.add(kk); guiding=false; steered=''; steer(); });
+window.addEventListener('keyup',e=>{ if(!held.delete(tombol(e))) return; steered=''; if(!held.size&&!me.path.length&&!visiting&&canSteer()){ S.at={s:here(),x:me.x,z:me.z}; save(); } }); window.addEventListener('blur',()=>held.clear());
 const goHome=()=>{ if(here()==='kebun') walkTo(ptGoal(...doorXZ()),house); else travel('kebun',null).then(house); };
 export const tileScreen=(u,v,y=0)=>W.toScreen(...W.xz(u,v),y); // tests: where to tap (u right, v towards the viewer)
 
@@ -475,8 +497,8 @@ export function idleDialog(){
   // Pak Umar's welcome must end with its "Siap!" button: that is what lets the first villager (Bima) walk in.
   // Anything that replaced it (tapping the sign, a tree, an empty plot) comes back here on "Oke", so show it again.
   if(introActive&&document.getElementById('dlg')) return introDialog();
-  // 22:00 and still awake (after a reload, or another dialog covered Pak Umar's call): the only way on is to sleep
-  if(S.min>=DAY_END&&document.getElementById('dlg')) return dialog(KAKEK,['Sudah jam 10 malam. Waktunya tidur! Tanaman yang sudah disiram akan tumbuh besok pagi.'],[['Tidur 💤',sleep,'green']]);
+  // 21:00 and still awake (after a reload, or another dialog covered Pak Umar's call): the only way on is to sleep
+  if(S.min>=DAY_END&&document.getElementById('dlg')) return dialog(KAKEK,['Sudah jam 9 malam. Waktunya tidur! Tanaman yang sudah disiram akan tumbuh besok pagi.'],[['Tidur 💤',sleep,'green']]);
   dlgBusy=false;
   const d=document.getElementById('dlg'); if(!d) return;
   if(stageCast) return; const petak=tanam(), gl=goal(), away=!petak&&gl&&gl.p!==here()?` ${L10('Jalan ke {0}: ikuti tanda seru (!).',[L10(NAMES[gl.p])])}`:'';
@@ -739,7 +761,7 @@ export function parentView(){
         <label class="toggle"><input type="checkbox" id="sfx" ${S.sfx?'checked':''}> Bunyi efek</label>
         <label class="toggle"><input type="checkbox" id="voi" ${S.voice?'checked':''}> Suara penyiar (rekaman manusia, bahasa Inggris)</label>
         <div class="row" style="margin-top:12px"><button class="btn ghost" id="rn">Ganti nama/tokoh</button><button class="btn ghost" id="rs" style="color:#C0472E">Mulai ulang dari awal</button></div><div id="cf"></div>
-        <p class="small" style="margin:10px 0 0">Waktu di game: 1 menit game = 1 detik nyata, jadi satu hari (06:00–22:00) sekitar 16 menit. Waktu berhenti saat menu, pelajaran, atau game boss terbuka. Progres tersimpan di browser perangkat ini saja.</p></div>
+        <p class="small" style="margin:10px 0 0">Waktu di game: 1 menit game = 1 detik nyata, jadi satu hari (06:00–21:00) sekitar 15 menit. Waktu berhenti saat menu, pelajaran, atau game boss terbuka. Progres tersimpan di browser perangkat ini saja.</p></div>
         <div class="box"><h3>Sumber</h3><ul class="small" style="padding-left:20px;margin:0">
         <li><b>Arti per kata:</b> terjemah per kata Bahasa Indonesia dari Quran.com (dataset ihzaa/quran-json-indopak-tajweed), dicek silang dengan basis data quranterjemah.com. Pada 109:5 dan 107:3 pemenggalan kata di sumber bergeser, sudah diperbaiki manual. Kata yang dirapikan ditandai di tab Cek arti.</li>
         <li><b>Terjemahan ayat:</b> Kementerian Agama RI, melalui Quran.com.</li>

@@ -1,7 +1,7 @@
 // main.js — boot: route between login screen, signed-in game (cloud save), trial (nothing saved), old device save.
 import { farm, onboarding, intro, introActive, petaInti } from './farm.js';
 import { pilihSuara, suaraBox } from './suasana.js';
-import { sentuh, tuasBox } from './tuas.js';
+import { sentuh, tuasBox, tombolBox } from './tuas.js';
 import { layarPeta, sisaPeta, unduhPeta } from './peta.js';
 import { checkSurahLevels } from './progress.js';
 import { S, save, setS, fresh, normalize, setPersist, readsNext } from './state.js';
@@ -78,7 +78,7 @@ function langBox() {
   if (onPlatform()) { const a = $(`<a class="btn ghost" style="margin-top:10px;display:inline-block"></a>`); a.href = hubUrl(); a.textContent = L10('Semua permainan Hikma'); b.append(a); }
   return b;
 }
-hooks.atur = box => { accountBox(box); box.prepend(settingsBox()); const sb = setorBox(); if (sb) box.prepend(sb); box.prepend(hafalBox()); if (sentuh()) box.prepend(tuasBox()); box.prepend(suaraBox()); box.prepend(displayBox()); box.prepend(langBox()); };
+hooks.atur = box => { accountBox(box); box.prepend(settingsBox()); const sb = setorBox(); if (sb) box.prepend(sb); box.prepend(hafalBox()); if (sentuh()) box.prepend(tuasBox()); if (matchMedia('(any-hover: hover)').matches) box.prepend(tombolBox()); box.prepend(suaraBox()); box.prepend(displayBox()); box.prepend(langBox()); };
 
 // The chapters and the read-aloud watering plug into the farm. Every way into the game must install them (a brand-new
 // account used to skip this and water with the old quiz for its whole first session).

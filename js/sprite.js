@@ -20,7 +20,10 @@ function kirim() {
 }
 function minta(who, dir, f, ne, p) { const key = who + dir + '|' + f + (ne ? 'n' : ''); if (cache.has(key) || sibuk && sibuk.key === key && sibuk.masa === masa) return; const j = antre.get(key); if (j) j.p = Math.min(j.p, p); else antre.set(key, { who, dir, f, ne, p }); kirim(); }
 /** make somebody's walking pictures ahead of time (the player: every direction) */
-export function hangatkan(L) { if (mati) return; const who = JSON.stringify(L), ne = eyesOff(); for (let d = 0; d < 8; d++) for (const f of [0, 1, 3]) minta(who, d, f, ne, 2); }
+export function hangatkan(L) { if (mati) return; const who = JSON.stringify(L), ne = eyesOff(); for (let d = 0; d < 8; d++) for (const f of [0, 1, 3]) minta(who, d, f, ne, 2); for (let d = 0; d < 8; d++) for (const f of [1, 2, 3, 4]) minta(who, d, 'lari:' + f, ne, 3); }
+
+/** pictures for a scene, made ahead: [[look, dir, pose], …]. Resolves when they are there, or after max ms (0 = do not wait) */
+export function siapkanPose(daftar, max = 0) { const ne = eyesOff(), kunci = daftar.map(([L, dir, f]) => [JSON.stringify(L), dir, f]); if (!mati) kunci.forEach(([who, dir, f]) => minta(who, dir, f, ne, max ? 1 : 2)); const t0 = performance.now(), ada = () => mati || performance.now() - t0 > max || kunci.every(([w, d, f]) => cache.has(w + d + '|' + f + (ne ? 'n' : ''))); return new Promise(ok => { const lihat = () => ada() ? ok() : setTimeout(lihat, 60); lihat(); }); }
 
 /** a new frame of the village: there is time for a few new figures again */
 export const giliran = () => { turn = performance.now(); spent = 0; };
@@ -30,7 +33,7 @@ export function person(L, dir = 0, f = 0, sabar = false) {
   if (f === 2 || f === 4) f = 0; // the feet are together
   const ne = eyesOff(), who = JSON.stringify(L), key = who + dir + '|' + f + (ne ? 'n' : ''), wn = who + (ne ? 'n' : ''); let cv = cache.get(key); if (cv) { if (sabar) last.set(wn, { cv, f: pose(f) }); return cv; }
   const near = last.get(wn);
-  if (sabar && !mati) { minta(who, dir, f, ne, near ? 1 : 0); if (typeof f === 'number' && f) for (const g of [1, 3, 0]) minta(who, dir, g, ne, 1); if (!mati) return near ? near.cv : null; }
+  if (sabar && !mati) { minta(who, dir, f, ne, near ? 1 : 0); if (typeof f === 'number' && f) for (const g of [1, 3, 0]) minta(who, dir, g, ne, 1); else if (pose(f) === 'lari') for (const g of [1, 2, 3, 4]) minta(who, dir, 'lari:' + g, ne, 1); if (!mati) return near ? near.cv : null; }
   const t0 = performance.now(); if (!sabar && t0 - turn > 12) { turn = t0; spent = 0; }
   if (near && near.f === pose(f) && spent > 7) { soon(); return near.cv; } if (sabar && !near && spent > 7) return null;
   cv = simpan(key, who, f, gambar(L, dir, f, ne)); last.set(wn, { cv, f: pose(f) }); spent += performance.now() - t0; return cv;

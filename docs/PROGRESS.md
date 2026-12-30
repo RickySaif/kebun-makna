@@ -5,6 +5,16 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
+## 2026-12-30 (midnight) — Prayers of the day, running, keyboard, a bigger Kampung (on the branch, not live yet; Ricky)
+- **Prayers (`js/salat.js`, `tests/salat.mjs`):** the azan covers the screen ("Allahu Akbar… Allahu Akbar…") and the player is in the mushola praying with the others. Zuhur 12:00 and Asar 15:15: a short prayer, then back to the same spot. Magrib 18:00: nobody leaves, everybody sits in a circle and talks until Isya (12 talks, `OBROLAN`), then all walk out of the mushola (19:13). Subuh is the start of every day (not day 1, which starts at home); then all walk out together. Bedtime is 21:00 (was 22:00). The news about the plants, the gift chest and the house is told when the player first reaches the Kebun that morning.
+- **Who comes:** at first only Pak Umar and Ara; one more person with every lamp (`JAMAAH` in `js/jadwal.js`). One talk an evening while few come, two and then three when the mushola fills. Women and girls pray in a white mukena behind a screen (props `sekat`, `sajadah`) that is only there in these scenes.
+- A prayer waits while the player is in a lesson, a talk or a story. In tests `window.__salatCepat` (tests/lib.mjs) skips the waiting.
+- **Walking and running:** walking is slower (2.3 instead of 3.9); after 2 seconds in one direction the player runs (3.9) with its own running pictures and keeps running through turns until they stop. A tapped place counts as one direction. `langkah()` in `js/farm.js`, `tests/lari.mjs`.
+- **Keyboard:** arrows or WASD walk; Shift or Space talk, use, and go on in a conversation. Explained in ⚙ on a computer.
+- **Kampung** is bigger (2640×1920) with diagonal lanes, a playground (hopscotch, see-saw, swing) and two bale-bale where Pak Joko and Pak Darto sit in the afternoon. A place can now have its own size (`ukuran()` in `js/world.js`).
+- **Also:** the stick can be moved (hold 2 s), doors are entered only by walking into them, recitations show that they are loading and are loaded ahead for the session, the announcer speaks only in the games, a thinner bottom bar. In stories, a quick tap while the place changes no longer walks the story back.
+- **Not tested:** a real iPhone or Android phone, a signed-in account.
+
 ## 2026-12-30 (late) — Control stick for phones, background sound (live on main since 2026-12-30; Ricky)
 - **Stick** (`js/tuas.js`, touch screens only): see-through, above the text box. Drag = walk at any angle, slow or fast; tap = act on the person or thing in front (the knob says what: Bicara, Petak, Masuk …); in a conversation a tap is the only button, never a choice between several. A quick tap on its edge reaches the map. Right, left or off in ⚙. Also on the trade road and at a friend's farm. Tapping the map works as before.
 - **Sound** (`js/suasana.js`, `js/audio.js`): "Musik dan suara alam" or "Suara alam saja". Asked once per device before the game, changeable in ⚙, kept in the save (`S.latar`). In "alam" the effects are wood, water and leaves too, no melodies. Birds, wind, water and crickets follow the place and hour. All computed in code: no downloads, no licences.

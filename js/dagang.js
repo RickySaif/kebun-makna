@@ -172,7 +172,7 @@ function startWorld() {
   const roads = roadEnds(V.A);
   const unfit = watchView(view, cv, V.p.querySelector('.jv'), c => { const first = !ctx; ctx = c; if (!first) paint(performance.now()); }); // a resized canvas is empty: paint at once
   V.stop = () => { cancelAnimationFrame(raf); unfit(); window.removeEventListener('keydown', onKey); };
-  const onKey = e => { if (!cv.isConnected || V.busy) return; const dd = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (!dd) return; e.preventDefault(); if (me.path.length) return; stepTo(me.x + dd[0], me.y + dd[1]); };
+  const onKey = e => { if (!cv.isConnected || V.busy) return; const dd = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] }[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (!dd || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (me.path.length) return; stepTo(me.x + dd[0], me.y + dd[1]); };
   window.addEventListener('keydown', onKey);
   cv.onclick = e => {
     if (V.busy) return; const [tx, ty] = tileAt(view, cv, e);

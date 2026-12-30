@@ -14,7 +14,7 @@ export const SUPABASE_KEY = 'sb_publishable_obFuN_gARWpT-HHQWBEDXg_37CaxUE5';
 
 /** Tests: the fake mic loops its file; a short silence ends a reading at the file's quiet tail (the game waits 6–8 s). */
 export const SHORT_SILENCE = () => { import('./js/config.js').then(c => { c.RECITE.ayahSilenceMs = c.RECITE.surahSilenceMs = 1500; }).catch(() => {}); };
-export const INIT = () => {
+export const INIT = () => { window.__salatCepat = true; // prayers without the waiting (tests/salat.mjs plays them at normal speed)
   try { if (!localStorage.getItem('km-latar')) localStorage.setItem('km-latar', 'alam'); } catch (e) {} // the sound choice is asked once per device: answered here (tests/suara.mjs tries it)
   HTMLMediaElement.prototype.play = function () { setTimeout(() => this.dispatchEvent(new Event('ended')), 30); return Promise.resolve(); };
   HTMLMediaElement.prototype.pause = function () {};

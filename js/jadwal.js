@@ -11,7 +11,7 @@ const SAF = { kakek: [.35, -2.5], wiryo: [-1.05, -1.1], joko: [-.35, -1.1], hasa
   sari: [0, .3], rahma: [.7, .3], laila: [1.4, .3], rina: [2.1, .3], sekar: [-.7, .3] };
 const Q = Math.SQRT1_2, M = k => [MAGRIB, 'mushola', [(SAF[k][0] - SAF[k][1]) * Q, (SAF[k][0] + SAF[k][1]) * Q], 'Sebentar lagi kita salat Magrib bersama.'];
 /** who joins the prayer, in this order: one more with every lamp */
-const JAMAAH = ['kakek', 'sari', 'wiryo', 'rahma', 'joko', 'sekar', 'dodi', 'hasan', 'laila', 'tono', 'kades', 'darto', 'bima', 'raka', 'rina'];
+export const JAMAAH = ['kakek', 'sari', 'wiryo', 'rahma', 'joko', 'sekar', 'dodi', 'hasan', 'laila', 'tono', 'kades', 'darto', 'bima', 'raka', 'rina'];
 export const JADWAL = {
   kakek: { jalan: 'Bapak mau berjalan pelan-pelan saja. Sampai nanti, {n}.', hari: [[0, 'kebun', 'pintu', ''], M('kakek'), [19, 'rumahumar', [1.6, -.3], 'Masuk, {n}. Rumah ini terlalu sepi kalau tidak ada tamu.']] },
   wiryo: { jalan: 'Bapak sedang berkeliling. Kalau ada apa-apa, pukul kentongan di pos ronda, ya.', hari: [[0, 'sungai', [-6.4, 5.2], 'Saluran air ini harus bersih, supaya semua sawah mendapat air.'], [11, 'desa', [-1.7, 3.6], 'Bapak hansip di desa ini. Tugas Bapak menjaga, bukan menakut-nakuti.'], [14, 'kampung', [6.4, 3.1], 'Siang begini aman. Yang perlu dijaga itu malamnya.'], M('wiryo'), [19, 'kampung', [13.3, 11.6], 'Malam ini giliran Bapak berjaga. Tidurlah yang nyenyak, {n}.', 'lampu']] },
@@ -41,14 +41,16 @@ export const ucapan = (k, q, sudah) => !sudah && SEBELUM[k] && SEBELUM[k][q.jam]
 
 /** the day of k: without the mushola slot when they do not join the prayer yet (lamps = how many burn) */
 const hariIni = (k, lamps) => { const ikut = JAMAAH.indexOf(k) >= 0 && JAMAAH.indexOf(k) <= lamps; return JADWAL[k].hari.filter(s => s[1] !== 'mushola' || ikut); };
-/** Where is k at this minute (0 = 06:00)? {p place, uv, key, baris, hold} standing there (dari: came in from that place) · with \`ke\`: on the way
+/** subuh: they prayed Subuh in the mushola this morning, so the day begins with walking out of it (js/salat.js).
+ *  Where is k at this minute (0 = 06:00)? {p place, uv, key, baris, hold} standing there (dari: came in from that place) · with \`ke\`: on the way
  *  through p to the place \`ke\`. since = village minutes since this began. hop(a, b) = the next place from a to b. */
-export function posisi(k, min, lamps, hop) {
-  const h = 6 + min / 60, L = hariIni(k, lamps); let i = 0; while (i + 1 < L.length && L[i + 1][0] <= h) i++;
-  const [mulai, p, uv, baris, hold] = L[i], e = i ? min - (mulai - 6) * 60 : 1e4, di = { p, uv, baris, hold, jam: mulai, slot: i };
-  if (i && L[i - 1][1] !== p) { const jalur = [L[i - 1][1]]; while (jalur[jalur.length - 1] !== p && jalur.length < 9) { const n = hop(jalur[jalur.length - 1], p); if (!n) break; jalur.push(n); }
-    const j = Math.floor(e / LEG), n = jalur.length - 1; if (j < n) return { p: jalur[j], dari: j ? jalur[j - 1] : null, uv: j ? null : L[i - 1][2], ke: jalur[j + 1], since: e - j * LEG, key: i + '>' + j, baris: JADWAL[k].jalan, jam: 'jalan', slot: i };
+export function posisi(k, min, lamps, hop, subuh) {
+  const h = 6 + min / 60, L = hariIni(k, lamps); let i = 0; const sb = subuh && L.find(s => s[1] === 'mushola'); while (i + 1 < L.length && L[i + 1][0] <= h) i++;
+  const [mulai, p, uv, baris, hold] = L[i], asal = i ? L[i - 1] : sb; let e = i ? min - (mulai - 6) * 60 : sb ? min + LEG : 1e4; const di = { p, uv, baris, hold, jam: mulai, slot: i };
+  if (asal && asal[1] === 'mushola') e -= Math.max(0, JAMAAH.indexOf(k)) * 1.3;   // out of the mushola one after the other
+  if (asal && asal[1] !== p) { const jalur = [asal[1]]; while (jalur[jalur.length - 1] !== p && jalur.length < 9) { const n = hop(jalur[jalur.length - 1], p); if (!n) break; jalur.push(n); }
+    const j = Math.max(0, Math.floor(e / LEG)), n = jalur.length - 1; if (j < n) return { p: jalur[j], dari: j ? jalur[j - 1] : null, uv: j ? null : asal[2], ke: jalur[j + 1], since: e - j * LEG, key: i + '>' + j, baris: JADWAL[k].jalan, jam: 'jalan', slot: i };
     return { ...di, dari: jalur[n - 1], since: e - n * LEG, key: i + '' }; }
   return { ...di, since: e, key: i + '' }; }
 /** everybody who is in this place now */
-export const siapaDi = (p, min, lamps, hop, ada) => Object.keys(JADWAL).filter(k => ada(k)).map(k => ({ k, ...posisi(k, min, lamps, hop) })).filter(q => q.p === p);
+export const siapaDi = (p, min, lamps, hop, ada, subuh) => Object.keys(JADWAL).filter(k => ada(k)).map(k => ({ k, ...posisi(k, min, lamps, hop, subuh) })).filter(q => q.p === p);
