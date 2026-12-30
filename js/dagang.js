@@ -19,7 +19,7 @@ import { buildArea, bfs, exitAt, key } from './dunia-grid.js';
 import { hooks } from './hooks.js';
 import { arah, lanjutkan, pasangTuas, tunjuk } from './tuas.js';
 import { farm } from './farm.js';
-import { play, sfx, voice, stopAudio } from './audio.js';
+import { play, sfx, stopAudio } from './audio.js';
 import { addXP, note } from './progress.js';
 import { sourceCard } from './social.js';
 import { logActivity } from './api.js';
@@ -418,7 +418,7 @@ function explain(st, next) {
 
 /* ---------- the end of the chapter, and a review page ---------- */
 function finale() {
-  const d = D(); d.fin = true; S.coins += 50; save(); addXP(100); sfx.fanfare(); voice('winner', 150);
+  const d = D(); d.fin = true; S.coins += 50; save(); addXP(100); sfx.fanfare();
   logActivity('dagang_done', { surahs: ST.surahs });
   celebrate('Pedagang Kebun Makna!', 'Perjalanan Dagang selesai: 6 surat baru dan banyak teman baru. +50 Koin Makna dan +100 XP!', ICON.coin, () => { closePanel(); summary(); });
 }

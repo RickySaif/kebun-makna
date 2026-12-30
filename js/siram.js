@@ -17,7 +17,7 @@ import { makeQ, renderQ, celebrate } from './lesson.js';
 import { practice, model } from './recite.js';
 import { FLAGS } from './config.js';
 import { ICON, portrait } from './render.js';
-import { sfx, voice } from './audio.js';
+import { sfx } from './audio.js';
 import { logActivity } from './api.js';
 
 export const LEVELS = [null,
@@ -206,7 +206,7 @@ function siram({ no, finish, quiz }) {
       after(body, () => {
         if (!wasSiap && chunks(no).every((_, k) => st.okp[k]) && st.mean >= 2) {
           S.siap = S.siap || {}; S.siap[no] = S.day; save(); logActivity('siap', { surah: no, waterings: st.n });
-          sfx.fanfare(); voice('winner', 150);
+          sfx.fanfare();
           return celebrate('✅ Siap!', `MasyaAllah, kamu sudah bisa membaca Surat ${BY[no].name} sendiri dengan sedikit bantuan dan tahu artinya. Tanaman ini tetap disiram sampai panen.`, ICON.star, finish);
         }
         talk(body, KAKEK, [msg], 'Lanjut ▸', finish);

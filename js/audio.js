@@ -1,17 +1,29 @@
 // audio.js — split verbatim from the classic single-file game (Phase 0).
 import { AV } from './data.js';
 import { S } from './state.js';
+import { t as L10 } from './i18n.js';
 
 
 /* ---------- audio ---------- */
 export const player=new Audio(); player.preload='auto';
 export const vplayer=new Audio(); vplayer.preload='auto';
 export let tok=0;
-export function stopAudio(){tok++;try{player.pause()}catch(e){}}
-export function play(src,onTime){return new Promise(res=>{const t=++tok;player.src=src;player.currentTime=0;let raf;
+/* Slow connection (Ricky, 2026-12-30: "I thought it's broken"): when a recitation does not sound at once, the button that was tapped (or
+   "Dengar lagi" when a question plays by itself) turns, and "Memuat suara…" stands at the bottom until the sound really starts. */
+let ketukEl=null, ketukT=0, muatT=0, muatEl=null, pil=null, pilT=0;
+document.addEventListener('click',e=>{ ketukEl=e.target.closest&&e.target.closest('button,.w,[role=button]'); ketukT=performance.now(); },true);
+function kabar(teks,ms){ clearTimeout(pilT); if(!pil){ pil=document.createElement('div'); pil.className='muatsuara'; pil.setAttribute('role','status'); } pil.textContent=L10(teks); pil.classList.toggle('gagal',!!ms); document.body.append(pil); if(ms) pilT=setTimeout(()=>pil.remove(),ms); }
+function selesaiMuat(){ clearTimeout(muatT); if(muatEl){ muatEl.classList.remove('memuat'); muatEl=null; } if(pil&&!pil.classList.contains('gagal')) pil.remove(); }
+function tungguSuara(t){ selesaiMuat(); const el=performance.now()-ketukT<800?ketukEl:null; muatT=setTimeout(()=>{ if(t!==tok) return; muatEl=el&&el.isConnected?el:document.querySelector('[data-replay]'); if(muatEl) muatEl.classList.add('memuat'); kabar('⏳ Memuat suara…'); },220); }
+/** load recitations ahead of time (short clips, about 15 KB each), three at a time; the first in the list first */
+const siap=new Map(), antre=[]; let jalan=0;
+export function siapkanSuara(srcs){ const baru=[...new Set(srcs)].filter(s=>s&&!siap.has(s)); for(const s of baru){ const i=antre.indexOf(s); if(i>=0) antre.splice(i,1); } antre.unshift(...baru); if(antre.length>260) antre.length=260; while(jalan<3&&antre.length) ambil(); }
+async function ambil(){ const s=antre.shift(); jalan++; siap.set(s,''); try{ const r=await fetch(s); if(!r.ok) throw 0; siap.set(s,URL.createObjectURL(await r.blob())); if(siap.size>420){ const [k,u]=siap.entries().next().value; siap.delete(k); if(u&&player.src!==u) URL.revokeObjectURL(u); } }catch(e){ siap.delete(s); } jalan--; if(antre.length) ambil(); }
+export function stopAudio(){tok++;selesaiMuat();try{player.pause()}catch(e){}}
+export function play(src,onTime){return new Promise(res=>{const t=++tok;player.dataset.suara=src;player.src=siap.get(src)||src;player.currentTime=0;let raf; tungguSuara(t);
   const tick=()=>{if(t!==tok){cancelAnimationFrame(raf);return;} onTime&&onTime(player.currentTime*1000); raf=requestAnimationFrame(tick);};
-  player.onended=()=>{cancelAnimationFrame(raf);res(true)}; player.onerror=()=>{cancelAnimationFrame(raf);res(false)};
-  const p=player.play(); if(p&&p.catch)p.catch(()=>res(false)); if(onTime) raf=requestAnimationFrame(tick);});}
+  player.onplaying=()=>{ if(t===tok) selesaiMuat(); }; player.onended=()=>{cancelAnimationFrame(raf);if(t===tok) selesaiMuat();res(true)}; player.onerror=()=>{cancelAnimationFrame(raf);if(t===tok){ selesaiMuat(); kabar('Suara belum bisa dimuat. Cek internet, lalu coba lagi.',2600); }res(false)};
+  const p=player.play(); if(p&&p.catch)p.catch(()=>{ if(t===tok) selesaiMuat(); res(false); }); if(onTime) raf=requestAnimationFrame(tick);});}
 export function voice(name,delay=0){ if(!S.voice) return; setTimeout(()=>{try{vplayer.src=AV(name);vplayer.currentTime=0;const p=vplayer.play();p&&p.catch&&p.catch(()=>{});}catch(e){}},delay); }
 /* ---------- sounds made in code ----------
    Two choices (Ricky, 2026-12-30; kept per device and in the save): 'musik' = calm music with nature sounds, 'alam' = nature sounds

@@ -554,7 +554,7 @@ export function plotAction(i){
   // the first rice harvest: Pak Umar's lesson on Rabb and al-ḥamdu comes first (lesson.js), then the harvest itself
   if(st===4&&p.no===1&&!S.hamd){ import('./lesson.js').then(l=>l.hamdHarvest(()=>{ S.hamd=true; save(); plotAction(i); })); return; }
   if(st===4){ const sl=S.slv[p.no]||0, gold=sl>=5, jumbo=Math.random()<(sl>=3?0.35:0.2); let coins=jumbo?30:15; if(gold) coins*=2; if(perk(4)) coins+=5; const qty=(jumbo?2:1)+(perk(4)?1:0);
-    S.coins+=coins; S.basket[p.no]=(S.basket[p.no]||0)+qty; S.plots[i]=null; save(); sfx.fanfare(); voice('winner',200);
+    S.coins+=coins; S.basket[p.no]=(S.basket[p.no]||0)+qty; S.plots[i]=null; save(); sfx.fanfare();
     celebrate(gold?`${Q.cropName} EMAS!`:jumbo?`${Q.cropName} JUMBO!`:`Panen ${Q.cropName}!`,`+${coins} Koin Makna, ${qty} hasil panen${jumbo?' (panen jumbo!)':''}${gold?' (tanaman emas karena kamu Mahir Surat '+BY[p.no].name+')':''}. Beli benih lagi di toko untuk menanam ulang.`,ICON.crop(p.no),()=>{addXP(10);farm();}); return; }
   if(p.watered){ dialog(KAKEK,[`${Q.cropName} sudah disiram hari ini (${p.days}/${Q.days} hari). Besok pagi tumbuh. Tidur di rumah untuk lompat ke pagi.`],[['Pulang tidur',goHome,'green'],['Oke',idleDialog,'ghost']]); return; }
   dialog(KAKEK,[hooks.water&&!isHafal(p.no)?`${Q.cropName} (${p.days}/${Q.days} hari) belum disiram hari ini. Siram dengan membaca Surat ${BY[p.no].name}?`:`${Q.cropName} (${p.days}/${Q.days} hari) belum disiram hari ini. Siram dengan murajaah ${BY[p.no].name}?`],[['Siram',()=>water(i),'blue'],['Nanti',idleDialog,'ghost']]);
@@ -629,7 +629,7 @@ export async function pourPlots(list){
 // village event once a day. Without it (or when the recognizer can't run) watering is the classic 3-answer quiz below.
 export function water(i){
   const p=S.plots[i], no=p.no;
-  const finish=()=>{ p.watered=true; let extra=0; const more=[]; if(perk(2)) S.plots.forEach((q,k)=>{ if(q&&q!==p&&q.no===no&&!q.watered&&stageOf(q)<4){q.watered=true;extra++;more.push(k);} }); save(); closePanel(); pourPlots([i,...more]).then(()=>{ sfx.fanfare(); voice('you_win',150);
+  const finish=()=>{ p.watered=true; let extra=0; const more=[]; if(perk(2)) S.plots.forEach((q,k)=>{ if(q&&q!==p&&q.no===no&&!q.watered&&stageOf(q)<4){q.watered=true;extra++;more.push(k);} }); save(); closePanel(); pourPlots([i,...more]).then(()=>{ sfx.grow();
     celebrate('Tanaman disiram!',`${QUEST[no].cropName} akan tumbuh besok pagi (${p.days}/${QUEST[no].days} hari).${extra?` Penyiram Besar ikut menyiram ${extra} petak lain!`:''} Tidur di rumah untuk lompat ke pagi.`,ICON.crop(no),()=>{closePanel();addReview(no);addXP(repXP('water'+no+'_'+i,10)||2);farm();}); }); };
   if(hooks.water) return hooks.water({i,p,no,finish,quiz:()=>waterQuiz(no,finish)});
   waterQuiz(no,finish);
@@ -745,7 +745,7 @@ export function parentView(){
         <li><b>Terjemahan ayat:</b> Kementerian Agama RI, melalui Quran.com.</li>
         <li><b>Bacaan:</b> Syaikh Mishary Rashid Alafasy per ayat (versebyversequran.com). Audio per kata dipotong dari rekaman ayat yang sama; batas kata ditentukan manual mengikuti tajwid.</li>
         <li><b>Suara latar dan bunyi efek:</b> dibuat dengan kode di dalam game ini, bukan rekaman.</li>
-        <li><b>Suara penyiar</b> ("You win!", "Combo!", "3-2-1"): Kenney Voiceover Pack, kenney.nl, lisensi CC0.</li></ul>
+        <li><b>Suara penyiar</b> ("Combo!", "3-2-1", hanya di permainan): Kenney Voiceover Pack, kenney.nl, lisensi CC0.</li></ul>
         <p class="small" style="margin:8px 0 0">Bila menemukan arti atau potongan bunyi yang keliru, mohon dicek dengan mushaf terjemah per kata Kemenag atau ustaz/ustazah setempat.</p></div></div>`);
         b.querySelector('#sfx').onchange=e=>{S.sfx=e.target.checked;save();};
         b.querySelector('#voi').onchange=e=>{S.voice=e.target.checked;save();if(S.voice)voice('ready');};

@@ -4,7 +4,7 @@
 import { $, esc, panel, confirmBox } from './ui.js';
 import { S, save } from './state.js';
 import { AA, AW, BY } from './data.js';
-import { play, stopAudio, sfx } from './audio.js';
+import { play, siapkanSuara, stopAudio, sfx } from './audio.js';
 import { pelacak, Pengenal } from './lacak.js';
 import { logActivity } from './api.js';
 import { t as L10 } from './i18n.js';
@@ -57,6 +57,7 @@ export function setor(no, onBack) {
   const baru = () => { over = false; T = pelacak(words, {
     berubah: () => { if (v.isConnected) paint(); else T.henti(); }, siap: () => { if (!v.isConnected) return T.henti(); say('🟢 Baca sekarang!'); paint(); }, gagal: m => { say(m); paint(); },
     selesai: () => { if (!v.isConnected) return; over = true; const k = T.st.filter(x => x === 'ok').length, n = words.length; paint(); logActivity('setor', { surah: no, ok: k, of: n, hidden: tutup });
+      siapkanSuara(W.filter((w, i) => T.st[i] !== 'ok').map(w => AW(w.a))); // the yellow words sound at once when tapped
       if (k === n) { sfx.fanfare(); say('MasyaAllah! Semua kata terdengar.'); } else { sfx.good(); q('.st').textContent = L10('Selesai! {0} dari {1} kata terdengar. Ketuk kata kuning untuk mendengar bacaannya, lalu coba lagi.', [k, n]); } } });
     say('Ketuk Mulai, tunggu tanda hijau, lalu baca suratnya.'); paint(); };
   q('#sgo').onclick = () => { if (T.aktif) { T.henti(); say('Berhenti dulu. Ketuk Lanjut untuk meneruskan.'); return paint(); } if (over) { baru(); } stopAudio(); say('⏳ Tunggu sebentar, mikrofon sedang menyala…'); T.mulai(); paint(); };

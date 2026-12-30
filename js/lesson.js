@@ -1,6 +1,6 @@
 // lesson.js — split verbatim from the classic single-file game (Phase 0).
 import { hooks } from './hooks.js';
-import { play, sfx, stopAudio, voice } from './audio.js';
+import { play, sfx, siapkanSuara, stopAudio } from './audio.js';
 import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, FATIHAH_BENIH, HAMD_HARVEST, KAKEK, QUEST, PART_SURAHS, partsOf } from './data.js';
 import { dialog, farm, idleDialog, shop, well } from './farm.js';
 import { addReview, addXP, checkSurahLevels, repXP } from './progress.js';
@@ -73,6 +73,7 @@ export function lessonStart(no){ if(surahDone(no)&&!S.solved[no]) return suratUt
 export function lesson(no,j,review,ctx){
   const s=BY[no],a=s.ayat[j]; const steps=[dengar,kenali,cocokkan,...(isHafal(no)?[]:[susun])];   // known by heart: no putting the words in order
   if (window.kmScreen) window.kmScreen('pelajaran'); // anonymous step count (js/stats.js)
+  siapkanSuara([AA(a.a),...a.w.map(w=>AW(w.a)),...(s.ayat[j+1]?[AA(s.ayat[j+1].a)]:[])]);
   const p=panel(`${s.name} · Ayat ${a.n} dari ${s.ayat.length}`,review?'Murajaah':ctx?ctx.sub:`Membantu ${QUEST[no].npc}`,()=>{},ctx&&ctx.back);
   const body=p.querySelector('.pbody');
   const bar=$(`<div class="steps">${steps.map(()=>'<i></i>').join('')}</div>`); body.before(bar);
@@ -88,7 +89,7 @@ export function lesson(no,j,review,ctx){
     const first=!S.ay[a.a]; S.ay[a.a]=true; a.w.forEach(w=>bump(w.a,2));
     const stars=1+(mist.match===0?1:0)+(mist.arrange===0?1:0); S.stars[a.a]=Math.max(S.stars[a.a]||0,stars);
     const coins=first?COIN_PER_AYAH:2; S.coins+=coins; save();
-    sfx.fanfare(); voice(stars===3?'flawless_victory':'you_win',150);
+    sfx.fanfare();
     addXP(first?20+5*stars:repXP('ay'+a.a,10));
     const lastAyah=j===s.ayat.length-1;
     celebrate(praiseLine(),`Ayat ${a.n} ${s.name} selesai. +${coins} Koin Makna!`,null,()=>{
@@ -166,12 +167,12 @@ export function susun(s,a,next,mist){
 export function learnedWords(nos){ return nos.flatMap(n=>BY[n].ayat.filter(a=>S.ay[a.a]).flatMap(a=>a.w.map(w=>({w,a,no:n})))); }
 export function weighted(list){ const tot=list.reduce((s,x)=>s+(4-Math.min(3,lv(x.w.a))),0); let r=Math.random()*tot; for(const x of list){r-=4-Math.min(3,lv(x.w.a)); if(r<=0) return x;} return list[0]; }
 export function makeQ(nos,types){
-  const L=learnedWords(nos); if(!L.length) return null;
+  const L=learnedWords(nos); if(!L.length) return null; siapkanSuara(L.map(x=>AW(x.w.a)));
   const allW=[...new Map(DATA.flatMap(s=>s.ayat.flatMap(a=>a.w)).map(w=>[w.id,w])).values()];
   const learnedNos=nos.filter(n=>BY[n].ayat.some(a=>S.ay[a.a]));
   let type=pick(types||['meaning','meaning','listen','next','surah']);
   if(type==='surah'&&learnedNos.length<2) type='meaning';
-  const it=weighted(L), w=it.w;
+  const it=weighted(L), w=it.w; siapkanSuara([AW(w.a)]);
   if(type==='next'){ const k=it.a.w.indexOf(w); if(k<1) type='meaning'; else {
     const others=shuffle([...new Map(L.map(x=>x.w).filter(x=>x.ar!==w.ar).map(x=>[x.ar,x])).values()]).slice(0,2);
     if(others.length<2) type='meaning'; else {
@@ -203,6 +204,7 @@ export function renderQ(host,q,onAnswer,shown){
 // ctx (optional, trade-route chapter): {Q:{npc,look}, E:{ayah,q,yes}, back, after()}
 export function suratUtuh(no,review,ctx){
   const s=BY[no], Q=ctx?ctx.Q:QUEST[no];
+  siapkanSuara(s.ayat.map(a=>AA(a.a)));
   const pn=panel(`Surat Utuh · ${s.name}`,review?'Murajaah surat utuh':`Langkah terakhir membantu ${Q.npc}`,()=>{},ctx&&ctx.back);
   const body=pn.querySelector('.pbody');
   const steps=isHafal(no)?[cerita,jelaskan]:[cerita,urutan,jelaskan];
@@ -280,7 +282,7 @@ export function suratUtuh(no,review,ctx){
   function finish(){
     const first=!S.whole[no]; S.whole[no]=true; const stars=mist===0?3:mist<=2?2:1; S.wholeStars[no]=Math.max(S.wholeStars[no]||0,stars);
     const coins=first?20:3; S.coins+=coins; save();
-    sfx.fanfare(); voice(stars===3?'flawless_victory':'winner',150);
+    sfx.fanfare();
     const xp=first?50:repXP('whole'+no,10);
     celebrate(`Surat ${s.name} utuh!`,`Kamu memahami surat ini dari awal sampai akhir. +${coins} koin.`,null,()=>{
       if(!first) addReview(no);

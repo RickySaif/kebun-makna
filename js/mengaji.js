@@ -9,7 +9,7 @@
 import { $, esc, layer, panel } from './ui.js';
 import { S, save, hasBook } from './state.js';
 import { AW, BY, SURAHS } from './data.js';
-import { play, sfx, stopAudio, voice } from './audio.js';
+import { play, sfx, stopAudio } from './audio.js';
 import { addXP, flushNotes } from './progress.js';
 import { backBtn, celebrate, fwdBtn, stepNav } from './lesson.js';
 import { portrait } from './render.js';
@@ -109,7 +109,7 @@ export function main(h, kembali) {
       if (k && k.hasil === 'salah') { sfx.bad(); bilang('bad', L10('Hampir! Huruf {0} terdengar seperti {1}, jadi anak-anak ikut membaca {1}. Dengarkan contohnya, lalu coba lagi.', [x, k.lain])); } else bilang('', L10('Anak-anak belum jelas mendengarnya. Baca sekali lagi, pelan dan jelas.'));
       if (kali >= 3) { nav(v, true); if (!v.querySelector('.boleh')) v.querySelector('.nv').before($('<p class="small boleh">Kamu boleh lanjut dulu. Huruf ini kita ulang di pertemuan lain.</p>')); } };
     tunggu.add(status); status(); nav(v, false); return v; }
-  function tamat() { if (selesai) return; selesai = true; stopAudio(); if (siap) hakim.lepas(); const c = cat(), n = h.baca.length, k = h.baca.filter(b => lulus[b[0]]).length, semua = k === n, koin = 5 + 5 * k; c.n++; c.d = S.day; c.coba[h.x] = (c.coba[h.x] || 0) + 1; if (semua) c.jelas[h.x] = S.day; S.coins += koin; save(); layer.replaceChildren(); sfx.fanfare(); voice('winner', 150);
+  function tamat() { if (selesai) return; selesai = true; stopAudio(); if (siap) hakim.lepas(); const c = cat(), n = h.baca.length, k = h.baca.filter(b => lulus[b[0]]).length, semua = k === n, koin = 5 + 5 * k; c.n++; c.d = S.day; c.coba[h.x] = (c.coba[h.x] || 0) + 1; if (semua) c.jelas[h.x] = S.day; S.coins += koin; save(); layer.replaceChildren(); sfx.fanfare();
     logActivity('ngaji_selesai', { letter: h.x, ok: k, of: n });
     celebrate(semua ? L10('Huruf {0} sudah jelas!', [h.nama]) : L10('Alhamdulillah, selesai mengajar'), `${semua ? L10('Semua kata kamu baca dengan benar.') : L10('{0} dari {1} kata sudah jelas. Huruf ini kita ulang di pertemuan lain.', [k, n])} ${L10('Kelas berikutnya tujuh hari lagi.')} ${L10('+{0} Koin Makna.', [koin])}`, portrait(null, S.avatar), () => { addXP(10 + 5 * k); farm(); idleDialog(); setTimeout(flushNotes, 500); }, semua ? 3 : k ? 2 : 1, 1); }
   buka(0); }

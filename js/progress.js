@@ -1,5 +1,5 @@
 // progress.js — split verbatim from the classic single-file game (Phase 0).
-import { sfx, voice } from './audio.js';
+import { sfx } from './audio.js';
 import { BOSS, BY, EVENTS, HOUSE_TIERS, LV_XP, MTITLE, ORDER, PERKS, QUEST, SLV_NAMES, SURAHS, TITLES, VTIERS } from './data.js';
 import { celebrate, lessonStart, suratUtuh } from './lesson.js';
 import { dialog, farm, idleDialog } from './farm.js';
@@ -12,7 +12,7 @@ export const pLevel=()=>levelOf(S.xp||0);
 export const perk=l=>pLevel()>=l;
 export let NOTES=[];
 export function note(title,sub,img){NOTES.push({title,sub,img});}
-export function flushNotes(){ if(!NOTES.length||document.querySelector('.celebrate')||layer.children.length) return; const n=NOTES.shift(); sfx.fanfare(); voice('winner'); celebrate(n.title,n.sub,n.img,()=>{ const c=document.getElementById('coins'); if(c) c.textContent=S.coins; const l=document.getElementById('lvl'); if(l) l.firstChild.textContent='Lv '+pLevel(); setTimeout(flushNotes,200); }); }
+export function flushNotes(){ if(!NOTES.length||document.querySelector('.celebrate')||layer.children.length) return; const n=NOTES.shift(); sfx.fanfare(); celebrate(n.title,n.sub,n.img,()=>{ const c=document.getElementById('coins'); if(c) c.textContent=S.coins; const l=document.getElementById('lvl'); if(l) l.firstChild.textContent='Lv '+pLevel(); setTimeout(flushNotes,200); }); }
 export function xpPop(n){ const c=$(`<div class="xppop">+${n} XP</div>`); document.body.append(c); setTimeout(()=>c.remove(),1300); }
 export function addXP(n){ if(!n||n<=0) return; const before=pLevel(); S.xp=(S.xp||0)+n; save(); xpPop(n); const after=pLevel();
   for(let l=before+1;l<=after;l++){ const un=[]; if(PERKS[l]) un.push(PERKS[l]); HOUSE_TIERS.forEach(h=>{ if(h.lv===l) un.push(`${h.name} bisa dibangun (${h.cost} koin, lewat menu Rumah)`); });

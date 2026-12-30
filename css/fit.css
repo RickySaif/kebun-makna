@@ -262,3 +262,13 @@ body{margin:0}
 .tuas.pindah .tn b,.tuas.pindah .tn i{display:none}.tuas.pindah .tn::before{content:'✥';font-size:30px}
 @keyframes goyang{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.tuas.pindah{animation:none}}
+/* a recitation that is still loading (js/audio.js): the tapped button and a line at the bottom */
+.memuat{position:relative;animation:muat .8s ease-in-out infinite alternate}
+.memuat::before{content:'';position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;box-sizing:border-box;border:4px solid rgba(255,250,234,.9);border-top-color:#A9432F;border-radius:50%;background:rgba(255,250,234,.75);z-index:1;animation:putar .8s linear infinite;pointer-events:none}
+@keyframes putar{to{transform:rotate(1turn)}}@keyframes muat{to{opacity:.72}}
+.muatsuara{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--paper);border:2px solid var(--paper);border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;max-width:calc(100% - 32px);pointer-events:none}
+/* the bar at the bottom: one line, icon beside the word (Ricky, 2026-12-30) */
+:root{--tabs:43px}
+.tabbar{border-top-width:3px}.tabbar a{display:flex;justify-content:center;align-items:center;gap:6px;height:40px;padding:0;font-size:17px}.tabbar a span{font-size:13px}
+body.has-tabs{padding-bottom:calc(var(--tabs) + env(safe-area-inset-bottom,0px))}
+@media (max-width:350px){.tabbar a{gap:3px;font-size:15px}.tabbar a span{font-size:12px}}

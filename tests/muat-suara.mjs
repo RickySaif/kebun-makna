@@ -1,0 +1,14 @@
+// Recitations on a slow line (js/audio.js): the tapped button turns and "Memuat suara…" shows until the sound starts; words of the
+// open lesson are loaded ahead; the announcer speaks only in the games.
+import fs from 'node:fs'; import { launch, noModel, assert, close, BASE } from './lib.mjs';
+const p = await (await (await launch()).newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true })).newPage(), errs = [], G = (f, a) => p.evaluate(f, a); p.on('pageerror', e => errs.push(e.message)); await p.addInitScript(() => { try { localStorage.setItem('km-latar', 'alam'); } catch (e) {} }); await noModel(p);
+let lambat = 0, mati = false; await p.route('**/audio/**', async r => { if (mati) return r.abort(); if (lambat) await new Promise(q => setTimeout(q, lambat)); r.continue().catch(() => {}); });
+await p.goto(BASE + '/#/tamu/demo/6'); await p.waitForSelector('#farm'); await p.waitForTimeout(1500); await G(() => document.querySelectorAll('.celebrate').forEach(x => x.remove()));
+const soal = async () => { await G(async () => { const l = await import('./js/lesson.js'); const { panel } = await import('./js/ui.js'); const pn = panel('Uji', '', () => {}); let q; do q = l.makeQ([112], ['listen']); while (!q.audio); l.renderQ(pn.querySelector('.pbody'), q, () => {}); }); };
+lambat = 2500; await soal(); await p.waitForSelector('[data-replay]'); await p.tap('[data-replay]'); await p.waitForTimeout(500); assert(await p.$('[data-replay].memuat') && /Memuat suara/.test(await p.textContent('.muatsuara')), 'slow line: "Dengar lagi" turns and says it is loading'); if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
+await p.waitForFunction(() => !document.querySelector('.memuat,.muatsuara'), null, { timeout: 15000 }); assert(await G(async () => { const { player } = await import('./js/audio.js'); return player.currentTime > 0 || !player.paused || player.ended; }), 'and stops when the sound starts');
+lambat = 0; await p.waitForTimeout(5000); lambat = 4000; await p.tap('[data-replay]'); await p.waitForTimeout(500); assert(!(await p.$('.memuat')), 'loaded ahead: the next tap sounds at once');
+await G(async () => { (await import('./js/ui.js')).closePanel(); }); assert(!(await p.$('.muatsuara')), 'leaving clears it');
+mati = true; await G(async () => { (await import('./js/audio.js')).play('audio/w/tidakada.mp3'); }); await p.waitForTimeout(600); assert(/belum bisa dimuat/.test(await p.textContent('.muatsuara').catch(() => '')), 'offline: says the sound could not be loaded');
+const dir = new URL('../js/', import.meta.url), pakai = fs.readdirSync(dir).filter(f => f.endsWith('.js') && /voice\('(winner|you_win|flawless_victory)/.test(fs.readFileSync(new URL(f, dir), 'utf8'))); assert(pakai.join() === 'bosses.js', 'the announcer says "You win" only in the games: ' + pakai);
+assert(!errs.length, 'no page errors ' + errs.join(' | ')); await close();
