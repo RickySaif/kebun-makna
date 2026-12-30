@@ -22,6 +22,10 @@ await again(); await send(['قل هو الله احد الله شجرة لم ي�
 await again(); await p.click('#lewat'); cek('skip button', await marks(), 'y' + '-'.repeat(14));
 await p.evaluate(() => { window.R.onerror({ error: 'service-not-allowed' }); }); await p.waitForTimeout(400);
 await again(); await p.evaluate(() => window.R.onerror({ error: 'not-allowed' })); cek('mic refused is explained', /belum diizinkan/.test(await p.textContent('#st')), true);
+await again(); await send(['قل هو الله أحد الله الصمد لم يلد ولم يولد ولم يقول له']); cek('misheard word is yellow first', (await marks())[11], 'y');
+await send(['قل هو الله أحد الله الصمد لم يلد ولم يولد ولم يكن له']); cek('and green as soon as the phone corrects it', (await marks())[11], 'g');
+await p.click('#ulang'); const warna = () => p.evaluate(() => getComputedStyle(document.querySelector('.w')).color); cek('the ayah is black from the start', await warna(), 'rgb(27, 26, 23)');
+await p.click('#lihat'); cek('and can be hidden', await warna(), 'rgba(0, 0, 0, 0)'); await p.click('#lihat');
 cek('no page errors', errs, []); cek('no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth), 390);
 await again(); await send(['قل هو الله احد الله الصمد']); if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT, fullPage: true });
 await b.close(); process.exit(bad ? 1 : 0);

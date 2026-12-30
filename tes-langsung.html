@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Uji coba: kata muncul saat dibaca</title>
-<!-- Test page (Ricky, 2026-12-30), not linked from the game. Hidden words of Al-Ikhlas turn green while they are read, using the
+<!-- Test page (Ricky, 2026-12-30), not linked from the game. The words of Al-Ikhlas (black, or hidden with a button) turn green while they are read, using the
      phone's or browser's own speech recognizer (Web Speech API). That recognizer may send the voice to Apple or Google; the page
      itself sends and stores nothing. The game keeps using its on-device recognizer (js/recite.js). -->
 <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
   .card p { margin: 0 0 8px; }
   #page { direction: rtl; font-family: 'Scheherazade New', serif; font-size: 34px; line-height: 1.75; text-align: center; }
   .w { display: inline-block; margin: 2px 4px; padding: 0 5px; border-radius: 8px; border-bottom: 3px dashed #CDBB8A; color: transparent; }
-  .show .w { color: #A39A84; }
+  .show .w { color: #1B1A17; border-color: transparent; }
   .w.ok { color: #14532D; background: #CDEFC2; border-color: transparent; }
   .w.skip { color: #7A4B00; background: #FBE3A8; border-color: transparent; }
   .n { font: 700 14px system-ui; color: #A07A1E; border: 1.5px solid #D9B65A; border-radius: 50%; display: inline-grid; place-items: center; width: 26px; height: 26px; vertical-align: middle; }
@@ -42,10 +42,10 @@
     <button class="go" id="setuju">Saya mengerti, lanjut</button>
   </div>
   <div id="uji" hidden>
-    <div class="card" id="page"></div>
+    <div class="card show" id="page"></div>
     <p id="st" aria-live="polite">Ketuk Mulai, lalu baca Al-Ikhlas.</p>
     <button class="go" id="go">🎤 Mulai membaca</button>
-    <div class="row"><button id="lihat">👁️ Lihat ayat</button><button id="lewat">⏭️ Lewati kata</button><button id="ulang">🔄 Ulangi</button></div>
+    <div class="row"><button id="lihat">🙈 Sembunyikan</button><button id="lewat">⏭️ Lewati kata</button><button id="ulang">🔄 Ulangi</button></div>
     <div class="card" style="margin-top:12px"><p class="small">Yang didengar HP:</p><div id="heard" translate="no"></div></div>
     <div class="card"><p class="small">Catatan uji coba (detik sejak Mulai). Salin dan kirim ke Claude.</p><pre id="log" translate="no"></pre><div class="row"><button id="salin">📋 Salin catatan</button></div></div>
   </div>
@@ -84,10 +84,11 @@ function hear(e) {
   if (text !== lastText) { lastText = text; log('dengar: ' + text); }
   empty = 0;
   const { p, out } = walk(base, text);
-  if (p > cur) {
-    for (let i = base; i < p; i++) if (out[i] && st[i] !== 'ok') { if (!st[i]) log((out[i] === 'ok' ? 'HIJAU  ' : 'KUNING ') + (i + 1) + '. ' + words[i]); st[i] = out[i]; }
-    cur = p; paint();
-  }
+  // the phone corrects itself while it listens: a yellow word may still turn green, a green one stays green
+  let changed = false;
+  for (let i = base; i < p; i++) if (out[i] && st[i] !== 'ok' && st[i] !== out[i]) { log((out[i] === 'ok' ? 'HIJAU  ' : 'KUNING ') + (i + 1) + '. ' + words[i]); st[i] = out[i]; changed = true; }
+  if (p > cur) cur = p;
+  if (changed) paint();
   if (cur >= words.length) finish();
 }
 function finish() { const k = st.filter(x => x === 'ok').length; log('SELESAI: ' + k + ' dari ' + words.length + ' kata terdengar'); stop(); say('MasyaAllah, selesai! ' + k + ' dari ' + words.length + ' kata terdengar.'); }
