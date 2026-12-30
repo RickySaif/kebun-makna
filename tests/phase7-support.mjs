@@ -1,4 +1,4 @@
-// Phase 7: support page (tiers from supporter_tiers, Trakteer link, Cendol note, your #username + copy + editor rules) and
+// Phase 7: support page (projects, username editor rules; the page itself: tests/dukung.mjs) and
 // the admin page gate (non-admin sees a refusal). Env: KM_EMAIL, KM_PASS. Reached through Profil → "Dukung Kebun Makna".
 import { BASE, newPage, close, userClient, login, openSupport, assert } from './lib.mjs';
 const c = await userClient(1);
@@ -9,10 +9,7 @@ try {
   await login(P, 1);
   await openSupport(P);
   const t = await P.locator('.dash').innerText();
-  assert(/Penanam/.test(t) && /Rp15\.000/.test(t), 'tiers listed with amounts');
-  assert(/Cendol/.test(t) && t.includes('#' + uname), 'Cendol note and the #username to paste');
-  assert(await P.locator('a[href="https://trakteer.id/nurul_bahirah"]').count() === 1, 'Trakteer button links to the live page');
-  assert(await P.locator('a', { hasText: 'Saweria' }).count() === 0, 'Saweria hidden');
+  assert(/Proyek #2/.test(t) && t.includes(uname), 'the open project and the username');
   await P.click('text=Ganti nama pengguna');
   await P.fill('.nn', 'ab');
   await P.locator('.st', { hasText: 'Belum sesuai aturan' }).waitFor({ timeout: 5000 });

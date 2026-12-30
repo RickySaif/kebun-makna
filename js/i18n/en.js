@@ -2638,5 +2638,22 @@ export default {
   "Pohon pisang di tepi sungai.": "A banana tree by the river.",
   "Pohon kelapa. Batangnya condong ke arah sungai.": "A coconut palm. Its trunk leans towards the river.",
   "Batu berlumut. Lumutnya tumbuh karena udara di sini lembap.": "A mossy rock. Moss grows because the air is damp here.",
-  "Batu pijakan untuk menyeberang. Hati-hati, licin!": "Stepping stones to cross the water. Careful, slippery!"
+  "Batu pijakan untuk menyeberang. Hati-hati, licin!": "Stepping stones to cross the water. Careful, slippery!",
+  "Gratis, dan akan selalu gratis.": "Free, and always will be.",
+  "Tidak seperti banyak aplikasi hafalan Al-Qur'an, semua isi permainan ini bisa dipakai tanpa bayar. Muslim yang tidak berbahasa Arab membutuhkan permainan ini.": "Unlike many Qur'an memorization apps, everything in this game can be used without paying. Muslims who don't speak Arabic need this game.",
+  "Karena itu, kami menggalang dana per proyek.": "That is why we raise funds project by project.",
+  "Selesai": "Done",
+  "Proyek #1": "Project #1",
+  "Proyek #2": "Project #2",
+  "Permainan Pertama yang Bisa Dimainkan": "Minimum Playable Game",
+  "Donatur: pembuatnya sendiri,": "Donors: the creators themselves,",
+  "Promosi Pertama": "The First Promotion",
+  "Donatur:": "Donors:",
+  "Anda?": "You?",
+  "Ini kesempatan amal jariyah.": "This is an amal jariyah opportunity.",
+  "Bantu kami menjalankan iklan Meta dan membuat serial video. Tujuannya menemukan pengguna pertama: orang yang merasakan kesulitan yang sama, dan mau mencoba walaupun belum ada yang membicarakannya.": "Help us run a Meta ads campaign and produce a video series, to find the early users: people who share the same pains and are eager to try even when no one talks about it yet.",
+  "Proyek ini dipantau dan diaudit sepenuhnya oleh": "This project is fully monitored and audited by",
+  "Hubungi Ricky lewat WhatsApp ▸": "Contact Ricky on WhatsApp ▸",
+  "Nama pengguna Anda:": "Your username:",
+  "3–20 huruf kecil atau angka, diawali huruf. Nama ini harus unik.": "3–20 lowercase letters or numbers, starting with a letter. The name must be unique."
 };

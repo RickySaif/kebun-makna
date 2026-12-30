@@ -5,7 +5,7 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
-## 2026-12-30 (midnight) — Prayers of the day, running, keyboard, a bigger Kampung (on the branch, not live yet; Ricky)
+## 2026-12-30 (midnight) — Prayers of the day, running, keyboard, a bigger Kampung (live on main since 2026-12-31, approved by Ricky)
 - **Prayers (`js/salat.js`, `tests/salat.mjs`):** the azan covers the screen ("Allahu Akbar… Allahu Akbar…") and the player is in the mushola praying with the others. Zuhur 12:00 and Asar 15:15: a short prayer, then back to the same spot. Magrib 18:00: nobody leaves, everybody sits in a circle and talks until Isya (12 talks, `OBROLAN`), then all walk out of the mushola (19:13). Subuh is the start of every day (not day 1, which starts at home); then all walk out together. Bedtime is 21:00 (was 22:00). The news about the plants, the gift chest and the house is told when the player first reaches the Kebun that morning.
 - **Who comes:** at first only Pak Umar and Ara; one more person with every lamp (`JAMAAH` in `js/jadwal.js`). One talk an evening while few come, two and then three when the mushola fills. Women and girls pray in a white mukena behind a screen (props `sekat`, `sajadah`) that is only there in these scenes.
 - A prayer waits while the player is in a lesson, a talk or a story. In tests `window.__salatCepat` (tests/lib.mjs) skips the waiting.
@@ -16,6 +16,7 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Father's talk** about being "soleh" (Ricky's words) is in the opening, the afternoon before the two leave for the pesantren.
 - **Family portrait** on the wall of the player's house, in all five houses (`potret()` in `js/prolog.js`): the first time the player misses them, prays (card `quran:17:24`) and promises to keep improving; later visits are three short lines (`S.potret`).
 - **More things to look at:** scarecrow, goats, pots, water jars, houses, fields, bamboo, rocks … (`ALAM` in `js/rumah.js`; a list = another line each time). A close-up of the thing stands above the words (`W.foto()`, cut from the village picture, nothing extra to download). `tests/potret.mjs`.
+- **Support page** (`#/dukung`, Ricky, 2026-12-31): badges and Trakteer are replaced by projects (#1 done, #2 the first promotion, contact by WhatsApp, audited by Avenew Foundation). Existing badges stay visible; the username editor is still on this page. `syarat.html` and `privasi.html` still describe Trakteer support. `tests/dukung.mjs`.
 - **Question for the ustaz:** is a painted family portrait with faces on the wall all right?
 - **Not tested:** a real iPhone or Android phone, a signed-in account.
 

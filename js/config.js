@@ -11,7 +11,9 @@ export const TRANSFORMERS_ESM = 'https://cdn.jsdelivr.net/npm/@huggingface/trans
 // username as #name (e.g. #saif) in the support message so the webhook can match it.
 export const SUPPORT = {
   trakteer: 'https://trakteer.id/nurul_bahirah',
-  saweria: '',
+  saweria: '', // both unused since 2026-12-31: donations go project by project, through WhatsApp
+  wa: '6289678601060',
+  audit: 'https://avenewfoundation.org/id',
 };
 
 // Recitation recognition. One model for everyone, downloaded in the background when the game opens (~140 MB, once).

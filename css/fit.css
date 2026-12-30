@@ -279,3 +279,7 @@ body.has-tabs{padding-bottom:calc(var(--tabs) + env(safe-area-inset-bottom,0px))
 .lukisan img{position:absolute;bottom:0;width:auto;height:74%;transform:translateX(-50%)}.lukisan .ayah{left:33%;height:92%}.lukisan .ibu{left:67%;height:88%}.lukisan .kamu{left:20%;height:58%}.lukisan .adik{left:80%;height:54%}
 @keyframes fotoin{from{opacity:0;transform:translateX(-50%) translateY(10px) scale(.94)}}
 @media (prefers-reduced-motion:reduce){.farmview > .dialog .foto,.farmview > .dialog .lukisan{animation:none}}
+/* support page: one card for each project */
+.proyek{position:relative}.proyek h3{margin:2px 0 8px;font-size:20px;line-height:1.25}.proyek p{margin:0 0 10px}
+.proyek .stempel{position:absolute;right:14px;top:12px;transform:rotate(8deg);border:3px solid #2E8B45;color:#2E8B45;border-radius:8px;padding:1px 10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.proyek:has(.stempel) h3{padding-right:96px}
