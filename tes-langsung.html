@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Uji coba: kata muncul saat dibaca</title>
+<!-- Test page (Ricky, 2026-12-30), not linked from the game. Hidden words of Al-Ikhlas turn green while they are read, using the
+     phone's or browser's own speech recognizer (Web Speech API). That recognizer may send the voice to Apple or Google; the page
+     itself sends and stores nothing. The game keeps using its on-device recognizer (js/recite.js). -->
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #2F4A2C; color: #2B2A26; font: 16px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 16px 14px 48px; }
+  h1 { color: #fff; font-size: 1.25rem; margin: 0 0 10px; }
+  .card { background: #FFFBEF; border: 2px solid #D9B65A; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card p { margin: 0 0 8px; }
+  #page { direction: rtl; font-family: 'Scheherazade New', serif; font-size: 34px; line-height: 1.75; text-align: center; }
+  .w { display: inline-block; margin: 2px 4px; padding: 0 5px; border-radius: 8px; border-bottom: 3px dashed #CDBB8A; color: transparent; }
+  .show .w { color: #A39A84; }
+  .w.ok { color: #14532D; background: #CDEFC2; border-color: transparent; }
+  .w.skip { color: #7A4B00; background: #FBE3A8; border-color: transparent; }
+  .n { font: 700 14px system-ui; color: #A07A1E; border: 1.5px solid #D9B65A; border-radius: 50%; display: inline-grid; place-items: center; width: 26px; height: 26px; vertical-align: middle; }
+  button { font: 700 16px system-ui; border: 0; border-radius: 12px; padding: 13px 14px; background: #EFE6CC; color: #2B2A26; }
+  button.go { width: 100%; background: #3E8E4F; color: #fff; font-size: 18px; } button.go.on { background: #C0392B; }
+  .row { display: flex; gap: 8px; margin-top: 8px; } .row button { flex: 1; font-size: 14px; padding: 11px 6px; }
+  #st { min-height: 24px; font-weight: 700; color: #fff; text-align: center; margin: 0 0 8px; }
+  #heard { direction: rtl; font-family: 'Scheherazade New', serif; font-size: 22px; min-height: 34px; }
+  pre { white-space: pre-wrap; font-size: 12px; margin: 0; max-height: 240px; overflow: auto; }
+  .small { font-size: 14px; color: #6B675C; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Uji coba: kata muncul saat dibaca</h1>
+  <div class="card" id="izin">
+    <p><b>Baca dulu, ya.</b></p>
+    <p>Halaman ini memakai pengenal suara bawaan HP atau browser. <b>Suara yang dibaca di sini bisa dikirim ke Apple atau Google</b> untuk dikenali. Kebun Makna tidak merekam dan tidak menyimpannya.</p>
+    <p>Yang dicek hanya apakah kata sudah terdengar, bukan tajwid.</p>
+    <button class="go" id="setuju">Saya mengerti, lanjut</button>
+  </div>
+  <div id="uji" hidden>
+    <div class="card" id="page"></div>
+    <p id="st" aria-live="polite">Ketuk Mulai, lalu baca Al-Ikhlas.</p>
+    <button class="go" id="go">🎤 Mulai membaca</button>
+    <div class="row"><button id="lihat">👁️ Lihat ayat</button><button id="lewat">⏭️ Lewati kata</button><button id="ulang">🔄 Ulangi</button></div>
+    <div class="card" style="margin-top:12px"><p class="small">Yang didengar HP:</p><div id="heard" translate="no"></div></div>
+    <div class="card"><p class="small">Catatan uji coba (detik sejak Mulai). Salin dan kirim ke Claude.</p><pre id="log" translate="no"></pre><div class="row"><button id="salin">📋 Salin catatan</button></div></div>
+  </div>
+</main>
+<script type="module">
+import { BY } from './js/data.js';
+import { compare, letters, weight } from './js/match.js';
+const $ = id => document.getElementById(id), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const words = [], els = [], st = []; // st: '' | 'ok' | 'skip'
+BY[112].ayat.forEach(a => { a.w.forEach(w => { const e = document.createElement('span'); e.className = 'w'; e.lang = 'ar'; e.textContent = w.ar; $('page').append(e, ' '); words.push(w.ar); els.push(e); st.push(''); });
+  const n = document.createElement('span'); n.className = 'n'; n.textContent = a.n; $('page').append(n, document.createElement('br')); });
+let cur = 0, on = false, rec = null, base = 0, t0 = 0, lines = [], empty = 0, lastText = '';
+const log = s => { lines.push((t0 ? ((performance.now() - t0) / 1000).toFixed(1).padStart(5) : '  0.0') + '  ' + s); $('log').textContent = lines.join('\n'); $('log').scrollTop = 1e6; };
+const say = s => $('st').textContent = s;
+const paint = () => els.forEach((e, i) => e.className = 'w ' + st[i]);
+
+/** heard clearly enough to be this word: at most a third of its meaning letters differ */
+const fits = (w, h) => compare(w, h).hard / weight(w) <= .34;
+const exact = (w, h) => compare(w, h).hard === 0;
+/** walk through what was heard from word p; a word that was not recognized is skipped only when the next one is clear */
+function walk(p, text) {
+  const T = text.split(/\s+/).filter(x => letters(x).length), out = [];
+  for (let i = 0; i < T.length && p < words.length; i++) {
+    const t = T[i];
+    if (fits(words[p], t)) out[p++] = 'ok';
+    else if (T[i + 1] && fits(words[p], t + T[i + 1])) { out[p++] = 'ok'; i++; }
+    else if (p + 1 < words.length && exact(words[p] + words[p + 1], t)) { out[p++] = 'ok'; out[p++] = 'ok'; }
+    else if (p + 1 < words.length && weight(words[p + 1]) > 1 && exact(words[p + 1], t) && !(p && fits(words[p - 1], t))) { out[p++] = 'skip'; out[p++] = 'ok'; }
+  }
+  return { p, out };
+}
+function hear(e) {
+  const parts = []; // Android repeats a growing text as new results: keep only the longest
+  for (const r of e.results) { const t = r[0].transcript.trim(); if (!t) continue; if (parts.length && t.startsWith(parts[parts.length - 1])) parts.pop(); parts.push(t); }
+  const text = parts.join(' '); $('heard').textContent = text;
+  if (text !== lastText) { lastText = text; log('dengar: ' + text); }
+  empty = 0;
+  const { p, out } = walk(base, text);
+  if (p > cur) {
+    for (let i = base; i < p; i++) if (out[i] && st[i] !== 'ok') { if (!st[i]) log((out[i] === 'ok' ? 'HIJAU  ' : 'KUNING ') + (i + 1) + '. ' + words[i]); st[i] = out[i]; }
+    cur = p; paint();
+  }
+  if (cur >= words.length) finish();
+}
+function finish() { const k = st.filter(x => x === 'ok').length; log('SELESAI: ' + k + ' dari ' + words.length + ' kata terdengar'); stop(); say('MasyaAllah, selesai! ' + k + ' dari ' + words.length + ' kata terdengar.'); }
+const WHY = { 'not-allowed': 'Mikrofon belum diizinkan. Izinkan mikrofon untuk halaman ini, lalu coba lagi.', 'service-not-allowed': 'Pengenal suara HP ini mati. Di iPhone: nyalakan Siri atau Dikte di Pengaturan, lalu buka halaman ini di Safari.',
+  'network': 'Pengenal suara perlu internet.', 'language-not-supported': 'Pengenal suara HP ini belum bisa bahasa Arab.', 'audio-capture': 'Mikrofon tidak ditemukan.' };
+function listen() {
+  const r = rec = new SR(); base = cur; lastText = '';
+  r.lang = 'ar-SA'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  r.onaudiostart = () => { if (r === rec) { log('mikrofon aktif'); say('🎤 Mendengarkan…'); } };
+  r.onspeechstart = () => { if (r === rec) log('suara mulai terdengar'); };
+  r.onresult = e => { if (r === rec && on) hear(e); };
+  r.onerror = e => { if (r !== rec) return; log('error: ' + e.error); if (WHY[e.error]) { stop(); say(WHY[e.error]); } };
+  r.onend = () => { if (r !== rec || !on) return; log('pengenal berhenti sendiri, dinyalakan lagi');
+    if (++empty > 5) { stop(); say('Belum ada suara yang terdengar. Ketuk Mulai lagi.'); return; } setTimeout(() => { if (on && r === rec) listen(); }, 200); };
+  try { r.start(); } catch (e) { log('gagal mulai: ' + e.name); stop(); say('Pengenal suara tidak bisa dimulai. Coba lagi.'); }
+}
+function stop() { on = false; const r = rec; rec = null; if (r) try { r.stop(); } catch (e) {} $('go').className = 'go'; $('go').textContent = cur && cur < words.length ? '🎤 Lanjut membaca' : '🎤 Mulai membaca'; }
+function reset() { stop(); cur = 0; st.fill(''); lines = []; t0 = 0; $('log').textContent = ''; $('heard').textContent = ''; paint(); $('go').textContent = '🎤 Mulai membaca'; say('Ketuk Mulai, lalu baca Al-Ikhlas.'); }
+$('go').onclick = () => {
+  if (on) { log('dihentikan'); stop(); say('Berhenti. Ketuk Lanjut untuk meneruskan.'); return; }
+  if (cur >= words.length) reset();
+  if (!t0) { t0 = performance.now(); log(navigator.userAgent); }
+  on = true; empty = 0; $('go').className = 'go on'; $('go').textContent = '⏸️ Berhenti'; say('Menyalakan mikrofon…'); listen();
+};
+$('lihat').onclick = () => { const s = $('page').classList.toggle('show'); $('lihat').textContent = s ? '🙈 Sembunyikan' : '👁️ Lihat ayat'; };
+$('lewat').onclick = () => { if (cur >= words.length) return; log('dilewati: ' + (cur + 1) + '. ' + words[cur]); st[cur++] = 'skip'; paint();
+  if (cur >= words.length) finish(); else if (on) { const r = rec; rec = null; try { r.abort(); } catch (e) {} setTimeout(() => { if (on) listen(); }, 250); } };
+$('ulang').onclick = reset;
+$('salin').onclick = async () => { try { await navigator.clipboard.writeText(lines.join('\n')); $('salin').textContent = '✓ Tersalin'; } catch (e) { getSelection().selectAllChildren($('log')); $('salin').textContent = 'Tekan lama teksnya, lalu salin'; } setTimeout(() => $('salin').textContent = '📋 Salin catatan', 2500); };
+$('setuju').onclick = () => { $('izin').hidden = true; $('uji').hidden = false; if (!SR) { $('go').disabled = true; say('Browser ini tidak punya pengenal suara. Coba Safari di iPhone atau Chrome di Android.'); } };
+</script>
+</body>
+</html>

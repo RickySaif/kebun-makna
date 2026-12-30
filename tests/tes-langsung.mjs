@@ -1,0 +1,27 @@
+// The live-word test page (tes-langsung.html) with a fake speech recognizer: words turn green in order, a wrong word does not.
+import { chromium } from 'playwright';
+const BASE = process.env.BASE || 'http://127.0.0.1:8765';
+const b = await chromium.launch({ channel: 'chrome' }), p = await b.newPage({ viewport: { width: 390, height: 844 } }), errs = [];
+p.on('pageerror', e => errs.push(e.message));
+await p.addInitScript(() => { window.webkitSpeechRecognition = window.SpeechRecognition = class { start() { window.R = this; window.N = (window.N || 0) + 1; setTimeout(() => this.onaudiostart && this.onaudiostart(), 5); } stop() {} abort() {} };
+  window.send = list => window.R.onresult({ results: list.map(t => [{ transcript: t }]) }); });
+let bad = 0; const cek = (n, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', n, ok ? '' : JSON.stringify(got) + ' ≠ ' + JSON.stringify(want)); };
+const marks = () => p.evaluate(() => [...document.querySelectorAll('.w')].map(e => e.classList.contains('ok') ? 'g' : e.classList.contains('skip') ? 'y' : '-').join(''));
+const send = l => p.evaluate(x => window.send(x), l), again = async () => { await p.click('#ulang'); await p.click('#go'); };
+await p.goto(BASE + '/tes-langsung.html'); await p.click('#setuju'); await p.click('#go');
+await send(['قل']); cek('one word', await marks(), 'g' + '-'.repeat(14));
+await send(['قل هو الله']); cek('interim text grows', await marks(), 'ggg' + '-'.repeat(12));
+await send(['قل هو الله احد الله الصمد']); cek('two ayat', await marks(), 'gggggg' + '-'.repeat(9));
+await p.evaluate(() => window.R.onend()); await p.waitForTimeout(400); cek('starts again by itself', await p.evaluate(() => window.N), 2);
+await send(['لم يلد ولم يولد']); cek('goes on after the restart', await marks(), 'gggggggggg' + '-'.repeat(5));
+await send(['لم يلد ولم يولد ولم يكن له كفوا احد']); cek('whole surah', await marks(), 'g'.repeat(15)); cek('stops at the end', await p.textContent('#go'), '🎤 Mulai membaca');
+await again(); await send(['بسم الله الرحمن الرحيم']); cek('basmalah first lights nothing', await marks(), '-'.repeat(15));
+await again(); await send(['قل', 'قل هو', 'قل هو الله', 'قل هو الله احد']); cek('Android: repeated growing results', await marks(), 'gggg' + '-'.repeat(11));
+await again(); await send(['مرحبا كيف حالك اليوم']); cek('other speech lights nothing', await marks(), '-'.repeat(15));
+await again(); await send(['قل هو الله احد الله شجرة لم يلد']); cek('a wrong word turns yellow, not green', (await marks()).slice(0, 8), 'gggggygg');
+await again(); await p.click('#lewat'); cek('skip button', await marks(), 'y' + '-'.repeat(14));
+await p.evaluate(() => { window.R.onerror({ error: 'service-not-allowed' }); }); await p.waitForTimeout(400);
+await again(); await p.evaluate(() => window.R.onerror({ error: 'not-allowed' })); cek('mic refused is explained', /belum diizinkan/.test(await p.textContent('#st')), true);
+cek('no page errors', errs, []); cek('no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth), 390);
+await again(); await send(['قل هو الله احد الله الصمد']); if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT, fullPage: true });
+await b.close(); process.exit(bad ? 1 : 0);
