@@ -121,7 +121,9 @@ export function loadModel() {
   });
   return loadingP;
 }
-/** At boot: download only (safe). */
+/** Are the recognizer's files on this device already? */
+export async function modelAda() { try { const c = await caches.open(CACHE); for (const f of FILES()) if (!(await c.match(fileURL(f)))) return false; return true; } catch (e) { return false; } }
+/** Download only (safe). */
 export function preloadModel() {
   if (!FLAGS.recitationGate) return;
   prefetchModel().catch(() => setTimeout(() => prefetchModel().catch(() => {}), 15000));
@@ -165,7 +167,7 @@ export function prepareScreen() {
       <div class="frame" style="text-align:center"><div style="font-size:44px;line-height:1">🎙️</div>
         <h2 style="margin:6px 0 4px">Menyiapkan pengenal bacaan</h2>
         <p class="small" style="margin:0 0 10px">Supaya nanti bisa berlatih membaca ayat dengan suaramu. Unduhan hanya sekali (${MODEL_SIZE}); sebaiknya pakai Wi-Fi.</p>
-        <div class="minibar" style="height:14px;background:#E8DDBF;border:3px solid var(--ink);border-radius:6px;overflow:hidden"><div class="bar" style="height:100%;width:0;background:#7CD35E;transition:width .2s"></div></div>
+        <div class="minibar" style="width:100%;box-sizing:border-box;height:14px;background:#E8DDBF;border:3px solid var(--ink);border-radius:6px;overflow:hidden"><div class="bar" style="height:100%;width:0;background:#7CD35E;transition:width .2s"></div></div>
         <p class="st" aria-live="polite" style="margin:8px 0 0"></p><div class="act"></div></div></div>`);
     const bar = v.querySelector('.bar'), st = v.querySelector('.st'), act = v.querySelector('.act');
     let finished = false;

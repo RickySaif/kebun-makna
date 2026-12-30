@@ -248,6 +248,8 @@ let bicara=null;
 function wargaTalk(p){ const a=p.warga; if(a.act==='tunduk') return dialog(null,['Mereka sedang salat. Tunggu sebentar, ya.']); if(p.kakek&&!a.ke) return kakekTalk(); if(p.no&&renoReady(p.no)) return villagerTalk(p.no); bicara=a; a.diam=performance.now()+2500; dialog(p.npc,[a.baris]); }
 /** houses, crops, … that depend on the player's progress */
 /** the cut-outs a place next door will need, to fetch them ahead (js/world.js siapkan) */
+/** what must be on the device before the game starts (js/peta.js): the places of every day, not the nature ones (Ricky, 2026-12-30) */
+export function petaInti(){ let b=[]; for(const n of ['kebun','desa','kampung']) try{ b.push(...bendaDi(n)); }catch(e){} return W.berkasDari(['kebun','desa','kampung','lahan','kades'],[...b,'crops'],isNight()?20:6+(S.min||0)/60); }
 function bendaDi(p){ return p==='kampung'?lots().map((_,i)=>{ const v=villagers()[i]; return v?`huni${i}_${Math.min(2,(S.vh||{})[v.no]||0)}`:i===villagers().length?'kavling':null; }).filter(Boolean):p==='kebun'?['rumah'+Math.min(4,S.house|0)]:p==='desa'?['makam']:p==='sungai'?[0,1,2,3,4,5].map(i=>'kincir'+i):p==='hutan'?[roofBroken()?'pondok0':'pondok1']:[]; }
 function things(){ const p=here(),out=[],box=n=>W.propBox(n),put=(name,xz,o)=>{ if(box(name)) out.push({name,x:xz[0],z:xz[1],box:box(name),...o}); };
   if(p==='kebun'){ put('rumah'+Math.min(4,S.house|0),houseXZ(),{fr:houseFr()}); if(S.chest){ const [x,z]=spotOf('peti'); put('peti',[x,z],{fr:[x-.4,x+.4,z-.3,z+.3]}); } [['boss1','perak'],['boss2',S.bestRace===1?'emas':S.bestRace===2?'perak':'perunggu'],['boss3','hijau'],['boss4','zamrud']].forEach(([b,n],i)=>{ if(S.trophies[b]){ const [x,z]=W.xz(-10.6+i*.95,-1.7+i*.62); put(n,[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); } }); }

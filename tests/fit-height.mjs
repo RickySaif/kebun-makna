@@ -32,9 +32,10 @@ for (const sz of SIZES) {
 
   await page.goto(BASE + '/');
   await page.waitForSelector('#guest'); await check('start screen');
+  await page.route('**/img/world/kebun.webp*', r => r.abort()); // the map screen with its buttons (js/peta.js)
   await page.click('#guest');
-  await page.waitForSelector('.prep .act button', { timeout: 30000 }); await check('model prep screen (offline: buttons shown)');
-  await page.click('.prep .act button:has-text("Main tanpa latihan baca")');
+  await page.waitForSelector('.prep .act button', { timeout: 30000 }); await check('map screen (failed download: buttons shown)');
+  await page.unroute('**/img/world/kebun.webp*'); await page.click('.prep .act button:has-text("Main sekarang")');
   await page.waitForSelector('#nm'); await page.waitForTimeout(300); await check('onboarding (name)');
   await page.fill('#nm', 'Amtar'); await page.click('#go'); await page.waitForTimeout(600); await check('first farm / intro');
   // give the player a finished game so every screen has its fullest content

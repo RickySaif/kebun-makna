@@ -1,5 +1,6 @@
 // main.js — boot: route between login screen, signed-in game (cloud save), trial (nothing saved), old device save.
-import { farm, onboarding, intro, introActive } from './farm.js';
+import { farm, onboarding, intro, introActive, petaInti } from './farm.js';
+import { layarPeta, sisaPeta, unduhPeta } from './peta.js';
 import { checkSurahLevels } from './progress.js';
 import { S, save, setS, fresh, normalize, setPersist, readsNext } from './state.js';
 import { $, esc, root, toast } from './ui.js';
@@ -13,7 +14,7 @@ import { eyesOff, eyesChosen, setEyesOff, gfxLite, setGfxLite } from './art.js';
 import { eyesToggle } from './avatar.js';
 import { startScreen, hasLocalSave, newPasswordScreen, rememberGuest, isRememberedGuest, ALLOW_TRIAL } from './account.js';
 import { startCloud, importLegacy, flushNow } from './cloud.js';
-import { settingsBox, preloadModel, prepareScreen } from './recite.js';
+import { settingsBox, preloadModel, prepareScreen, modelAda, model } from './recite.js';
 import { needsWhatsapp, whatsappScreen } from './whatsapp.js';
 
 /* migration for players from earlier versions (verbatim from the classic game; now run after S is chosen) */
@@ -83,9 +84,15 @@ function installChapters() {
   import('./dagang.js').then(m => m.installDagang()).catch(() => {}); // Perjalanan Dagang: after boss4 + 10 surahs, new surahs
   return import('./siram.js').then(m => m.installSiram()).catch(() => {}); // watering = reading the surah aloud (ladder 1–5) + daily village events
 }
+// Ricky, 2026-12-30: the maps of every day are downloaded before the game, the 90 MB recognizer while it is played. Once the
+// recognizer is on the device it is still built before the game, as before (an iPhone has the most memory free then).
+async function siapkanMain() { await layarPeta(petaInti()); if (readsNext() && await modelAda()) await prepareScreen(); }
+let lanjutan = false;
+/** while the game is played: the other pictures, then the recognizer */
+function unduhSambilMain() { if (lanjutan) return; lanjutan = true; setTimeout(() => sisaPeta(async () => { while (model.status === 'downloading' || model.status === 'loading') await new Promise(r => setTimeout(r, 2000)); if (window.kmJeda) await window.kmJeda; }).catch(() => {}).finally(preloadModel), 4000); }
 async function bootGame(skipModel) {
   if (!eyesChosen() && typeof S.noEyes === 'boolean') setEyesOff(S.noEyes, false); // adopt the account's choice on a new device
-  if (!skipModel && readsNext()) await prepareScreen(); // the recitation recognizer is downloaded and built before the game starts
+  if (!skipModel) { await siapkanMain(); unduhSambilMain(); }
   migrate();
   installChapters();
   if (window.kmScreen) window.kmScreen('kebun'); // anonymous step count (js/stats.js)
@@ -157,7 +164,7 @@ async function bootPlayer(p) {
     await hafalScreen(); // before the name is set: a reload here asks again and still starts with the opening
     S.name = String(p.display_name || '').slice(0, 16); S.avatar = p.avatar | 0;
     if (!eyesChosen() && typeof S.noEyes === 'boolean') setEyesOff(S.noEyes, false);
-    if (readsNext()) await prepareScreen(); // else it keeps downloading in the background, for the first surah that is read aloud
+    await siapkanMain(); unduhSambilMain();
     migrate(); await installChapters(); save();
     if (window.kmScreen) window.kmScreen('kebun'); // anonymous step count (js/stats.js)
     intro();
@@ -182,10 +189,7 @@ async function route() {
     // offline: keep a signed-in child playing from the local cache (the stored session names the user)
     if (rawUser && rawUser.id) { session.user = rawUser; p = cached && cached.id === rawUser.id ? cached : null; session.profile = p; }
   }
-  // The recitation model (~93 MB, once) starts downloading right after a successful login (Ricky), parents included,
-  // so it is ready by the first ayah. Download only: it is streamed into storage, the memory-heavy build waits for the
-  // start-up screen. Guests get it on that screen.
-  if (p) preloadModel();
+  if (p) unduhPeta(petaInti(), { sekaligus: 3 }).catch(() => {}); // the maps start right after the login, behind the next screens
   if (p && await needsWhatsapp()) { mode = 'start'; return whatsappScreen(route); } // beta: everyone leaves a WhatsApp number once
   if (h.startsWith('#/tamu') && ALLOW_TRIAL) return bootGuest(); // everyone signs in; the trial is localhost only
   const soc = h.match(/^#\/(beranda|profil|grup|kunjungi|lomba)(?:\/([^/]+))?/);

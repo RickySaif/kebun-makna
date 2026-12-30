@@ -3,6 +3,7 @@
 // Ground coordinates x,z (one unit = 80 scene pixels); on screen u = (x−z)/√2 to the right, v = (x+z)/√2 towards the viewer.
 import { person, shadow, dirOf, SW, SH, FOOT, flushPeople, giliran } from './sprite.js';
 import { t as L10 } from './i18n.js';
+import { adaPeta, ambilPeta } from './peta.js';
 const BASE = new URL('../img/world/', import.meta.url).href, Q = Math.SQRT1_2, EL = 40 * Math.PI / 180, SI = Math.sin(EL), CO = Math.cos(EL), K = 80, CELL = .5, GRID = 80, W = 2160, H = 1600, ACROSS = 10;
 export const uv = (x, z) => [(x - z) * Q, (x + z) * Q], xz = (u, v) => [(u + v) * Q, (v - u) * Q];
 /** ground point (and height) → scene pixels */
@@ -16,7 +17,7 @@ const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = (
 const bmp = async src => { if (!window.createImageBitmap) return img(src); try { return await createImageBitmap(await ambil(src)); } catch (e) {} return img(src); };
 /** the downloaded file itself, still packed (under 1 MB): coming back to a place never needs the internet again */
 const berkas = new Map(), tiba = new Set(), jalan = new Map();   // tiba: arrived; jalan: on the way, with its stop button
-function ambil(src, priority = 'auto') { let p = berkas.get(src); if (p) { berkas.delete(src); berkas.set(src, p); return p; } const stop = window.AbortController ? new AbortController() : null; p = fetch(src, { priority, signal: stop ? stop.signal : undefined }).then(r => { if (!r.ok) throw new Error('gambar: ' + src); return r.blob(); }); if (priority === 'low' && stop) jalan.set(src, stop); p.then(() => { tiba.add(src); jalan.delete(src); }, () => { if (berkas.get(src) === p) berkas.delete(src); jalan.delete(src); }); berkas.set(src, p); if (berkas.size > 60) berkas.delete(berkas.keys().next().value); return p; }
+function ambil(src, priority = 'auto') { let p = berkas.get(src); if (p) { berkas.delete(src); berkas.set(src, p); return p; } const stop = window.AbortController ? new AbortController() : null; p = ambilPeta(src, { priority, signal: priority === 'low' && stop ? stop.signal : undefined }); if (priority === 'low' && stop) jalan.set(src, stop); p.then(() => { tiba.add(src); jalan.delete(src); }, () => { if (berkas.get(src) === p) berkas.delete(src); jalan.delete(src); }); berkas.set(src, p); if (berkas.size > 60) berkas.delete(berkas.keys().next().value); return p; }
 /** the player wants a place now: downloads that were only ahead of time make room (except those of this place) */
 function minggir(file) { for (const [src, stop] of jalan) if (!src.startsWith(BASE + file + '.') && !src.startsWith(BASE + file + '_')) { jalan.delete(src); berkas.delete(src); stop.abort(); } }
 const KECIL = new Set(['desa', 'desa1', 'desa2', 'hutan', 'kades', 'kampung', 'kebun', 'lahan', 'mataair', 'mataair0', 'sungai']); // these have a small picture (img/world/kecil, 720 px wide, about 75 KB): cwebp -q 55 -resize 720 0, make it again after a new render
@@ -24,11 +25,12 @@ const kecil = (m, file, i) => KECIL.has(file) ? BASE + 'kecil/' + file + SUF[i] 
 /** fetch the places next door while the player is still here, one after the other */
 let siap = 0;
 export async function siapkan(names, benda = () => [], dulu = false) { if (dulu && names[0]) minggir(fileOf(names[0])); const my = ticket, c = navigator.connection, urut = ++siap, lama = () => my !== ticket || urut !== siap; if (!window.createImageBitmap || c && c.saveData) return;
-  for (const n of names) { try { const file = fileOf(n), m = made[file] || (made[file] = await json(file)), q = kecil(m, file, m.tetap ? 0 : cahaya()[0]); if (lama()) return; metas[n] = metas[n] || m; if (q) await ambil(q); } catch (e) {} if (lama()) return; } // first the small pictures of all of them
+  for (const n of names) { try { const file = fileOf(n), m = made[file] || (made[file] = await json(file)), q = kecil(m, file, m.tetap ? 0 : cahaya()[0]); if (lama()) return; metas[n] = metas[n] || m; if (q && !await adaPeta(BASE + file + SUF[m.tetap ? 0 : cahaya()[0]] + '.webp')) await ambil(q); } catch (e) {} if (lama()) return; } // first the small pictures of all of them
   for (const n of names) { try { const file = fileOf(n), m = made[file] || (made[file] = await json(file)); if (lama()) return; metas[n] = metas[n] || m; if (!idsOf.has(file)) await ambil(BASE + file + '.ids.png', 'low'); if (lama()) return; await ambil(BASE + file + SUF[m.inside || m.tetap ? 0 : cahaya()[0]] + '.webp', 'low'); if (lama()) return; await Promise.all(benda(n).map(b => ambil(BASE + b + SUF[m.inside || m.tetap ? 0 : cahaya()[0]] + '.webp', 'low').catch(() => {}))); } catch (e) {} if (lama()) return; } }
 const lepas = x => { if (x && x.close) setTimeout(() => x.close(), 1500); };
 const metas = {}; let propMeta = null; const props = new Map();
-const json = async n => (await (await fetch(BASE + n + '.json')).json());
+const json = async n => JSON.parse(await (await ambilPeta(BASE + n + '.json')).text());
+const imgPeta = async src => { const u = URL.createObjectURL(await ambilPeta(src)); try { return await img(u); } finally { setTimeout(() => URL.revokeObjectURL(u), 5000); } };
 export const meta = n => metas[n];
 export let place = null;                                   // the place on screen: {name, bg, ids, m}
 /** which picture a place uses now (desa → desa1 once the mushola is being repaired); set by farm.js */
@@ -36,13 +38,13 @@ let fileOf = n => n; export const setFiles = f => { fileOf = f; }; const made = 
 const idsOf = new Map();                                    // file → its object map, for the last three places: unpacking one takes a phone a good part of a second
 async function load(name) {
   const file = fileOf(name); minggir(file); const old = idsOf.get(file), m = made[file] || await json(file); made[file] = m; metas[name] = m; const first = m.inside || m.tetap ? 0 : cahaya()[0];
-  const p = { name, file, m, ids: old || null, sun: {}, mati: false }, src = BASE + file + SUF[first] + '.webp', q = tiba.has(src) ? null : kecil(m, file, first), props = propMeta || json('props').then(x => { propMeta = x; });
+  const p = { name, file, m, ids: old || null, sun: {}, mati: false }, src = BASE + file + SUF[first] + '.webp', q = tiba.has(src) || await adaPeta(src) ? null : kecil(m, file, first), props = propMeta || json('props').then(x => { propMeta = x; });
   jalan.delete(src); jalan.delete(BASE + file + '.ids.png'); // wanted now: nobody may stop these
   const penuh = bmp(src).catch(() => bmp(BASE + file + '.webp')), peta = old ? null : bmp(BASE + file + '.ids.png').then(id => { if (!p.mati) pakaiPeta(p, id); lepas(id); });
   // a slow connection: the small picture first, the sharp one and the map of the objects slip in when they arrive
   const lebih = penuh.then(x => { if (p.mati) return lepas(x); lepas(p.sun[first]); p.sun[first] = x; });
   window.kmJeda = Promise.race([Promise.allSettled([lebih, peta]), new Promise(r => setTimeout(r, 15000))]); // the recognizer's big download waits (js/recite.js)
-  if (q) { const cepat = bmp(q).then(x => { if (p.sun[first] || p.mati) return lepas(x); p.sun[first] = x; }); lebih.catch(() => {}); if (peta) peta.catch(() => {}); await Promise.any([lebih, cepat]); if (peta && tiba.has(BASE + file + '.ids.png')) await peta.catch(() => {}); }
+  if (q) { const cepat = bmp(q).then(x => { if (p.sun[first] || p.mati) return lepas(x); p.sun[first] = x; }); lebih.catch(() => {}); if (peta) peta.catch(() => {}); await Promise.any([lebih, cepat]); if (peta && (tiba.has(BASE + file + '.ids.png') || await adaPeta(BASE + file + '.ids.png'))) await peta.catch(() => {}); }
   else await Promise.all([lebih, peta]);
   await props; return p;
 }
@@ -55,6 +57,8 @@ function pakaiPeta(p, id) { const c = document.createElement('canvas'); c.width 
 const SUF = ['', '_siang', '_sore']; let hour = 6; export const setHour = h => { hour = h; };
 /** [light now, next light, how far 0..1] */
 export function light(h = hour) { return place && (place.m.inside || place.m.tetap) ? [0, 0, 0] : cahaya(h); }
+/** files of these places (and cut-outs) in the light of hour h, for js/peta.js */
+export const berkasDari = (names, benda, h) => { const [a, b, t] = cahaya(h), s = t > .01 && a !== b ? [SUF[a], SUF[b]] : [SUF[a]]; return ['props.json', ...names.map(fileOf).flatMap(f => [f + '.json', f + '.ids.png', ...s.map(x => f + x + '.webp')]), ...benda.flatMap(n => s.map(x => n + x + '.webp'))]; };
 function cahaya(h = hour) { return h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) / 4] : h < 13 ? [1, 1, 0] : h < 16.5 ? [1, 2, (h - 13) / 3.5] : [2, 2, 0]; }
 /** the place's picture in light i; asks for it when missing and gives the nearest one meanwhile */
 function sunBg(p, i) { const s = p.sun; if (s[i] === undefined) { s[i] = null; bmp(BASE + p.file + SUF[i] + '.webp').then(x => { if (p !== place) { s[i] = false; return lepas(x); } s[i] = x; const keep = light(); for (const k of [0, 1, 2]) if (!keep.slice(0, 2).includes(k) && k !== i && s[k]) { lepas(s[k]); delete s[k]; } }).catch(() => { s[i] = false; }); } return s[i] || null; }
@@ -62,7 +66,7 @@ let ticket = 0;
 /** Load a place and make it current (tunggu: not before this promise, the fade over the old place). Returns false when a newer request overtook this one. */
 export async function enter(name, tunggu) { const my = ++ticket; if (place && place.name === name && place.file === fileOf(name)) return true; const p = await load(name); if (tunggu) await tunggu; if (my !== ticket) { p.mati = true; Object.values(p.sun).forEach(lepas); return false; } if (place) { place.mati = true; Object.values(place.sun).forEach(lepas); } for (const [k, x] of props) if (x && x.close) { lepas(x); props.delete(k); } place = p; masks.clear(); kept.clear(); diam.clear(); view.snap = true; return true; }
 /** a cut-out (house, crop, …); null while it is still loading */
-export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); (name.startsWith('crops') ? img : bmp)(BASE + name + '.webp').then(i => { props.set(name, i); for (const k of masks.keys()) if (k.startsWith(name + '|')) masks.delete(k); }).catch(() => { if (!/_(siang|sore)$/.test(name)) setTimeout(() => props.delete(name), 4000); }); return null; }
+export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); (name.startsWith('crops') ? imgPeta : bmp)(BASE + name + '.webp').then(i => { props.set(name, i); for (const k of masks.keys()) if (k.startsWith(name + '|')) masks.delete(k); }).catch(() => { if (!/_(siang|sore)$/.test(name)) setTimeout(() => props.delete(name), 4000); }); return null; }
 /** load these cut-outs before the place is shown (at most `max` ms, so a slow connection never locks the player out) */
 export const ready = (names, max = 2500) => { const first = SUF[light()[0]]; names.forEach(n => prop(n + first)); return new Promise(ok => { const t0 = performance.now(), look = () => names.every(n => props.get(n + first) !== null) || performance.now() - t0 > max ? ok() : setTimeout(look, 40); look(); }); };
 export const propBox = name => propMeta && propMeta[name]; export const cropRow = k => propMeta && propMeta.crops ? propMeta.crops.indexOf(k) : -1;
