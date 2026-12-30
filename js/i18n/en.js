@@ -988,6 +988,7 @@ export default {
  "Tuas: geser untuk berjalan, ketuk untuk melakukan sesuatu": "Stick: drag to walk, tap to do something",
  "Toko": "Shop", "Buka": "Open", "Lihat": "Look",
  "Tuas jalan": "Walking stick control", "Geser untuk berjalan, ketuk untuk bicara atau memakai benda di depanmu. Mengetuk peta tetap bisa.": "Drag to walk, tap to talk or use what is in front of you. Tapping the map still works.",
+ "Tahan tuas 2 detik sampai bergoyang, lalu geser ke tempat yang nyaman.": "Hold the stick for 2 seconds until it wobbles, then drag it to a comfortable place.",
  "Kiri": "Left", "Kanan": "Right", "Tanpa tuas": "No stick", "Bicara": "Talk", "Petak": "Plot", "Ketuk": "Knock", "Sumur": "Well", "Lanjut": "Next",
  "Suara latar": "Background sound", "Pilih suara latar": "Choose the background sound", "Bisa diganti kapan saja di ⚙.": "You can change it any time in ⚙.", "Suara latar menyala": "Background sound on",
  "Musik dan suara alam": "Music and nature sounds", "Musik tenang, burung, angin, dan air.": "Calm music, birds, wind and water.", "Suara alam saja": "Nature sounds only", "Tanpa alat musik sama sekali, juga pada bunyi efek.": "No musical instruments at all, in the sound effects too.",

@@ -257,3 +257,8 @@ body{margin:0}
 .tuas.ada .tn{background:rgba(255,214,107,.92);border-color:#2B1D12}.tuas.pegang{background:rgba(255,246,222,.32)}.tuas.pegang .tn{background:rgba(255,246,222,.85)}/* sound and stick choices */
 .latarpilih{display:grid;gap:8px}.latarpilih button{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:3px solid var(--ink);border-radius:10px;background:#FFF8E6;font:inherit;color:inherit;cursor:pointer}.latarpilih button.on{background:#CDEBB0}.latarpilih .li{font-size:26px}.latarpilih b,.latarpilih small{display:block}.latarpilih small{font-size:13px;margin-top:2px}
 .pilih3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pilih3 .btn{padding-inline:4px}.pilih3 .btn.on{background:#CDEBB0}
+/* held for 2 seconds: the stick wobbles and can be dragged to another place */
+.tuas.pindah{animation:goyang .28s linear infinite;border-color:#F4B400;border-style:dashed;background:rgba(255,214,107,.45)!important;z-index:5}
+.tuas.pindah .tn b,.tuas.pindah .tn i{display:none}.tuas.pindah .tn::before{content:'✥';font-size:30px}
+@keyframes goyang{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.tuas.pindah{animation:none}}

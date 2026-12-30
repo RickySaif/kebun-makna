@@ -161,7 +161,7 @@ export async function travel(to,pos,quiet){
   const f=here()===to?null:$(`<div class="placefade${quiet?' on':''}"><b>${esc(L10(NAMES[to]))}</b></div>`); if(f){ document.body.append(f); requestAnimationFrame(()=>f.classList.add('on')); }
   let ok=true; try{ ok=await W.enter(to,f&&!quiet?new Promise(r=>setTimeout(r,230)):null); }catch(e){ ok=false; toast('Tempat ini belum bisa dimuat. Cek internet, lalu coba lagi.'); if(!W.place&&to!=='kebun'){ if(f) f.remove(); return travel('kebun',null,true); } }
   if(ok){ let p=pos; if(typeof pos==='string'||!pos){ const ex=typeof pos==='string'&&W.meta(to).exits.find(e=>e.to===pos); if(ex&&ex.out) p=W.xz(...ex.out); else if(ex){ const [u,v]=ex.at,d=Math.hypot(u,v),k=(d-2.6)/d; p=W.xz(u*k,v*k); } else p=to==='kebun'?doorXZ():spotOf(Object.keys(W.meta(to).spots)[0],to); }
-    await W.ready([...new Set(things().filter(s=>s.name!=='crops').map(s=>s.name))]); placeSolid(); const c=W.near(p[0],p[1])||W.near(0,0); me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; me.path=[]; me.onArrive=null; sawExit=typeof pos==='string'&&W.meta(to).exits.find(e=>!e.door&&Math.hypot(me.x-W.xz(...e.at)[0],me.z-W.xz(...e.at)[1])<ZONA)||null; W.view.snap=true; readyT=performance.now();
+    await W.ready([...new Set(things().filter(s=>s.name!=='crops').map(s=>s.name))]); placeSolid(); const c=W.near(p[0],p[1])||W.near(0,0); me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; me.path=[]; me.onArrive=null; baruKeluar=typeof pos==='string'&&W.meta(to).exits.find(e=>e.door&&e.to===pos)||null; sawExit=typeof pos==='string'&&W.meta(to).exits.find(e=>!e.door&&Math.hypot(me.x-W.xz(...e.at)[0],me.z-W.xz(...e.at)[1])<ZONA)||null; W.view.snap=true; readyT=performance.now();
     if(!visiting&&!stageCast){ S.at={s:to,x:me.x,z:me.z}; save(); } walkers=[]; const el=document.getElementById('plc'); if(el) el.textContent=L10(NAMES[to]); W.fit(); if(!dlgBusy&&!introActive&&cv&&document.getElementById('dlg')) idleDialog();
     hangatkan(lookOf(S.avatar)); menuju=''; if(!visiting) setTimeout(()=>{ if(here()===to&&!stageCast&&!menuju) W.siapkan(tetangga(),bendaDi); if(to==='desa') fetch(new URL('../img/niaga/kecil/desa.webp',import.meta.url)).catch(()=>{}); },1000);
     warmFaces(); clearTimeout(stepT); stepT=setTimeout(()=>{ stepEvents(); fixNews(); },500); if(guiding) setTimeout(()=>{ if(guiding&&here()===to&&!stageCast) guide(); },350); }
@@ -387,10 +387,17 @@ const canSteer=()=>!!document.getElementById('farm')&&!paused()&&!stageCast&&!!h
 let tuasJalan=false, depanT=0, depanO=null;
 function kemudi(){ const on=arah.m>.22; if(!on){ if(tuasJalan){ tuasJalan=false; if(!me.onArrive) me.path=[]; if(!visiting&&canSteer()){ S.at={s:here(),x:me.x,z:me.z}; save(); } } return; }
   if(!canSteer()){ lepasTuas(); tuasJalan=false; return; } guiding=false; tuasJalan=true; me.onArrive=null; const {u,v}=arah;
-  if(v<-.8){ const ex=W.place.m.exits.find(k=>{ const [x,z]=W.xz(...k.at); return k.door&&openTo(k)&&Math.hypot(me.x-x,me.z-z)<.8; }); if(ex&&!visiting){ lepasTuas(); tuasJalan=false; me.path=[]; return enterDoor(ex); } }
+  const masuk=ex=>{ lepasTuas(); tuasJalan=false; me.path=[]; enterDoor(ex); }, pintu=!visiting&&pintuArah(u,v); if(pintu) return masuk(pintu);
   const [x,z]=W.xz(u,v), bebas=(a,b)=>W.near(me.x+a,me.z+b,0), L=.42, c=Math.SQRT1_2, coba=[[x,z],[c*(x-z),c*(x+z)],[c*(x+z),c*(z-x)],[Math.sign(x),0],[0,Math.sign(z)]]; // straight on, else up to 45° aside, else along the wall
   for(const [a,b] of coba){ if(a*x+b*z<.3) continue; if(bebas(a*.16,b*.16)&&bebas(a*L,b*L)){ me.path=[[me.x+a*L,me.z+b*L]]; return; } }
+  let pilih=null,nilai=.35; const [ci,cj]=[Math.round(me.x*2+39.5),Math.round(me.z*2+39.5)]; for(let i=ci-1;i<=ci+1;i++) for(let j=cj-1;j<=cj+1;j++){ if(!W.free(i,j)) continue; const a=(i-39.5)*.5-me.x,b=(j-39.5)*.5-me.z,d=Math.hypot(a,b); if(d<.2||d>.8) continue; const s=(a*x+b*z)/d; if(s>nilai&&(W.free(i,cj)||W.free(ci,j))){ nilai=s; pilih=[me.x+a,me.z+b]; } } // a narrow gap: to the middle of the next free spot on that side
+  if(pilih){ me.path=[pilih]; return; }
+  const ex=!visiting&&v<-.8&&pintuArah(u,v,true); if(ex) return masuk(ex);
   me.path=[]; me.dir=dirOf(u,v); }
+/** the door the player walks into: near it and heading for it (mentok: nothing else is that way, so any near door counts). The door just come out of
+    waits until the player has stepped away, so walking on never leads straight back in */
+let baruKeluar=null;
+function pintuArah(u,v,mentok){ const l=Math.hypot(u,v)||1; for(const k of W.place.m.exits){ if(!k.door||!openTo(k)) continue; const [x,z]=W.xz(...k.at),d=Math.hypot(me.x-x,me.z-z); if(baruKeluar===k){ if(d<1.3) continue; baruKeluar=null; } if(d>=.8||v>=0) continue; const [a,b]=W.uv(x-me.x,z-me.z); if(mentok||d<.2||(a*u+b*v)/(d*l)>.8) return k; } return null; }
 const ARAH8=d=>{ const a=d*Math.PI/4; return [-Math.sin(a),Math.cos(a)]; };
 const NAMA_AKSI={person:['💬','Bicara'],plot:['🌱','Petak'],exit:['🚪','Masuk'],house:['🚪','Masuk'],villager:['🚪','Ketuk'],bed:['🛏️','Tidur'],shop:['🛒','Toko'],well:['💧','Sumur'],chest:['🎁','Buka'],lot:['🏡','Lihat']};
 /** the person or thing right in front of the player, found the same way as under a finger */
@@ -403,10 +410,11 @@ function lihatDepan(t){ if(!adaTuas()||t-depanT<220) return; depanT=t; const tu=
 function aksiTuas(){ if(stageCast||dlgBusy){ if(!lanjutkan(document.getElementById('dlg'))) sfx.step(); return; } const o=didepan(); if(!o){ sfx.step(); return; } lakukan(o); }
 function lakukan(o){ guiding=false; selPlot=o.type==='plot'?o.i:-1; if(o.p&&o.p.warga) o.p.warga.diam=performance.now()+6000; if(!o.goals.length) return; walkTo(o.goals,()=>{ if(o.p){ const [du,dv]=W.uv(o.p.x-me.x,o.p.z-me.z); me.dir=dirOf(du,dv); } interact(o); }); }
 function steer(){ kemudi(); if(!held.size) return; if(!canSteer()){ held.clear(); return; } let u=0,v=0; held.forEach(k=>{ u+=ARROW[k][0]; v+=ARROW[k][1]; }); const way=u+','+v; if(!u&&!v) return;
-  if(v<0&&!u){ const ex=W.place.m.exits.find(k=>{ const [x,z]=W.xz(...k.at); return k.door&&openTo(k)&&Math.hypot(me.x-x,me.z-z)<.8; }); if(ex){ held.clear(); return enterDoor(ex); } }
+  if(v<0){ const ex=pintuArah(u,v); if(ex){ held.clear(); return enterDoor(ex); } }
   const turn=way!==steered, end=me.path[me.path.length-1]; if(!turn&&end&&(me.path.length>1||Math.hypot(end[0]-me.x,end[1]-me.z)>.2)) return;   // the next step is added just before this one ends
-  const from=turn||!end?[me.x,me.z]:end, tries=u&&v?[[u*.7,v*.7],[u,0],[0,v]]:[[u,v]];
-  for(const [a,b] of tries) for(const k of [.75,.45]){ const [x,z]=W.xz(a*k,b*k),c=W.near(from[0]+x,from[1]+z,k<.5?1:0); if(!c) continue; const p=W.route(from[0],from[1],[c]); if(!p||p.length>2) continue; const l=p[p.length-1],[du,dv]=W.uv(l[0]-from[0],l[1]-from[1]); if(du*a+dv*b<.15) continue; me.path=turn||!end?p:[...me.path,...p]; me.onArrive=null; steered=way; return; } }
+  const from=turn||!end?[me.x,me.z]:end, tries=u&&v?[[u*.7,v*.7],[u,0],[0,v]]:u?[[u,0],[u*.7,-.7],[u*.7,.7]]:[[0,v],[-.7,v*.7],[.7,v*.7]];
+  for(const [a,b] of tries) for(const k of [.75,.45]){ const [x,z]=W.xz(a*k,b*k),c=W.near(from[0]+x,from[1]+z,k<.5?1:0); if(!c) continue; const p=W.route(from[0],from[1],[c]); if(!p||p.length>2) continue; const l=p[p.length-1],[du,dv]=W.uv(l[0]-from[0],l[1]-from[1]); if(du*a+dv*b<.15) continue; me.path=turn||!end?p:[...me.path,...p]; me.onArrive=null; steered=way; return; }
+  if(v<0&&!end){ const ex=pintuArah(u,v,true); if(ex){ held.clear(); enterDoor(ex); } } }
 window.addEventListener('keydown',e=>{ if(!ARROW[e.key]||!canSteer()||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||'')) return; e.preventDefault(); if(held.has(e.key)) return; held.add(e.key); guiding=false; steered=''; steer(); });
 window.addEventListener('keyup',e=>{ if(!held.delete(e.key)) return; steered=''; if(!held.size&&!me.path.length&&!visiting&&canSteer()){ S.at={s:here(),x:me.x,z:me.z}; save(); } }); window.addEventListener('blur',()=>held.clear());
 const goHome=()=>{ if(here()==='kebun') walkTo(ptGoal(...doorXZ()),house); else travel('kebun',null).then(house); };
