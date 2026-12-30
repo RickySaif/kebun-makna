@@ -15,10 +15,17 @@ const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = (
 /** a picture that is unpacked beside the main thread, so its first drawing does not stop the game; it holds memory until lepas() */
 const bmp = async src => { if (!window.createImageBitmap) return img(src); try { return await createImageBitmap(await ambil(src)); } catch (e) {} return img(src); };
 /** the downloaded file itself, still packed (under 1 MB): coming back to a place never needs the internet again */
-const berkas = new Map();
-function ambil(src, priority = 'auto') { let p = berkas.get(src); if (p) { berkas.delete(src); berkas.set(src, p); return p; } p = fetch(src, { priority }).then(r => { if (!r.ok) throw new Error('gambar: ' + src); return r.blob(); }); p.catch(() => berkas.delete(src)); berkas.set(src, p); if (berkas.size > 60) berkas.delete(berkas.keys().next().value); return p; }
+const berkas = new Map(), tiba = new Set(), jalan = new Map();   // tiba: arrived; jalan: on the way, with its stop button
+function ambil(src, priority = 'auto') { let p = berkas.get(src); if (p) { berkas.delete(src); berkas.set(src, p); return p; } const stop = window.AbortController ? new AbortController() : null; p = fetch(src, { priority, signal: stop ? stop.signal : undefined }).then(r => { if (!r.ok) throw new Error('gambar: ' + src); return r.blob(); }); if (priority === 'low' && stop) jalan.set(src, stop); p.then(() => { tiba.add(src); jalan.delete(src); }, () => { if (berkas.get(src) === p) berkas.delete(src); jalan.delete(src); }); berkas.set(src, p); if (berkas.size > 60) berkas.delete(berkas.keys().next().value); return p; }
+/** the player wants a place now: downloads that were only ahead of time make room (except those of this place) */
+function minggir(file) { for (const [src, stop] of jalan) if (!src.startsWith(BASE + file + '.') && !src.startsWith(BASE + file + '_')) { jalan.delete(src); berkas.delete(src); stop.abort(); } }
+const KECIL = new Set(['desa', 'desa1', 'desa2', 'hutan', 'kades', 'kampung', 'kebun', 'lahan', 'mataair', 'mataair0', 'sungai']); // these have a small picture (img/world/kecil, 720 px wide, about 75 KB): cwebp -q 55 -resize 720 0, make it again after a new render
+const kecil = (m, file, i) => KECIL.has(file) ? BASE + 'kecil/' + file + SUF[i] + '.webp' : null;
 /** fetch the places next door while the player is still here, one after the other */
-export async function siapkan(names, benda = () => []) { const my = ticket, c = navigator.connection; if (!window.createImageBitmap || c && c.saveData) return; for (const n of names) { try { const file = fileOf(n), m = made[file] || (made[file] = await json(file)); if (my !== ticket) return; metas[n] = metas[n] || m; if (!idsOf.has(file)) await ambil(BASE + file + '.ids.png', 'low'); if (my !== ticket) return; await ambil(BASE + file + SUF[m.inside || m.tetap ? 0 : cahaya()[0]] + '.webp', 'low'); if (my !== ticket) return; await Promise.all(benda(n).map(b => ambil(BASE + b + SUF[m.inside || m.tetap ? 0 : cahaya()[0]] + '.webp', 'low').catch(() => {}))); } catch (e) {} if (my !== ticket) return; } }
+let siap = 0;
+export async function siapkan(names, benda = () => [], dulu = false) { if (dulu && names[0]) minggir(fileOf(names[0])); const my = ticket, c = navigator.connection, urut = ++siap, lama = () => my !== ticket || urut !== siap; if (!window.createImageBitmap || c && c.saveData) return;
+  for (const n of names) { try { const file = fileOf(n), m = made[file] || (made[file] = await json(file)), q = kecil(m, file, m.tetap ? 0 : cahaya()[0]); if (lama()) return; metas[n] = metas[n] || m; if (q) await ambil(q); } catch (e) {} if (lama()) return; } // first the small pictures of all of them
+  for (const n of names) { try { const file = fileOf(n), m = made[file] || (made[file] = await json(file)); if (lama()) return; metas[n] = metas[n] || m; if (!idsOf.has(file)) await ambil(BASE + file + '.ids.png', 'low'); if (lama()) return; await ambil(BASE + file + SUF[m.inside || m.tetap ? 0 : cahaya()[0]] + '.webp', 'low'); if (lama()) return; await Promise.all(benda(n).map(b => ambil(BASE + b + SUF[m.inside || m.tetap ? 0 : cahaya()[0]] + '.webp', 'low').catch(() => {}))); } catch (e) {} if (lama()) return; } }
 const lepas = x => { if (x && x.close) setTimeout(() => x.close(), 1500); };
 const metas = {}; let propMeta = null; const props = new Map();
 const json = async n => (await (await fetch(BASE + n + '.json')).json());
@@ -28,11 +35,20 @@ export let place = null;                                   // the place on scree
 let fileOf = n => n; export const setFiles = f => { fileOf = f; }; const made = {};
 const idsOf = new Map();                                    // file → its object map, for the last three places: unpacking one takes a phone a good part of a second
 async function load(name) {
-  const file = fileOf(name), old = idsOf.get(file), m = made[file] || await json(file); made[file] = m; metas[name] = m; const first = m.inside || m.tetap ? 0 : cahaya()[0], [bg, id] = await Promise.all([bmp(BASE + file + SUF[first] + '.webp').catch(() => bmp(BASE + file + '.webp')), old ? null : bmp(BASE + file + '.ids.png'), propMeta || json('props').then(p => { propMeta = p; })]);
-  let ids = old; if (!ids) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data; ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; lepas(id); } // give the memory back at once (iPhone)
-  idsOf.delete(file); idsOf.set(file, ids); if (idsOf.size > 3) idsOf.delete(idsOf.keys().next().value);
-  return { name, file, m, ids, sun: { [first]: bg } };
+  const file = fileOf(name); minggir(file); const old = idsOf.get(file), m = made[file] || await json(file); made[file] = m; metas[name] = m; const first = m.inside || m.tetap ? 0 : cahaya()[0];
+  const p = { name, file, m, ids: old || null, sun: {}, mati: false }, src = BASE + file + SUF[first] + '.webp', q = tiba.has(src) ? null : kecil(m, file, first), props = propMeta || json('props').then(x => { propMeta = x; });
+  jalan.delete(src); jalan.delete(BASE + file + '.ids.png'); // wanted now: nobody may stop these
+  const penuh = bmp(src).catch(() => bmp(BASE + file + '.webp')), peta = old ? null : bmp(BASE + file + '.ids.png').then(id => { if (!p.mati) pakaiPeta(p, id); lepas(id); });
+  // a slow connection: the small picture first, the sharp one and the map of the objects slip in when they arrive
+  const lebih = penuh.then(x => { if (p.mati) return lepas(x); lepas(p.sun[first]); p.sun[first] = x; });
+  window.kmJeda = Promise.race([Promise.allSettled([lebih, peta]), new Promise(r => setTimeout(r, 15000))]); // the recognizer's big download waits (js/recite.js)
+  if (q) { const cepat = bmp(q).then(x => { if (p.sun[first] || p.mati) return lepas(x); p.sun[first] = x; }); lebih.catch(() => {}); if (peta) peta.catch(() => {}); await Promise.any([lebih, cepat]); if (peta && tiba.has(BASE + file + '.ids.png')) await peta.catch(() => {}); }
+  else await Promise.all([lebih, peta]);
+  await props; return p;
 }
+/** which object is on which pixel */
+function pakaiPeta(p, id) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data, ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; // give the memory back at once (iPhone)
+  p.ids = ids; idsOf.delete(p.file); idsOf.set(p.file, ids); if (idsOf.size > 3) idsOf.delete(idsOf.keys().next().value); if (p === place) { masks.clear(); diam.clear(); } }
 /* ---------- the sun moves ----------
    Every picture exists in three lights: morning (shadows to the right), midday (short) and afternoon (to the left, warmer).
    In between, the next one is blended over the last, so shadows wander with the village clock. */
@@ -44,7 +60,7 @@ function cahaya(h = hour) { return h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) 
 function sunBg(p, i) { const s = p.sun; if (s[i] === undefined) { s[i] = null; bmp(BASE + p.file + SUF[i] + '.webp').then(x => { if (p !== place) { s[i] = false; return lepas(x); } s[i] = x; const keep = light(); for (const k of [0, 1, 2]) if (!keep.slice(0, 2).includes(k) && k !== i && s[k]) { lepas(s[k]); delete s[k]; } }).catch(() => { s[i] = false; }); } return s[i] || null; }
 let ticket = 0;
 /** Load a place and make it current (tunggu: not before this promise, the fade over the old place). Returns false when a newer request overtook this one. */
-export async function enter(name, tunggu) { const my = ++ticket; if (place && place.name === name && place.file === fileOf(name)) return true; const p = await load(name); if (tunggu) await tunggu; if (my !== ticket) { Object.values(p.sun).forEach(lepas); return false; } if (place) Object.values(place.sun).forEach(lepas); for (const [k, x] of props) if (x && x.close) { lepas(x); props.delete(k); } place = p; masks.clear(); kept.clear(); diam.clear(); view.snap = true; return true; }
+export async function enter(name, tunggu) { const my = ++ticket; if (place && place.name === name && place.file === fileOf(name)) return true; const p = await load(name); if (tunggu) await tunggu; if (my !== ticket) { p.mati = true; Object.values(p.sun).forEach(lepas); return false; } if (place) { place.mati = true; Object.values(place.sun).forEach(lepas); } for (const [k, x] of props) if (x && x.close) { lepas(x); props.delete(k); } place = p; masks.clear(); kept.clear(); diam.clear(); view.snap = true; return true; }
 /** a cut-out (house, crop, …); null while it is still loading */
 export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); (name.startsWith('crops') ? img : bmp)(BASE + name + '.webp').then(i => { props.set(name, i); for (const k of masks.keys()) if (k.startsWith(name + '|')) masks.delete(k); }).catch(() => { if (!/_(siang|sore)$/.test(name)) setTimeout(() => props.delete(name), 4000); }); return null; }
 /** load these cut-outs before the place is shown (at most `max` ms, so a slow connection never locks the player out) */
@@ -90,7 +106,7 @@ function aim(X, Y) { const now = performance.now(), e = view.snap ? 1 : Math.min
   view.raised += (view.raise / view.z - view.raised) * e; view.at = now; view.bottom += (view.base - view.bottom) * e; const open = view.h - view.top - view.bottom - view.raised, x = Math.max(0, Math.min(W - view.w, X - view.w / 2)); let y = Math.max(-view.top * .35, Math.min(H - view.h + view.bottom, Y - 60 - view.top - open / 2)); const under = Math.max(0, Y + 26 - y - (view.h - view.cover)); view.lift += (under - view.lift) * e; if (view.snap) { view.x = x; view.y = y + view.lift; } else { const k = Math.min(1, e * 1.6); view.x += (x - view.x) * k; view.y += (y + view.lift - view.y) * k; } view.snap = false; }
 export const toScreen = (x, z, y = 0) => { const r = cv.getBoundingClientRect(), [X, Y] = px(x, z, y); return [r.left + (X - view.x) * view.z, r.top + (Y - view.y) * view.z]; };
 /** what is under a tap: scene pixel, ground point and the name of the painted object there */
-export function under(e) { const r = cv.getBoundingClientRect(), X = (e.clientX - r.left) / view.z + view.x, Y = (e.clientY - r.top) / view.z + view.y, id = X >= 0 && Y >= 0 && X < W && Y < H ? place.ids[(Y | 0) * W + (X | 0)] : 0; return { X, Y, at: unpx(X, Y), obj: id ? place.m.objs[id - 1] : null }; }
+export function under(e) { const r = cv.getBoundingClientRect(), X = (e.clientX - r.left) / view.z + view.x, Y = (e.clientY - r.top) / view.z + view.y, id = place.ids && X >= 0 && Y >= 0 && X < W && Y < H ? place.ids[(Y | 0) * W + (X | 0)] : 0; return { X, Y, at: unpx(X, Y), obj: id ? place.m.objs[id - 1] : null }; }
 
 /* ---------- who is in front ---------- */
 const inFront = (x, z, f) => { const a = f[1] - f[0], b = f[3] - f[2]; return a < 1.3 && b < 1.3 ? x + z >= (f[0] + f[1] + f[2] + f[3]) / 2 : x >= f[1] - .12 || z >= f[3] - .12; };
@@ -98,7 +114,7 @@ const tmp = document.createElement('canvas'), masks = new Map();
 /** erase from g (a w×h picture whose corner is scene pixel X0,Y0) whatever painted object stands in front of the ground point */
 const diam = new Map();                                     // the cut of somebody who stands still: null = nothing in front
 function potong(g, X0, Y0, w, h, front, key) { let c = diam.get(key); if (c === undefined) { const t = eraseIds(null, X0, Y0, w, h, front); c = null; if (t) { c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(t, 0, 0); } if (diam.size > 40) diam.delete(diam.keys().next().value); diam.set(key, c); } if (c) { g.globalCompositeOperation = 'destination-out'; g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-over'; } }
-function eraseIds(g, X0, Y0, w, h, front) { const { ids, m } = place, n = m.objs.length, hide = new Uint8Array(n + 1), im = new ImageData(w, h), d = im.data; let any = false;
+function eraseIds(g, X0, Y0, w, h, front) { if (!place.ids) return null; const { ids, m } = place, n = m.objs.length, hide = new Uint8Array(n + 1), im = new ImageData(w, h), d = im.data; let any = false;
   for (let k = 0; k < n; k++) { const o = m.objs[k], b = o[2]; if (!o[1] || o[0].startsWith('plot') || !b || b[0] > X0 + w || b[2] < X0 || b[1] > Y0 + h || b[3] < Y0) continue; if (!front(o[1])) { hide[k + 1] = 1; any = true; } } if (!any) return;
   let hit = false; for (let y = Math.max(0, -Y0); y < h && Y0 + y < H; y++) { let q = (Y0 + y) * W + X0 + Math.max(0, -X0); for (let x = Math.max(0, -X0); x < w && X0 + x < W; x++, q++) if (hide[ids[q]]) { d[(y * w + x) * 4 + 3] = 255; hit = true; } } if (!hit) return;
   const t = eraseIds.c || (eraseIds.c = document.createElement('canvas')); t.width = w; t.height = h; t.getContext('2d').putImageData(im, 0, 0); if (!g) return t; g.globalCompositeOperation = 'destination-out'; g.drawImage(t, 0, 0); g.globalCompositeOperation = 'source-over'; }

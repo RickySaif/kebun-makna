@@ -118,13 +118,13 @@ function routeHint(from, to) {
    the row it stands on (+5), so whoever stands on a smaller row is hidden behind it. */
 const PIC = new URL('../img/niaga/', import.meta.url).href, MG = 4, PT = 80, pics = {}; let carts = null;
 const pic = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = PIC + u; });
-function painted(id) { if (pics[id]) return pics[id]; Object.keys(pics).forEach(k => { if (k !== id) delete pics[k]; }); const p = pics[id] = { bg: null, rows: null };
-  pic(id + '.webp').then(i => { p.bg = i; }).catch(() => { delete pics[id]; }); pic(id + '.ids.png').then(i => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data, a = new Uint8Array(i.width * i.height); for (let k = 0; k < a.length; k++) a[k] = d[k * 4]; c.width = c.height = 1; p.w = i.width; p.h = i.height; p.rows = a; }).catch(() => {});
+function painted(id) { if (pics[id]) return pics[id]; Object.keys(pics).forEach(k => { if (k !== id) delete pics[k]; }); const p = pics[id] = { bg: null, rows: null }; // the small picture (img/niaga/kecil) first, the sharp one replaces it
+  const penuh = pic(id + '.webp').then(i => { p.bg = p.sharp = i; }); penuh.catch(() => { if (!p.bg) delete pics[id]; }); p.siap = Promise.any([penuh, pic('kecil/' + id + '.webp').then(i => { if (!p.sharp) p.bg = i; })]).catch(() => {}); pic(id + '.ids.png').then(i => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data, a = new Uint8Array(i.width * i.height); for (let k = 0; k < a.length; k++) a[k] = d[k * 4]; c.width = c.height = 1; p.w = i.width; p.h = i.height; p.rows = a; }).catch(() => {});
   if (!carts) { carts = {}; fetch(PIC + 'gerobak.json').then(r => r.json()).then(m => { for (const d in m) pic(`gerobak${d}.webp`).then(i => { carts[d] = { i, m: m[d] }; }); }).catch(() => {}); } return p; }
 const veil = document.createElement('canvas'), cut = document.createElement('canvas');
 /** draw something that stands on row fy, hidden by the trees and houses in front of it. X,Y,W,H in map units (16 per tile); fn draws in picture pixels from the corner */
 function behind(c, p, X, Y, W, H, fy, fn) { const k = PT / T, x0 = Math.floor((X + MG * T) * k), y0 = Math.floor((Y + MG * T) * k), w = Math.ceil(W * k), h = Math.ceil(H * k); veil.width = w; veil.height = h; const g = veil.getContext('2d'); fn(g, k); if (p.rows) { const im = new ImageData(w, h), d = im.data, lim = Math.round(fy) + MG + 1; let any = false; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = x0 + x, b = y0 + y; if (a < 0 || b < 0 || a >= p.w || b >= p.h) continue; if (p.rows[b * p.w + a] > lim) { d[(y * w + x) * 4 + 3] = 255; any = true; } } if (any) { cut.width = w; cut.height = h; cut.getContext('2d').putImageData(im, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(cut, 0, 0); g.globalCompositeOperation = 'source-over'; } } c.drawImage(veil, x0 / k - MG * T, y0 / k - MG * T, w / k, h / k); }
-function figure(c, p, fx, fy, look, dir, f) { const S = 1 / 5.2; behind(c, p, fx * T + 8 - SW * S / 2, fy * T + 13 - FOOT * S, SW * S, SH * S, fy, (g, k) => { g.scale(S * k, S * k); shadow(g, -.6); g.drawImage(person(look, dir, f), 0, 0, SW, SH); }); }
+function figure(c, p, fx, fy, look, dir, f) { const S = 1 / 5.2; behind(c, p, fx * T + 8 - SW * S / 2, fy * T + 13 - FOOT * S, SW * S, SH * S, fy, (g, k) => { g.scale(S * k, S * k); shadow(g, -.6); const im = person(look, dir, f, true); if (im) g.drawImage(im, 0, 0, SW, SH); }); }
 /** a rope across the road's shoulder where someone stands in the way */
 function rope(c, x, y) { const X = x * T, Y = y * T; c.fillStyle = 'rgba(34,48,30,.3)'; c.fillRect(X + 1, Y + 13, 15, 2); for (const q of [1, 12]) { c.fillStyle = '#3b2218'; c.fillRect(X + q - .4, Y + 1.6, 3.2, 12.4); c.fillStyle = '#a5713f'; c.fillRect(X + q, Y + 2, 2.4, 11.6); } c.strokeStyle = '#3b2218'; c.lineWidth = 2; c.beginPath(); c.moveTo(X + 2, Y + 5); c.quadraticCurveTo(X + 7.5, Y + 10, X + 13, Y + 5); c.stroke(); c.strokeStyle = '#e3bd68'; c.lineWidth = 1.1; c.stroke(); }
 /* ---------- the overworld: free walking, camera follows ---------- */
@@ -136,7 +136,8 @@ function tag(c, X, Y, w, text, dark, light, t) { const b = Math.sin(t / 260) > 0
 async function worldView(quiet) {
   await load(); stopAudio();
   const d = D(); d.started = true; save();
-  const A = area(d.pos.a);
+  const A = area(d.pos.a), P = painted(A.spec.id);
+  if (!P.bg) { const f = $(`<div class="placefade on" style="pointer-events:auto"><b>${esc(L10(A.spec.name))}</b></div>`); document.body.append(f); await Promise.race([P.siap, new Promise(r => setTimeout(r, 12000))]); setTimeout(() => { f.classList.remove('on'); setTimeout(() => f.remove(), 260); }, 60); } // never a bare green field
   const p = panel(A.spec.name, 'Perjalanan Dagang', body => {
     body.append($(`<div class="jv"><div class="jtop" data-ov="top"><span class="jcart">🛒 <b id="jc"></b></span><span><img alt="" src="${ICON.coin}" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:-3px"> <b id="jco"></b></span></div>
       <div class="stage"><canvas id="jmap" class="fullmap" aria-label="Peta perjalanan. Ketuk tanah untuk berjalan."></canvas></div>
@@ -144,7 +145,7 @@ async function worldView(quiet) {
   });
   const cv = p.querySelector('#jmap');
   V = { p, cv, dlg: p.querySelector('.jdlg'), A, busy: !!quiet, me: null, fx: [], bump: 0, cartXY: null }; // a quiet view is rebuilt by a flow that is still running: no auto-triggers
-  startWorld(); chips();
+  startWorld(); chips(); setTimeout(() => A.spec.exits.forEach(e => { if (e.to !== 'farm' && allowed(e.to)) pic('kecil/' + e.to + '.webp').catch(() => {}); }), 1500); // the areas next door
   if (!quiet) { banner(A.spec.name); idle(); }
 }
 const chips = () => { if (!V) return; const jc = V.p.querySelector('#jc'), jo = V.p.querySelector('#jco'); if (jc) jc.innerHTML = cartCount() ? Object.entries(D().cart).filter(([, v]) => v > 0).map(([k, v]) => `<span class="jveg"><img alt="${esc(QUEST[k].cropName)}" src="${ICON.crop(+k)}">×${v}</span>`).join('') : 'kosong'; if (jo) jo.textContent = S.coins; };
@@ -206,7 +207,7 @@ function startWorld() {
     const c = ctx, k = cv._k || 2, A = V.A, d2 = D(), st = stopOf(d2), cam = view;
     aim(view, A.spec.cols, A.spec.rows, me.fx, me.fy, k);
     const P = painted(A.spec.id), S8 = [0, 2, 4, 6]; c.setTransform(k, 0, 0, k, -cam.x * k, -cam.y * k); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.fillStyle = '#7c9150'; c.fillRect(cam.x, cam.y, view.W, view.H);
-    if (P.bg) { const W = P.bg.width / PT * T, H = P.bg.height / PT * T, x0 = -MG * T, y0 = -MG * T; for (let q = Math.floor((cam.x - x0) / W); q <= Math.floor((cam.x + view.W - x0) / W); q++) for (let v = Math.floor((cam.y - y0) / H); v <= Math.floor((cam.y + view.H - y0) / H); v++) { c.save(); c.translate(x0 + (q + (q & 1)) * W, y0 + (v + (v & 1)) * H); c.scale(q & 1 ? -1 : 1, v & 1 ? -1 : 1); c.drawImage(P.bg, 0, 0, W, H); c.restore(); } } // beyond the margin (a very wide or tall screen): the picture mirrored
+    if (P.bg) { const W = (A.spec.cols + 2 * MG) * T, H = (A.spec.rows + 2 * MG) * T, x0 = -MG * T, y0 = -MG * T; for (let q = Math.floor((cam.x - x0) / W); q <= Math.floor((cam.x + view.W - x0) / W); q++) for (let v = Math.floor((cam.y - y0) / H); v <= Math.floor((cam.y + view.H - y0) / H); v++) { c.save(); c.translate(x0 + (q + (q & 1)) * W, y0 + (v + (v & 1)) * H); c.scale(q & 1 ? -1 : 1, v & 1 ? -1 : 1); c.drawImage(P.bg, 0, 0, W, H); c.restore(); } } // beyond the margin (a very wide or tall screen): the picture mirrored
     const items = [], put = (b, f) => items.push({ b, f }), moving = me.path.length > 0, wf = moving ? Math.floor(t / 120) % 4 : 0;
     A.g.fences.forEach(f => { if (!d2.done[f.stop]) put(f.y, () => rope(c, f.x, f.y)); });
     if (st && st.area === A.spec.id && st.at && !st.auto) { const [x, y] = st.at, look = ST.cast[st.npc] && ST.cast[st.npc].look; if (look) put(y, () => figure(c, P, x, y, look, y > me.fy + .5 ? 4 : 0, 0)); }

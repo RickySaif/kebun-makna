@@ -2,6 +2,15 @@
 
 Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.io/kebun-makna/ redirects)
 
+
+## 2026-12-30 (evening) — stutter in Safari, slow Lahan Baru, bare green Jalan Dagang (live on main since 2026-12-30, approved by Ricky)
+Found in Ricky's screen recording (Safari on macOS).
+- **Stutter when starting to walk or turning:** a new figure took Safari 40–65 ms on the main thread. The pixels are now computed in `js/figur.js` inside a worker (`js/orang.js`); `js/sprite.js` keeps the pictures, shows the previous one meanwhile, and makes the player's walking pictures ahead of time. In WebKit: 22–24 freezes per test walk before, 0 in the final run after.
+- **Slow places:** one place is about 1.1 MB, 2.5–3 s from the server on Ricky's wifi, and it waited behind the prefetch of the other places. Now a small picture (`img/world/kecil`, `img/niaga/kecil`, about 75 KB and 120–290 KB) shows first and the sharp one replaces it; the exit the player walks to is fetched first and other downloads stop; the recognizer's download pauses while a place opens. After a new render, make the small pictures again (command in `js/world.js` at `KECIL`).
+- **Jalan Dagang** waits for its picture behind the fade (at most 12 s) instead of showing bare green.
+- Simulated slow line (300 KB/s, 0.9 s delay), going to Lahan Baru right after opening: 7.1 s before, 4.5 s now.
+- `model-boot` and `phase2-recite` fail at the same step on the live version too: the tests are out of date.
+
 ## Continue the painted village on another computer
 - **Branch:** `desa-baru-lanjut` was merged into `main` on 2026-12-28, after Ricky and the ustaz approved. `main` is the live game: every push to it reaches players at once.
 - **Get it:** `git clone https://github.com/RickySaif/kebun-makna`, then `git switch desa-baru-lanjut`.

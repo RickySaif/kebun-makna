@@ -11,7 +11,7 @@ import { ICON, evLook, evName, giverNo, isNight, portrait, stageOf, villagers } 
 import { otomatis, gerakan, tanda } from './adegan.js';
 import { butterflySprite, canvasesOk, flushSprites, gfxLite, lookOf } from './art.js';
 import * as W from './world.js';
-import { dirOf } from './sprite.js';
+import { dirOf, hangatkan } from './sprite.js';
 import * as cerita from './cerita.js';
 import { live, warm } from './faces.js';
 import { avatarPick, eyesToggle } from './avatar.js';
@@ -151,6 +151,9 @@ export function farm(){
   walkers=[]; const at=S.at||{s:'kebun'}; travel(at.s,at.x===undefined?null:[at.x,at.z],true);
   cancelAnimationFrame(raf); lastT=performance.now(); loop(lastT);
 }
+/** the open places next door, the nearest exit first */
+const jarak=e=>{ const [x,z]=W.xz(...e.at); return Math.hypot(me.x-x,me.z-z); }, tetangga=()=>[...new Set(W.place.m.exits.filter(e=>e.to!==here()&&LINKS[e.to]&&openTo(e)).sort((a,b)=>jarak(a)-jarak(b)).map(e=>e.to))].slice(0,4);
+let menuju='', cekT=0;                                     // the place the player is walking towards: its pictures come first
 /** Go to a place. pos = ground point, or the place the player comes from (arrive at that exit). */
 export async function travel(to,pos,quiet){
   clearTimeout(stepT); // a villager's arrival planned for the place we are leaving must not start on the way
@@ -159,7 +162,7 @@ export async function travel(to,pos,quiet){
   if(ok){ let p=pos; if(typeof pos==='string'||!pos){ const ex=typeof pos==='string'&&W.meta(to).exits.find(e=>e.to===pos); if(ex&&ex.out) p=W.xz(...ex.out); else if(ex){ const [u,v]=ex.at,d=Math.hypot(u,v),k=(d-2.6)/d; p=W.xz(u*k,v*k); } else p=to==='kebun'?doorXZ():spotOf(Object.keys(W.meta(to).spots)[0],to); }
     await W.ready([...new Set(things().filter(s=>s.name!=='crops').map(s=>s.name))]); placeSolid(); const c=W.near(p[0],p[1])||W.near(0,0); me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; me.path=[]; me.onArrive=null; sawExit=typeof pos==='string'&&W.meta(to).exits.find(e=>!e.door&&Math.hypot(me.x-W.xz(...e.at)[0],me.z-W.xz(...e.at)[1])<ZONA)||null; W.view.snap=true; readyT=performance.now();
     if(!visiting&&!stageCast){ S.at={s:to,x:me.x,z:me.z}; save(); } walkers=[]; const el=document.getElementById('plc'); if(el) el.textContent=L10(NAMES[to]); W.fit(); if(!dlgBusy&&!introActive&&cv&&document.getElementById('dlg')) idleDialog();
-    if(!visiting) setTimeout(()=>{ if(here()===to&&!stageCast) W.siapkan([...new Set(W.place.m.exits.filter(e=>e.to!==to&&LINKS[e.to]&&openTo(e)).map(e=>e.to))].slice(0,4),bendaDi); },1500);
+    hangatkan(lookOf(S.avatar)); menuju=''; if(!visiting) setTimeout(()=>{ if(here()===to&&!stageCast&&!menuju) W.siapkan(tetangga(),bendaDi); if(to==='desa') fetch(new URL('../img/niaga/kecil/desa.webp',import.meta.url)).catch(()=>{}); },1000);
     warmFaces(); clearTimeout(stepT); stepT=setTimeout(()=>{ stepEvents(); fixNews(); },500); if(guiding) setTimeout(()=>{ if(guiding&&here()===to&&!stageCast) guide(); },350); }
   else if(here()&&!visiting){ sawExit=null; clearTimeout(stepT); stepT=setTimeout(stepEvents,500); }
   if(f){ let n=4; const t0=performance.now(), buka=()=>{ if(--n>0||!W.lengkap()&&performance.now()-t0<1500) return requestAnimationFrame(buka); f.classList.remove('on'); setTimeout(()=>f.remove(),260); }; requestAnimationFrame(buka); } // the first, heavy frames stay behind the fade
@@ -313,7 +316,8 @@ export function loop(t){
   raf=requestAnimationFrame(loop);
   if(!document.getElementById('farm')){cancelAnimationFrame(raf);return;}
   const dt=Math.min(100,t-lastT); lastT=t; if(!visiting) tickClock(dt); if(!here()) return;
-  steer(); moving=me.path.length>0; if(moving){ const end=W.advance(me,dt,stageCast?me.laju||2.8:perk(6)?5.2:3.9); if(cam&&!stageCast&&!cam.ikut) kamera(null); if(t-lastStep>230){ sfx.step(); lastStep=t; }
+  steer(); moving=me.path.length>0; if(moving&&!visiting&&!stageCast&&t-cekT>400){ cekT=t; const ex=W.place.m.exits.filter(e=>e.to!==here()&&LINKS[e.to]&&openTo(e)&&jarak(e)<7).sort((a,b)=>jarak(a)-jarak(b))[0]; if(ex&&ex.to!==menuju){ menuju=ex.to; W.siapkan([ex.to,...tetangga().filter(n=>n!==ex.to)],bendaDi,true); } }
+  if(moving){ const end=W.advance(me,dt,stageCast?me.laju||2.8:perk(6)?5.2:3.9); if(cam&&!stageCast&&!cam.ikut) kamera(null); if(t-lastStep>230){ sfx.step(); lastStep=t; }
     // walking into an exit leads to the next place
     if(!stageCast){ const ex=W.place.m.exits.find(e=>{ const [x,z]=W.xz(...e.at); return !e.door&&Math.hypot(me.x-x,me.z-z)<ZONA; }); if(ex&&sawExit!==ex){ sawExit=ex; if(leave(ex)) return; } else if(!ex) sawExit=null; }
     if(end){ if(!visiting&&!stageCast&&!held.size){ S.at={s:here(),x:me.x,z:me.z}; save(); } const f=me.onArrive; me.onArrive=null; f&&f(); } }

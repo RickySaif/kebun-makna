@@ -83,7 +83,7 @@ export function prefetchModel() {
       const url = fileURL(f), res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status} ${f}`);
       let seen = 0;
-      const counted = res.body.pipeThrough(new TransformStream({ transform(chunk, c) { seen += chunk.byteLength; model.loaded = done + seen; if (model.loaded > model.total) model.total = model.loaded; emit(); c.enqueue(chunk); } }));
+      const counted = res.body.pipeThrough(new TransformStream({ async transform(chunk, c) { if (window.kmJeda) await window.kmJeda; /* a place is being opened: it goes first */ seen += chunk.byteLength; model.loaded = done + seen; if (model.loaded > model.total) model.total = model.loaded; emit(); c.enqueue(chunk); } }));
       try { await cache.put(url, new Response(counted, { headers: res.headers })); }
       catch (e) { await cache.add(url); } // older engines without streamed put: the browser streams it itself
       done += seen;
