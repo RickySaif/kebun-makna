@@ -154,11 +154,12 @@ export function farm(){
 /** Go to a place. pos = ground point, or the place the player comes from (arrive at that exit). */
 export async function travel(to,pos,quiet){
   clearTimeout(stepT); // a villager's arrival planned for the place we are leaving must not start on the way
-  const f=here()===to?null:$(`<div class="placefade${quiet?' on':''}"><b>${esc(L10(NAMES[to]))}</b></div>`); if(f){ document.body.append(f); requestAnimationFrame(()=>f.classList.add('on')); if(!quiet) await new Promise(r=>setTimeout(r,230)); }
-  let ok=true; try{ ok=await W.enter(to); }catch(e){ ok=false; toast('Tempat ini belum bisa dimuat. Cek internet, lalu coba lagi.'); if(!W.place&&to!=='kebun'){ if(f) f.remove(); return travel('kebun',null,true); } }
+  const f=here()===to?null:$(`<div class="placefade${quiet?' on':''}"><b>${esc(L10(NAMES[to]))}</b></div>`); if(f){ document.body.append(f); requestAnimationFrame(()=>f.classList.add('on')); }
+  let ok=true; try{ ok=await W.enter(to,f&&!quiet?new Promise(r=>setTimeout(r,230)):null); }catch(e){ ok=false; toast('Tempat ini belum bisa dimuat. Cek internet, lalu coba lagi.'); if(!W.place&&to!=='kebun'){ if(f) f.remove(); return travel('kebun',null,true); } }
   if(ok){ let p=pos; if(typeof pos==='string'||!pos){ const ex=typeof pos==='string'&&W.meta(to).exits.find(e=>e.to===pos); if(ex&&ex.out) p=W.xz(...ex.out); else if(ex){ const [u,v]=ex.at,d=Math.hypot(u,v),k=(d-2.6)/d; p=W.xz(u*k,v*k); } else p=to==='kebun'?doorXZ():spotOf(Object.keys(W.meta(to).spots)[0],to); }
     await W.ready([...new Set(things().filter(s=>s.name!=='crops').map(s=>s.name))]); placeSolid(); const c=W.near(p[0],p[1])||W.near(0,0); me.x=(c[0]-39.5)*.5; me.z=(c[1]-39.5)*.5; me.path=[]; me.onArrive=null; sawExit=typeof pos==='string'&&W.meta(to).exits.find(e=>!e.door&&Math.hypot(me.x-W.xz(...e.at)[0],me.z-W.xz(...e.at)[1])<ZONA)||null; W.view.snap=true; readyT=performance.now();
     if(!visiting&&!stageCast){ S.at={s:to,x:me.x,z:me.z}; save(); } walkers=[]; const el=document.getElementById('plc'); if(el) el.textContent=L10(NAMES[to]); W.fit(); if(!dlgBusy&&!introActive&&cv&&document.getElementById('dlg')) idleDialog();
+    if(!visiting) setTimeout(()=>{ if(here()===to&&!stageCast) W.siapkan([...new Set(W.place.m.exits.filter(e=>e.to!==to&&LINKS[e.to]&&openTo(e)).map(e=>e.to))].slice(0,4),bendaDi); },1500);
     warmFaces(); clearTimeout(stepT); stepT=setTimeout(()=>{ stepEvents(); fixNews(); },500); if(guiding) setTimeout(()=>{ if(guiding&&here()===to&&!stageCast) guide(); },350); }
   else if(here()&&!visiting){ sawExit=null; clearTimeout(stepT); stepT=setTimeout(stepEvents,500); }
   if(f){ let n=4; const t0=performance.now(), buka=()=>{ if(--n>0||!W.lengkap()&&performance.now()-t0<1500) return requestAnimationFrame(buka); f.classList.remove('on'); setTimeout(()=>f.remove(),260); }; requestAnimationFrame(buka); } // the first, heavy frames stay behind the fade
@@ -243,6 +244,8 @@ let bicara=null;
 /** talk to somebody in the middle of their day */
 function wargaTalk(p){ const a=p.warga; if(a.act==='tunduk') return dialog(null,['Mereka sedang salat. Tunggu sebentar, ya.']); if(p.kakek&&!a.ke) return kakekTalk(); if(p.no&&renoReady(p.no)) return villagerTalk(p.no); bicara=a; a.diam=performance.now()+2500; dialog(p.npc,[a.baris]); }
 /** houses, crops, … that depend on the player's progress */
+/** the cut-outs a place next door will need, to fetch them ahead (js/world.js siapkan) */
+function bendaDi(p){ return p==='kampung'?lots().map((_,i)=>{ const v=villagers()[i]; return v?`huni${i}_${Math.min(2,(S.vh||{})[v.no]||0)}`:i===villagers().length?'kavling':null; }).filter(Boolean):p==='kebun'?['rumah'+Math.min(4,S.house|0)]:p==='desa'?['makam']:p==='sungai'?[0,1,2,3,4,5].map(i=>'kincir'+i):p==='hutan'?[roofBroken()?'pondok0':'pondok1']:[]; }
 function things(){ const p=here(),out=[],box=n=>W.propBox(n),put=(name,xz,o)=>{ if(box(name)) out.push({name,x:xz[0],z:xz[1],box:box(name),...o}); };
   if(p==='kebun'){ put('rumah'+Math.min(4,S.house|0),houseXZ(),{fr:houseFr()}); if(S.chest){ const [x,z]=spotOf('peti'); put('peti',[x,z],{fr:[x-.4,x+.4,z-.3,z+.3]}); } [['boss1','perak'],['boss2',S.bestRace===1?'emas':S.bestRace===2?'perak':'perunggu'],['boss3','hijau'],['boss4','zamrud']].forEach(([b,n],i)=>{ if(S.trophies[b]){ const [x,z]=W.xz(-10.6+i*.95,-1.7+i*.62); put(n,[x,z],{fr:[x-.3,x+.3,z-.3,z+.3]}); } }); }
   if(p==='desa'){ const [x,z]=W.xz(...GRAVE); put('makam',[x,z],{fr:[x-.9,x+.9,z-.6,z+.6]}); }

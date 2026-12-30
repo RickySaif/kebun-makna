@@ -13,7 +13,12 @@ export const cellOf = (x, z) => [Math.floor(x / CELL) + GRID / 2, Math.floor(z /
 /* ---------- loading ---------- */
 const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = () => no(new Error('gambar: ' + src)); i.src = src; });
 /** a picture that is unpacked beside the main thread, so its first drawing does not stop the game; it holds memory until lepas() */
-const bmp = async src => { if (!window.createImageBitmap) return img(src); try { const r = await fetch(src); if (r.ok) return await createImageBitmap(await r.blob()); } catch (e) {} return img(src); };
+const bmp = async src => { if (!window.createImageBitmap) return img(src); try { return await createImageBitmap(await ambil(src)); } catch (e) {} return img(src); };
+/** the downloaded file itself, still packed (under 1 MB): coming back to a place never needs the internet again */
+const berkas = new Map();
+function ambil(src, priority = 'auto') { let p = berkas.get(src); if (p) { berkas.delete(src); berkas.set(src, p); return p; } p = fetch(src, { priority }).then(r => { if (!r.ok) throw new Error('gambar: ' + src); return r.blob(); }); p.catch(() => berkas.delete(src)); berkas.set(src, p); if (berkas.size > 60) berkas.delete(berkas.keys().next().value); return p; }
+/** fetch the places next door while the player is still here, one after the other */
+export async function siapkan(names, benda = () => []) { const my = ticket, c = navigator.connection; if (!window.createImageBitmap || c && c.saveData) return; for (const n of names) { try { const file = fileOf(n), m = made[file] || (made[file] = await json(file)); if (my !== ticket) return; metas[n] = metas[n] || m; if (!idsOf.has(file)) await ambil(BASE + file + '.ids.png', 'low'); if (my !== ticket) return; await ambil(BASE + file + SUF[m.inside || m.tetap ? 0 : cahaya()[0]] + '.webp', 'low'); if (my !== ticket) return; await Promise.all(benda(n).map(b => ambil(BASE + b + SUF[m.inside || m.tetap ? 0 : cahaya()[0]] + '.webp', 'low').catch(() => {}))); } catch (e) {} if (my !== ticket) return; } }
 const lepas = x => { if (x && x.close) setTimeout(() => x.close(), 1500); };
 const metas = {}; let propMeta = null; const props = new Map();
 const json = async n => (await (await fetch(BASE + n + '.json')).json());
@@ -23,8 +28,8 @@ export let place = null;                                   // the place on scree
 let fileOf = n => n; export const setFiles = f => { fileOf = f; }; const made = {};
 const idsOf = new Map();                                    // file → its object map, for the last three places: unpacking one takes a phone a good part of a second
 async function load(name) {
-  const file = fileOf(name), old = idsOf.get(file), m = made[file] || await json(file); made[file] = m; metas[name] = m; const first = m.inside ? 0 : light()[0], [bg, id] = await Promise.all([bmp(BASE + file + SUF[first] + '.webp').catch(() => bmp(BASE + file + '.webp')), old ? null : img(BASE + file + '.ids.png'), propMeta || json('props').then(p => { propMeta = p; })]);
-  let ids = old; if (!ids) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data; ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; } // give the memory back at once (iPhone)
+  const file = fileOf(name), old = idsOf.get(file), m = made[file] || await json(file); made[file] = m; metas[name] = m; const first = m.inside || m.tetap ? 0 : cahaya()[0], [bg, id] = await Promise.all([bmp(BASE + file + SUF[first] + '.webp').catch(() => bmp(BASE + file + '.webp')), old ? null : bmp(BASE + file + '.ids.png'), propMeta || json('props').then(p => { propMeta = p; })]);
+  let ids = old; if (!ids) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data; ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; lepas(id); } // give the memory back at once (iPhone)
   idsOf.delete(file); idsOf.set(file, ids); if (idsOf.size > 3) idsOf.delete(idsOf.keys().next().value);
   return { name, file, m, ids, sun: { [first]: bg } };
 }
@@ -33,12 +38,13 @@ async function load(name) {
    In between, the next one is blended over the last, so shadows wander with the village clock. */
 const SUF = ['', '_siang', '_sore']; let hour = 6; export const setHour = h => { hour = h; };
 /** [light now, next light, how far 0..1] */
-export function light(h = hour) { return place && (place.m.inside || place.m.tetap) || h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) / 4] : h < 13 ? [1, 1, 0] : h < 16.5 ? [1, 2, (h - 13) / 3.5] : [2, 2, 0]; }
+export function light(h = hour) { return place && (place.m.inside || place.m.tetap) ? [0, 0, 0] : cahaya(h); }
+function cahaya(h = hour) { return h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) / 4] : h < 13 ? [1, 1, 0] : h < 16.5 ? [1, 2, (h - 13) / 3.5] : [2, 2, 0]; }
 /** the place's picture in light i; asks for it when missing and gives the nearest one meanwhile */
 function sunBg(p, i) { const s = p.sun; if (s[i] === undefined) { s[i] = null; bmp(BASE + p.file + SUF[i] + '.webp').then(x => { if (p !== place) { s[i] = false; return lepas(x); } s[i] = x; const keep = light(); for (const k of [0, 1, 2]) if (!keep.slice(0, 2).includes(k) && k !== i && s[k]) { lepas(s[k]); delete s[k]; } }).catch(() => { s[i] = false; }); } return s[i] || null; }
 let ticket = 0;
-/** Load a place and make it current. Returns false when a newer request overtook this one. */
-export async function enter(name) { const my = ++ticket; if (place && place.name === name && place.file === fileOf(name)) return true; const p = await load(name); if (my !== ticket) { Object.values(p.sun).forEach(lepas); return false; } if (place) Object.values(place.sun).forEach(lepas); for (const [k, x] of props) if (x && x.close) { lepas(x); props.delete(k); } place = p; masks.clear(); kept.clear(); diam.clear(); view.snap = true; return true; }
+/** Load a place and make it current (tunggu: not before this promise, the fade over the old place). Returns false when a newer request overtook this one. */
+export async function enter(name, tunggu) { const my = ++ticket; if (place && place.name === name && place.file === fileOf(name)) return true; const p = await load(name); if (tunggu) await tunggu; if (my !== ticket) { Object.values(p.sun).forEach(lepas); return false; } if (place) Object.values(place.sun).forEach(lepas); for (const [k, x] of props) if (x && x.close) { lepas(x); props.delete(k); } place = p; masks.clear(); kept.clear(); diam.clear(); view.snap = true; return true; }
 /** a cut-out (house, crop, …); null while it is still loading */
 export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); (name.startsWith('crops') ? img : bmp)(BASE + name + '.webp').then(i => { props.set(name, i); for (const k of masks.keys()) if (k.startsWith(name + '|')) masks.delete(k); }).catch(() => { if (!/_(siang|sore)$/.test(name)) setTimeout(() => props.delete(name), 4000); }); return null; }
 /** load these cut-outs before the place is shown (at most `max` ms, so a slow connection never locks the player out) */
