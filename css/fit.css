@@ -272,3 +272,10 @@ body{margin:0}
 .tabbar{border-top-width:3px}.tabbar a{display:flex;justify-content:center;align-items:center;gap:6px;height:40px;padding:0;font-size:17px}.tabbar a span{font-size:13px}
 body.has-tabs{padding-bottom:calc(var(--tabs) + env(safe-area-inset-bottom,0px))}
 @media (max-width:350px){.tabbar a{gap:3px;font-size:15px}.tabbar a span{font-size:12px}}
+/* a close-up of the thing looked at, and the family portrait: they stand on the conversation box */
+.farmview > .dialog .foto,.farmview > .dialog .lukisan{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);border:5px solid #8a5a35;outline:3px solid var(--ink);border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.28);background:#FBF1D6;pointer-events:none;animation:fotoin .2s ease-out}
+.farmview > .dialog .foto{width:auto;height:auto;max-width:min(270px,74%);max-height:30vh}
+.farmview > .dialog .lukisan{width:min(300px,82%);aspect-ratio:10/7;max-height:36vh;overflow:hidden;background:radial-gradient(circle at 50% 35%,#f3e2b4,#c99f62)}
+.lukisan img{position:absolute;bottom:0;width:auto;height:74%;transform:translateX(-50%)}.lukisan .ayah{left:33%;height:92%}.lukisan .ibu{left:67%;height:88%}.lukisan .kamu{left:20%;height:58%}.lukisan .adik{left:80%;height:54%}
+@keyframes fotoin{from{opacity:0;transform:translateX(-50%) translateY(10px) scale(.94)}}
+@media (prefers-reduced-motion:reduce){.farmview > .dialog .foto,.farmview > .dialog .lukisan{animation:none}}

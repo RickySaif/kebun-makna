@@ -244,7 +244,7 @@ Latar (Ricky): sebelum ada TV, radio, dan internet. Desa jauh dari kota, jadi wa
 |---|---|---|
 | Pesantren, 5 tahun lalu | Ustaz Hamid: "Innā lillāhi wa innā ilaihi rāji'ūn. Sesungguhnya kami milik Allah dan kepada-Nyalah kami kembali." | dari terjemah Kemenag `quran:2:156` |
 | Mushola, halaman pertama Buku Makna | "InsyaAllah Mushola ini, dan anak-anak kami [nama] & Ara, jadi amal jariyah kami. Amin..." | teks Ricky; kartu `muslim:3084` |
-| Mushola | "Amal yang pahalanya terus mengalir, walaupun orangnya sudah meninggal." · "Kita jadi anak yang saleh, dan selalu mendoakan mereka." | penjelasan anak-anak untuk `muslim:3084`. **Mohon dicek:** catatan itu menyebut *anak* sebagai amal jariyah, sedangkan hadis menyebut sedekah jariyah dan anak saleh sebagai dua hal terpisah |
+| Mushola | "Amal yang pahalanya terus mengalir, walaupun orangnya sudah meninggal." · "Kita jadi anak yang soleh, dan selalu mendoakan mereka." | penjelasan anak-anak untuk `muslim:3084`. **Mohon dicek:** catatan itu menyebut *anak* sebagai amal jariyah, sedangkan hadis menyebut sedekah jariyah dan anak saleh sebagai dua hal terpisah |
 | Mushola | "Apa kita bisa berkumpul lagi dengan Ayah dan Ibu?" → "Semoga Allah mengumpulkan kita semua di surga, Dik. Kita berusaha dan terus berdoa, ya." | kartu `quran:52:21`; sengaja "semoga", bukan janji pasti |
 | Mushola | Janji pemain: "berusaha jadi orang baik yang suka menolong" dan "selalu dekat dengan Ara, supaya Ara bisa mencontoh yang baik dariku" | cerita |
 
@@ -337,3 +337,17 @@ File: `js/salat.js`. Tidak ada ayat atau hadis yang dikutip. **Mohon ustaz memer
 | kain | "joko" · "Tadi di pasar ada yang menawar kain saya setengah harga." · "Pak Hasan kasih?" · "Saya kasih. Setengah kainnya." · "Hahaha! Pembelinya marah?" · "Malah tertawa. Akhirnya ia membeli satu helai penuh." · "Berdagang itu enak kalau dua-duanya pulang dengan senang." |
 | uang | "rahma" · "Dulu saya menghitung uang sampai lupa makan." · "Kalau sekarang, Juragan?" · "Sekarang saya makan dulu, baru menghitung." · "Wah, itu kemajuan." · "Masalahnya, habis makan saya mengantuk. Uangnya tidak pernah selesai dihitung." · "Berarti cukup, Juragan. Yang bisa tidur nyenyak itu yang merasa cukup." |
 | meja | "rahma" · "Pak Darto, meja di rumah Bapak panjang sekali. Ujungnya masih di kampung kita, kan?" · "Dulu saya buat panjang supaya tamu kagum, Pak Kades." · "Kalau sekarang?" · "Sekarang supaya semua kebagian tempat duduk. Ternyata makannya jadi lebih enak." · "Kalau begitu, besok saya periksa mejanya. Sekitar jam makan siang." |
+
+## Percakapan Ayah tentang "soleh", dan lukisan keluarga di rumah (2026-12-30, belum ditinjau ustaz)
+Percakapan di pembuka ditulis oleh Ricky. Lukisan keluarga tergantung di rumah pemain (`potret()` di `js/prolog.js`).
+
+| tempat | kalimat | sumber / catatan |
+|---|---|---|
+| Kebun, sehari sebelum berangkat ke pesantren | Ayah: "Soleh itu juga berarti terus memperbaiki. Akar kata soleh itu S-L-H, sama dengan 'islah'." · "Soleh itu terus memperbaiki diri." | penjelasan bahasa (ص ل ح), teks Ricky, tidak ada baris di `sources`. **Mohon dicek:** cukup tepatkah penjelasan ini untuk anak? |
+| Kebun | Ayah: "Semoga Ayah dan kamu jadi orang soleh, ya. InsyaAllah kita bisa ketemu lagi di surga." | harapan, bukan janji pasti; sejalan dengan `quran:52:21` di mushola |
+| Rumah, depan lukisan | "Ya Allah, ampunilah Ayah dan Ibu. Sayangilah mereka, seperti mereka menyayangi dan mendidikku waktu aku kecil. Aamiin." | kartu `quran:17:24`; doa anak dengan kata sendiri. Permohonan ampun untuk orang tua: bandingkan `quran:14:41` |
+| Rumah | "Aku ingin Allah rida. Semoga semua yang Ayah dan Ibu ajarkan kepadaku juga jadi amal jariyah untuk mereka." | bersandar pada `muslim:3084` (ilmu yang bermanfaat, anak saleh yang mendoakan), yang kartunya tampil di pembuka |
+| Rumah | "Semoga nanti kita berkumpul lagi di surga, ya, Yah, Bu." | `quran:52:21`; "semoga" |
+| Rumah, hari-hari berikutnya | "Ya Allah, ampunilah Ayah dan Ibu, dan sayangilah mereka. Aamiin." dan satu pikiran pendek (`INGAT`) | doa pendek |
+
+Lukisan orang di dinding rumah juga **mohon dicek**: apakah ustaz keberatan dengan gambar wajah yang dipajang.

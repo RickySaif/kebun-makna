@@ -11,7 +11,7 @@ export const lebar = () => W;
 export const uv = (x, z) => [(x - z) * Q, (x + z) * Q], xz = (u, v) => [(u + v) * Q, (v - u) * Q];
 /** ground point (and height) → scene pixels */
 export const px = (x, z, y = 0) => { const [u, v] = uv(x, z); return [W / 2 + u * K, H / 2 + ((v - VC) * SI - (y - .6) * CO) * K]; };
-const unpx = (X, Y) => xz((X - W / 2) / K, ((Y - H / 2) / K - .6 * CO) / SI + VC);
+export const unpx = (X, Y) => xz((X - W / 2) / K, ((Y - H / 2) / K - .6 * CO) / SI + VC);
 export const cellOf = (x, z) => [Math.floor(x / CELL) + GRID / 2, Math.floor(z / CELL) + GRID / 2], mid = i => (i - GRID / 2 + .5) * CELL;
 
 /* ---------- loading ---------- */
@@ -113,6 +113,9 @@ function aim(X, Y) { const now = performance.now(), e = view.snap ? 1 : Math.min
   view.raised += (view.raise / view.z - view.raised) * e; view.at = now; view.bottom += (view.base - view.bottom) * e; const open = view.h - view.top - view.bottom - view.raised, x = Math.max(0, Math.min(W - view.w, X - view.w / 2)); let y = Math.max(-view.top * .35, Math.min(H - view.h + view.bottom, Y - 60 - view.top - open / 2)); const under = Math.max(0, Y + 26 - y - (view.h - view.cover)); view.lift += (under - view.lift) * e; if (view.snap) { view.x = x; view.y = y + view.lift; } else { const k = Math.min(1, e * 1.6); view.x += (x - view.x) * k; view.y += (y + view.lift - view.y) * k; } view.snap = false; }
 export const toScreen = (x, z, y = 0) => { const r = cv.getBoundingClientRect(), [X, Y] = px(x, z, y); return [r.left + (X - view.x) * view.z, r.top + (Y - view.y) * view.z]; };
 /** what is under a tap: scene pixel, ground point and the name of the painted object there */
+/** a close-up of a thing in the place's picture (o: its entry in m.objs), for the pop-up when it is looked at; null when its picture is not there yet */
+export function foto(o) { const k = place && place.ids ? place.m.objs.indexOf(o) + 1 : 0, im = k && sunBg(place, light()[0]); if (!im) return null; let x0 = W, x1 = 0, y0 = H, y1 = 0; const d = place.ids; for (let y = 0; y < H; y += 2) for (let x = 0, r = y * W; x < W; x += 2) if (d[r + x] === k) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (x1 <= x0) return null;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; let w = Math.max(130, (x1 - x0) * 1.3), h = Math.max(100, (y1 - y0) * 1.25); w = Math.min(760, Math.max(w, h * 1.1)); h = Math.min(560, Math.max(h, w * .7)); const X = Math.max(0, Math.min(W - w, cx - w / 2)), Y = Math.max(0, Math.min(H - h, cy - h / 2)), c = document.createElement('canvas'); c.width = 520; c.height = Math.round(520 * h / w); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, X, Y, w, h, 0, 0, c.width, c.height); return c; }
 export function under(e) { const r = cv.getBoundingClientRect(), X = (e.clientX - r.left) / view.z + view.x, Y = (e.clientY - r.top) / view.z + view.y, id = place.ids && X >= 0 && Y >= 0 && X < W && Y < H ? place.ids[(Y | 0) * W + (X | 0)] : 0; return { X, Y, at: unpx(X, Y), obj: id ? place.m.objs[id - 1] : null }; }
 
 /* ---------- who is in front ---------- */

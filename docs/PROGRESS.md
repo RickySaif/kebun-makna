@@ -13,6 +13,10 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Keyboard:** arrows or WASD walk; Shift or Space talk, use, and go on in a conversation. Explained in ⚙ on a computer.
 - **Kampung** is bigger (2640×1920) with diagonal lanes, a playground (hopscotch, see-saw, swing) and two bale-bale where Pak Joko and Pak Darto sit in the afternoon. A place can now have its own size (`ukuran()` in `js/world.js`).
 - **Also:** the stick can be moved (hold 2 s), doors are entered only by walking into them, recitations show that they are loading and are loaded ahead for the session, the announcer speaks only in the games, a thinner bottom bar. In stories, a quick tap while the place changes no longer walks the story back.
+- **Father's talk** about being "soleh" (Ricky's words) is in the opening, the afternoon before the two leave for the pesantren.
+- **Family portrait** on the wall of the player's house, in all five houses (`potret()` in `js/prolog.js`): the first time the player misses them, prays (card `quran:17:24`) and promises to keep improving; later visits are three short lines (`S.potret`).
+- **More things to look at:** scarecrow, goats, pots, water jars, houses, fields, bamboo, rocks … (`ALAM` in `js/rumah.js`; a list = another line each time). A close-up of the thing stands above the words (`W.foto()`, cut from the village picture, nothing extra to download). `tests/potret.mjs`.
+- **Question for the ustaz:** is a painted family portrait with faces on the wall all right?
 - **Not tested:** a real iPhone or Android phone, a signed-in account.
 
 ## 2026-12-30 (late) — Control stick for phones, background sound (live on main since 2026-12-30; Ricky)

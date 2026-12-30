@@ -8,7 +8,8 @@
 import { S } from './state.js';
 import { layer, panel, $, esc } from './ui.js';
 import { blok } from './adegan.js';
-import { stage, sayBox } from './farm.js';
+import { stage, sayBox, gambarDi } from './farm.js';
+import { portrait } from './render.js';
 import { who } from './cerita.js';
 import { backBtn, fwdBtn, stepNav } from './lesson.js';
 import { sourceCard } from './social.js';
@@ -19,7 +20,7 @@ const loadRows = async () => { rows = rows || await (await fetch(new URL('../con
 function play(L, { place, last, done, skip, leave, title }) { let i = 0, over = false; const buka = k => { let b = 0; for (let q = 0; q <= k; q++) if (L[q].pindah) b = q; return b; }, adegan = k => { const l = L[buka(k)]; return l.pindah ? { tempat: l.pindah, pemain: l.pemain, aku: l.aku, malam: l.malam, kenangan: l.kenangan } : place; }; const end = () => { if (over) return; over = true; layer.replaceChildren(); done(); };
   const go = async k => { if (over) return; if (k >= L.length) return end(); const mundur = k < i; i = k; const l = L[k]; const b = buka(k), at = adegan(k); await stage({ ...at, tears: l.tears }, { ...blok(at, L, b, k), baru: b === k && k > 0, mundur, gerak: l.gerak || [], sorot: l.sorot, dekat: l.dekat, siapa: l.w, rasa: l.m, teks: l.t }); if (i !== k || over) return; const prev = k ? () => go(k - 1) : null, next = () => go(k + 1);
     if (l.kartu) { const pn = panel(title, '', () => {}, () => { over = true; leave(); }), f = $(`<div class="frame"><h2 style="margin:0 0 6px">${esc(L10(l.kartu.startsWith('quran') ? 'Allah berfirman' : 'Dari Rasulullah ﷺ'))}</h2><div class="cc"></div></div>`); f.querySelector('.cc').append(sourceCard({ ...rows[l.kartu], kind: l.kartu.split(':')[0] })); f.append(stepNav(fwdBtn(next), prev && backBtn(prev))); pn.querySelector('.pbody').replaceChildren(f); return; }
-    layer.replaceChildren(); sayBox(l.w ? who(l.w) : null, l.t, { mood: l.m, duo: l.duo && [{ av: S.avatar }, who('adik')], surat: l.surat, kenal: l.kenal, next, prev, skip: skip && end, label: k === L.length - 1 ? last : 'Lanjut ▸' }); };
+    layer.replaceChildren(); sayBox(l.w ? who(l.w) : null, l.t, { mood: l.m, duo: l.duo && [{ av: S.avatar }, who('adik')], surat: l.surat, kenal: l.kenal, next, prev, skip: skip && end, label: k === L.length - 1 ? last : 'Lanjut ▸' }); if (l.lukisan) gambarDi(lukisan()); };
   go(0); }
 
 // The happy years first (Ricky, 2026-12-29): the family lived in the city, moved to the village three years before the parents died,
@@ -43,7 +44,16 @@ const LALU = [
   { w: 'kakek', m: 'biasa', t: 'Saya sudah tua. Apa masih bisa belajar membaca Al-Qur\'an?' },
   { w: 'ayah', m: 'senang', t: 'Tentu bisa, Pak Umar. Satu ayat sehari, pelan-pelan. Saya juga masih terus belajar.' },
   { w: 'ibu', m: 'senang', t: 'Artinya saya tulis di buku ini, supaya tidak ada yang lupa.', gerak: [{ s: 'ibu', dgn: 'buku' }], dekat: 1.35 },
-  { pindah: 'kebun', kenangan: 1, malam: 'subuh', pemain: { ayah: [-2.6, .5], ibu: [-1.5, .4], adik: [-2.3, 1.7] }, aku: [-1.3, 1.7], t: 'Tiga tahun berlalu. Hari ini kamu dan Ara berangkat belajar ke pesantren.' },
+  // the talk of father and child (Ricky's words, 2026-12-30); the portrait at home (potret below) comes back to it
+  { pindah: 'kebun', kenangan: 1, malam: 'sore', pemain: { ayah: [-2.6, .8] }, aku: [-1.5, 1.1], t: 'Tiga tahun berlalu. Besok kamu dan Ara berangkat ke pesantren. Sore itu, Ayah mengajakmu bicara berdua.', dekat: 1.25 },
+  { w: 'ayah', m: 'biasa', t: 'Nak, kamu tahu ga arti soleh itu apa?', dekat: 1.35 },
+  { w: 'kamu', m: 'biasa', t: '"Baik", Yah?', dekat: 1.35 },
+  { w: 'ayah', m: 'senang', t: 'Betul, tapi kurang lengkap.', dekat: 1.35 },
+  { w: 'ayah', m: 'biasa', t: 'Soleh itu juga berarti terus memperbaiki. Akar kata soleh itu S-L-H, sama dengan "islah".', dekat: 1.35 },
+  { w: 'kamu', m: 'khas', t: 'Jadi anak soleh bisa salah juga, Yah?', dekat: 1.35 },
+  { w: 'ayah', m: 'senang', t: 'Soleh itu terus memperbaiki diri.', dekat: 1.35 },
+  { w: 'ayah', m: 'senang', t: 'Semoga Ayah dan kamu jadi orang soleh, ya. InsyaAllah kita bisa ketemu lagi di surga.', gerak: [{ s: 'ayah', ke: [-2.15, .9], a: 'hati' }, { s: 'kamu', a: 'hati', t: 400 }], dekat: 1.45 },
+  { pindah: 'kebun', kenangan: 1, malam: 'subuh', pemain: { ayah: [-2.6, .5], ibu: [-1.5, .4], adik: [-2.3, 1.7] }, aku: [-1.3, 1.7], t: 'Keesokan paginya, kamu dan Ara berangkat belajar ke pesantren.' },
   { w: 'ibu', m: 'senang', t: 'Belajar yang rajin, ya, Nak. Kalian saling menjaga.', gerak: [{ s: 'ibu', a: 'hati' }] },
   { w: 'ayah', m: 'senang', t: 'Kalau kalian sudah pulang nanti, kita mengajar di mushola bersama-sama.' },
   { t: 'Kalian melambaikan tangan sampai Ayah dan Ibu tidak terlihat lagi.', gerak: [{ s: 'adik', ke: [1.6, 2.4], lihat: 'ayah' }, { s: 'kamu', ke: [2.3, 1.8], lihat: 'ibu' }], sorot: 'ibu' },
@@ -57,6 +67,23 @@ const LALU = [
   { w: 'kamu', m: 'sedih', t: 'Kakak di sini, Dik. Kita belajar sama-sama. Lima tahun lagi, sesudah Kakak lulus, kita kembali ke kampung untuk melanjutkan dakwah yang Ayah dan Ibu mulai tiga tahun lalu.', tears: 1, dekat: 1.4 }];
 export const prolog = done => play(LALU, { last: 'Lima tahun kemudian ▸', done, skip: 1 });
 
+/** the painted portrait of the family that hangs in the house (made in the city, before the move) */
+function lukisan() { const f = document.createElement('div'); f.className = 'lukisan'; ['ayah', 'ibu', 'kamu', 'adik'].forEach(k => { const o = who(k), i = document.createElement('img'); i.alt = ''; i.className = k; i.src = portrait(o.look, o.av, 'senang', true); f.append(i); }); return f; }
+/** Standing in front of the portrait (Ricky, 2026-12-30). The first time: missing them, a prayer, a promise. Later: a short prayer, once a day another
+ *  thought. The prayer retells quran:17:24 (card); the hope rests on muslim:3084 and quran:52:21 (cards in the opening). Always "semoga". */
+const POTRET = [
+  { lukisan: 1, t: 'Lukisan keluargamu. Ayah, Ibu, kamu, dan Ara. Dulu seorang pelukis di kota membuatnya, sebelum kalian pindah ke kampung.' },
+  { w: 'kamu', m: 'sedih', t: 'Ayah… Ibu… Aku kangen sekali.', tears: 1, dekat: 1.4 },
+  { lukisan: 1, tears: 1, t: 'Matamu basah. Kamu mengusapnya, lalu mengangkat kedua tanganmu.', gerak: [{ s: 'kamu', dgn: 'doa' }], dekat: 1.4 },
+  { kartu: 'quran:17:24' },
+  { w: 'kamu', m: 'sedih', t: 'Ya Allah, ampunilah Ayah dan Ibu. Sayangilah mereka, seperti mereka menyayangi dan mendidikku waktu aku kecil. Aamiin.', gerak: [{ s: 'kamu', dgn: 'doa' }], dekat: 1.4 },
+  { w: 'kamu', m: 'biasa', t: 'Aku ingat kata Ayah. Soleh itu terus memperbaiki diri. Jadi hari ini aku mau lebih baik daripada kemarin. Besok juga.', gerak: [{ s: 'kamu', dgn: '' }] },
+  { w: 'kamu', m: 'biasa', t: 'Aku ingin Allah rida. Semoga semua yang Ayah dan Ibu ajarkan kepadaku juga jadi amal jariyah untuk mereka.' },
+  { w: 'kamu', m: 'senang', t: 'Semoga nanti kita berkumpul lagi di surga, ya, Yah, Bu.', gerak: [{ s: 'kamu', a: 'hati' }] }];
+const INGAT = ['Ayah selalu bilang, soleh itu terus memperbaiki diri. Hari ini aku mau memperbaiki satu hal kecil.', 'Ibu dulu menulis arti ayat-ayat di Buku Makna. Sekarang aku yang meneruskannya.', 'Kemarin aku sempat salah. Tidak apa-apa. Hari ini aku perbaiki.', 'Ara makin pandai mengaji. Ayah dan Ibu pasti senang melihatnya.', 'Kalau aku menolong orang, aku teringat Ayah dan Ibu.'];
+export async function potret(uv, pertama, hari, done) { await loadRows(); const L = pertama ? POTRET : [{ lukisan: 1, t: 'Lukisan keluargamu. Ayah, Ibu, kamu, dan Ara.' }, { w: 'kamu', m: 'biasa', t: INGAT[hari % INGAT.length] }, { w: 'kamu', m: 'senang', t: 'Ya Allah, ampunilah Ayah dan Ibu, dan sayangilah mereka. Aamiin.', gerak: [{ s: 'kamu', dgn: 'doa' }], dekat: 1.35 }];
+  play(L, { place: { tempat: 'kamar', pemain: {}, aku: uv }, last: 'Selesai ▸', done, leave: done, title: 'Doa untuk Ayah dan Ibu' }); }
+
 // The promise is a hope, never a guarantee: "semoga" (listed for the ustaz in docs/CONTENT_REVIEW.md).
 const JANJI = [
   { t: 'Mushola itu gelap dan berdebu. Di rak kayu ada sebuah buku tua. Ara menyusulmu masuk.', gerak: [{ s: 'adik', dari: [-2.4, 1] }], sorot: 'adik' },
@@ -65,7 +92,7 @@ const JANJI = [
   { w: 'adik', m: 'sedih', t: 'Kak, amal jariyah itu apa?' },
   { w: 'kamu', m: 'biasa', t: 'Amal yang pahalanya terus mengalir, walaupun orangnya sudah meninggal. Rasulullah ﷺ pernah menjelaskannya.' },
   { kartu: 'muslim:3084' },
-  { w: 'kamu', m: 'biasa', t: 'Jadi kita masih bisa berbuat sesuatu untuk Ayah dan Ibu. Kita jadi anak yang saleh, dan selalu mendoakan mereka.' },
+  { w: 'kamu', m: 'biasa', t: 'Jadi kita masih bisa berbuat sesuatu untuk Ayah dan Ibu. Kita jadi anak yang soleh, dan selalu mendoakan mereka.' },
   { w: 'adik', m: 'biasa', t: 'Apa kita bisa berkumpul lagi dengan Ayah dan Ibu, Kak?' },
   { kartu: 'quran:52:21' },
   { w: 'kamu', m: 'senang', t: 'Semoga Allah mengumpulkan kita semua di surga, Dik. Kita berusaha dan terus berdoa, ya.', gerak: [{ s: 'kamu', a: 'doa' }, { s: 'adik', a: 'doa' }] },
