@@ -988,7 +988,7 @@ export default {
  "Tuas: geser untuk berjalan, ketuk untuk melakukan sesuatu": "Stick: drag to walk, tap to do something",
  "Toko": "Shop", "Buka": "Open", "Lihat": "Look",
  "⏳ Memuat suara…": "⏳ Loading the sound…", "Suara belum bisa dimuat. Cek internet, lalu coba lagi.": "The sound could not be loaded. Check the internet and try again.",
- "Ayunan dari bambu dan tali. Bergantian, ya!": "A swing made of bamboo and rope. Take turns!", "Papan jungkat-jungkit. Mainnya harus berdua.": "A see-saw. It takes two to play.", "Garis engklek di tanah. Lempar batunya, lalu lompat dengan satu kaki!": "Hopscotch lines on the ground. Throw the stone, then hop on one foot!", "Bale-bale bambu. Sore hari, orang dewasa duduk dan mengobrol di sini.": "A bamboo bale-bale. In the afternoon the grown-ups sit and chat here.",
+ "Papan jungkat-jungkit. Mainnya harus berdua.": "A see-saw. It takes two to play.", "Garis engklek di tanah. Lempar batunya, lalu lompat dengan satu kaki!": "Hopscotch lines on the ground. Throw the stone, then hop on one foot!", "Bale-bale bambu. Sore hari, orang dewasa duduk dan mengobrol di sini.": "A bamboo bale-bale. In the afternoon the grown-ups sit and chat here.",
  "Duduk dulu di bale-bale. Habis dari sawah, angin di sini enak sekali.": "Sit down on the bale-bale for a while. After the rice field, the breeze here feels so good.", "Bapak bawa jagung rebus. Kita makan sama-sama di bale-bale, ya.": "I brought boiled corn. Let's eat it together on the bale-bale.", "Duduk di sini boleh juga, asal baju baru Bapak tidak kotor.": "Sitting here is fine, as long as my new shirt stays clean.",
  "Azan Subuh": "The call to Fajr",
  "Azan Zuhur": "The call to Dhuhr",

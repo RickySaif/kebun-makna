@@ -4,7 +4,7 @@
 //   Zuhur, Asar: a short prayer, then back to exactly where the player stood.
 //   Magrib: nobody leaves. The grown-ups sit in a circle and talk, funny and sometimes wise, until Isya; then all walk out together.
 // Men stand in front, women behind a screen (props sekat, sajadah) that is only there in the prayer scenes. The prayer is shown
-// short (one rakaat, no text of what is read). No ayah or hadith is quoted here; the talks are listed in docs/CONTENT_REVIEW.md.
+// short (a two-second glimpse, no text of what is read). No ayah or hadith is quoted here; the talks are listed in docs/CONTENT_REVIEW.md.
 import { S, save, hasBook, fill } from './state.js';
 import { t as L10 } from './i18n.js';
 import { blok } from './adegan.js';
@@ -40,7 +40,7 @@ async function azan(nama, atas = '') { const f = document.createElement('div'); 
   document.body.append(f); f.offsetWidth; f.classList.add('on'); await tunggu(700); const mulai = performance.now();
   return async () => { await tunggu(Math.max(0, 2300 - (performance.now() - mulai))); f.classList.remove('on'); setTimeout(() => f.remove(), 600 * cepat()); await tunggu(450); }; }
 
-const POSE = ['sedekap', 'ruku', 'tegak', 'sujud', 'duduk'];
+const POSE = ['sedekap', 'sujud', 'duduk'];
 /** make the pictures before they are needed: called shortly before a prayer */
 export function siapkan() { if (!hasBook()) return; W.siapkan(['mushola'], () => ['sekat', 'sajadah'], true); siapkanPose(['kamu', ...hadir()].flatMap(k => POSE.map(f => [lookDari(k), KIBLAT, f]))); }
 
@@ -51,8 +51,8 @@ async function salat(nama, atas) {
   const semua = [...pemeran(), me]; semua.forEach(a => { const k = a === me ? 'kamu' : a.k; [a.x, a.z] = pos[k]; a.path = []; a.look2 = lookDari(k); a.em = null; a.dir = KIBLAT; a.pose = 'sedekap'; });
   sayBox(null, L10('Salat {0} berjamaah.', [L10(NAMA[nama])]), { label: '' });
   await siapkanPose(semua.flatMap(a => POSE.map(f => [a.look2, KIBLAT, f])), 5000 * cepat()); await buka();
-  for (const [f, ms] of [['sedekap', 1500], ['ruku', 1200], ['tegak', 700], ['sujud', 1200], ['duduk', 800], ['sujud', 1200], ['duduk', 1500]]) {   // the imam first, the others follow
-    const imam = semua.find(a => a.k === 'kakek'); if (imam) imam.pose = f; await tunggu(260); semua.forEach(a => { a.pose = f; }); await tunggu(ms); }
+  // two seconds (Ricky, 2026-12-31): two calm moments, standing and sujud, not a whole rakaat played too fast. The imam first, the others follow
+  await tunggu(850); const imam = semua.find(a => a.k === 'kakek'); if (imam) imam.pose = 'sujud'; await tunggu(150); semua.forEach(a => { a.pose = 'sujud'; }); await tunggu(1000);
 }
 const lepas = () => { [...pemeran(), me].forEach(a => { a.pose = null; }); };
 

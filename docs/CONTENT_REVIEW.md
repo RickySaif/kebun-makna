@@ -319,7 +319,7 @@ Kalimat lain yang perlu diperiksa: "Dalam bahasa Arab, qalb artinya hati. Kalau 
 ## Salat lima waktu di mushola (2026-12-30, belum ditinjau ustaz)
 File: `js/salat.js`. Tidak ada ayat atau hadis yang dikutip. **Mohon ustaz memeriksa cara salat ditampilkan:**
 - Teks di layar waktu azan hanya "Allahu Akbar… Allahu Akbar…", tanpa suara.
-- Gerakan dipersingkat menjadi satu rakaat: berdiri bersedekap, rukuk, iktidal, sujud, duduk, sujud, duduk. Tidak ada keterangan jumlah rakaat atau bacaan, dan wudu tidak ditampilkan.
+- Salat hanya ditampilkan sekilas (2 detik, Ricky 2026-12-31): berdiri bersedekap, lalu sujud. Bukan satu rakaat yang dipercepat. Tidak ada keterangan jumlah rakaat atau bacaan, dan wudu tidak ditampilkan.
 - Pak Umar menjadi imam. Laki-laki di depan, anak laki-laki di belakangnya, perempuan di belakang sekat dengan mukena putih.
 - Sesudah Magrib, warga (laki-laki dan perempuan) duduk melingkar dan mengobrol sampai Isya. Obrolannya cerita, tanpa sumber:
 

@@ -100,8 +100,6 @@ const duck = (p, r) => { const f = frame(p, r); soft(() => { add(ball, f(0, .02,
 const jar = p => { add(new T.CylinderGeometry(.26, .2, .5, 14), [p.x, .27, p.z], null, null, '#a5583a', .03); add(cyl, [p.x, .52, p.z], null, [.22, .05, .22], '#c8744a'); add(cyl, [p.x, .53, p.z], null, [.18, .04, .18], '#4b8ea0', 0, 'water'); };
 
 /* ---------- where people meet ---------- */
-/** a swing of ropes and a plank under a bamboo frame */
-const ayunan = p => { const f = (x, y, z) => [p.x + x, p.y + y, p.z + z]; for (const x of [-.95, .95]) for (const s of [-1, 1]) add(cyl, f(x, 1.05, s * .42), [-s * .38, 0, 0], [.06, 2.3, .06], '#b89a4e', .04); add(cyl, f(0, 2.1, 0), [0, 0, Math.PI / 2], [.065, 2.2, .065], '#a88a42', .04); soft(() => { for (const x of [-.32, .32]) add(cyl, f(x, 1.25, .1), [-.12, 0, 0], [.018, 1.65, .018], '#e2d3a6'); add(box, f(0, .44, .2), [-.12, 0, 0], [.82, .07, .28], '#8a5a35', .04); }); };
 /** a see-saw: a plank over a log */
 const jungkit = p => { const f = (x, y, z) => [p.x + x, p.y + y, p.z + z]; add(cyl, f(0, .24, 0), [Math.PI / 2, 0, 0], [.22, .7, .22], '#7a5232', .05); add(box, f(0, .5, 0), [0, 0, .2], [2.5, .08, .32], '#b98350', .05); for (const s of [-1, 1]) add(cyl, f(s * .92, .5 + s * .19 + .16, 0), [Math.PI / 2, 0, 0], [.03, .3, .03], '#6b4427'); };
 /** engklek: the hopping squares, drawn in the sand */
@@ -120,7 +118,7 @@ export const kampung = { paths, river: (u, v) => 9, plaza: (u, v) => 9,
   build() { const Tr = (u, v, h, r) => { const p = P(u, v); obj('tree', () => tree(p, h || rr(1.9, 2.5), r || rr(1.05, 1.4))); }, Bu = (u, v, r, c) => { const p = P(u, v); obj('bush', () => bush(p, r || rr(.35, .55), c), { r: .3, at: p }); }, Fe = (a, b) => obj('fence', () => fence(P(...a), P(...b)));
     obj('sawah', () => terraces(-18, 1.2, -10.9)); obj('gapura', () => gate(P(3.1, -9.9))); 
     soft(() => { for (let i = 0; i < 420; i++) { const a = rnd() * 6.283, r = 3 + rnd() * .5, u = SQ[0] + Math.cos(a) * r * 1.05, v = SQ[1] + Math.sin(a) * r, q = rr(.08, .16); add(peb, P(u, v, .01), [0, rnd() * 6, 0], [q, .04, q * .8], pick(['#cbbfa6', '#b9ad95', '#d8cdb6', '#a99d86']), .05); } });
-    obj('ayunan', () => ayunan(P(8, 4.3))); obj('jungkit', () => jungkit(P(2.9, 2.9))); obj('engklek', () => engklek(P(4.4, .7)));
+    obj('jungkit', () => jungkit(P(2.9, 2.9))); obj('engklek', () => engklek(P(4.4, .7)));
     obj('sumur', () => well(P(7.7, .4), '#b9532f')); obj('pos', () => ronda(P(14.9, 11.4)));
     obj('rumahumar', () => shift(P(...UMAR), umar)); obj('warung', () => shift(P(...WARUNG), warung)); for (const [u, v, r, c] of [[-7.2, 15.8, 1.1, '#efe6d2'], [-14.6, 8.6, .3, '#8a5f3e']]) obj('kambing', () => goat(P(u, v), r, c));
     obj('beringin', () => { const p = P(8.3, 13.2); tree(p, 2.7, 1.5); }); obj('balebale', () => balebale(P(1.9, 14.2))); obj('balebale', () => balebale(P(5.7, 14.9)));
