@@ -19,7 +19,7 @@ const loadRows = async () => { rows = rows || await (await fetch(new URL('../con
 function play(L, { place, last, done, skip, leave, title }) { let i = 0, over = false; const buka = k => { let b = 0; for (let q = 0; q <= k; q++) if (L[q].pindah) b = q; return b; }, adegan = k => { const l = L[buka(k)]; return l.pindah ? { tempat: l.pindah, pemain: l.pemain, aku: l.aku, malam: l.malam, kenangan: l.kenangan } : place; }; const end = () => { if (over) return; over = true; layer.replaceChildren(); done(); };
   const go = async k => { if (over) return; if (k >= L.length) return end(); const mundur = k < i; i = k; const l = L[k]; const b = buka(k), at = adegan(k); await stage({ ...at, tears: l.tears }, { ...blok(at, L, b, k), baru: b === k && k > 0, mundur, gerak: l.gerak || [], sorot: l.sorot, dekat: l.dekat, siapa: l.w, rasa: l.m, teks: l.t }); if (i !== k || over) return; const prev = k ? () => go(k - 1) : null, next = () => go(k + 1);
     if (l.kartu) { const pn = panel(title, '', () => {}, () => { over = true; leave(); }), f = $(`<div class="frame"><h2 style="margin:0 0 6px">${esc(L10(l.kartu.startsWith('quran') ? 'Allah berfirman' : 'Dari Rasulullah ﷺ'))}</h2><div class="cc"></div></div>`); f.querySelector('.cc').append(sourceCard({ ...rows[l.kartu], kind: l.kartu.split(':')[0] })); f.append(stepNav(fwdBtn(next), prev && backBtn(prev))); pn.querySelector('.pbody').replaceChildren(f); return; }
-    layer.replaceChildren(); sayBox(l.w ? who(l.w) : null, l.t, { mood: l.m, duo: l.duo && [{ av: S.avatar }, who('adik')], surat: l.surat, next, prev, skip: skip && end, label: k === L.length - 1 ? last : 'Lanjut ▸' }); };
+    layer.replaceChildren(); sayBox(l.w ? who(l.w) : null, l.t, { mood: l.m, duo: l.duo && [{ av: S.avatar }, who('adik')], surat: l.surat, kenal: l.kenal, next, prev, skip: skip && end, label: k === L.length - 1 ? last : 'Lanjut ▸' }); };
   go(0); }
 
 // The happy years first (Ricky, 2026-12-29): the family lived in the city, moved to the village three years before the parents died,
@@ -49,7 +49,7 @@ const LALU = [
   { t: 'Kalian melambaikan tangan sampai Ayah dan Ibu tidak terlihat lagi.', gerak: [{ s: 'adik', ke: [1.6, 2.4], lihat: 'ayah' }, { s: 'kamu', ke: [2.3, 1.8], lihat: 'ibu' }], sorot: 'ibu' },
   { pindah: 'pesantren', pemain: { adik: [-.9, .3], ustaz: [2.3, -1.2] }, malam: 1, aku: [-.1, 1.1], t: 'Lima tahun yang lalu, di sebuah pesantren yang jauh dari desa…' },
   { t: 'Malam itu kamu dan adikmu, Ara, sedang belajar membaca Al-Qur\'an. Sepucuk surat datang untuk kalian.', gerak: [{ s: 'ustaz', ke: [.9, -.5] }], sorot: 'ustaz' },
-  { w: 'ustaz', m: 'biasa', t: '{n}, Ara, ini surat dari Pak Umar. Duduklah dulu, Nak, lalu bacalah bersama.' },
+  { w: 'ustaz', m: 'sedih', t: '{n}, Ara, ini surat dari Pak Umar. Duduklah dulu, Nak, lalu bacalah bersama.' },
   { t: 'Kamu membuka surat itu. Kamu dan Ara membacanya pelan-pelan.', gerak: [{ s: 'kamu', dgn: 'buku' }], sorot: 'kamu', dekat: 1.35, surat: ['Untuk {n} dan Ara,', 'Assalamu\'alaikum. Bapak menulis surat ini dengan hati yang sedih.', 'Ayah dan ibu kalian mengalami kecelakaan di perjalanan. Keduanya sudah berpulang.', 'Kalian tidak sendirian, Nak. Bapak akan menjemput kalian untuk proses pemakaman.', 'Pak Umar'] },
   { w: 'ustaz', m: 'sedih', t: 'Innā lillāhi wa innā ilaihi rāji\'ūn. Sesungguhnya kami milik Allah dan kepada-Nyalah kami kembali.', gerak: [{ s: 'ustaz', a: 'tunduk' }] },
   { w: 'adik', m: 'sedih', t: 'Kak… jadi Ayah dan Ibu tidak akan menjemput kita?', tears: 1, gerak: [{ s: 'kamu', dgn: '' }, { s: 'adik', dgn: 'tunduk' }], dekat: 1.35 },
@@ -74,3 +74,42 @@ const JANJI = [
   { w: 'adik', m: 'senang', t: 'Aku ikut, Kak! Kita mulai dari mushola ini, ya.', gerak: [{ s: 'adik', a: 'lompat' }] },
   { t: 'Kalian menyapu lantai dan menyalakan satu lampu. Musholanya tidak gelap lagi.', gerak: [{ s: 'kamu', dgn: 'lampu', a: 'kilau' }, { s: 'adik', a: 'kilau', t: 300 }], dekat: 1.15 }];
 export async function janji(done, leave) { await loadRows(); play(JANJI, { place: { tempat: 'mushola', pemain: { adik: [-1.6, -.9] } }, last: 'Pulang ke Pak Umar ▸', done, leave, title: 'Buku Makna' }); }
+
+// The walk through the village on the first day (Ricky, 2026-12-30: "just like in Harvest Moon"): after Adik's Al-Fatihah stories Pak Umar
+// takes the two to the neighbours. Everybody shows who they are by what they do; kenal: their tag (CAST.sifat) stands under the name.
+// What troubles them later is only hinted at. No ayah, hadith or claim about religion is told here.
+const KELILING = [
+  { pindah: 'desa', pemain: { kakek: [-.9, 1.7], adik: [-1.4, 3.3], tono: [-1.9, .5], hasan: [-4.4, 3.0] }, aku: [-.4, 2.9], t: 'Kamu dan Ara mengikuti Pak Umar ke Desa. Toko sudah buka.', sorot: 'kakek' },
+  { w: 'kakek', m: 'senang', t: 'Ini Juragan Tono. Tokonya paling besar di sini. Dan ini {n}, sudah pulang dari pesantren.' },
+  { w: 'tono', m: 'khas', kenal: 1, t: 'Paling besar, dan paling lengkap! Silakan lihat-lihat. Tetapi jangan dipegang kalau tidak membeli.' },
+  { w: 'adik', m: 'khas', t: 'Aku cuma melihat, kok. Tanganku di belakang!', gerak: [{ s: 'adik', a: 'keringat' }] },
+  { w: 'hasan', m: 'senang', kenal: 1, t: '{n}! Sudah besar, ya. Bapak Hasan, baru pulang berdagang dari kota sebelah. Ceritanya banyak!', gerak: [{ s: 'hasan', ke: [-2.6, 2.6] }] },
+  { w: 'hasan', m: 'senang', t: 'Ini gula aren untuk Ara. Dimakan pelan-pelan, manis sekali.', gerak: [{ s: 'adik', a: 'lompat' }] },
+  { pindah: 'desa', pemain: { kakek: [1.4, 5.2], adik: [2.2, 5.9], sari: [2.4, 4.2], sekar: [3.3, 4.5], laila: [4.4, 3.4] }, aku: [3.1, 5.6], t: 'Di dekat pohon, seorang nenek sedang menata bunga.', sorot: 'sari' },
+  { w: 'sari', m: 'senang', kenal: 1, t: 'Ini {n}? Dulu tinggimu cuma sepinggang Nenek! Sini, satu bunga untukmu. Jangan dibayar.' },
+  { w: 'sekar', m: 'senang', kenal: 1, t: 'Aku Sekar, cucu Nenek! Aku bisa menghitung sampai seratus. Mau dengar? Satu, dua, tiga…', gerak: [{ s: 'sekar', a: 'lompat' }] },
+  { w: 'laila', m: 'biasa', kenal: 1, t: 'Halo… aku Laila. Aku suka menyulam. Kalau bicara, aku agak malu.', gerak: [{ s: 'laila', a: 'keringat' }] },
+  { w: 'kamu', m: 'senang', t: 'Sulamanmu bagus, Laila. Bunganya seperti sungguhan.' },
+  { pindah: 'kampung', pemain: { kakek: [4.9, 2.6], adik: [3.6, 2.9], kades: [6.2, .9], raka: [1.4, -.9], bima: [2.2, -1.5], dodi: [3.0, -.3] }, aku: [4.2, 1.8], t: 'Lalu kalian berjalan ke Kampung. Di dekat sumur, Pak Kades sedang menyapa warga.', sorot: 'kades' },
+  { w: 'kades', m: 'senang', kenal: 1, t: 'Selamat pulang, {n}! Bapak kepala desa di sini. Kalau ada masalah, datang saja. Bapak dengarkan.' },
+  { t: 'Bruk! Sebuah bola rotan menggelinding ke kakimu.', gerak: [{ s: 'kamu', a: 'kaget' }, { s: 'raka', ke: [3.2, .9], cepat: 1 }], sorot: 'raka' },
+  { w: 'raka', m: 'khas', kenal: 1, t: 'Maaf, tendanganku terlalu keras! Aku Raka. Mau ikut main? Siapa saja boleh ikut.' },
+  { w: 'bima', m: 'senang', kenal: 1, t: 'Aku Bima! Aku paling cepat memanjat pohon. Paling sering jatuh juga, sih.', gerak: [{ s: 'bima', ke: [2.6, .1], a: 'lompat' }] },
+  { w: 'dodi', m: 'biasa', kenal: 1, t: 'Aku Dodi. Di pesantren makannya apa? Tidurnya di mana? Bangunnya jam berapa?', gerak: [{ s: 'dodi', ke: [3.8, .4] }] },
+  { w: 'kades', m: 'biasa', t: 'Sejak ayah dan ibumu tiada, anak-anak ini belum punya guru mengaji lagi, {n}.' },
+  { w: 'kamu', m: 'biasa', t: 'Aku belum pandai mengajar, Pak. Tetapi yang sudah kupelajari, akan kubagikan kepada mereka.' },
+  { pindah: 'kampung', pemain: { kakek: [4.7, 3.3], adik: [5.3, 5.2], darto: [3.3, 3.8], rina: [3.9, 5.9] }, aku: [4.6, 4.6], t: 'Dari sebuah rumah tercium bau masakan yang sedap.', sorot: 'darto' },
+  { w: 'darto', m: 'khas', kenal: 1, t: 'Pak Darto. Rumah Bapak sering ada jamuan. Piringnya bagus-bagus, dan tamunya orang-orang penting!' },
+  { w: 'rina', m: 'biasa', kenal: 1, t: 'Ssst… jangan keras-keras. Ada anak burung di pohon ini. Aku Rina, yang menjaganya.' },
+  { w: 'kamu', m: 'senang', t: 'Baik, Rina. Aku berbisik saja, ya.' },
+  { pindah: 'sungai', pemain: { kakek: [-9.0, 4.2], adik: [-8.6, 5.4], joko: [-7.2, 4.0], wiryo: [-6.2, 5.2] }, aku: [-7.8, 5.0], t: 'Di jalan ke sungai, dua orang baru selesai membersihkan saluran air.', sorot: 'joko' },
+  { w: 'joko', m: 'senang', kenal: 1, t: 'Pak Joko, petani. Tanah kebunmu bagus, {n}. Kalau bingung soal padi, tanya Bapak saja.' },
+  { w: 'wiryo', m: 'khas', kenal: 1, t: 'Pak Wiryo, hansip desa! Bapak tidak takut apa-apa!' },
+  { w: 'wiryo', m: 'khas', t: 'Kecuali… angsa. Tolong jangan bilang siapa-siapa, ya.', gerak: [{ s: 'wiryo', a: 'keringat' }, { s: 'adik', a: 'kilau', t: 500 }] },
+  { pindah: 'warung', pemain: { kakek: [-1.2, .8], adik: [1.2, 1.3], rahma: [-.6, -1.6] }, aku: [.2, .6], t: 'Terakhir, Pak Umar mengajak kalian ke warung kopi.', sorot: 'rahma' },
+  { w: 'rahma', m: 'senang', kenal: 1, t: 'Akhirnya kalian datang! Duduk, duduk. Pisang gorengnya baru diangkat. Ibumu dulu paling suka yang pinggirnya garing.' },
+  { w: 'adik', m: 'senang', t: 'Kak… rasanya seperti pulang ke rumah.', gerak: [{ s: 'adik', a: 'hati' }] },
+  { w: 'kakek', m: 'biasa', t: 'Setiap orang yang kamu temui tadi punya ceritanya sendiri. Ayah dan ibumu dulu selalu mau mendengarkan.' },
+  { w: 'kakek', m: 'senang', t: 'Kalau nanti ada yang datang membawa masalah, dengarkan dulu baik-baik. Bapak percaya kepadamu.' },
+  { w: 'kamu', m: 'senang', t: 'InsyaAllah, Pak. Terima kasih sudah mengantar kami.' }];
+export const keliling = done => play(KELILING, { last: 'Pulang ke kebun ▸', done, skip: 1 });

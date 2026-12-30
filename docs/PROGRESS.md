@@ -10,6 +10,33 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Long test:** `tests/trade-route.mjs` can be split with `START=0 STOP=11`, `START=11 STOP=21`, `START=21 STOP=33`, run at the same time.
 - **Next:** ustaz review of all new stories, a real iPhone, the signed-in tests, the boss games' scenery.
 
+## 2026-12-30 — Setor Hafalan, and the Qur'an class with the letter game (live on main since 2026-12-30, approved by Ricky; the ustaz reviews it on 2026-12-31)
+- **Setor Hafalan** (`js/setor.js`, `js/lacak.js`; Ricky approved): in Sumur Murajaah, under every finished surah. Words turn green while they are heard, the ayat can be hidden, a yellow word plays the qari. Uses the phone's own speech recognizer, so the voice may go to Apple or Google: **off until a parent agrees** in Pengaturan; no recognizer = no button. Practice only. Checks words and order, not letters. `tes-langsung.html` now runs on the same code. `tests/setor.mjs`.
+- **Mengaji di mushola** (`js/mengaji.js`, Ricky's idea): on day 7, 14, 21 …, until 17:30, Ustaz Hamid (the teacher from the opening) and the children sit in the mushola. A short scene, then one letter: how to say it, three listening questions, two or three words to read. Never blocks a surah or story. 8 classes: ḥa, 'ain, ṣad, qaf, ṭa, dzal, kha/ghain, ḍad. A letter is finished only when every word was read right; otherwise it comes back.
+- **The letter judge** (`js/huruf.js`, "needs to be sharp": Ricky) is a second model, HisnLabs Tajweed v2 (`models/tajweed-v2`, 23 MB, Apache-2.0), on the device. It compares the reading with the same word with every other letter in that spot. Clearly right = pass, clearly the alike letter = "terdengar seperti …", anything else = read again. After three tries the child may go on. No judge or no microphone: a parent decides.
+- **Measured with the 23 words used:** the qari 23/23 passed (21/23 when raised to a child-like pitch, the other 2 "read again"); 56 synthetic readings with the letter swapped: 0 passed, 38 named as the wrong letter, 18 "read again"; 46 synthetic correct readings: 34 passed, 11 "read again", 1 wrongly called wrong (الذي); 504 other words: 1 passed (أحد for وانحر, which does hold a clear ḥa).
+- **Not known yet:** a real child's voice (the model learned mostly from adult men), real people reading a letter wrong (the swapped readings came from the Mac's Arabic voice), and whether an iPhone 13 has memory for this model next to the reading model. Weak letters that are left out: ث, ظ, and س read as ث.
+- **Left out on purpose:** single syllables (18–21 of 28 right in the test), so the game uses whole words.
+- **Questions for Ricky:** (1) Amtar and Ricky on the iPhone before this goes live; (2) the ustaz checks the explanations of the letters (docs/CONTENT_REVIEW.md, last section); (3) privacy page: a private contact.
+
+## 2026-12-30 — Smooth on a mid-range Android phone (live on main since 2026-12-30, approved by Ricky; the ustaz reviews it on 2026-12-31)
+Ricky: "the game should be smooth enough for a mid level Android phone". Measured with `tests/smooth.mjs` (new): Chrome with the processor slowed 4 times. It does not slow the graphics chip and the Mac was busy, so **a real Android phone still has to confirm it**.
+- **Before:** walking was near 60 fps, but entering a place froze the game for 0.3–1.1 s and took 2–3 s. **After:** the longest freeze in Desa and Kampung is 0.08–0.18 s and a place opens in 0.5–1 s. Still there: about 2–5% of frames are longer than 50 ms in the first seconds of a place, while new walking figures are being made.
+- **What changed (`js/world.js`, `js/sprite.js`, `js/farm.js`):** signs are drawn once and then moved; a loaded picture no longer throws away all prepared cut-outs; backgrounds and cut-outs are unpacked beside the main thread and released when the player leaves; the object map of the last three places is kept; what hides somebody who stands still is kept; the "hides people" shapes are made without reading pixels back; a few new figures per frame (the old limit reset itself inside a long frame); the fade lifts when everybody is drawn.
+- **Fixed on the way:** in the repaired mushola pictures the player lost their head beside the steps (outline in `desa1.json` and `desa2.json`: front edge -3.36, as in `desa.json`; **set it again if these are rendered anew**).
+- **Tests:** run the browser tests one at a time. Two at once, or a test killed from outside, left a Chrome of several GB on this 8 GB Mac.
+
+## 2026-12-30 — The player is the teacher, and a first-day walk to the neighbours (live on main since 2026-12-30, approved by Ricky; the ustaz reviews it on 2026-12-31)
+- **The mushola class** (Ricky): the player teaches, the pupils are the village children (Ara, Bima, Dodi, Raka, Laila, Rina, Sekar). The player prepares from "Ustaz Hamid's notes", then says each word for the children, who copy it; a wrong letter is copied wrong. The letter judge itself is unchanged. All the children come from the first class on, not only those already helped.
+- **Meeting the neighbours** (Ricky, "just like in Harvest Moon"): after Adik's two Al-Fatihah stories and before Bima, Pak Umar takes the player to 14 neighbours in six short scenes (`KELILING` in `js/prolog.js`, `S.keliling`, `perluKeliling()` in `js/state.js`). After 17:00 it waits for the morning. "Lewati" skips it. Players who already started An-Nas do not get it.
+- **Who is who:** the first time somebody speaks, a short tag stands above their words (`sifat` in `js/data.js`).
+- **After the walk** all neighbours and their houses are in the village from the start. Someone who is not helped yet says other things (`SEBELUM` in `js/jadwal.js`), and their home stays closed, because the things inside tell how their story ends. Their first question no longer introduces them again (`lagi`).
+- **Tests:** `tests/keliling.mjs` (new), `tests/mengaji.mjs`, `tests/fatihah-first.mjs`.
+
+## 2026-12-30 — The two players in white, and a sad Ustaz Hamid (live on main since 2026-12-30, approved by Ricky; the ustaz reviews it on 2026-12-31)
+- **Players** (Ricky): the satchel strap and bag are gone, clothes are plain white (the embroidered bands went too), and the girl wears a pink hijab that covers the chest. Portraits and walking figures. The little girls in the village keep their hair.
+- **Opening, the letter:** Ustaz Hamid now looks sad when he hands it over. The smile came from the greeting played the first time a person speaks; a person who is sad no longer greets that way (`js/farm.js`).
+
 ## 2026-12-30 — New faces for everyone, and two fixed players (live on main since 2026-12-30, approved by Ricky)
 - **Portraits remodelled** (Ricky: the old ones looked scary; style reference: the film *Jumbo*, own designs): real eyeballs under lids, full U-shaped jaws, thick necks, shaped ears, fine hair, soft skin light, a slight head turn. Every sculpture has its own bones (`BONES` in `tools/scenes/bust.js`). Pictures are in `img/wajah` (720×756, sharper; `img/people` is gone).
 - **The player is a boy or a girl, both fixed;** the start screen asks only that and the name. The look builder is removed. Looks made earlier become the boy or the girl (bit 0 of `S.avatar`).
@@ -18,6 +45,12 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Walking figures redrawn** (Ricky): `js/sprite.js` now computes real 3D solids per pixel, so noses, ears, hair and arms are right from all 8 directions, and everybody has their portrait's jaw, neck and hair. A new picture takes about 12 ms on the Mac and is then kept; when many are needed at once, people keep their last picture for a moment (`km-orang`).
 - **Tests:** all guest-mode tests pass (`fit-height` and `full-map` only when the Mac is calm). `practice-lock` fails the same way on the previous commit (it needs `word.wav` and the voice model). Not tested: a real iPhone, signed-in play.
 - **Render again:** `DEPS=… node tools/scenes/render.mjs bust <name>` and `clip <name>` (about an hour for everybody).
+
+## 2026-12-29 — km.generasimerdeka.com sends players to hikma.web.app (on the branch, waits for Ricky's yes)
+- A small script at the top of `index.html` opens `hikma.web.app/?g=kebun-makna` and keeps the rest of the link. GitHub Pages must keep serving the old address (`CNAME` stays), and `monitor-km` is not affected.
+- **Stays on the old address for now:** a device with progress not yet sent to the cloud, or an old save without an account. It moves on a later visit, once that is solved. `privasi.html` and `syarat.html` do not redirect.
+- **Players notice:** sign in once more, choose the language again, and download the recitation recognizer (~90 MB) again, because a browser keeps these per address. An icon on the home screen still opens the old address first.
+- **Tests:** `tests/pindah.mjs` (new). To undo: remove the script in `index.html`.
 
 ## 2026-12-29 — A living village (live on main since 2026-12-29, approved by Ricky)
 - **New map:** Kampung, Sungai (river, small waterfall, water wheel, rice barn) and Mata Air. Pak Kades has a joglo, with carved pillars and a gong inside. Pak Umar has his own home.

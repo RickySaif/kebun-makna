@@ -97,10 +97,13 @@ function face(c, X, Y, z, M, ne, shut) {
   return c; }
 const UV = [0, 0, 0], WS = [.28, .13, .09], WC = [.06, .06, .06], KEY = [1.34, 1.2, .98], SKY = [.62, .68, .78], BNC = [.08, .064, .04];
 const LIGHT = (() => { const v = [-.62, .62, .55], l = Math.hypot(...v); return v.map(x => x / l); })();   // screen right, up, to the viewer
+/** a new frame of the village: there is time for a few new figures again */
+export const giliran = () => { turn = performance.now(); spent = 0; };
+/** sabar: when this frame has made enough new figures already, null instead of making one more */
 /** dir: angle in the ground plane the figure faces, 0..7 (0 = towards the viewer, then clockwise seen from above: 2 = screen left, 4 = away, 6 = screen right) */
-export function person(L, dir = 0, f = 0) {
-  const ne = eyesOff(), key = JSON.stringify(L) + dir + '|' + f + (ne ? 'n' : ''); let cv = cache.get(key); if (cv) return cv; const t0 = performance.now(), who = JSON.stringify(L) + (ne ? 'n' : ''); if (t0 - turn > 12) { turn = t0; spent = 0; }
-  const near = last.get(who); if (near && near.f === String(f).split(':')[0].replace(/\d/, '') && spent > 7) { soon(); return near.cv; } if (cache.size > 420) { cache.clear(); last.clear(); }
+export function person(L, dir = 0, f = 0, sabar = false) {
+  const ne = eyesOff(), key = JSON.stringify(L) + dir + '|' + f + (ne ? 'n' : ''); let cv = cache.get(key); if (cv) return cv; const t0 = performance.now(), who = JSON.stringify(L) + (ne ? 'n' : ''); if (!sabar && t0 - turn > 12) { turn = t0; spent = 0; }
+  const near = last.get(who); if (near && near.f === String(f).split(':')[0].replace(/\d/, '') && spent > 7) { soon(); return near.cv; } if (sabar && !near && spent > 7) return null; if (cache.size > 420) { cache.clear(); last.clear(); }
   const a = dir * Math.PI / 4, sa = Math.sin(a), ca = Math.cos(a), M = parts(L, f), W = SW * SS, H = SH * SS, k = K * SS, N = W * H, D = new Float32Array(N).fill(-9), NX = new Float32Array(N), NY = new Float32Array(N), NZ = new Float32Array(N), C = new Float32Array(N * 3), GR = new Int16Array(N), FL = new Uint8Array(N);
   // the picture's axes on the figure: right, up, towards the viewer
   const R = [ca, 0, -sa], V = [CO * sa, SI, CO * ca], U = [-SI * sa, CO, -SI * ca], groups = new Map(), shut = String(f).startsWith('tidur');

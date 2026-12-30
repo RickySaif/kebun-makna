@@ -15,3 +15,11 @@ Files are copied unchanged except `onnx/decoder_model_merged_q4.onnx`, which was
 - **Size:** decoder 70.8 MB, encoder (`encoder_model_q4.onnx`, unchanged) 18.7 MB, tokenizer/config 3.7 MB.
 
 Served from this site rather than Hugging Face so the files stay available and are cached under our own URLs.
+
+# Letter model (js/huruf.js, the class in the mushola)
+
+`tajweed-v2/` is **HisnLabs Tajweed v2** (Apache-2.0, https://huggingface.co/HisnLabs/tajweed-v2, downloaded 2026-12-30):
+`onnx/model-int8.onnx` (23 MB, sha256 79cca1a2fc7ef81e325a3071a5f26cfec69203ef2c63177549065cdc1022c373) and `config.json`, unchanged.
+Encoder of tarteel-ai/whisper-base-ar-quran, distilled from obadx/muaalem-model-v3_2 (MIT). It writes the sounds of a recitation.
+Runs with onnxruntime-web 1.24.2 (the 1.22 inside transformers.js rejects its operators), on the device, loaded only during a class.
+Its makers say it can be wrong, learned mostly from adult men, and does not replace a teacher.

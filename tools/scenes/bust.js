@@ -129,9 +129,9 @@ export function build(sp) { extra.length = 0; const mood = sp.mood || 'biasa', L
 /* recoloured busts: neutral colours; the game multiplies them to the wanted ones (js/faces.js knows the same bases) */
 export const BASE = { skin: '#d99a68', shirt: '#c9c9c9', hair: '#8a7466', hat: '#c9c9c9' }; const B = { skin: BASE.skin, shirt: BASE.shirt, hair: BASE.hair, browC: '#7a6558' };
 export const PEOPLE = {
-  /* the two characters a player can be: a boy with a windblown quiff and a satchel, a girl with a flowered scarf */
-  rafa: { skin: '#d29a6a', shirt: '#2f6fb3', koko: 1, sulam: '#f2cf7a', tas: 1, hair: '#231611', browC: '#231611', hairdo: 'jambul', iris: '#6a3a1c' },
-  nisa: { girl: 1, skin: '#dba577', shirt: '#e2708f', sulam: '#fff1e2', tas: 1, hair: '#3a2015', browC: '#2a1a14', hairdo: 'kepang', bando: '#e2708f', iris: '#6a3a1c' },
+  /* the two characters a player can be: a boy with a windblown quiff and a girl in a hijab that covers the chest, both in white (Ricky, 2026-12-30) */
+  rafa: { skin: '#d29a6a', shirt: '#f3f0e8', koko: 1, hair: '#231611', browC: '#231611', hairdo: 'jambul', iris: '#6a3a1c' },
+  nisa: { girl: 1, skin: '#dba577', shirt: '#f3f0e8', hair: '#3a2015', browC: '#2a1a14', hijab: '#e58aa3', drape: 1.02, iris: '#6a3a1c' },
   kakek: { age: 'old', skin: '#bf7f52', shirt: '#6f8a3c', koko: 1, hair: '#e4dccb', browC: '#efe9dc', beard: '#ece5d6', hairdo: 3, head: 'caping', hat: '#e0b862', moods: { khas: { smile: .1, tilt: .7, look: 0 } } },
   sari: { age: 'old', girl: 1, skin: '#cc8d5c', shirt: '#7c57a6', batik: ['#c9a6e2', '#f3c743'], hair: '#d9d0c4', browC: '#b9a794', browW: .05, drape: 1.25, hijab: '#e9e2d4', trim: '#8a68ad', nose: .95, lip: .5, moods: { khas: { smile: -.2, tilt: .6, look: .2 } } },
   tono: { age: 'man', skin: '#cf925f', shirt: '#bd8a2e', batik: ['#7a4a14', '#ffe08a'], koko: 1, chain: 1, hair: '#33221a', kumis: 1, hairdo: 0, head: 'blangkon', hat: '#6d4229', iris: '#4f7a4e', moods: { khas: { smile: .3, smirk: 1, open: .74, tilt: -.45, raise: 1, look: .22, proud: 1 } } },

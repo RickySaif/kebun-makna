@@ -70,9 +70,9 @@ export const evLook=e=>typeof e==='number'?QUEST[e].look:BOSS[e].giver.look;
 export const evName=e=>typeof e==='number'?QUEST[e].npc:BOSS[e].giver.npc;
 export const ENTRY=[1,4];
 export function npcHere(){ const e=activeEvent(); if(!e||!S.arrived||!S.arrived[e]) return null; if(walkers.some(w=>w.e===e)) return null; const [x,y]=SPOT[e]; return {e,x,y}; }
-export function homeOf(no){ const i=ORDER.filter(n=>S.solved[n]).indexOf(no); if(i<0) return ENTRY; const [hx,hy]=LOTS[i]; return [hx+(i%2),13]; }
+export function homeOf(no){ const i=ORDER.filter(n=>S.solved[n]||S.keliling).indexOf(no); if(i<0) return ENTRY; const [hx,hy]=LOTS[i]; return [hx+(i%2),13]; }
 export function giverNo(e){ if(typeof e==='number') return e; const gv=BOSS[e].giver; const n=ORDER.find(k=>QUEST[k]===gv); return n||null; }
-export const villagers=()=>ORDER.filter(n=>S.solved[n]).map((n,i)=>{const [hx,hy]=LOTS[i];return {no:n,hx,hy,x:hx+(i%2),y:13,away:walkers.some(w=>w.no===n)||isOut(n)};});
+export const villagers=()=>ORDER.filter(n=>S.solved[n]||S.keliling).map( /* after the walk with Pak Umar everybody lives here from the start */(n,i)=>{const [hx,hy]=LOTS[i];return {no:n,hx,hy,x:hx+(i%2),y:13,away:walkers.some(w=>w.no===n)||isOut(n)};});
 export function isOut(n){ const e=activeEvent(); return !!(e&&typeof e==='string'&&giverNo(e)===n&&S.arrived&&S.arrived[e]); }
 export const WORLD_EXIT_Y=4; // the gate at the east end of the village road (opened by dagang.js once the original game is finished)
 export function blocked(x,y){

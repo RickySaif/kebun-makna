@@ -68,8 +68,8 @@ export function setEyesOff(v, remember = true) {
 // profiles.avatar and S.avatar are numbers: even = the boy, odd = the girl. Looks designed in the old builder (bit 0 was
 // "girl" there too) become the boy or the girl.
 const TOKOH = [
-  { raut: 'rafa', girl: false, skin: '#D29A6A', hair: '#231611', shirt: '#2F6FB3', pants: '#D9CBA8', style: 0, tas: 1, sulam: '#F2CF7A' },
-  { raut: 'nisa', girl: true, skin: '#DBA577', hair: '#3A2015', shirt: '#E2708F', skirt: '#E2708F', style: 2, tas: 1, sulam: '#FFF1E2', pita: '#E2708F', bando: '#E2708F' }];
+  { raut: 'rafa', girl: false, skin: '#D29A6A', hair: '#231611', shirt: '#F3F0E8', pants: '#D9CBA8', style: 0 },
+  { raut: 'nisa', girl: true, skin: '#DBA577', hair: '#3A2015', shirt: '#F3F0E8', skirt: '#F3F0E8', style: 0, hijab: '#E58AA3' }];
 export const lookOf = av => TOKOH[(av | 0) & 1];
 
 /* ---------- characters (24×36 HD box, feet on the bottom edge) ---------- */

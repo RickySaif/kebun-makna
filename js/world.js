@@ -1,7 +1,7 @@
 // world.js — the village as painted places (img/world, made by tools/scenes). One place is loaded at a time. This module
 // knows pictures, walkable ground, the camera, taps and who stands in front of what; farm.js decides what is there.
 // Ground coordinates x,z (one unit = 80 scene pixels); on screen u = (x−z)/√2 to the right, v = (x+z)/√2 towards the viewer.
-import { person, shadow, dirOf, SW, SH, FOOT, flushPeople } from './sprite.js';
+import { person, shadow, dirOf, SW, SH, FOOT, flushPeople, giliran } from './sprite.js';
 import { t as L10 } from './i18n.js';
 const BASE = new URL('../img/world/', import.meta.url).href, Q = Math.SQRT1_2, EL = 40 * Math.PI / 180, SI = Math.sin(EL), CO = Math.cos(EL), K = 80, CELL = .5, GRID = 80, W = 2160, H = 1600, ACROSS = 10;
 export const uv = (x, z) => [(x - z) * Q, (x + z) * Q], xz = (u, v) => [(u + v) * Q, (v - u) * Q];
@@ -12,15 +12,20 @@ export const cellOf = (x, z) => [Math.floor(x / CELL) + GRID / 2, Math.floor(z /
 
 /* ---------- loading ---------- */
 const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = () => no(new Error('gambar: ' + src)); i.src = src; });
+/** a picture that is unpacked beside the main thread, so its first drawing does not stop the game; it holds memory until lepas() */
+const bmp = async src => { if (!window.createImageBitmap) return img(src); try { const r = await fetch(src); if (r.ok) return await createImageBitmap(await r.blob()); } catch (e) {} return img(src); };
+const lepas = x => { if (x && x.close) setTimeout(() => x.close(), 1500); };
 const metas = {}; let propMeta = null; const props = new Map();
 const json = async n => (await (await fetch(BASE + n + '.json')).json());
 export const meta = n => metas[n];
 export let place = null;                                   // the place on screen: {name, bg, ids, m}
 /** which picture a place uses now (desa → desa1 once the mushola is being repaired); set by farm.js */
 let fileOf = n => n; export const setFiles = f => { fileOf = f; }; const made = {};
+const idsOf = new Map();                                    // file → its object map, for the last three places: unpacking one takes a phone a good part of a second
 async function load(name) {
-  const file = fileOf(name), m = made[file] || await json(file); made[file] = m; metas[name] = m; const first = m.inside ? 0 : light()[0], [bg, id] = await Promise.all([img(BASE + file + SUF[first] + '.webp').catch(() => img(BASE + file + '.webp')), img(BASE + file + '.ids.png'), propMeta || json('props').then(p => { propMeta = p; })]);
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data, ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; // give the memory back at once (iPhone)
+  const file = fileOf(name), old = idsOf.get(file), m = made[file] || await json(file); made[file] = m; metas[name] = m; const first = m.inside ? 0 : light()[0], [bg, id] = await Promise.all([bmp(BASE + file + SUF[first] + '.webp').catch(() => bmp(BASE + file + '.webp')), old ? null : img(BASE + file + '.ids.png'), propMeta || json('props').then(p => { propMeta = p; })]);
+  let ids = old; if (!ids) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data; ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; } // give the memory back at once (iPhone)
+  idsOf.delete(file); idsOf.set(file, ids); if (idsOf.size > 3) idsOf.delete(idsOf.keys().next().value);
   return { name, file, m, ids, sun: { [first]: bg } };
 }
 /* ---------- the sun moves ----------
@@ -30,12 +35,12 @@ const SUF = ['', '_siang', '_sore']; let hour = 6; export const setHour = h => {
 /** [light now, next light, how far 0..1] */
 export function light(h = hour) { return place && (place.m.inside || place.m.tetap) || h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) / 4] : h < 13 ? [1, 1, 0] : h < 16.5 ? [1, 2, (h - 13) / 3.5] : [2, 2, 0]; }
 /** the place's picture in light i; asks for it when missing and gives the nearest one meanwhile */
-function sunBg(p, i) { const s = p.sun; if (s[i] === undefined) { s[i] = null; img(BASE + p.file + SUF[i] + '.webp').then(x => { s[i] = x; const keep = light(); for (const k of [0, 1, 2]) if (!keep.slice(0, 2).includes(k) && k !== i && s[k]) delete s[k]; }).catch(() => { s[i] = false; }); } return s[i] || null; }
+function sunBg(p, i) { const s = p.sun; if (s[i] === undefined) { s[i] = null; bmp(BASE + p.file + SUF[i] + '.webp').then(x => { if (p !== place) { s[i] = false; return lepas(x); } s[i] = x; const keep = light(); for (const k of [0, 1, 2]) if (!keep.slice(0, 2).includes(k) && k !== i && s[k]) { lepas(s[k]); delete s[k]; } }).catch(() => { s[i] = false; }); } return s[i] || null; }
 let ticket = 0;
 /** Load a place and make it current. Returns false when a newer request overtook this one. */
-export async function enter(name) { const my = ++ticket; if (place && place.name === name && place.file === fileOf(name)) return true; const p = await load(name); if (my !== ticket) return false; place = p; masks.clear(); kept.clear(); view.snap = true; return true; }
+export async function enter(name) { const my = ++ticket; if (place && place.name === name && place.file === fileOf(name)) return true; const p = await load(name); if (my !== ticket) { Object.values(p.sun).forEach(lepas); return false; } if (place) Object.values(place.sun).forEach(lepas); for (const [k, x] of props) if (x && x.close) { lepas(x); props.delete(k); } place = p; masks.clear(); kept.clear(); diam.clear(); view.snap = true; return true; }
 /** a cut-out (house, crop, …); null while it is still loading */
-export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); img(BASE + name + '.webp').then(i => { props.set(name, i); masks.clear(); }).catch(() => { if (!/_(siang|sore)$/.test(name)) setTimeout(() => props.delete(name), 4000); }); return null; }
+export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); (name.startsWith('crops') ? img : bmp)(BASE + name + '.webp').then(i => { props.set(name, i); for (const k of masks.keys()) if (k.startsWith(name + '|')) masks.delete(k); }).catch(() => { if (!/_(siang|sore)$/.test(name)) setTimeout(() => props.delete(name), 4000); }); return null; }
 /** load these cut-outs before the place is shown (at most `max` ms, so a slow connection never locks the player out) */
 export const ready = (names, max = 2500) => { const first = SUF[light()[0]]; names.forEach(n => prop(n + first)); return new Promise(ok => { const t0 = performance.now(), look = () => names.every(n => props.get(n + first) !== null) || performance.now() - t0 > max ? ok() : setTimeout(look, 40); look(); }); };
 export const propBox = name => propMeta && propMeta[name]; export const cropRow = k => propMeta && propMeta.crops ? propMeta.crops.indexOf(k) : -1;
@@ -67,6 +72,8 @@ export function fit() { if (!cv || !cv.isConnected) return; const cw = cv.client
   const r = cv.getBoundingClientRect(), over = e => { const q = e && e.getBoundingClientRect(); return q && q.width && q.left < r.right - 1 && q.right > r.left + 1 ? q : null; }, a = over(host.querySelector('[data-ov=top]')), b = over(host.querySelector('[data-ov=bottom]'));
   view.top = a ? Math.max(0, a.bottom - r.top) / view.z : 0; view.cover = b ? Math.max(0, r.bottom - b.top) / view.z : 0; view.base = b ? Math.min(view.cover, (Math.max(0, r.bottom - b.bottom) + reserve) / view.z) : 0; onFit && onFit();
   if (wiped && last && last.place === place) draw(...last.args); } // a new size wipes the canvas, and this often runs after the frame was drawn: paint it again at once, or the bare green shows
+/** false while somebody on screen still has to be made (a few new figures per frame) */
+let utuh = true; export const lengkap = () => utuh;
 let last = null; // the newest picture drawn on this canvas
 export function attach(canvas, el, res, cb) { detach(); last = null; cv = canvas; host = el; reserve = res; onFit = cb; view.snap = true; ro = new ResizeObserver(fit); ro.observe(cv); ro.observe(host); host.querySelectorAll('[data-ov]').forEach(e => ro.observe(e)); fit(); return detach; }
 export function detach() { if (ro) ro.disconnect(); ro = null; }
@@ -83,15 +90,17 @@ export function under(e) { const r = cv.getBoundingClientRect(), X = (e.clientX 
 const inFront = (x, z, f) => { const a = f[1] - f[0], b = f[3] - f[2]; return a < 1.3 && b < 1.3 ? x + z >= (f[0] + f[1] + f[2] + f[3]) / 2 : x >= f[1] - .12 || z >= f[3] - .12; };
 const tmp = document.createElement('canvas'), masks = new Map();
 /** erase from g (a w×h picture whose corner is scene pixel X0,Y0) whatever painted object stands in front of the ground point */
+const diam = new Map();                                     // the cut of somebody who stands still: null = nothing in front
+function potong(g, X0, Y0, w, h, front, key) { let c = diam.get(key); if (c === undefined) { const t = eraseIds(null, X0, Y0, w, h, front); c = null; if (t) { c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(t, 0, 0); } if (diam.size > 40) diam.delete(diam.keys().next().value); diam.set(key, c); } if (c) { g.globalCompositeOperation = 'destination-out'; g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-over'; } }
 function eraseIds(g, X0, Y0, w, h, front) { const { ids, m } = place, n = m.objs.length, hide = new Uint8Array(n + 1), im = new ImageData(w, h), d = im.data; let any = false;
   for (let k = 0; k < n; k++) { const o = m.objs[k], b = o[2]; if (!o[1] || o[0].startsWith('plot') || !b || b[0] > X0 + w || b[2] < X0 || b[1] > Y0 + h || b[3] < Y0) continue; if (!front(o[1])) { hide[k + 1] = 1; any = true; } } if (!any) return;
   let hit = false; for (let y = Math.max(0, -Y0); y < h && Y0 + y < H; y++) { let q = (Y0 + y) * W + X0 + Math.max(0, -X0); for (let x = Math.max(0, -X0); x < w && X0 + x < W; x++, q++) if (hide[ids[q]]) { d[(y * w + x) * 4 + 3] = 255; hit = true; } } if (!hit) return;
-  const t = eraseIds.c || (eraseIds.c = document.createElement('canvas')); t.width = w; t.height = h; t.getContext('2d').putImageData(im, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(t, 0, 0); g.globalCompositeOperation = 'source-over'; }
+  const t = eraseIds.c || (eraseIds.c = document.createElement('canvas')); t.width = w; t.height = h; t.getContext('2d').putImageData(im, 0, 0); if (!g) return t; g.globalCompositeOperation = 'destination-out'; g.drawImage(t, 0, 0); g.globalCompositeOperation = 'source-over'; }
 /** cut-out placed at x,z, already cut by the trees in front of it (kept until the place changes) */
 const kept = new Map(); // slot → the last picture drawn there: it stays until the new one (a repaired house) has loaded
 function placed(s, l = 0) { const f = s.name + SUF[l], bx = l && propMeta[f] || s.box, key = f + '|' + (s.sx | 0) + '|' + s.x + '|' + s.z; let c = masks.get(key); if (c) return c; const im = prop(f); if (!im) return null; const [w, h, ox, oy] = bx, [X, Y] = px(s.x, s.z), X0 = Math.round(X - ox), Y0 = Math.round(Y - oy); c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, s.sx | 0, s.sy | 0, w, h, 0, 0, w, h); if (!s.flat) eraseIds(g, X0, Y0, w, h, f => s.x + s.z >= (f[0] + f[1] + f[2] + f[3]) / 2); c.X = X0; c.Y = Y0; masks.set(key, c); return c; }
-/** the thing itself without its soft shadow: only this hides people */
-function body(c) { if (c.body) return c.body; const b = document.createElement('canvas'), w = b.width = c.width, h = b.height = c.height, g = b.getContext('2d'), im = c.getContext('2d').getImageData(0, 0, w, h), d = im.data; for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 170 ? 255 : 0; g.putImageData(im, 0, 0); return c.body = b; }
+/** the thing itself without its soft shadow: only this hides people. Laid over itself three times its half-clear parts fade away; reading the pixels back would stop the game for each house. */
+function body(c) { if (c.body) return c.body; const b = document.createElement('canvas'), w = b.width = c.width, h = b.height = c.height, g = b.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'destination-in'; for (let i = 0; i < 3; i++) g.drawImage(b, 0, 0); return c.body = b; }
 
 /* ---------- drawing ---------- */
 /** sprites: {name, x, z, box, fr, sx, sy, flat}; people: {x, z, look, dir, step, mark}; over(g): drawn on top in scene pixels; ground(g): on the ground, under everything; focus = the player */
@@ -102,13 +111,17 @@ export function draw(t, focus, sprites, people, over, tint, ground) {
   if (ground) ground(g); // wet soil, the + on empty plots, the ring of a tap: on the ground, under crops and people
   const pic = s => { const c = placed(s, la) || placed(s, 0); if (!s.slot) return c; if (c) kept.set(s.slot, c); return c || kept.get(s.slot) || null; }, put = sprites.map(s => ({ s, c: pic(s), d: lt > .01 ? placed(s, lb) : null })).filter(e => e.c).sort((a, b) => (a.s.flat ? -99 : 0) + a.s.x + a.s.z - ((b.s.flat ? -99 : 0) + b.s.x + b.s.z)); put.forEach(({ c, d }) => { g.drawImage(c, c.X, c.Y); if (d) { g.globalAlpha = lt; g.drawImage(d, d.X, d.Y); g.globalAlpha = 1; } });
   const seen = people.filter(p => { const [X, Y] = px(p.x, p.z); p._X = X; p._Y = Y; return X > view.x - 80 && X < view.x + view.w + 80 && Y > view.y - 40 && Y < view.y + view.h + 150; }).sort((a, b) => a.x + a.z - b.x - b.z);
-  const lean = Math.max(-1, Math.min(1, (hour - 12) / 4.5));
-  for (const p of seen) { const f = p.pose ? p.pose : p.path && p.path.length ? 1 + Math.floor(t / 130) % 4 : 0, im = person(p.look, p.dir | 0, f === 4 ? 0 : f), X0 = Math.round(p._X - SW / 2), HP = p.hop ? 40 : 0, Y0 = Math.round(p._Y - FOOT) - HP; tmp.width = SW; tmp.height = SH + HP; const c = tmp.getContext('2d'); c.translate(p.sway || 0, HP); shadow(c, lean, hour > 18.5 ? .22 : .34); if (p.pose === 'tidur') { c.translate(SW / 2, FOOT - 22); c.rotate(-1.35); c.scale(.74, .74); c.drawImage(im, -SW / 2, -SH / 2 - 6, SW, SH); } else c.drawImage(im, 0, -(p.hop || 0), SW, SH); c.setTransform(1, 0, 0, 1, 0, 0);
-    eraseIds(c, X0, Y0, SW, SH + HP, q => inFront(p.x, p.z, q)); for (const { s, c: pic } of put) if (!s.flat && s.fr && pic.X < X0 + SW && pic.X + pic.width > X0 && pic.Y < Y0 + SH + HP && pic.Y + pic.height > Y0 && !inFront(p.x, p.z, s.fr)) { c.globalCompositeOperation = 'destination-out'; c.drawImage(body(pic), pic.X - X0, pic.Y - Y0); c.globalCompositeOperation = 'source-over'; } if (p.alpha !== undefined) g.globalAlpha = p.alpha; g.drawImage(tmp, X0, Y0); g.globalAlpha = 1; }
-  if (tint) { g.fillStyle = tint; g.fillRect(view.x, view.y, view.w, view.h); } over && over(g); }
+  const lean = Math.max(-1, Math.min(1, (hour - 12) / 4.5)); let kurang = 0; giliran();
+  for (const p of seen) { const f = p.pose ? p.pose : p.path && p.path.length ? 1 + Math.floor(t / 130) % 4 : 0, im = person(p.look, p.dir | 0, f === 4 ? 0 : f, true); if (!im) { kurang++; continue; } const X0 = Math.round(p._X - SW / 2), HP = p.hop ? 40 : 0, Y0 = Math.round(p._Y - FOOT) - HP; tmp.width = SW; tmp.height = SH + HP; const c = tmp.getContext('2d'); c.translate(p.sway || 0, HP); shadow(c, lean, hour > 18.5 ? .22 : .34); if (p.pose === 'tidur') { c.translate(SW / 2, FOOT - 22); c.rotate(-1.35); c.scale(.74, .74); c.drawImage(im, -SW / 2, -SH / 2 - 6, SW, SH); } else c.drawImage(im, 0, -(p.hop || 0), SW, SH); c.setTransform(1, 0, 0, 1, 0, 0);
+    if (p.path && p.path.length) eraseIds(c, X0, Y0, SW, SH + HP, q => inFront(p.x, p.z, q)); else potong(c, X0, Y0, SW, SH + HP, q => inFront(p.x, p.z, q), X0 + '|' + Y0 + '|' + HP + '|' + p.x + '|' + p.z); for (const { s, c: pic } of put) if (!s.flat && s.fr && pic.X < X0 + SW && pic.X + pic.width > X0 && pic.Y < Y0 + SH + HP && pic.Y + pic.height > Y0 && !inFront(p.x, p.z, s.fr)) { c.globalCompositeOperation = 'destination-out'; c.drawImage(body(pic), pic.X - X0, pic.Y - Y0); c.globalCompositeOperation = 'source-over'; } if (p.alpha !== undefined) g.globalAlpha = p.alpha; g.drawImage(tmp, X0, Y0); g.globalAlpha = 1; }
+  utuh = !kurang; if (tint) { g.fillStyle = tint; g.fillRect(view.x, view.y, view.w, view.h); } over && over(g); }
 /** a soft light (lamps at night, the mushola's lanterns) */
 export function glow(g, X, Y, r, a = 1) { const q = g.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, `rgba(255,214,120,${.75 * a})`); q.addColorStop(.35, `rgba(255,190,90,${.3 * a})`); q.addColorStop(1, 'rgba(255,170,60,0)'); g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(X - r, Y - r, r * 2, r * 2); g.globalCompositeOperation = 'source-over'; }
 /** little speech-bubble sign: '!' above a head, or a word above a house */
-export function sign(g, X, Y, text, t, bg = '#fff6de', fg = '#a9432f', size = 26) { const y = Y + Math.sin(t / 220) * 4; g.font = `700 ${size}px Fredoka, sans-serif`; const w = Math.max(size * 1.15, g.measureText(L10(text)).width + size * .8), h = size * 1.35; g.lineJoin = 'round'; g.beginPath(); g.moveTo(X - 8, y - 2); g.lineTo(X, y + 11); g.lineTo(X + 8, y - 2); g.roundRect(X - w / 2, y - h, w, h, size * .38); g.lineWidth = 6; g.strokeStyle = '#3b2218'; g.stroke(); g.fillStyle = bg; g.fill(); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(L10(text), X, y - h / 2 + 1.5); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }
+export function sign(g, X, Y, text, t, bg = '#fff6de', fg = '#a9432f', size = 26) { const y = Y + Math.sin(t / 220) * 4, s = L10(text), k = Math.min(3, Math.ceil(g.getTransform().a * 4) / 4), key = s + bg + fg + size + '|' + k; let c = signs.get(key);
+  if (!c) { c = document.createElement('canvas'); const m = c.getContext('2d'); m.font = `700 ${size}px Fredoka, sans-serif`; const w = Math.ceil(Math.max(size * 1.15, m.measureText(s).width + size * .8)) + 12, h = Math.ceil(size * 1.35) + 24; c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); c.w = w; c.h = h; m.scale(k, k); bubble(m, w / 2, h - 17, s, bg, fg, size); if (signs.size > 40) signs.delete(signs.keys().next().value); signs.set(key, c); }
+  g.drawImage(c, X - c.w / 2, y - c.h + 17, c.w, c.h); }
+const signs = new Map(); if (document.fonts) document.fonts.addEventListener('loadingdone', () => signs.clear()); // drawn once, then only moved
+function bubble(g, X, y, text, bg, fg, size) { g.font = `700 ${size}px Fredoka, sans-serif`; const w = Math.max(size * 1.15, g.measureText(text).width + size * .8), h = size * 1.35; g.lineJoin = 'round'; g.beginPath(); g.moveTo(X - 8, y - 2); g.lineTo(X, y + 11); g.lineTo(X + 8, y - 2); g.roundRect(X - w / 2, y - h, w, h, size * .38); g.lineWidth = 6; g.strokeStyle = '#3b2218'; g.stroke(); g.fillStyle = bg; g.fill(); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, X, y - h / 2 + 1.5); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }
 /** after the phone threw our pictures away (long time in the background) */
-export async function heal() { const n = place && place.name; flushPeople(); masks.clear(); props.clear(); if (n) { place = null; try { await enter(n); } catch (e) {} } fit(); }
+export async function heal() { const n = place && place.name; flushPeople(); masks.clear(); props.clear(); diam.clear(); signs.clear(); if (n) { place = null; try { await enter(n); } catch (e) {} } fit(); }

@@ -54,87 +54,29 @@
 </main>
 <script type="module">
 import { BY } from './js/data.js';
-import { compare, letters, weight } from './js/match.js';
-const $ = id => document.getElementById(id), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const words = [], els = [], st = []; // st: '' | 'ok' | 'skip'
-BY[112].ayat.forEach(a => { a.w.forEach(w => { const e = document.createElement('span'); e.className = 'w'; e.lang = 'ar'; e.textContent = w.ar; $('page').append(e, ' '); words.push(w.ar); els.push(e); st.push(''); });
+import { pelacak, Pengenal } from './js/lacak.js'; // the same code as Setor Hafalan in the game
+const $ = id => document.getElementById(id), words = [], els = [];
+BY[112].ayat.forEach(a => { a.w.forEach(w => { const e = document.createElement('span'); e.className = 'w'; e.lang = 'ar'; e.textContent = w.ar; $('page').append(e, ' '); words.push(w.ar); els.push(e); });
   const n = document.createElement('span'); n.className = 'n'; n.textContent = a.n; $('page').append(n, document.createElement('br')); });
-let cur = 0, on = false, rec = null, base = 0, t0 = 0, lines = [], empty = 0, lastText = '';
+let t0 = 0, lines = [], P;
 const log = s => { lines.push((t0 ? ((performance.now() - t0) / 1000).toFixed(1).padStart(5) : '  0.0') + '  ' + s); $('log').textContent = lines.join('\n'); $('log').scrollTop = 1e6; };
 const say = s => $('st').textContent = s;
-let live = false; // the microphone is on: mark the word that comes next
-const paint = () => els.forEach((e, i) => e.className = 'w ' + st[i] + (live && i === cur ? ' now' : ''));
-
-/** How well a heard word is this word: 0 = no, 1 = letter for letter. A long vowel or و that differs costs a lot, because it can be
-    another word of the surah: لم يلد / ولم يولد. */
-const seen = new Map();
-function like(w, h) { const k = w + '|' + h; if (!seen.has(k)) { const c = compare(w, h), soft = Math.round((c.cost - c.hard) * 100); seen.set(k, c.hard ? (c.hard / weight(w) <= .34 ? .3 : 0) : Math.max(.3, 1 - .4 * soft)); } return seen.get(k); }
-/** Lay what was heard over the words from p on, in the way that fits best as a whole. A missed word is jumped over only with proof:
-    one word needs a clear next word, more than one needs two clear words in a row. */
-function walk(p0, text) {
-  const T = text.split(/\s+/).filter(x => letters(x).length), memo = new Map(), N = words.length;
-  const best = (i, p, proof) => { // proof: the last match came after a jump, so the next heard word must be the next word
-    const key = i + '|' + p + '|' + proof; if (memo.has(key)) return memo.get(key);
-    let b = proof ? null : { s: 0, m: null };
-    const put = (s, r, m) => { if (r && (!b || s + r.s > b.s + 1e-9)) b = { s: s + r.s, m, r }; };
-    if (i < T.length && p < N) {
-      const s = like(words[p], T[i]); if (s) put(s, best(i + 1, p + 1, false), [p, 1]);
-      if (T[i + 1]) { const s2 = like(words[p], T[i] + T[i + 1]); if (s2 > .3) put(s2 - .05, best(i + 2, p + 1, false), [p, 1]); }
-      if (p + 1 < N && like(words[p] + words[p + 1], T[i]) === 1) put(1.9, best(i + 1, p + 2, false), [p, 2]);
-      if (!proof) {
-        for (let k = 1; k <= 6 && p + k < N; k++) { const q = p + k, s3 = like(words[q], T[i]); if (s3 < .6) continue;
-          const alone = k === 1 && s3 === 1 && weight(words[q]) > 1 && !(p && like(words[p - 1], T[i])); put(s3 - .2 * k, best(i + 1, q + 1, !alone), [q, 1]); }
-        put(-.1, best(i + 1, p, false), null);
-      }
-    }
-    memo.set(key, b); return b;
-  };
-  const out = []; let p = p0;
-  for (let r = best(0, p0, false); r; r = r.r) if (r.m) { const [q, n] = r.m; while (p < q) out[p++] = 'skip'; for (let j = 0; j < n; j++) out[p++] = 'ok'; }
-  return { p, out };
-}
-function hear(e) {
-  const parts = []; // Android repeats a growing text as new results: keep only the longest
-  for (const r of e.results) { const t = r[0].transcript.trim(); if (!t) continue; if (parts.length && t.startsWith(parts[parts.length - 1])) parts.pop(); parts.push(t); }
-  const text = parts.join(' '); $('heard').textContent = text;
-  if (text !== lastText) { lastText = text; log('dengar: ' + text); }
-  empty = 0;
-  const { p, out } = walk(base, text);
-  // the phone corrects itself while it listens: a yellow word may still turn green, a green one stays green
-  let changed = false;
-  for (let i = base; i < p; i++) if (out[i] && st[i] !== 'ok' && st[i] !== out[i]) { log((out[i] === 'ok' ? 'HIJAU  ' : 'KUNING ') + (i + 1) + '. ' + words[i]); st[i] = out[i]; changed = true; }
-  if (p > cur) cur = p;
-  if (changed) paint();
-  if (cur >= words.length) finish();
-}
-function finish() { const k = st.filter(x => x === 'ok').length; log('SELESAI: ' + k + ' dari ' + words.length + ' kata terdengar'); stop(); say('MasyaAllah, selesai! ' + k + ' dari ' + words.length + ' kata terdengar.'); }
-const WHY = { 'not-allowed': 'Mikrofon belum diizinkan. Izinkan mikrofon untuk halaman ini, lalu coba lagi.', 'service-not-allowed': 'Pengenal suara HP ini mati. Di iPhone: nyalakan Siri atau Dikte di Pengaturan, lalu buka halaman ini di Safari.',
-  'network': 'Pengenal suara perlu internet.', 'language-not-supported': 'Pengenal suara HP ini belum bisa bahasa Arab.', 'audio-capture': 'Mikrofon tidak ditemukan.' };
-function listen() {
-  const r = rec = new SR(); base = cur; lastText = '';
-  r.lang = 'ar-SA'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
-  r.onaudiostart = () => { if (r === rec) { log('mikrofon aktif'); say('🟢 Baca sekarang!'); $('page').classList.remove('wait'); live = true; paint(); } };
-  r.onspeechstart = () => { if (r === rec) log('suara mulai terdengar'); };
-  r.onresult = e => { if (r === rec && on) hear(e); };
-  r.onerror = e => { if (r !== rec) return; log('error: ' + e.error); if (WHY[e.error]) { stop(); say(WHY[e.error]); } };
-  r.onend = () => { if (r !== rec || !on) return; log('pengenal berhenti sendiri, dinyalakan lagi');
-    if (++empty > 5) { stop(); say('Belum ada suara yang terdengar. Ketuk Mulai lagi.'); return; } setTimeout(() => { if (on && r === rec) listen(); }, 200); };
-  try { r.start(); } catch (e) { log('gagal mulai: ' + e.name); stop(); say('Pengenal suara tidak bisa dimulai. Coba lagi.'); }
-}
-function stop() { on = false; live = false; paint(); $('page').classList.remove('wait'); const r = rec; rec = null; if (r) try { r.stop(); } catch (e) {} $('go').className = 'go'; $('go').textContent = cur && cur < words.length ? '🎤 Lanjut membaca' : '🎤 Mulai membaca'; }
-function reset() { stop(); cur = 0; st.fill(''); lines = []; t0 = 0; $('log').textContent = ''; $('heard').textContent = ''; paint(); $('go').textContent = '🎤 Mulai membaca'; say('Ketuk Mulai, lalu baca Al-Ikhlas.'); }
+const paint = () => { els.forEach((e, i) => e.className = 'w ' + P.st[i] + (P.siap && i === P.cur ? ' now' : '')); if (!P.aktif) { $('page').classList.remove('wait'); $('go').className = 'go'; $('go').textContent = P.cur && P.cur < words.length ? '🎤 Lanjut membaca' : '🎤 Mulai membaca'; } };
+const baru = () => { P = pelacak(words, { log, dengar: t => { $('heard').textContent = t; log('dengar: ' + t); }, berubah: paint, siap: () => { say('🟢 Baca sekarang!'); $('page').classList.remove('wait'); paint(); }, gagal: m => { paint(); say(m); },
+  selesai: () => { const k = P.st.filter(x => x === 'ok').length; log('SELESAI: ' + k + ' dari ' + words.length + ' kata terdengar'); paint(); say('MasyaAllah, selesai! ' + k + ' dari ' + words.length + ' kata terdengar.'); } }); };
+baru();
+function reset() { P.henti(); baru(); lines = []; t0 = 0; $('log').textContent = ''; $('heard').textContent = ''; paint(); say('Ketuk Mulai, lalu baca Al-Ikhlas.'); }
 $('go').onclick = () => {
-  if (on) { log('dihentikan'); stop(); say('Berhenti. Ketuk Lanjut untuk meneruskan.'); return; }
-  if (cur >= words.length) reset();
+  if (P.aktif) { log('dihentikan'); P.henti(); paint(); say('Berhenti. Ketuk Lanjut untuk meneruskan.'); return; }
+  if (P.cur >= words.length) reset();
   if (!t0) { t0 = performance.now(); log(navigator.userAgent); }
-  on = true; empty = 0; $('go').className = 'go on'; $('go').textContent = '⏸️ Berhenti'; say('⏳ Tunggu sebentar, mikrofon sedang menyala…'); $('page').classList.add('wait'); listen();
+  $('go').className = 'go on'; $('go').textContent = '⏸️ Berhenti'; say('⏳ Tunggu sebentar, mikrofon sedang menyala…'); $('page').classList.add('wait'); P.mulai();
 };
 $('lihat').onclick = () => { const s = $('page').classList.toggle('show'); $('lihat').textContent = s ? '🙈 Sembunyikan' : '👁️ Lihat ayat'; };
-$('lewat').onclick = () => { if (cur >= words.length) return; log('dilewati: ' + (cur + 1) + '. ' + words[cur]); st[cur++] = 'skip'; paint();
-  if (cur >= words.length) finish(); else if (on) { const r = rec; rec = null; try { r.abort(); } catch (e) {} setTimeout(() => { if (on) listen(); }, 250); } };
+$('lewat').onclick = () => P.lewati();
 $('ulang').onclick = reset;
 $('salin').onclick = async () => { try { await navigator.clipboard.writeText(lines.join('\n')); $('salin').textContent = '✓ Tersalin'; } catch (e) { getSelection().selectAllChildren($('log')); $('salin').textContent = 'Tekan lama teksnya, lalu salin'; } setTimeout(() => $('salin').textContent = '📋 Salin catatan', 2500); };
-$('setuju').onclick = () => { $('izin').hidden = true; $('uji').hidden = false; if (!SR) { $('go').disabled = true; say('Browser ini tidak punya pengenal suara. Coba Safari di iPhone atau Chrome di Android.'); } };
+$('setuju').onclick = () => { $('izin').hidden = true; $('uji').hidden = false; if (!Pengenal()) { $('go').disabled = true; say('Browser ini tidak punya pengenal suara. Coba Safari di iPhone atau Chrome di Android.'); } };
 </script>
 </body>
 </html>

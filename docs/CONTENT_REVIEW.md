@@ -299,3 +299,19 @@ Adegan kenangan sebelum surat dari Pak Umar (`js/prolog.js`). Kakek Umar sekaran
 ## Adab di pintu rumah orang, dan jalan harian warga (2026-12-29) — BELUM ditinjau ustaz
 - **Di pintu:** pemain mengetuk, memberi salam, dan dijawab sebelum masuk, sekali sehari untuk setiap rumah (`js/farm.js`, `enterDoor()`). Dasarnya `quran:24:27`; ayatnya tidak ditampilkan.
 - **Azan Magrib:** warga berjalan ke mushola dan salat bersama (`js/jadwal.js`). Kalimat warga di jalan dan di warung kopi adalah cerita, tanpa sumber.
+
+## Mengaji di mushola setiap 7 hari (2026-12-30, belum ditinjau ustaz)
+File: `js/mengaji.js`. Pemain mengajar anak-anak desa, satu huruf setiap pertemuan, dari "catatan Ustaz Hamid". Tidak ada ayat atau hadis yang diterjemahkan sendiri; semua kata yang dibaca diambil dari 11 surat di game. **Mohon ustaz memeriksa penjelasan cara membaca huruf (makhraj dan sifat) di bawah ini**, karena ditulis tanpa kutipan sumber.
+
+| huruf | penjelasan di game |
+|---|---|
+| ح (ḥa) | Ḥa keluar dari tengah tenggorokan. Napasnya terasa hangat dan bersih, seperti waktu kita meniup kaca supaya berembun. Ha yang biasa (ه) keluar dari tempat yang lebih dalam. |
+| ع ('ain) | 'Ain keluar dari tengah tenggorokan, tempat yang sama dengan ḥa, tetapi bersuara. Hamzah (ء) keluar dari pangkal tenggorokan, seperti a di awal kata "ayam". |
+| ص (ṣad) | Ṣad dan sin (س) sama-sama mendesis. Bedanya, waktu membaca ṣad pangkal lidah terangkat, jadi bunyinya tebal. Sin dibaca tipis. |
+| ق (qaf) | Qaf keluar dari pangkal lidah yang paling belakang, dan bunyinya tebal. Kaf (ك) sedikit lebih ke depan, dan bunyinya tipis. |
+| ط (ṭa) | Ṭa dan ta (ت) keluar dari tempat yang sama: ujung lidah menyentuh pangkal gigi depan atas. Waktu membaca ṭa pangkal lidah terangkat, jadi bunyinya tebal. |
+| ذ (dzal) | Waktu membaca dzal, ujung lidah menyentuh ujung gigi depan atas, dan udaranya tetap mengalir. Kalau lidahnya di belakang gigi, bunyinya jadi zai (ز). Kalau udaranya tertahan, jadi dal (د). |
+| خ (kha) | Kha keluar dari ujung tenggorokan, bagian yang paling dekat dengan mulut. Bunyinya sedikit berdesir. Ghain (غ) keluar dari tempat yang sama, tetapi bersuara. |
+| ض (ḍad) | Waktu membaca ḍad, tepi lidah menempel pada gigi geraham atas, dan bunyinya tebal. Dal (د) memakai ujung lidah, dan bunyinya tipis. |
+
+Kalimat lain yang perlu diperiksa: "Dalam bahasa Arab, qalb artinya hati. Kalau qaf-nya dibaca kaf, jadi kalb. Artinya anjing." · "Kalau terasa geli, biasanya tempatnya sudah benar." (dzal)

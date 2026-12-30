@@ -49,5 +49,8 @@ export const storyDone=id=>!!(S.cerita&&S.cerita[id]);
 export function pendingStory(){ for(const no of SURAHS){ if(!S.solved[no]||!CERITA[no]) continue; const id=CERITA[no].find(x=>!storyDone(x)); if(id) return {no,id}; } return null; }
 /** The player has fetched the Buku Makna from the mushola (the opening). Players from before the opening have it already. */
 export const hasBook=()=>!!S.buku||!!S.solved[1]||legacyStart()||!!(S.arrived&&S.arrived[1]);
-export function activeEvent(){ if(!hasBook()||pendingStory()) return null; const ev=storyEvents(); for(let i=0;i<ev.length;i++){const e=ev[i]; if(!done(e)) return (i===0||done(ev[i-1]))?e:null;} return null; }
+/** The walk with Pak Umar to meet the neighbours (js/prolog.js keliling): right after Adik's Al-Fatihah stories, before Bima comes.
+ *  S.keliling: .5 = on the way, 1 = done. Players who were further already do not get it. */
+export const perluKeliling=()=>!!S.solved[1]&&S.keliling!==1&&!pendingStory()&&!legacyStart();
+export function activeEvent(){ if(!hasBook()||pendingStory()||perluKeliling()) return null; const ev=storyEvents(); for(let i=0;i<ev.length;i++){const e=ev[i]; if(!done(e)) return (i===0||done(ev[i-1]))?e:null;} return null; }
 export const words=no=>BY[no].ayat.flatMap(a=>a.w);

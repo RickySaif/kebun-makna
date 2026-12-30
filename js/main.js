@@ -5,6 +5,7 @@ import { S, save, setS, fresh, normalize, setPersist, readsNext } from './state.
 import { $, esc, root, toast } from './ui.js';
 import { hooks } from './hooks.js';
 import { hafalBox, hafalScreen } from './hafal.js';
+import { setorBox } from './setor.js';
 import { loadLang, langSwitch, LANGS, lang, quranSource, t as L10 } from './i18n.js';
 import { wantsHub, hubPage, onPlatform, hubUrl } from './platform.js';
 import { sb, session, loadProfile, signOut, updateMyAvatar, updateMyName, friendly } from './api.js';
@@ -74,7 +75,7 @@ function langBox() {
   if (onPlatform()) { const a = $(`<a class="btn ghost" style="margin-top:10px;display:inline-block"></a>`); a.href = hubUrl(); a.textContent = L10('Semua permainan Hikma'); b.append(a); }
   return b;
 }
-hooks.atur = box => { accountBox(box); box.prepend(settingsBox()); box.prepend(hafalBox()); box.prepend(displayBox()); box.prepend(langBox()); };
+hooks.atur = box => { accountBox(box); box.prepend(settingsBox()); const sb = setorBox(); if (sb) box.prepend(sb); box.prepend(hafalBox()); box.prepend(displayBox()); box.prepend(langBox()); };
 
 // The chapters and the read-aloud watering plug into the farm. Every way into the game must install them (a brand-new
 // account used to skip this and water with the old quiz for its whole first session).

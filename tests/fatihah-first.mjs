@@ -39,7 +39,8 @@ assert(st.seeds[1] === 1, 'going back and forth through the dialog gives no seco
 // let the dialog close, Adik goes home, then Bima comes
 await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); f.stepEvents(); });
 assert((await S(page)).active === null, 'An-Nas waits while Al-Fatihah has unfinished stories');
-await finishStories(page, 1); await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); f.stepEvents(); });
+await finishStories(page, 1); assert((await S(page)).active === null, 'first Pak Umar walks the player to the neighbours (tests/keliling.mjs)');
+await page.evaluate(async () => { const { S, save } = await import('./js/state.js'); S.keliling = 1; save(); }); await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); f.stepEvents(); });
 assert(await waitFor(page, async () => (await S(page)).active === 114), 'after Al-Fatihah the next mission is An-Nas');
 assert(await waitFor(page, async () => { await page.evaluate(async () => { const f = await import('./js/farm.js'); f.stepEvents(); }); return (await S(page)).arrived[114]; }, 30000), 'Bima arrives after Al-Fatihah');
 assert(await page.evaluate(async () => { const a = await import('./js/art.js'); const s = a.cropSprite('rice', 4, 0), d = s.cv.getContext('2d').getImageData(0, 0, s.w, s.h).data; let gold = 0;

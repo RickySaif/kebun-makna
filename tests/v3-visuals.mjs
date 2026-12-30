@@ -30,8 +30,8 @@ ok(old === 'rafa,nisa,rafa,nisa', `looks from the old builder become the boy or 
 const people = await page.evaluate(async () => { const D = await import('./js/data.js'), { sculpture } = await import('./js/faces.js'), st = await (await fetch('content/dagang/story.json')).json(), { lookOf } = await import('./js/art.js');
   const looks = [lookOf(0), lookOf(1), ...[...Object.values(D.QUEST), ...Object.values(D.CAST), ...Object.values(st.cast), D.KAKEK].filter(q => q && q.look).map(q => q.look)], names = [...new Set(looks.map(L => sculpture(L)[0]))], miss = [];
   for (const n of names) for (const m of ['biasa', 'senang', 'sedih', 'khas']) for (const e of ['', '_n']) if (!(await fetch(`img/wajah/${n}_${m}${e}.webp`, { method: 'HEAD' })).ok) miss.push(n + m + e);
-  const kids = looks.filter(L => L.girl && !L.face && L.hijab).length; return { n: names.length, miss, kids }; });
-ok(!people.miss.length && people.kids === 0, `every person has all portraits (${people.n} faces), little girls wear no hijab (${JSON.stringify(people)})`);
+  const kids = looks.filter(L => L.girl && !L.face && L.hijab && L.raut !== 'nisa').length; return { n: names.length, miss, kids, pemain: looks.some(L => L.raut === 'nisa' && L.hijab) }; });
+ok(!people.miss.length && people.kids === 0 && people.pemain, `every person has all portraits (${people.n} faces), the player girl wears a hijab, the village's little girls do not (${JSON.stringify(people)})`);
 ok(S.noEyes === true, 'the eyes choice rides along in the save');
 const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 const ms = await page.evaluate(async () => { const f = await import('./js/farm.js'); const t0 = performance.now(); for (let i = 0; i < 200; i++) f.draw(performance.now()); return (performance.now() - t0) / 200; });

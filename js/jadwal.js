@@ -29,15 +29,25 @@ export const JADWAL = {
   darto: { no: 107, jalan: 'Bapak mengantar makanan untuk anak-anak yatim. Permisi, ya.', hari: [[0, 'kampung', [2.0, 5.0], 'Bapak memasak dari pagi. Hari ini ada sayur jagung.'], [10.5, 'desa', [3.6, 2.9], 'Dibagi selagi hangat. Mereka paling suka jagungnya.'], [14, 'rumahdarto', [1.4, .9], 'Mejanya panjang, supaya semua bisa duduk.'], M('darto'), [19, 'warung', [1.4, 1.6], 'Bu Rahma, resep pisang gorengnya boleh Bapak minta?'], [21, 'rumahdarto', [1.4, .9], 'Piringnya sudah dicuci semua.']] },
   rina: { no: 105, jalan: 'Aku mau menjenguk anak burung di pohon itu.', hari: [[0, 'kampung', [8.4, 10.4], 'Semangkaku sudah besar! Ketuk saja, bunyinya bug bug.'], [9, 'desa', [1.2, 4.7], 'Dulu aku sering berjalan sendirian. Sekarang teman-teman menungguku.'], [13.5, 'mataair', [5.0, 5.6], 'Lihat, burungnya minum di pinggir sungai!'], [16.4, 'rumahrina', [1.2, .4], 'Aku sudah sampai rumah sebelum gelap.'], M('rina'), [19, 'rumahrina', [1.2, .4], 'Selamat malam, {n}.']] } };
 
+/** what they say while their own surah still has to come (by the hour of the slot, or on the road); the other lines fit both */
+const SEBELUM = {
+  tono: { jalan: 'Permisi, permisi. Juragan Tono mau lewat!', 0: 'Tokoku paling besar di desa ini. Kamu sudah lihat, kan?', 19: 'Aku cuma mampir sebentar. Orang sibuk tidak lama-lama di warung.' },
+  dodi: { 9: 'Kenapa langit biru? Kenapa ikan tidak tenggelam? Aku punya banyak pertanyaan!' },
+  raka: { 9: 'Di bawah pohon ini teduh. Duduk saja, tidak perlu izin.' },
+  laila: { 9: 'Aku duduk di pinggir saja. Dari sini semuanya kelihatan.' },
+  darto: { jalan: 'Bapak sedang sibuk. Besok ada tamu lagi.', 0: 'Bapak sedang menyiapkan jamuan. Tamunya orang-orang penting.', 10.5: 'Baju Bapak baru. Bagus, kan?', 19: 'Pisang goreng ini enak. Tetapi piring di rumah Bapak lebih bagus.' },
+  rina: { 9: 'Aku sering berjalan sendirian. Burung-burung menemaniku.' } };
+export const ucapan = (k, q, sudah) => !sudah && SEBELUM[k] && SEBELUM[k][q.jam] || q.baris;
+
 /** the day of k: without the mushola slot when they do not join the prayer yet (lamps = how many burn) */
 const hariIni = (k, lamps) => { const ikut = JAMAAH.indexOf(k) >= 0 && JAMAAH.indexOf(k) <= lamps; return JADWAL[k].hari.filter(s => s[1] !== 'mushola' || ikut); };
 /** Where is k at this minute (0 = 06:00)? {p place, uv, key, baris, hold} standing there (dari: came in from that place) · with \`ke\`: on the way
  *  through p to the place \`ke\`. since = village minutes since this began. hop(a, b) = the next place from a to b. */
 export function posisi(k, min, lamps, hop) {
   const h = 6 + min / 60, L = hariIni(k, lamps); let i = 0; while (i + 1 < L.length && L[i + 1][0] <= h) i++;
-  const [mulai, p, uv, baris, hold] = L[i], e = i ? min - (mulai - 6) * 60 : 1e4, di = { p, uv, baris, hold, slot: i };
+  const [mulai, p, uv, baris, hold] = L[i], e = i ? min - (mulai - 6) * 60 : 1e4, di = { p, uv, baris, hold, jam: mulai, slot: i };
   if (i && L[i - 1][1] !== p) { const jalur = [L[i - 1][1]]; while (jalur[jalur.length - 1] !== p && jalur.length < 9) { const n = hop(jalur[jalur.length - 1], p); if (!n) break; jalur.push(n); }
-    const j = Math.floor(e / LEG), n = jalur.length - 1; if (j < n) return { p: jalur[j], dari: j ? jalur[j - 1] : null, uv: j ? null : L[i - 1][2], ke: jalur[j + 1], since: e - j * LEG, key: i + '>' + j, baris: JADWAL[k].jalan, slot: i };
+    const j = Math.floor(e / LEG), n = jalur.length - 1; if (j < n) return { p: jalur[j], dari: j ? jalur[j - 1] : null, uv: j ? null : L[i - 1][2], ke: jalur[j + 1], since: e - j * LEG, key: i + '>' + j, baris: JADWAL[k].jalan, jam: 'jalan', slot: i };
     return { ...di, dari: jalur[n - 1], since: e - n * LEG, key: i + '' }; }
   return { ...di, since: e, key: i + '' }; }
 /** everybody who is in this place now */
