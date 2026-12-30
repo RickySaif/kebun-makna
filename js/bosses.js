@@ -98,10 +98,10 @@ export function race(){
     setTimeout(()=>celebrate(medal,`+${coins} Koin Makna.${rank>1?' Main lagi dari Lemari Piala di rumah untuk mengejar juara 1.':''}`,ICON.trophy(rank===1?'#F4B400':rank===2?'#C0C0C0':'#CD7F32'),()=>{closePanel();farm(); if(first) setTimeout(()=>dialog(QUEST[110],['Hebat! Ingat An-Nasr: saat menang, kita bertasbih memuji Allah dan memohon ampun. Jangan sombong, ya!','Karena kontribusimu untuk desa (menjawab masalah warga dan menangkap maling), aku membuka gerbang tanah baru di sebelah timur kebunmu: 6 petak lagi!','Dan lihat, warga baru datang ke desa. Mereka juga punya masalah yang jawabannya ada di Al-Qur\'an.']),60);}),900);
   }
   const qh=v.querySelector('.qh'); qh.innerHTML='<div class="qprompt"><div class="big" id="cd" style="font-size:48px;font-weight:700">3</div></div>';
-  const cd=qh.querySelector('#cd'); voice('3'); tone([[440,0,.15]]);
-  setTimeout(()=>{if(!document.body.contains(v)) return; cd.textContent='2';voice('2');tone([[440,0,.15]]);},900);
-  setTimeout(()=>{if(!document.body.contains(v)) return; cd.textContent='1';voice('1');tone([[440,0,.15]]);},1800);
-  setTimeout(()=>{if(!document.body.contains(v)) return; cd.textContent='Mulai!';voice('begin');tone([[880,0,.3]]);started=true;last=performance.now();ask();},2700);
+  const cd=qh.querySelector('#cd'); voice('3'); sfx.hitung();
+  setTimeout(()=>{if(!document.body.contains(v)) return; cd.textContent='2';voice('2');sfx.hitung();},900);
+  setTimeout(()=>{if(!document.body.contains(v)) return; cd.textContent='1';voice('1');sfx.hitung();},1800);
+  setTimeout(()=>{if(!document.body.contains(v)) return; cd.textContent='Mulai!';voice('begin');sfx.mulai();started=true;last=performance.now();ask();},2700);
   rid=requestAnimationFrame(frameLoop);
 }
 

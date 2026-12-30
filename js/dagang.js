@@ -17,6 +17,7 @@ import { live } from './faces.js';
 import { aim, makeView, tileAt, watchView } from './view.js';
 import { buildArea, bfs, exitAt, key } from './dunia-grid.js';
 import { hooks } from './hooks.js';
+import { arah, lanjutkan, pasangTuas, tunjuk } from './tuas.js';
 import { farm } from './farm.js';
 import { play, sfx, voice, stopAudio } from './audio.js';
 import { addXP, note } from './progress.js';
@@ -145,7 +146,7 @@ async function worldView(quiet) {
   });
   const cv = p.querySelector('#jmap');
   V = { p, cv, dlg: p.querySelector('.jdlg'), A, busy: !!quiet, me: null, fx: [], bump: 0, cartXY: null }; // a quiet view is rebuilt by a flow that is still running: no auto-triggers
-  startWorld(); chips(); setTimeout(() => A.spec.exits.forEach(e => { if (e.to !== 'farm' && allowed(e.to)) pic('kecil/' + e.to + '.webp').catch(() => {}); }), 1500); // the areas next door
+  pasangTuas(V.dlg, () => { lanjutkan(V && V.dlg); }, e => cv.onclick && cv.onclick(e)); startWorld(); chips(); setTimeout(() => A.spec.exits.forEach(e => { if (e.to !== 'farm' && allowed(e.to)) pic('kecil/' + e.to + '.webp').catch(() => {}); }), 1500); // the areas next door
   if (!quiet) { banner(A.spec.name); idle(); }
 }
 const chips = () => { if (!V) return; const jc = V.p.querySelector('#jc'), jo = V.p.querySelector('#jco'); if (jc) jc.innerHTML = cartCount() ? Object.entries(D().cart).filter(([, v]) => v > 0).map(([k, v]) => `<span class="jveg"><img alt="${esc(QUEST[k].cropName)}" src="${ICON.crop(+k)}">×${v}</span>`).join('') : 'kosong'; if (jo) jo.textContent = S.coins; };
@@ -167,7 +168,7 @@ const roadEnds = ({ spec, g }) => [...g.road].map(s => s.split(',').map(Number))
 function startWorld() {
   const d = D(), cv = V.cv, g = V.A.g, me = V.me = { x: d.pos.x, y: d.pos.y, fx: d.pos.x, fy: d.pos.y, path: [], dir: 3, onArrive: null };
   if (!g.base(me.x, me.y)) { me.x = me.fx = ST.spawn.x; me.y = me.fy = ST.spawn.y; }
-  let raf = 0, last = performance.now(), ctx = null;
+  let raf = 0, last = performance.now(), ctx = null, tunjukT = 0;
   const roads = roadEnds(V.A);
   const unfit = watchView(view, cv, V.p.querySelector('.jv'), c => { const first = !ctx; ctx = c; if (!first) paint(performance.now()); }); // a resized canvas is empty: paint at once
   V.stop = () => { cancelAnimationFrame(raf); unfit(); window.removeEventListener('keydown', onKey); };
@@ -193,6 +194,8 @@ function startWorld() {
   const loop = t => {
     if (!cv.isConnected) return V.stop && V.stop(); raf = requestAnimationFrame(loop);
     const dt = Math.min(100, t - last); last = t;
+    if (!V.busy && !me.path.length && arah.m > .22) { const a = arah.u, b = arah.v, x = Math.abs(a) > Math.abs(b), s1 = x ? [Math.sign(a), 0] : [0, Math.sign(b)], s2 = x ? [0, Math.sign(b)] : [Math.sign(a), 0]; if (free(me.x + s1[0], me.y + s1[1])) stepTo(me.x + s1[0], me.y + s1[1]); else if (Math.min(Math.abs(a), Math.abs(b)) > .35) stepTo(me.x + s2[0], me.y + s2[1]); }
+    if (t - tunjukT > 300) { tunjukT = t; tunjuk(V.dlg.querySelectorAll('.act button:not(.nvb):not(.skip)').length === 1 ? ['▸', 'Lanjut'] : null); }
     if (me.path.length && !V.busy) {
       const [nx, ny] = me.path[0], sp = .1 * dt / 16.7, ddx = nx - me.fx, ddy = ny - me.fy;
       if (!free(nx, ny)) me.path = []; else {

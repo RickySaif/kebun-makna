@@ -13,6 +13,7 @@ const page = await ctx.newPage(); const errors = [];
 page.on('console', m => { if (m.type() === 'error' && !/huggingface|transformers|\/models\//.test(m.location().url || '')) errors.push(m.text()); });
 page.on('pageerror', e => errors.push('PAGEERROR ' + e.message));
 await page.route(/huggingface\.co|@huggingface\/transformers|\/models\//, r => r.abort());
+await page.addInitScript(() => { try { if (!localStorage.getItem('km-latar')) localStorage.setItem('km-latar', 'alam'); } catch (e) {} }); // the sound choice (js/suasana.js)
 await page.addInitScript(() => {
   HTMLMediaElement.prototype.play = function () { setTimeout(() => this.dispatchEvent(new Event('ended')), 30); return Promise.resolve(); };
   HTMLMediaElement.prototype.pause = function () {};

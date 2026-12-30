@@ -11,6 +11,7 @@ import { ICON, evLook, evName, giverNo, isNight, portrait, stageOf, villagers } 
 import { otomatis, gerakan, tanda } from './adegan.js';
 import { butterflySprite, canvasesOk, flushSprites, gfxLite, lookOf } from './art.js';
 import * as W from './world.js';
+import { adaTuas, arah, lanjutkan, lepasTuas, pasangTuas, tunjuk } from './tuas.js';
 import { dirOf, hangatkan } from './sprite.js';
 import * as cerita from './cerita.js';
 import { live, warm } from './faces.js';
@@ -141,7 +142,7 @@ export function farm(){
     <canvas id="farm" class="fullmap" aria-label="Desamu. Ketuk tempat untuk berjalan."></canvas>
     <div class="frame dialog" id="dlg" data-ov="bottom"></div></div>`));
   cv=document.getElementById('farm'); W.attach(cv,root.querySelector('.farmview'),150);
-  cv.onclick=onTap;
+  cv.onclick=onTap; pasangTuas(document.getElementById('dlg'),aksiTuas,onTap);
   document.getElementById('gear').onclick=parentView;
   document.getElementById('book').onclick=bookView;
   document.getElementById('jrn').onclick=journal; document.getElementById('lvl').onclick=levelView; // v4: Lv → Level Petani, 📜 → missions
@@ -319,7 +320,7 @@ export function loop(t){
   if(!document.getElementById('farm')){cancelAnimationFrame(raf);return;}
   const dt=Math.min(100,t-lastT); lastT=t; if(!visiting) tickClock(dt); if(!here()) return;
   steer(); moving=me.path.length>0; if(moving&&!visiting&&!stageCast&&t-cekT>400){ cekT=t; const ex=W.place.m.exits.filter(e=>e.to!==here()&&LINKS[e.to]&&openTo(e)&&jarak(e)<7).sort((a,b)=>jarak(a)-jarak(b))[0]; if(ex&&ex.to!==menuju){ menuju=ex.to; W.siapkan([ex.to,...tetangga().filter(n=>n!==ex.to)],bendaDi,true); } }
-  if(moving){ const end=W.advance(me,dt,stageCast?me.laju||2.8:perk(6)?5.2:3.9); if(cam&&!stageCast&&!cam.ikut) kamera(null); if(t-lastStep>230){ sfx.step(); lastStep=t; }
+  if(moving){ const end=W.advance(me,dt,stageCast?me.laju||2.8:(perk(6)?5.2:3.9)*(tuasJalan?.55+.45*arah.m:1)); if(cam&&!stageCast&&!cam.ikut) kamera(null); if(t-lastStep>230){ sfx.step(); lastStep=t; }
     // walking into an exit leads to the next place
     if(!stageCast){ const ex=W.place.m.exits.find(e=>{ const [x,z]=W.xz(...e.at); return !e.door&&Math.hypot(me.x-x,me.z-z)<ZONA; }); if(ex&&sawExit!==ex){ sawExit=ex; if(leave(ex)) return; } else if(!ex) sawExit=null; }
     if(end){ if(!visiting&&!stageCast&&!held.size){ S.at={s:here(),x:me.x,z:me.z}; save(); } const f=me.onArrive; me.onArrive=null; f&&f(); } }
@@ -328,7 +329,7 @@ export function loop(t){
   // a full-screen panel (lesson, shop, boss) hides the village, so don't spend frames on it
   const top=layer.firstElementChild; if(top&&top.classList.contains('panel')) return;
   if(pouring) pouring.tick(dt);
-  draw(t);
+  lihatDepan(t); draw(t);
   // if frames stay slow, draw with fewer pixels, then drop the small effects
   ema+=(dt-ema)*.05; if(ema>26&&t-readyT>3000){ if(++slow>120){ slow=0; ema=16; if(!W.lower()) fxOff=true; } } else slow=0;
 }
@@ -382,7 +383,26 @@ export function onTap(e){
 /* arrow keys: held keys add up, so two together walk diagonally; along a wall the free direction goes on */
 const held=new Set(), ARROW={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}; let steered='';
 const canSteer=()=>!!document.getElementById('farm')&&!paused()&&!stageCast&&!!here();
-function steer(){ if(!held.size) return; if(!canSteer()){ held.clear(); return; } let u=0,v=0; held.forEach(k=>{ u+=ARROW[k][0]; v+=ARROW[k][1]; }); const way=u+','+v; if(!u&&!v) return;
+/* the control stick (js/tuas.js): walks freely in any direction, slides along walls; a tap acts on what is in front */
+let tuasJalan=false, depanT=0, depanO=null;
+function kemudi(){ const on=arah.m>.22; if(!on){ if(tuasJalan){ tuasJalan=false; if(!me.onArrive) me.path=[]; if(!visiting&&canSteer()){ S.at={s:here(),x:me.x,z:me.z}; save(); } } return; }
+  if(!canSteer()){ lepasTuas(); tuasJalan=false; return; } guiding=false; tuasJalan=true; me.onArrive=null; const {u,v}=arah;
+  if(v<-.8){ const ex=W.place.m.exits.find(k=>{ const [x,z]=W.xz(...k.at); return k.door&&openTo(k)&&Math.hypot(me.x-x,me.z-z)<.8; }); if(ex&&!visiting){ lepasTuas(); tuasJalan=false; me.path=[]; return enterDoor(ex); } }
+  const [x,z]=W.xz(u,v), bebas=(a,b)=>W.near(me.x+a,me.z+b,0), L=.42, c=Math.SQRT1_2, coba=[[x,z],[c*(x-z),c*(x+z)],[c*(x+z),c*(z-x)],[Math.sign(x),0],[0,Math.sign(z)]]; // straight on, else up to 45° aside, else along the wall
+  for(const [a,b] of coba){ if(a*x+b*z<.3) continue; if(bebas(a*.16,b*.16)&&bebas(a*L,b*L)){ me.path=[[me.x+a*L,me.z+b*L]]; return; } }
+  me.path=[]; me.dir=dirOf(u,v); }
+const ARAH8=d=>{ const a=d*Math.PI/4; return [-Math.sin(a),Math.cos(a)]; };
+const NAMA_AKSI={person:['💬','Bicara'],plot:['🌱','Petak'],exit:['🚪','Masuk'],house:['🚪','Masuk'],villager:['🚪','Ketuk'],bed:['🛏️','Tidur'],shop:['🛒','Toko'],well:['💧','Sumur'],chest:['🎁','Buka'],lot:['🏡','Lihat']};
+/** the person or thing right in front of the player, found the same way as under a finger */
+function didepan(){ if(!canSteer()||visiting) return null; const dekat=o=>o.goals.some(([i,j])=>Math.hypot((i-39.5)*.5-me.x,(j-39.5)*.5-me.z)<1.15), [du,dv]=ARAH8(me.dir|0), [fx,fz]=W.xz(du,dv);
+  let best=null,bd=1.9; for(const p of people()){ if(p===me||p.path&&p.path.length&&!p.warga) continue; const x=p.x-me.x,z=p.z-me.z,d=Math.hypot(x,z), cos=d>.01?(x*fx+z*fz)/d:1, s=d+(1-cos)*.8; if(d<1.9&&(cos>.2||d<1)&&s<bd+.6){ if(!best||s<best.s) best={s,p}; } } if(best) return {type:'person',p:best.p,goals:ptGoal(best.p.x,best.p.z)};
+  for(const d of [.7,1.2,1.7]) for(const k of [0,.5,-.5]){ const c=Math.cos(k),s=Math.sin(k),a=fx*c-fz*s,b=fx*s+fz*c; for(const y of [0,.45]){ const [X,Y]=W.toScreen(me.x+a*d,me.z+b*d,y),o=hit({clientX:X,clientY:Y}); if(o&&o.type!=='person'&&!(o.type==='exit'&&!o.ex.door)&&o.goals.length&&dekat(o)) return o; } }
+  return null; }
+function lihatDepan(t){ if(!adaTuas()||t-depanT<220) return; depanT=t; const tu=document.querySelector('.tuas'); if(tu) tu.classList.toggle('sembunyi',!!stageCast); if(dlgBusy){ const b=document.querySelectorAll('#dlg .act button:not(.nvb):not(.skip)'); depanO=null; return tunjuk(b.length===1?['▸','Lanjut']:null); } depanO=didepan(); tunjuk(depanO?NAMA_AKSI[depanO.type]||['👀','Lihat']:null); }
+/** a tap on the stick */
+function aksiTuas(){ if(stageCast||dlgBusy){ if(!lanjutkan(document.getElementById('dlg'))) sfx.step(); return; } const o=didepan(); if(!o){ sfx.step(); return; } lakukan(o); }
+function lakukan(o){ guiding=false; selPlot=o.type==='plot'?o.i:-1; if(o.p&&o.p.warga) o.p.warga.diam=performance.now()+6000; if(!o.goals.length) return; walkTo(o.goals,()=>{ if(o.p){ const [du,dv]=W.uv(o.p.x-me.x,o.p.z-me.z); me.dir=dirOf(du,dv); } interact(o); }); }
+function steer(){ kemudi(); if(!held.size) return; if(!canSteer()){ held.clear(); return; } let u=0,v=0; held.forEach(k=>{ u+=ARROW[k][0]; v+=ARROW[k][1]; }); const way=u+','+v; if(!u&&!v) return;
   if(v<0&&!u){ const ex=W.place.m.exits.find(k=>{ const [x,z]=W.xz(...k.at); return k.door&&openTo(k)&&Math.hypot(me.x-x,me.z-z)<.8; }); if(ex){ held.clear(); return enterDoor(ex); } }
   const turn=way!==steered, end=me.path[me.path.length-1]; if(!turn&&end&&(me.path.length>1||Math.hypot(end[0]-me.x,end[1]-me.z)>.2)) return;   // the next step is added just before this one ends
   const from=turn||!end?[me.x,me.z]:end, tries=u&&v?[[u*.7,v*.7],[u,0],[0,v]]:[[u,v]];
@@ -393,7 +413,7 @@ const goHome=()=>{ if(here()==='kebun') walkTo(ptGoal(...doorXZ()),house); else 
 export const tileScreen=(u,v,y=0)=>W.toScreen(...W.xz(u,v),y); // tests: where to tap (u right, v towards the viewer)
 
 /* ---------- visits: a friend's farm, read-only (js/visit.js) ---------- */
-export function startVisitView(canvas,host){ cv=canvas; visiting=true; stageCast=null; walkers=[]; dlgBusy=false; W.attach(cv,host,Infinity); cv.onclick=onTap; cancelAnimationFrame(raf); lastT=performance.now(); loop(lastT); return travel('kebun',null,true); }
+export function startVisitView(canvas,host){ cv=canvas; visiting=true; stageCast=null; walkers=[]; dlgBusy=false; W.attach(cv,host,Infinity); cv.onclick=onTap; pasangTuas(host.querySelector('.visitbox'),()=>{},onTap); cancelAnimationFrame(raf); lastT=performance.now(); loop(lastT); return travel('kebun',null,true); }
 
 /* ---------- dialog box ---------- */
 export let typing=null, dlgBusy=false, introActive=false, leaveT=null;
@@ -716,6 +736,7 @@ export function parentView(){
         <li><b>Arti per kata:</b> terjemah per kata Bahasa Indonesia dari Quran.com (dataset ihzaa/quran-json-indopak-tajweed), dicek silang dengan basis data quranterjemah.com. Pada 109:5 dan 107:3 pemenggalan kata di sumber bergeser, sudah diperbaiki manual. Kata yang dirapikan ditandai di tab Cek arti.</li>
         <li><b>Terjemahan ayat:</b> Kementerian Agama RI, melalui Quran.com.</li>
         <li><b>Bacaan:</b> Syaikh Mishary Rashid Alafasy per ayat (versebyversequran.com). Audio per kata dipotong dari rekaman ayat yang sama; batas kata ditentukan manual mengikuti tajwid.</li>
+        <li><b>Suara latar dan bunyi efek:</b> dibuat dengan kode di dalam game ini, bukan rekaman.</li>
         <li><b>Suara penyiar</b> ("You win!", "Combo!", "3-2-1"): Kenney Voiceover Pack, kenney.nl, lisensi CC0.</li></ul>
         <p class="small" style="margin:8px 0 0">Bila menemukan arti atau potongan bunyi yang keliru, mohon dicek dengan mushaf terjemah per kata Kemenag atau ustaz/ustazah setempat.</p></div></div>`);
         b.querySelector('#sfx').onchange=e=>{S.sfx=e.target.checked;save();};

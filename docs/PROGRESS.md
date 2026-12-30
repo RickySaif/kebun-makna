@@ -4,6 +4,14 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
+
+## 2026-12-30 (late) — Control stick for phones, background sound (live on main since 2026-12-30; Ricky)
+- **Stick** (`js/tuas.js`, touch screens only): see-through, above the text box. Drag = walk at any angle, slow or fast; tap = act on the person or thing in front (the knob says what: Bicara, Petak, Masuk …); in a conversation a tap is the only button, never a choice between several. A quick tap on its edge reaches the map. Right, left or off in ⚙. Also on the trade road and at a friend's farm. Tapping the map works as before.
+- **Sound** (`js/suasana.js`, `js/audio.js`): "Musik dan suara alam" or "Suara alam saja". Asked once per device before the game, changeable in ⚙, kept in the save (`S.latar`). In "alam" the effects are wood, water and leaves too, no melodies. Birds, wind, water and crickets follow the place and hour. All computed in code: no downloads, no licences.
+- **Always silent** while the qari is heard, in any panel (lesson, watering, class) and while recording.
+- **Not known yet:** how it sounds to a person (only loudness was measured), the stick under a real thumb, sound on a real iPhone. If the birds or the music sound artificial, recordings can replace them.
+- Tests: `tests/tuas.mjs`, `tests/suara.mjs` (`OUT=folder` writes the sound to files).
+
 ## 2026-12-30 (night) — Maps first, recognizer while playing (live on main since 2026-12-30, approved by Ricky; Ricky's idea)
 - **Before the game:** Kebun, Desa, Kampung, Lahan Baru and Tanah Pak Kades (6.4 MB for a new player) behind a bar; it starts at sign-in. A failed download offers "Coba lagi" and "Main sekarang"; "Main sekarang" also appears after 45 s.
 - **While playing:** house interiors and cut-outs, nature places, the midday and afternoon light, then the recognizer (90 MB). A reading page that comes earlier starts the recognizer at once and shows its progress; the child can listen or go on. Once it is on the device it is built before the game, as before.

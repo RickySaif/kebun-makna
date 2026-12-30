@@ -244,3 +244,16 @@ body{margin:0}
 .ngaji .kata{font-size:42px;line-height:2;text-align:center}.ngaji .small{text-align:center;margin:0}
 .ngaji .fb{min-height:46px;text-align:center}.ngaji .row{margin-top:8px}.ngaji .row .btn{flex:1}
 .ngbar{height:8px;margin-top:8px;border:2px solid var(--ink);border-radius:4px;background:#E8DDBF;overflow:hidden}.ngbar i{display:block;height:100%;width:0;background:#7CD35E}
+/* the control stick (js/tuas.js): see-through, above the text box; the map around it stays tappable */
+.farmview>.tuasw,.jv>.tuasw{position:relative;z-index:1;flex:none;width:100%;max-width:640px;height:0;margin:auto auto 0;pointer-events:none}
+.tuas{--t:124px;position:absolute;right:6px;bottom:10px;width:var(--t);height:var(--t);border-radius:50%;background:rgba(255,246,222,.2);border:3px solid rgba(43,29,18,.32);box-sizing:border-box;display:grid;place-items:center;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:background .15s}
+@media (max-height:700px){.tuas{--t:104px}}
+.tuas[data-sisi=kiri]{right:auto;left:6px}.tuas[data-sisi=mati],.tuas.sembunyi{display:none}
+.tuasw+.dialog,.tuasw+.visitbox{margin-top:0!important}
+/* a phone on its side: on the square map, not over the buttons beside it */
+@media (orientation:landscape) and (max-height:500px){.farmview .tuas{position:fixed;right:auto;left:calc(var(--map) + env(safe-area-inset-left,0px) - var(--t) - 8px);bottom:calc(100dvh - var(--map) + 8px)}.farmview .tuas[data-sisi=kiri]{left:calc(env(safe-area-inset-left,0px) + 8px)}}
+.tuas .tn{width:62px;height:62px;border-radius:50%;background:rgba(255,246,222,.55);border:3px solid rgba(43,29,18,.5);box-sizing:border-box;display:grid;place-content:center;justify-items:center;line-height:1;pointer-events:none;color:#2B1D12}
+.tuas .tn b{font-size:21px;font-weight:700}.tuas .tn i{font:700 11px Fredoka,sans-serif;margin-top:2px}.tuas .tn b:empty,.tuas .tn i:empty{display:none}
+.tuas.ada .tn{background:rgba(255,214,107,.92);border-color:#2B1D12}.tuas.pegang{background:rgba(255,246,222,.32)}.tuas.pegang .tn{background:rgba(255,246,222,.85)}/* sound and stick choices */
+.latarpilih{display:grid;gap:8px}.latarpilih button{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:3px solid var(--ink);border-radius:10px;background:#FFF8E6;font:inherit;color:inherit;cursor:pointer}.latarpilih button.on{background:#CDEBB0}.latarpilih .li{font-size:26px}.latarpilih b,.latarpilih small{display:block}.latarpilih small{font-size:13px;margin-top:2px}
+.pilih3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pilih3 .btn{padding-inline:4px}.pilih3 .btn.on{background:#CDEBB0}
