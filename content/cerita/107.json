@@ -9,8 +9,8 @@
    "petunjuk": "Pak Darto berdiri di depan rumahnya di Kampung. Ia tampak sedih.",
    "pemain": {
     "darto": [
-     -0.7,
-     6.1
+     -2.2,
+     5.7
     ]
    },
    "langkah": [
@@ -99,21 +99,21 @@
      "malam": 0,
      "pemain": {
       "darto": [
-       -0.7,
-       6.1
+       -2.2,
+       5.7
       ]
      },
      "aku": [
-      0.5,
-      7.2
+      -1,
+      6.8
      ],
      "narasi": "Kamu kembali dan menceritakannya kepada Pak Darto.",
      "gerak": [
       {
        "s": "kamu",
        "dari": [
-        1.9,
-        8
+        0.4,
+        8.2
        ]
       }
      ]
@@ -270,8 +270,8 @@
    ],
    "selesai": "Sejak hari itu, rumah Pak Darto tidak pernah sepi.",
    "aku": [
-    0.5,
-    7.2
+    -1,
+    6.8
    ]
   },
   {

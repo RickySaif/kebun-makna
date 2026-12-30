@@ -4,11 +4,14 @@
 import { person, shadow, dirOf, SW, SH, FOOT, flushPeople, giliran } from './sprite.js';
 import { t as L10 } from './i18n.js';
 import { adaPeta, ambilPeta } from './peta.js';
-const BASE = new URL('../img/world/', import.meta.url).href, Q = Math.SQRT1_2, EL = 40 * Math.PI / 180, SI = Math.sin(EL), CO = Math.cos(EL), K = 80, CELL = .5, GRID = 80, W = 2160, H = 1600, ACROSS = 10;
+const BASE = new URL('../img/world/', import.meta.url).href, Q = Math.SQRT1_2, EL = 40 * Math.PI / 180, SI = Math.sin(EL), CO = Math.cos(EL), K = 80, CELL = .5, GRID = 80, ACROSS = 10;
+let W = 2160, H = 1600, VC = 0, LUAS = 0; // the picture of this place, its middle (v), and how many cells the ground goes on beyond the usual 80 on every side (Kampung is bigger)
+const ukuran = m => { W = m.W || 2160; H = m.H || 1600; VC = m.vc || 0; LUAS = m.luas || 0; };
+export const lebar = () => W;
 export const uv = (x, z) => [(x - z) * Q, (x + z) * Q], xz = (u, v) => [(u + v) * Q, (v - u) * Q];
 /** ground point (and height) → scene pixels */
-export const px = (x, z, y = 0) => { const [u, v] = uv(x, z); return [W / 2 + u * K, H / 2 + (v * SI - (y - .6) * CO) * K]; };
-const unpx = (X, Y) => xz((X - W / 2) / K, ((Y - H / 2) / K - .6 * CO) / SI);
+export const px = (x, z, y = 0) => { const [u, v] = uv(x, z); return [W / 2 + u * K, H / 2 + ((v - VC) * SI - (y - .6) * CO) * K]; };
+const unpx = (X, Y) => xz((X - W / 2) / K, ((Y - H / 2) / K - .6 * CO) / SI + VC);
 export const cellOf = (x, z) => [Math.floor(x / CELL) + GRID / 2, Math.floor(z / CELL) + GRID / 2], mid = i => (i - GRID / 2 + .5) * CELL;
 
 /* ---------- loading ---------- */
@@ -49,7 +52,7 @@ async function load(name) {
   await props; return p;
 }
 /** which object is on which pixel */
-function pakaiPeta(p, id) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data, ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; // give the memory back at once (iPhone)
+function pakaiPeta(p, id) { const W = p.m.W || 2160, H = p.m.H || 1600, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(id, 0, 0); const d = g.getImageData(0, 0, W, H).data, ids = new Uint8Array(W * H); for (let i = 0; i < ids.length; i++) ids[i] = d[i * 4]; c.width = c.height = 1; // give the memory back at once (iPhone)
   p.ids = ids; idsOf.delete(p.file); idsOf.set(p.file, ids); if (idsOf.size > 3) idsOf.delete(idsOf.keys().next().value); if (p === place) { masks.clear(); diam.clear(); } }
 /* ---------- the sun moves ----------
    Every picture exists in three lights: morning (shadows to the right), midday (short) and afternoon (to the left, warmer).
@@ -64,7 +67,7 @@ function cahaya(h = hour) { return h <= 8 ? [0, 0, 0] : h < 12 ? [0, 1, (h - 8) 
 function sunBg(p, i) { const s = p.sun; if (s[i] === undefined) { s[i] = null; bmp(BASE + p.file + SUF[i] + '.webp').then(x => { if (p !== place) { s[i] = false; return lepas(x); } s[i] = x; const keep = light(); for (const k of [0, 1, 2]) if (!keep.slice(0, 2).includes(k) && k !== i && s[k]) { lepas(s[k]); delete s[k]; } }).catch(() => { s[i] = false; }); } return s[i] || null; }
 let ticket = 0;
 /** Load a place and make it current (tunggu: not before this promise, the fade over the old place). Returns false when a newer request overtook this one. */
-export async function enter(name, tunggu) { const my = ++ticket; if (place && place.name === name && place.file === fileOf(name)) return true; const p = await load(name); if (tunggu) await tunggu; if (my !== ticket) { p.mati = true; Object.values(p.sun).forEach(lepas); return false; } if (place) { place.mati = true; Object.values(place.sun).forEach(lepas); } for (const [k, x] of props) if (x && x.close) { lepas(x); props.delete(k); } place = p; masks.clear(); kept.clear(); diam.clear(); view.snap = true; return true; }
+export async function enter(name, tunggu) { const my = ++ticket; if (place && place.name === name && place.file === fileOf(name)) return true; const p = await load(name); if (tunggu) await tunggu; if (my !== ticket) { p.mati = true; Object.values(p.sun).forEach(lepas); return false; } if (place) { place.mati = true; Object.values(place.sun).forEach(lepas); } for (const [k, x] of props) if (x && x.close) { lepas(x); props.delete(k); } place = p; ukuran(p.m); masks.clear(); kept.clear(); diam.clear(); view.snap = true; return true; }
 /** a cut-out (house, crop, …); null while it is still loading */
 export function prop(name) { const e = props.get(name); if (e !== undefined) return e; props.set(name, null); (name.startsWith('crops') ? imgPeta : bmp)(BASE + name + '.webp').then(i => { props.set(name, i); for (const k of masks.keys()) if (k.startsWith(name + '|')) masks.delete(k); }).catch(() => { if (!/_(siang|sore)$/.test(name)) setTimeout(() => props.delete(name), 4000); }); return null; }
 /** load these cut-outs before the place is shown (at most `max` ms, so a slow connection never locks the player out) */
@@ -74,14 +77,14 @@ export const propBox = name => propMeta && propMeta[name]; export const cropRow 
 /* ---------- walking ---------- */
 let solid = new Set();                                     // cells taken by things farm.js placed
 export function setSolid(boxes) { solid = new Set(); boxes.forEach(([x0, x1, z0, z1]) => { const [i0, j0] = cellOf(x0, z0), [i1, j1] = cellOf(x1 - .01, z1 - .01); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) solid.add(i + ',' + j); }); }
-export const free = (i, j) => !!place && i >= 0 && j >= 0 && i < GRID && j < GRID && place.m.walk[j][i] === '1' && !solid.has(i + ',' + j);
+export const free = (i, j) => !!place && i >= -LUAS && j >= -LUAS && i < GRID + LUAS && j < GRID + LUAS && place.m.walk[j + LUAS][i + LUAS] === '1' && !solid.has(i + ',' + j);
 /** nearest free cell to a ground point */
 export function near(x, z, max = 14) { const [a, b] = cellOf(x, z); for (let r = 0; r <= max; r++) { let best = null, bd = 1e9; for (let i = a - r; i <= a + r; i++) for (let j = b - r; j <= b + r; j++) { if (Math.max(Math.abs(i - a), Math.abs(j - b)) !== r || !free(i, j)) continue; const d = (mid(i) - x) ** 2 + (mid(j) - z) ** 2; if (d < bd) { bd = d; best = [i, j]; } } if (best) return best; } return null; }
 const DIR8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 /** shortest way from a ground point to any of the goal cells: list of ground points, or null */
 export function route(x, z, goals) {
-  const s = near(x, z); if (!s || !goals.length) return null; const key = (i, j) => i * GRID + j, G = new Set(goals.map(([i, j]) => key(i, j))), dist = new Map([[key(...s), 0]]), prev = new Map(), buckets = [[s]];
-  for (let d = 0; d < buckets.length; d++) for (const [i, j] of buckets[d] || []) { const k = key(i, j); if (dist.get(k) !== d) continue; if (G.has(k)) { const out = []; let c = k; while (c !== undefined) { out.unshift([mid(Math.floor(c / GRID)), mid(c % GRID)]); c = prev.get(c); } return smooth(out.length > 1 ? out.slice(1) : out); }
+  const s = near(x, z); if (!s || !goals.length) return null; const key = (i, j) => (i + 100) * 400 + j + 100, G = new Set(goals.map(([i, j]) => key(i, j))), dist = new Map([[key(...s), 0]]), prev = new Map(), buckets = [[s]];
+  for (let d = 0; d < buckets.length; d++) for (const [i, j] of buckets[d] || []) { const k = key(i, j); if (dist.get(k) !== d) continue; if (G.has(k)) { const out = []; let c = k; while (c !== undefined) { out.unshift([mid(Math.floor(c / 400) - 100), mid(c % 400 - 100)]); c = prev.get(c); } return smooth(out.length > 1 ? out.slice(1) : out); }
     for (const [a, b] of DIR8) { const I = i + a, J = j + b; if (!free(I, J) || a && b && !(free(i + a, j) && free(i, j + b))) continue; const n = d + (a && b ? 14 : 10), q = key(I, J); if (n < (dist.get(q) ?? 1e9)) { dist.set(q, n); prev.set(q, k); (buckets[n] = buckets[n] || []).push([I, J]); } } }
   return null; }
 /** drop the points in the middle of a straight stretch */
