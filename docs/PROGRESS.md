@@ -16,7 +16,7 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 - **Father's talk** about being "soleh" (Ricky's words) is in the opening, the afternoon before the two leave for the pesantren.
 - **Family portrait** on the wall of the player's house, in all five houses (`potret()` in `js/prolog.js`): the first time the player misses them, prays (card `quran:17:24`) and promises to keep improving; later visits are three short lines (`S.potret`).
 - **More things to look at:** scarecrow, goats, pots, water jars, houses, fields, bamboo, rocks … (`ALAM` in `js/rumah.js`; a list = another line each time). A close-up of the thing stands above the words (`W.foto()`, cut from the village picture, nothing extra to download). `tests/potret.mjs`.
-- **Support page** (`#/dukung`, Ricky, 2026-12-31): badges and Trakteer are replaced by projects (#1 done, #2 the first promotion, contact by WhatsApp, audited by Avenew Foundation). Existing badges stay visible; the username editor is still on this page. `syarat.html` and `privasi.html` still describe Trakteer support. `tests/dukung.mjs`.
+- **Support page** (`#/dukung`, Ricky, 2026-12-31): badges and Trakteer are replaced by projects (#1 done, #2 the first promotion, contact by WhatsApp, audited by Avenew Foundation). Existing badges stay visible; the username editor is still on this page. `syarat.html` (also: one kind of account, no family code or PIN) and `privasi.html` say the same; the refund rule (none) is kept from the old terms until Ricky decides otherwise. `tests/dukung.mjs`.
 - **Question for the ustaz:** is a painted family portrait with faces on the wall all right?
 - **Not tested:** a real iPhone or Android phone, a signed-in account.
 
