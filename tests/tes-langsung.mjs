@@ -33,6 +33,11 @@ await again(); await send(['قل هو الله الصمد']); cek('samad instead
 console.log('     (qul huwallahu samad gives ' + await marks() + ')');
 await p.click('#ulang'); const warna = () => p.evaluate(() => getComputedStyle(document.querySelector('.w')).color); cek('the ayah is black from the start', await warna(), 'rgb(27, 26, 23)');
 await p.click('#lihat'); cek('and can be hidden', await warna(), 'rgba(0, 0, 0, 0)'); await p.click('#lihat');
+const now = () => p.evaluate(() => [...document.querySelectorAll('.w')].map((e, i) => e.classList.contains('now') ? i : -1).filter(i => i >= 0));
+await p.click('#ulang'); cek('no word is marked before the microphone is on', await now(), []);
+await p.click('#go'); await p.waitForTimeout(60); cek('the first word is marked when it is', await now(), [0]);
+await send(['قل هو']); cek('the mark moves ahead of the green', [await marks(), await now()], ['gg' + '-'.repeat(13), [2]]);
+await p.click('#go'); cek('and goes away on stop', await now(), []);
 cek('no page errors', errs, []); cek('no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth), 390);
 await again(); await send(['قل هو الله احد الله الصمد']); if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT, fullPage: true });
 await b.close(); process.exit(bad ? 1 : 0);

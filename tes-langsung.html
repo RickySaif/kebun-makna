@@ -21,6 +21,7 @@
   .w { display: inline-block; margin: 2px 4px; padding: 0 5px; border-radius: 8px; border-bottom: 3px dashed #CDBB8A; color: transparent; }
   .show .w { color: #1B1A17; border-color: transparent; }
   .wait { opacity: .35; }
+  .w.now { background: #FFF0B8; box-shadow: 0 0 0 2px #E9C24A; border-color: transparent; } /* the word to read now: shown before the phone answers, so the eye is not waiting for the green */
   .w.ok { color: #14532D; background: #CDEFC2; border-color: transparent; }
   .w.skip { color: #7A4B00; background: #FBE3A8; border-color: transparent; }
   .n { font: 700 14px system-ui; color: #A07A1E; border: 1.5px solid #D9B65A; border-radius: 50%; display: inline-grid; place-items: center; width: 26px; height: 26px; vertical-align: middle; }
@@ -61,7 +62,8 @@ BY[112].ayat.forEach(a => { a.w.forEach(w => { const e = document.createElement(
 let cur = 0, on = false, rec = null, base = 0, t0 = 0, lines = [], empty = 0, lastText = '';
 const log = s => { lines.push((t0 ? ((performance.now() - t0) / 1000).toFixed(1).padStart(5) : '  0.0') + '  ' + s); $('log').textContent = lines.join('\n'); $('log').scrollTop = 1e6; };
 const say = s => $('st').textContent = s;
-const paint = () => els.forEach((e, i) => e.className = 'w ' + st[i]);
+let live = false; // the microphone is on: mark the word that comes next
+const paint = () => els.forEach((e, i) => e.className = 'w ' + st[i] + (live && i === cur ? ' now' : ''));
 
 /** heard clearly enough to be this word: at most a third of its meaning letters differ */
 const fits = (w, h) => compare(w, h).hard / weight(w) <= .34;
@@ -102,7 +104,7 @@ const WHY = { 'not-allowed': 'Mikrofon belum diizinkan. Izinkan mikrofon untuk h
 function listen() {
   const r = rec = new SR(); base = cur; lastText = '';
   r.lang = 'ar-SA'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
-  r.onaudiostart = () => { if (r === rec) { log('mikrofon aktif'); say('🟢 Baca sekarang!'); $('page').classList.remove('wait'); } };
+  r.onaudiostart = () => { if (r === rec) { log('mikrofon aktif'); say('🟢 Baca sekarang!'); $('page').classList.remove('wait'); live = true; paint(); } };
   r.onspeechstart = () => { if (r === rec) log('suara mulai terdengar'); };
   r.onresult = e => { if (r === rec && on) hear(e); };
   r.onerror = e => { if (r !== rec) return; log('error: ' + e.error); if (WHY[e.error]) { stop(); say(WHY[e.error]); } };
@@ -110,7 +112,7 @@ function listen() {
     if (++empty > 5) { stop(); say('Belum ada suara yang terdengar. Ketuk Mulai lagi.'); return; } setTimeout(() => { if (on && r === rec) listen(); }, 200); };
   try { r.start(); } catch (e) { log('gagal mulai: ' + e.name); stop(); say('Pengenal suara tidak bisa dimulai. Coba lagi.'); }
 }
-function stop() { on = false; $('page').classList.remove('wait'); const r = rec; rec = null; if (r) try { r.stop(); } catch (e) {} $('go').className = 'go'; $('go').textContent = cur && cur < words.length ? '🎤 Lanjut membaca' : '🎤 Mulai membaca'; }
+function stop() { on = false; live = false; paint(); $('page').classList.remove('wait'); const r = rec; rec = null; if (r) try { r.stop(); } catch (e) {} $('go').className = 'go'; $('go').textContent = cur && cur < words.length ? '🎤 Lanjut membaca' : '🎤 Mulai membaca'; }
 function reset() { stop(); cur = 0; st.fill(''); lines = []; t0 = 0; $('log').textContent = ''; $('heard').textContent = ''; paint(); $('go').textContent = '🎤 Mulai membaca'; say('Ketuk Mulai, lalu baca Al-Ikhlas.'); }
 $('go').onclick = () => {
   if (on) { log('dihentikan'); stop(); say('Berhenti. Ketuk Lanjut untuk meneruskan.'); return; }
