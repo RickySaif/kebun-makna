@@ -33,6 +33,10 @@ await again(); await send(['قل هو الله الصمد']); cek('samad instead
 console.log('     (qul huwallahu samad gives ' + await marks() + ')');
 await p.click('#ulang'); const warna = () => p.evaluate(() => getComputedStyle(document.querySelector('.w')).color); cek('the ayah is black from the start', await warna(), 'rgb(27, 26, 23)');
 await p.click('#lihat'); cek('and can be hidden', await warna(), 'rgba(0, 0, 0, 0)'); await p.click('#lihat');
+// Amtar on 2026-12-30, second and third reading: every step of the log
+const replay = async list => { await again(); for (const t of list) await send([t]); return marks(); };
+cek('Amtar: a full reading', await replay(['قل', 'قل و الله', 'قل و الله أحد', 'قل هو الله أحد', 'قل هو الله أحد الله', 'قل هو الله أحد الله الصمد', 'قل هو الله أحد الله الصمد لم', 'قل هو الله أحد الله الصمد لم يلد', 'قل هو الله أحد الله الصمد لم يلد و', 'قل هو الله أحد الله الصمد لم يلد ولم', 'قل هو الله أحد الله الصمد لم يلد ولم لم ي', 'قل هو الله أحد الله الصمد لم يلد ولم يولد', 'قل هو الله أحد الله الصمد لم يلد ولم يولد ولم يكن له كفوا أحد']), 'g'.repeat(15));
+cek('Amtar: samad and lam yalid left out are not green', await replay(['كول', 'هو', 'هو هو الله', 'قل هو الله', 'قل هو الله أحد', 'قل هو الله أحد و', 'قل هو الله أحد ولم', 'قل هو الله أحد ولم ي', 'قل هو الله أحد ولم يولد', 'قل هو الله أحد ولم يولد و', 'قل هو الله أحد ولم يولد ولم', 'قل هو الله أحد ولم يولد ولم يكن', 'قل هو الله أحد ولم يولد ولم يكن الله', 'قل هو الله أحد ولم يولد ولم يكن الله كفوا', 'قل هو الله أحد ولم يولد ولم يكن له كفوا', 'قل هو الله أحد ولم يولد ولم يكن له كفوا أحد']), 'ggggyyyyggggggg');
 const now = () => p.evaluate(() => [...document.querySelectorAll('.w')].map((e, i) => e.classList.contains('now') ? i : -1).filter(i => i >= 0));
 await p.click('#ulang'); cek('no word is marked before the microphone is on', await now(), []);
 await p.click('#go'); await p.waitForTimeout(60); cek('the first word is marked when it is', await now(), [0]);
