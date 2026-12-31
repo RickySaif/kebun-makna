@@ -17,6 +17,7 @@ Then Ara asks about Al-Fatihah and the lesson goes on at ayah 5. The first seed 
 - Players who already started keep their place; someone between the old opening and the book still gets the old guide to the mushola.
 - Pak Umar is younger in the memories (`UMAR_DULU`, sculpture `kakekmuda`): black hair going grey, a shorter beard, fewer lines.
 - Cocokkan arti uses the ayah's own words; only an ayah of one or two words borrows, up to three (`poolFor`).
+- Lesson order (Ricky, 2027-01-01): listen, words, **put in order, then match the meanings**. "Soleh" is now "saleh" everywhere.
 - Fixed on the way: the farm stayed night-dark after a story that ended at night.
 - Tests: `opening` (rewritten), `bima-intro` (tapping around, reload at every step, a night before the book), `whole-path` plays it all; the others use `lewatiMula()` in `tests/lib.mjs`.
 

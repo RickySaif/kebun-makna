@@ -71,7 +71,7 @@ export function lessonStart(no){ if(surahDone(no)&&!S.solved[no]) return suratUt
 // ctx (optional, used by the trade-route chapter in dagang.js): {sub, back, after(j), ringkas: without putting the words in order or reading aloud} — the lesson then reports back to
 // the caller instead of walking the farm story; the farm's own quests never pass it.
 export function lesson(no,j,review,ctx){
-  const s=BY[no],a=s.ayat[j]; const steps=[dengar,kenali,cocokkan,...(isHafal(no)||ctx&&ctx.ringkas?[]:[susun])];   // known by heart: no putting the words in order
+  const s=BY[no],a=s.ayat[j]; const steps=[dengar,kenali,...(isHafal(no)||ctx&&ctx.ringkas?[]:[susun]),cocokkan]; // first the order, then the meanings (Ricky, 2027-01-01)   // known by heart: no putting the words in order
   if (window.kmScreen) window.kmScreen('pelajaran'); // anonymous step count (js/stats.js)
   siapkanSuara([AA(a.a),...a.w.map(w=>AW(w.a)),...(s.ayat[j+1]?[AA(s.ayat[j+1].a)]:[])]);
   const p=panel(`${s.name} · Ayat ${a.n} dari ${s.ayat.length}`,review?'Murajaah':ctx?ctx.sub:`Membantu ${QUEST[no].npc}`,()=>{},ctx&&ctx.back);
@@ -160,7 +160,7 @@ export function susun(s,a,next,mist){
   render(); v.querySelector('#pl').onclick=()=>play(AA(a.a));
   nx.onclick=()=>{ if(solved){next();return;} const wrong=placed.map((t,i)=>t.w.ar!==a.w[i].ar); // same text in two places (e.g. a repeated word) counts as right
     if(wrong.some(Boolean)){mist.arrange++;sfx.bad();fb.className='fb bad';fb.textContent='Hampir! Kotak merah belum di tempatnya. Dengar ayatnya lagi kalau perlu.';[...slots.children].forEach((sl,i)=>sl.classList.toggle('bad',wrong[i]));}
-    else{solved=true;sfx.good();fb.className='fb good';fb.textContent='Susunannya benar!';v.insertBefore($(`<div class="trans pop"><b>Artinya:</b> ${esc(a.tr)}</div>`),v.querySelector('.row'));nx.textContent='Selesai ▸';play(AA(a.a));} };
+    else{solved=true;sfx.good();fb.className='fb good';fb.textContent='Susunannya benar!';v.insertBefore($(`<div class="trans pop"><b>Artinya:</b> ${esc(a.tr)}</div>`),v.querySelector('.row'));nx.textContent='Lanjut ▸';play(AA(a.a));} };
   return v;
 }
 
