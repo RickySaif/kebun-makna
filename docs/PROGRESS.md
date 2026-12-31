@@ -5,17 +5,17 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
-## 2026-12-31 — Homes that fit their owner; things on the wall can be reached (not live yet)
+## 2026-12-31 — Homes that fit their owner; things on the wall can be reached (live on main since 2026-12-31, approved by Ricky)
 - **The player's house** is wider in all five levels: Ara has a bed, two wooden fish and a place at a small dining table. The family portrait has a clear piece of wall; the bookshelf and the desk moved to the right.
 - **Every villager's home** is wider than deep, like the houses outside, with the door on the same side (`pintuX`) and something of the owner: Pak Kades (the largest: pendopo with carved pillars and seats for guests, an office with desk, chair, records, map and guest bench, his bed behind a screen), Juragan Tono (trade book, goods), Pak Darto (bowls and mats for the children), Bima (kite workshop), Raka (congklak), Laila (loom), Pak Hasan (trade map, crates), Rina (painting table), Dodi (his own bed beside his mother's), Pak Umar (key of the mushola, stove), Nenek Sari (flower table), the warung (water jars, one more table). `room()` in `tools/scenes/inside.js` takes `size`, `pintu`, `rugAt`, `lampu`.
 - **Action button (`didinding()` in `js/farm.js`):** it only looked at knee height, so nothing on a wall could be chosen with the stick or the keyboard, and the shelf beside the portrait was taken instead. Now a thing on the wall in front of the player is chosen. `tests/dinding.mjs` checks every one of them.
-- **Firebase is full:** the deploy of 518002e (terms and privacy) failed with "exceeded the Hosting storage quota", so hikma.web.app still has the old terms. Old releases must be cleaned (Firebase console, Hosting, number of releases to keep), then run the workflow again. Until then nothing new reaches hikma.web.app.
+- **Firebase storage:** the deploy of 518002e first failed with "exceeded the Hosting storage quota"; after Ricky was asked to limit the releases kept, the rerun succeeded (2026-12-31). If it happens again: Firebase console, Hosting, release storage settings, then run the workflow again.
 - **Not tested:** a real iPhone or Android phone, a signed-in account.
 
 ## 2026-12-30 (midnight) — Prayers of the day, running, keyboard, a bigger Kampung (live on main since 2026-12-31, approved by Ricky)
 - **Prayers (`js/salat.js`, `tests/salat.mjs`):** the azan covers the screen ("Allahu Akbar… Allahu Akbar…") and the player is in the mushola praying with the others. Zuhur 12:00 and Asar 15:15: a short prayer, then back to the same spot. Magrib 18:00: nobody leaves, everybody sits in a circle and talks until Isya (12 talks, `OBROLAN`), then all walk out of the mushola (19:13). Subuh is the start of every day (not day 1, which starts at home); then all walk out together. Bedtime is 21:00 (was 22:00). The news about the plants, the gift chest and the house is told when the player first reaches the Kebun that morning.
 - **Who comes:** at first only Pak Umar and Ara; one more person with every lamp (`JAMAAH` in `js/jadwal.js`). One talk an evening while few come, two and then three when the mushola fills. Women and girls pray in a white mukena behind a screen (props `sekat`, `sajadah`) that is only there in these scenes.
-- The prayer itself is a glimpse of 2 seconds: standing, then sujud (Ricky, 2026-12-31; not live yet).
+- The prayer itself is a glimpse of 2 seconds: standing, then sujud (Ricky, 2026-12-31).
 - A prayer waits while the player is in a lesson, a talk or a story. In tests `window.__salatCepat` (tests/lib.mjs) skips the waiting.
 - **Walking and running:** walking is slower (2.3 instead of 3.9); after 2 seconds in one direction the player runs (3.9) with its own running pictures and keeps running through turns until they stop. A tapped place counts as one direction. `langkah()` in `js/farm.js`, `tests/lari.mjs`.
 - **Keyboard:** arrows or WASD walk; Shift or Space talk, use, and go on in a conversation. Explained in ⚙ on a computer.
