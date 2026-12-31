@@ -339,7 +339,7 @@ function card(id, next, back) {
   const el = $(`<div style="flex:1;min-width:0"><div class="small" style="font-weight:700;color:var(--red);margin-bottom:4px">📖 Buka kitab</div><div class="cards"></div><button class="btn green block" style="margin-top:8px">Lanjut ▸</button></div>`);
   el.querySelector('.cards').append(sourceCard({ ...r, kind: r.id.split(':')[0] }));
   const nb = el.querySelector('.btn.green'); nb.onclick = next; // not the card's own "Lihat lengkap" button
-  if (back) { const bk = $(`<button class="btn ghost nvb" style="margin-top:8px">◂ Kembali</button>`); bk.onclick = back[1]; nb.after(bk); }
+  if (back) { const bk = $(`<button class="btn ghost nvb" style="margin-top:8px">◂ Langkah sebelumnya</button>`); bk.onclick = back[1]; nb.after(bk); }
   V.dlg.replaceChildren(el); sfx.good();
 }
 function loadStep(n, next) {

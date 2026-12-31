@@ -61,6 +61,10 @@ canvas#farm{display:block;width:100%;height:auto;image-rendering:pixelated;image
 .panel .wrap{padding-block:calc(10px + env(safe-area-inset-top,0px)) calc(40px + env(safe-area-inset-bottom,0px))}
 .ptop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .ptop .t{flex:1;min-width:0}
+.ptop .pulang{flex:none;display:flex;align-items:center;gap:5px;min-height:44px;padding:3px 9px 3px 7px;font-size:13px;line-height:1.1;text-align:left}
+.ptop .pulang i{font-style:normal;font-size:15px}
+.ptop .pulang span{max-width:4.4em;color:inherit;font-size:inherit}
+.stepnav .btn{min-width:0}
 .ptop .t b{display:block;font-size:20px;text-shadow:2px 2px 0 #fff}
 .ptop .t span{font-size:14px;color:var(--ink-soft)}
 .steps{display:flex;gap:6px;margin:0 0 12px}

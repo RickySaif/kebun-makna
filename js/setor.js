@@ -36,7 +36,7 @@ export function setorItem(no, onBack) {
 
 export function setor(no, onBack) {
   const s = BY[no], W = s.ayat.flatMap(a => a.w), words = W.map(w => w.ar); let T = null, over = false;
-  const pn = panel(L10('Setor Hafalan'), L10('Surat {0}', [s.name]), () => {}, () => { T && T.henti(); stopAudio(); onBack && onBack(); });
+  const pn = panel(L10('Setor Hafalan'), L10('Surat {0}', [s.name]), () => {}, () => { T && T.henti(); stopAudio(); onBack && onBack(); }, 'Kembali');
   const v = $(`<div class="frame setor"><p class="st" aria-live="polite"></p><div class="hal ar" lang="ar" translate="no"></div>
     <button class="btn green block" id="sgo"></button><div class="row"><button class="btn ghost" id="slihat"></button><button class="btn ghost" id="slewat">⏭️ Lewati kata</button><button class="btn ghost" id="sulang">🔄 Ulangi</button></div>
     <p class="small ket">Yang dicek hanya kata dan urutannya, bukan huruf atau tajwid.</p></div>`);

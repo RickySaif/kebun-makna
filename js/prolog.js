@@ -95,7 +95,7 @@ const JANJI = [
   { w: 'ayah', m: 'senang', t: 'Namanya juga manusia. Yang penting, terus memperbaiki diri.', dekat: 1.35 },
   { w: 'ayah', m: 'senang', t: 'Semoga Ayah dan kamu jadi orang saleh, ya. InsyaAllah kita bisa ketemu lagi di surga.', gerak: [{ s: 'ayah', ke: [-2.15, .9], a: 'hati' }, { s: 'kamu', a: 'hati', t: 400 }], dekat: 1.45 },
   { w: 'ayah', m: 'senang', t: 'Pulang dari pesantren, Ayah akan cerita kenapa Allah suka dengan orang tua yang mendidik anak mereka jadi orang saleh.', dekat: 1.45 },
-  { pindah: 'mushola', pemain: { adik: [-1.6, -.9] }, aku: [-1.2, -2.2], w: 'kamu', m: 'biasa', t: 'Ternyata Ayah dan Ibu menuliskan harapan mereka di buku ini. Mereka berharap kita jadi amal jariyah.', gerak: [{ s: 'kamu', dgn: 'buku' }], sorot: 'kamu', dekat: 1.3 },
+  { pindah: 'mushola', pemain: { adik: [-1.6, -.9] }, aku: [-1.2, -2.2], w: 'kamu', m: 'biasa', t: 'Ayah belum sempat menceritakannya, Dik. Tapi harapannya tertulis di buku ini.', gerak: [{ s: 'kamu', dgn: 'buku' }], sorot: 'kamu', dekat: 1.3 },
   { w: 'adik', m: 'sedih', t: 'Kak, amal jariyah itu apa?' },
   { w: 'kamu', m: 'biasa', t: 'Amal yang pahalanya terus mengalir, walaupun orangnya sudah meninggal. Rasulullah ﷺ pernah menjelaskannya.' },
   { kartu: 'muslim:3084' },

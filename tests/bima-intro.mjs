@@ -24,6 +24,7 @@ await page.evaluate(async () => { const { S } = await import('./js/state.js'); S
 assert(await page.evaluate(async () => { const { S } = await import('./js/state.js'); return S.day === 2 && S.mula === 5 && S.plots[0].days === 1; }), 'the next morning the rice has grown and the search goes on');
 await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); await f.travel('mushola', 'desa'); f.interact({ type: 'shelf' }); });
 assert(await findBook(page, 1), 'the Buku Makna is found and brought home');
+await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); f.sleep(); }); await page.waitForTimeout(6000); await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); await f.travel('kebun', null); });
 const arrived = () => page.evaluate(async () => { const s = await import('./js/state.js'); return !!(s.S.arrived && s.S.arrived[1]); });
 for (let t = 0; t < 40 && !await arrived(); t++) await page.waitForTimeout(500);
 assert(await arrived(), 'the first villager (Adik) arrives');

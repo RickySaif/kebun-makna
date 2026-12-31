@@ -355,7 +355,7 @@ Pemain langsung berada di kebun, lalu cerita datang sedikit demi sedikit (`js/mu
 |---|---|---|
 | Kebun | Pak Umar: "Di kebun ini, kita menyiram sambil membaca Al-Qur'an. Bapak mau ikut. Bapak hafal bunyi Al-Fatihah, tetapi belum tahu artinya." | cerita; pemain lalu mengajarkan arti Al-Fatihah 1–4 dari data surat yang sudah ada |
 | Kebun | Pak Umar: "Alhamdulillah! Bapak membacanya setiap hari, baru sekarang tahu artinya." | cerita |
-| Mushola | Pemain: "Ternyata Ayah dan Ibu menuliskan harapan mereka di buku ini. Mereka berharap kita jadi amal jariyah." | mengulang catatan di halaman pertama. **Mohon dicek** bersama catatan tentang *anak* sebagai amal jariyah di bagian 2026-12-28 |
+| Mushola | Pemain: "Ayah belum sempat menceritakannya, Dik. Tapi harapannya tertulis di buku ini." | mengulang catatan di halaman pertama. **Mohon dicek** bersama catatan tentang *anak* sebagai amal jariyah di bagian 2026-12-28 |
 
 ## Percakapan Ayah tentang "saleh", dan lukisan keluarga di rumah (2026-12-30, belum ditinjau ustaz)
 Percakapan di pembuka ditulis oleh Ricky. Lukisan keluarga tergantung di rumah pemain (`potret()` di `js/prolog.js`).

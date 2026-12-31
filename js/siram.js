@@ -66,7 +66,7 @@ function talk(body, who, lines, last, next) {
   let i = 0;   // house rule (back and forth): every line but the first has a back button
   const show = () => {
     const line = fill(lines[i]), final = i >= lines.length - 1;
-    const v = $(`<div class="frame"><div style="display:flex;gap:10px;align-items:flex-start"><img alt="" src="${portrait(who.look)}" style="width:56px;height:56px;border:3px solid var(--ink);border-radius:4px;image-rendering:pixelated;flex:none"><div><div style="font-weight:700;color:var(--red)">${esc(who.npc)}</div><p style="margin:2px 0 0">${esc(line)}</p></div></div><div class="stepnav"><button class="btn green nvb" type="button">${esc(final ? last : 'Lanjut ▸')}</button><button class="btn ghost nvb" type="button" ${i ? '' : 'hidden'}>◂ Kembali</button></div></div>`);
+    const v = $(`<div class="frame"><div style="display:flex;gap:10px;align-items:flex-start"><img alt="" src="${portrait(who.look)}" style="width:56px;height:56px;border:3px solid var(--ink);border-radius:4px;image-rendering:pixelated;flex:none"><div><div style="font-weight:700;color:var(--red)">${esc(who.npc)}</div><p style="margin:2px 0 0">${esc(line)}</p></div></div><div class="stepnav"><button class="btn green nvb" type="button">${esc(final ? last : 'Lanjut ▸')}</button><button class="btn ghost nvb" type="button" ${i ? '' : 'hidden'}>◂ Langkah sebelumnya</button></div></div>`);
     const [nx, bk] = v.querySelectorAll('button');
     bk.onclick = () => { i--; show(); };
     nx.onclick = () => { if (final) next(); else { i++; show(); } };

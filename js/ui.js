@@ -16,8 +16,9 @@ export const clockStr=()=>{const m=360+Math.floor(S.min);return String(Math.floo
 export function comboPop(n){ const c=$(`<div class="combo pop">COMBO ×${n}!</div>`); document.body.append(c); setTimeout(()=>c.remove(),1100); }
 
 /* ---------- panels ---------- */
-export function panel(title,sub,build,onClose){
-  const p=$(`<div class="panel"><div class="wrap"><div class="ptop"><button class="btn ghost icon" style="width:44px;height:44px;padding:0" aria-label="Kembali">◂</button><div class="t"><b>${esc(title)}</b><span>${esc(sub)}</span></div></div><div class="pbody"></div></div></div>`);
+/** kembali = what the button at the top left says: it leaves the panel (one step back inside it is backBtn in js/lesson.js) */
+export function panel(title,sub,build,onClose,kembali='Kembali ke game'){
+  const p=$(`<div class="panel"><div class="wrap"><div class="ptop"><button class="btn ghost pulang"><i aria-hidden="true">◂</i><span>${esc(kembali)}</span></button><div class="t"><b>${esc(title)}</b><span>${esc(sub)}</span></div></div><div class="pbody"></div></div></div>`);
   p.querySelector('button').onclick=()=>{closePanel(); onClose?onClose():farm();};
   build(p.querySelector('.pbody'),p);
   layer.replaceChildren(p); p.scrollTop=0;

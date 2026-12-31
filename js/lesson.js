@@ -13,7 +13,7 @@ import { lang } from './i18n.js';
    House rule: wherever a learner works through steps or questions, they can step back and forward again (it is hard to
    remember a lot in one scan). Views are built once per session and kept, so a step keeps its state (cards turned,
    pairs matched, answers given) and going back never re-scores anything. Leaving and reopening starts fresh. */
-export const backBtn=(onclick,label='◂ Kembali')=>{ const b=$(`<button class="btn ghost nvb" type="button">${label}</button>`); b.onclick=onclick; return b; };
+export const backBtn=(onclick,label='◂ Langkah sebelumnya')=>{ const b=$(`<button class="btn ghost nvb" type="button">${label}</button>`); b.onclick=onclick; return b; };
 export const fwdBtn=(onclick,label='Lanjut ▸')=>{ const b=$(`<button class="btn green nvb" type="button">${label}</button>`); b.onclick=onclick; return b; };
 export const stepNav=(...btns)=>{ const r=$(`<div class="stepnav"></div>`); btns.filter(Boolean).forEach(b=>r.append(b)); return r; };
 /** Make the dots of a steps bar tappable for the steps already reached. */
@@ -97,7 +97,7 @@ export function lesson(no,j,review,ctx){
       if(review){closePanel();well();return;}
       if(!lastAyah){lesson(no,j+1,false);return;}
       if(surahDone(no)&&!S.solved[no]&&!S.whole[no]){ closePanel(); suratUtuh(no,false); return; }
-      if(surahDone(no)&&!S.solved[no]){ S.solved[no]=true; S.leaving={no,from:SPOT[no]}; save(); closePanel(); farm();
+      if(surahDone(no)&&!S.solved[no]){ S.solved[no]=true; if(no===1) S.babHari=S.day; S.leaving={no,from:SPOT[no]}; save(); closePanel(); farm();
         setTimeout(()=>questDone(no),50); }
       else {closePanel();farm();}
     },stars);
@@ -290,7 +290,7 @@ export function suratUtuh(no,review,ctx){
       addXP(xp); checkSurahLevels();
       if(ctx){ ctx.after(first); return; }
       if(review||S.solved[no]){ closePanel(); farm(); return; }
-      S.solved[no]=true; S.leaving={no,from:SPOT[no]}; save(); closePanel(); farm();
+      S.solved[no]=true; if(no===1) S.babHari=S.day; S.leaving={no,from:SPOT[no]}; save(); closePanel(); farm();
       setTimeout(()=>questDone(no),50);
     },stars);
   }
