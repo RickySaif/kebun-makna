@@ -2,6 +2,146 @@
  "surat": 1,
  "cerita": [
   {
+   "id": "1-2",
+   "judul": "Sedih, tapi Tidak Tahu Kenapa",
+   "tempat": "kebun",
+   "temui": "adik",
+   "petunjuk": "Adik berdiri sendirian di dekat papan kebun. Temani dia.",
+   "pemain": {
+    "adik": [
+     -2.6,
+     -1.1
+    ]
+   },
+   "langkah": [
+    {
+     "kata": "Kak… aku sedih. Tapi aku tidak tahu kenapa.",
+     "siapa": "adik",
+     "rasa": "sedih",
+     "gerak": [
+      {
+       "s": "adik",
+       "dgn": "tunduk",
+       "a": "diam"
+      }
+     ],
+     "dekat": 1.35
+    },
+    {
+     "kata": "Kalau ditanya, aku cuma bisa diam.",
+     "siapa": "adik",
+     "rasa": "sedih"
+    },
+    {
+     "kata": "Tidak apa-apa. Tidak semua rasa harus bisa dijelaskan.",
+     "siapa": "kamu",
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "kamu",
+       "ke": [
+        -1.7,
+        -0.5
+       ]
+      }
+     ]
+    },
+    {
+     "kata": "Ingat ayat 5 tadi? Kita cukup bilang mohon pertolongan. Kita tidak diminta menjelaskan panjang-panjang.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Jadi aku boleh bilang begitu saja kepada Allah?",
+     "siapa": "adik",
+     "rasa": "biasa",
+     "gerak": [
+      {
+       "s": "adik",
+       "dgn": ""
+      }
+     ]
+    },
+    {
+     "kata": "Boleh. Allah Maha Mengetahui isi hatimu.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Ya Allah, hanya kepada-Mu aku mohon pertolongan.",
+     "siapa": "adik",
+     "rasa": "senang"
+    },
+    {
+     "kata": "Sudah, Kak. Terus aku harus apa? Duduk saja, menunggu sedihnya hilang?",
+     "siapa": "adik",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Sesudah mohon pertolongan, kita meminta satu hal lagi. Ada di ayat 6 dan 7. Kita pelajari, yuk.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "ajar": [
+      6,
+      7
+     ]
+    },
+    {
+     "tanya": "Setelah mohon pertolongan, apa yang Allah ajarkan untuk kita minta?",
+     "benar": 6,
+     "pilihan": [
+      2,
+      6,
+      4
+     ],
+     "ya": "Betul. Tunjukilah kami jalan yang lurus."
+    },
+    {
+     "kata": "Kita minta ditunjukkan jalan orang-orang yang diberi nikmat. Jadi waktu sedih pun, kita tetap melangkah ke hal yang baik untuk kita.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Kalau main terus sampai lupa, boleh?",
+     "siapa": "adik",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Main boleh. Tapi kalau cuma supaya lupa, sedihnya bisa datang lagi. Cari yang benar-benar baik: gerakkan badan, tolong orang, belajar, salat.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kartu": "muslim:4816",
+     "mulai": "Orang mukmin yang kuat"
+    },
+    {
+     "kata": "Dan kalau sedihnya tidak pergi-pergi, ceritakan kepada Kakak atau Pak Umar, ya. Kamu tidak sendirian.",
+     "siapa": "kamu",
+     "rasa": "biasa"
+    },
+    {
+     "kata": "Aku tahu! Aku mau lari mengambil air, lalu mengantarkannya ke Pak Umar. Olahraga dan menolong sekaligus!",
+     "siapa": "adik",
+     "rasa": "senang",
+     "gerak": [
+      {
+       "s": "adik",
+       "ke": [
+        -0.4,
+        0.5
+       ],
+       "cepat": 1,
+       "a": "lompat"
+      }
+     ]
+    }
+   ],
+   "selesai": "Pak Umar senang menerima air dari Adik. Sorenya, Adik membentangkan sajadah Ayah di mushola."
+  },
+  {
    "id": "1-1",
    "judul": "Siapa yang Menjaga Kita?",
    "tempat": "kebun",
@@ -105,156 +245,6 @@
     }
    ],
    "selesai": "Adik menggandeng tanganmu dan ikut menyiram kebun."
-  },
-  {
-   "id": "1-2",
-   "judul": "Sedih, tapi Tidak Tahu Kenapa",
-   "tempat": "kebun",
-   "temui": "adik",
-   "petunjuk": "Adik memanggilmu lagi. Ia berdiri di dekat papan kebun.",
-   "pemain": {
-    "adik": [
-     -2.6,
-     -1.1
-    ]
-   },
-   "langkah": [
-    {
-     "kata": "Kak… aku sedih. Tapi aku tidak tahu kenapa.",
-     "siapa": "adik",
-     "rasa": "sedih",
-     "gerak": [
-      {
-       "s": "adik",
-       "dgn": "tunduk",
-       "a": "diam"
-      }
-     ],
-     "dekat": 1.35
-    },
-    {
-     "kata": "Kalau ditanya, aku cuma bisa diam.",
-     "siapa": "adik",
-     "rasa": "sedih"
-    },
-    {
-     "kata": "Tidak apa-apa. Tidak semua rasa harus bisa dijelaskan.",
-     "siapa": "kamu",
-     "rasa": "biasa",
-     "gerak": [
-      {
-       "s": "kamu",
-       "ke": [
-        -1.7,
-        -0.5
-       ]
-      }
-     ]
-    },
-    {
-     "tanya": "Ayat mana yang bisa Adik ucapkan, walaupun ia tidak bisa menjelaskan sedihnya?",
-     "benar": 5,
-     "pilihan": [
-      5,
-      3,
-      7
-     ],
-     "ya": "Tepat. Hanya kepada-Mu kami mohon pertolongan."
-    },
-    {
-     "baca": [
-      5
-     ]
-    },
-    {
-     "kata": "Lihat, di ayat ini kita hanya bilang mohon pertolongan. Kita tidak diminta menjelaskan panjang-panjang.",
-     "siapa": "kamu",
-     "rasa": "biasa"
-    },
-    {
-     "kata": "Jadi aku boleh bilang begitu saja kepada Allah?",
-     "siapa": "adik",
-     "rasa": "biasa",
-     "gerak": [
-      {
-       "s": "adik",
-       "dgn": ""
-      }
-     ]
-    },
-    {
-     "kata": "Boleh. Allah Maha Mengetahui isi hatimu.",
-     "siapa": "kamu",
-     "rasa": "biasa"
-    },
-    {
-     "kata": "Ya Allah, hanya kepada-Mu aku mohon pertolongan.",
-     "siapa": "adik",
-     "rasa": "senang"
-    },
-    {
-     "kata": "Sudah, Kak. Terus aku harus apa? Duduk saja, menunggu sedihnya hilang?",
-     "siapa": "adik",
-     "rasa": "biasa"
-    },
-    {
-     "tanya": "Setelah mohon pertolongan, apa yang Allah ajarkan untuk kita minta?",
-     "benar": 6,
-     "pilihan": [
-      2,
-      6,
-      4
-     ],
-     "ya": "Betul. Tunjukilah kami jalan yang lurus."
-    },
-    {
-     "baca": [
-      6,
-      7
-     ]
-    },
-    {
-     "kata": "Kita minta ditunjukkan jalan orang-orang yang diberi nikmat. Jadi waktu sedih pun, kita tetap melangkah ke hal yang baik untuk kita.",
-     "siapa": "kamu",
-     "rasa": "biasa"
-    },
-    {
-     "kata": "Kalau main terus sampai lupa, boleh?",
-     "siapa": "adik",
-     "rasa": "biasa"
-    },
-    {
-     "kata": "Main boleh. Tapi kalau cuma supaya lupa, sedihnya bisa datang lagi. Cari yang benar-benar baik: gerakkan badan, tolong orang, belajar, salat.",
-     "siapa": "kamu",
-     "rasa": "biasa"
-    },
-    {
-     "kartu": "muslim:4816",
-     "mulai": "Orang mukmin yang kuat"
-    },
-    {
-     "kata": "Dan kalau sedihnya tidak pergi-pergi, ceritakan kepada Kakak atau Pak Umar, ya. Kamu tidak sendirian.",
-     "siapa": "kamu",
-     "rasa": "biasa"
-    },
-    {
-     "kata": "Aku tahu! Aku mau lari mengambil air, lalu mengantarkannya ke Pak Umar. Olahraga dan menolong sekaligus!",
-     "siapa": "adik",
-     "rasa": "senang",
-     "gerak": [
-      {
-       "s": "adik",
-       "ke": [
-        -0.4,
-        0.5
-       ],
-       "cepat": 1,
-       "a": "lompat"
-      }
-     ]
-    }
-   ],
-   "selesai": "Pak Umar senang menerima air dari Adik. Sorenya, Adik membentangkan sajadah Ayah di mushola. Satu lampu lagi menyala."
   }
  ]
 }

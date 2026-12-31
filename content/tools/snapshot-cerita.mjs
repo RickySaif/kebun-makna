@@ -1,7 +1,7 @@
 // Copies the `sources` rows that the village stories cite, word for word, into content/cerita/sumber.json.
 // Run after changing a story: node content/tools/snapshot-cerita.mjs
 import fs from 'node:fs';
-const D = new URL('../cerita/', import.meta.url), ids = new Set(['muslim:3084', 'quran:52:21', 'quran:17:24']); // these: js/prolog.js, the note in the mushola and the family portrait
+const D = new URL('../cerita/', import.meta.url), ids = new Set(['muslim:3084', 'quran:52:21', 'quran:17:24', 'quran:5:2']); // these: js/prolog.js, the note in the mushola, the family portrait and Adik's question
 for (const f of fs.readdirSync(D)) if (/^\d+\.json$/.test(f)) JSON.parse(fs.readFileSync(new URL(f, D))).cerita.forEach(c => c.langkah.forEach(l => l.kartu && ids.add(l.kartu)));
 const url = 'https://vnzmvmlvicyggylgukaz.supabase.co/rest/v1/sources?select=id,ref_label,arabic,indonesian,attribution,english,english_ref,english_attribution,english_note&id=in.(' + [...ids].map(i => `"${i}"`).join(',') + ')';
 const rows = await (await fetch(url, { headers: { apikey: 'sb_publishable_obFuN_gARWpT-HHQWBEDXg_37CaxUE5' } })).json();

@@ -29,8 +29,10 @@ export const QUEST={
  // Al-Fatihah: Adik (the player's little brother, the same Adik as in the watering events). Sources: muslim:598 (Pak Umar's
  // line about Allah answering), listed in docs/CONTENT_REVIEW.md. Pak Umar gives the first seed when it is done (lesson.js).
  1:{npc:'Adik',look:{hair:'#2B1D12',shirt:'#F4C430',pants:'#3E5C8A',young:1,style:1,raut:'b1',skin:'#D9A066'},crop:'rice',cropName:'Padi',days:3,
-  ask:['Kak {n}! Tadi waktu salat Magrib bersama Pak Umar, aku membaca Al-Fatihah cepat-cepat.','Habisnya kita membacanya terus, setiap rakaat. Memangnya artinya apa sih, Kak?','Kakak kan sudah lama belajar agama. Kita baca artinya kata per kata, lalu Kakak ceritakan kepadaku. Mau, ya?'],
-  separuh:['Kak {n}! Kemarin waktu salat Magrib bersama Pak Umar, aku membaca Al-Fatihah cepat-cepat.','Habisnya kita membacanya terus, setiap rakaat. Memangnya artinya apa sih, Kak?','Pak Umar sudah menceritakan ayat 1 sampai 4 yang Kakak ajarkan kepadanya. Sekarang ajari aku ayat 5 sampai 7. Mau, ya?'],
+  ask:['Kak! Tadi waktu salat Magrib bersama Pak Umar, aku membaca Al-Fatihah cepat-cepat.','Habisnya kita membacanya terus, setiap rakaat. Memangnya artinya apa sih, Kak?','Kakak kan sudah lama belajar agama. Kita baca artinya kata per kata, lalu Kakak ceritakan kepadaku. Mau, ya?'],
+  // the first chapter of a new game (js/mula.js; Ricky, 2027-01-01): ayah 5 with this question, then the walk to the neighbours, then 6 and 7
+  lima:['Kak, aku bingung.',{k:1,t:'Bingung kenapa, Dik?'},'Kita kan baru di sini. Nanti kita pasti minta tolong kepada Pak Umar dan warga.','Tetapi di Al-Fatihah ayat 5, kita bilang hanya kepada Allah kita mohon pertolongan. Berarti tidak boleh minta tolong kepada orang, Kak?'],
+  lengkap:['Kak, sekarang tujuh ayat Al-Fatihah sudah kita pelajari semua!','Kita baca dari awal sampai akhir, yuk.'],
   done:['Oh, jadi di awal kita memuji Allah: segala puji bagi Allah, Tuhan seluruh alam, Yang Maha Pengasih, Maha Penyayang, Pemilik hari pembalasan.','Lalu kita berjanji: hanya kepada-Mu kami menyembah, dan hanya kepada-Mu kami mohon pertolongan. Terakhir kita meminta ditunjukkan jalan yang lurus.','Berarti aku tidak boleh membacanya cepat-cepat lagi. Aku kan sedang berbicara kepada Allah!'],
   thanks:'Sekarang aku membaca Al-Fatihah pelan-pelan, Kak. Aku ingat artinya.'},
  114:{npc:'Bima',look:{hair:'#2B1D12',shirt:'#E0702F',pants:'#3E5C8A',style:3,raut:'b3',skin:'#B98055'},crop:'carrot',cropName:'Wortel',days:3,
@@ -109,7 +111,7 @@ export const UMAR_DULU={npc:'Pak Umar',look:{bust:'kakekmuda',hair:'#3A302A',shi
 export const KAKEK={npc:'Pak Umar',look:{bust:'kakek',hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A',beardC:'#F2F2F2',face:'old',skin:'#DBA273'}};
 /* The human stories after a surah (js/cerita.js, content/cerita/<no>.json). A surah listed here blocks the next one until
    its stories are resolved. Add a surah's ids here when its file is written. */
-export const CERITA={1:['1-1','1-2'],114:['114-1','114-2'],113:['113-1','113-2'],112:['112-1','112-2'],111:['111-1','111-2','111-3'],110:['110-1','110-2'],109:['109-1','109-2'],108:['108-1','108-2'],107:['107-1','107-2','107-3'],106:['106-1','106-2','106-3'],105:['105-1','105-2']};
+export const CERITA={1:['1-2','1-1'],114:['114-1','114-2'],113:['113-1','113-2'],112:['112-1','112-2'],111:['111-1','111-2','111-3'],110:['110-1','110-2'],109:['109-1','109-2'],108:['108-1','108-2'],107:['107-1','107-2','107-3'],106:['106-1','106-2','106-3'],105:['105-1','105-2']};
 export const CAST={adik:QUEST[1],bima:QUEST[114],sari:QUEST[113],dodi:QUEST[112],tono:QUEST[111],kades:QUEST[110],raka:QUEST[109],laila:QUEST[108],darto:QUEST[107],hasan:QUEST[106],rina:QUEST[105],
  wati:{npc:'Bu Wati',look:{girl:true,face:'woman',hijab:'#D0743F',shirt:'#5FA85B',pants:'#6B4A2A',raut:'ibu',skin:'#C98F60'}},
  butono:{npc:'Bu Tono',look:{girl:true,face:'woman',hijab:'#C8463A',shirt:'#B8862B',pants:'#5A3820',pin:true,raut:'ibu2',skin:'#E0AE7C'}},
@@ -170,7 +172,7 @@ export const VTIERS=[{name:'Rumah sederhana'},{name:'Rumah rapi berbunga',slv:2,
 export const SLV_NAMES=['Belum','Kenal','Paham','Lancar','Kuat','Mahir'];
 export const MTITLE={1:'Pertanyaan Adik',114:'Bisikan di Hati Bima',113:'Malam yang Gelap',112:'Pertanyaan Teman Dodi',111:'Juragan Tono dan Pak Umar',110:'Saat Desa Menang',109:'Ajakan untuk Raka',108:'Laila Diejek',107:'Pesta Pak Darto',106:'Rezeki Pak Hasan',105:'Geng Anak Sombong',boss1:'Kejar Maling Sayur',boss2:'Lomba Gerobak Sapi',boss3:'Antar Bekal Anak Yatim',boss4:'Serangan Hama Ulat'};
 export const EXPLAIN={
- 1:{ayah:6,q:'{n}, ayat mana yang berisi permintaan kita kepada Allah?',yes:'Iya! Tunjukilah kami jalan yang lurus.'},
+ 1:{ayah:6,q:'Kak, ayat mana yang berisi permintaan kita kepada Allah?',yes:'Iya! Tunjukilah kami jalan yang lurus.'},
  114:{ayah:4,q:'{n}, ayat mana yang menjelaskan bisikan di hatiku itu?',yes:'Iya! Bisikan itu dari setan yang bersembunyi. Aku berlindung kepada Allah darinya.'},
  113:{ayah:3,q:'Ayat mana yang bisa Nenek ajarkan supaya cucuku tidak takut malam yang gelap?',yes:'Benar. Kita berlindung kepada Allah dari kejahatan malam yang gelap gulita.'},
  112:{ayah:3,q:'Temanku bertanya: "Apakah Allah punya anak?" Ayat mana jawabannya?',yes:'Tepat! Allah tidak beranak dan tidak diperanakkan.'},

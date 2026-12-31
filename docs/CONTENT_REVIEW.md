@@ -338,6 +338,16 @@ File: `js/salat.js`. Tidak ada ayat atau hadis yang dikutip. **Mohon ustaz memer
 | uang | "rahma" · "Dulu saya menghitung uang sampai lupa makan." · "Kalau sekarang, Juragan?" · "Sekarang saya makan dulu, baru menghitung." · "Wah, itu kemajuan." · "Masalahnya, habis makan saya mengantuk. Uangnya tidak pernah selesai dihitung." · "Berarti cukup, Juragan. Yang bisa tidur nyenyak itu yang merasa cukup." |
 | meja | "rahma" · "Pak Darto, meja di rumah Bapak panjang sekali. Ujungnya masih di kampung kita, kan?" · "Dulu saya buat panjang supaya tamu kagum, Pak Kades." · "Kalau sekarang?" · "Sekarang supaya semua kebagian tempat duduk. Ternyata makannya jadi lebih enak." · "Kalau begitu, besok saya periksa mejanya. Sekitar jam makan siang." |
 
+## Pertanyaan Ara tentang ayat 5, dan urutan bab pertama (2027-01-01, isi dari Ricky, mohon ditinjau ustaz)
+Urutan: pertanyaan Ara → Al-Fatihah 5 → penjelasan → keliling kampung → Ara sedih (6–7) → surat utuh → cerita di kolam (2–3).
+
+| tempat | kalimat | sumber / catatan |
+|---|---|---|
+| Kebun | Pemain: "Ayat ini melarang kita memohon kepada tuhan buatan manusia, misalnya patung. Memohon kepada kuburan leluhur juga tidak boleh." | penjelasan `quran:1:5` untuk anak, teks Ricky |
+| Kebun | Pemain: "Itu boleh. Buktinya, Allah malah menyuruh kita saling menolong." | kartu `quran:5:2`, potongan: "Dan tolong-menolonglah kamu dalam (mengerjakan) kebajikan dan takwa" (terjemah Kemenag di `sources`; ayat lengkap di "Lihat lengkap") |
+| Kebun | Ara: "Jadi kita berdoa hanya kepada Allah, dan dengan sesama manusia kita saling menolong." | kesimpulan cerita |
+| 1-2 Sedih, tapi Tidak Tahu Kenapa | sekarang mengajarkan ayat 6 dan 7; ayat 5 hanya diingatkan | `muslim:4816` tetap |
+
 ## Urutan baru pembuka (2026-12-31, sesudah tinjauan ustaz; urutannya permintaan Ricky, kalimat barunya belum ditinjau)
 Pemain langsung berada di kebun, lalu cerita datang sedikit demi sedikit (`js/mula.js`, `js/prolog.js`). Hadis dan ayatnya tetap: `bukhari:2152` (pohon mangga), `muslim:3084` dan `quran:52:21` (mushola). Percakapan "saleh" sekarang muncul di mushola sebagai kenangan, sesudah catatan di Buku Makna. Teks Ayah tidak diubah.
 

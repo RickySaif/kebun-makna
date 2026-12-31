@@ -21,6 +21,7 @@ Then Ara asks about Al-Fatihah and the lesson goes on at ayah 5. The first seed 
 - **Reading aloud (Ricky, 2027-01-01):** words turn green while they are heard, in lessons and watering too (`hijaukan` in `js/recite.js`; `S.setor` 2 = a parent agreed, asked once before the first reading, `S.tanyaHijau`). A big bar shows the child's voice; after "Selesai membaca" a bar runs from 0% to 100%. The reading is still judged on the device; words that turned green are never taken back. **Not tested on an iPhone: the phone's recognizer and our recording use the microphone at the same time there.** `tests/hijau.mjs`.
 - عليهم in Al-Fatihah 7 (twice) is now "kepada mereka" (the ustaz).
 - Zuhur and Asar also on the first day before the Buku Makna is found (Ricky); Magrib with its talks still waits for the book. Ara gets up by 11:00.
+- **First chapter in a new order (Ricky, 2027-01-01):** Ara's question (we are new here, may we ask people for help?) → ayah 5 → what it means with `quran:5:2` (`tolong()` in `js/prolog.js`, `S.bantu`) → the walk to the neighbours → Ara is sad and learns 6 and 7 (story step `ajar`) → the whole surah → the pond (1-1) → Bima. `babSatu()` in `js/state.js`. Ara never says the player's name, only "Kak".
 - Fixed on the way: the farm stayed night-dark after a story that ended at night.
 - Tests: `opening` (rewritten), `bima-intro` (tapping around, reload at every step, a night before the book), `whole-path` plays it all; the others use `lewatiMula()` in `tests/lib.mjs`.
 

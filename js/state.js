@@ -46,11 +46,14 @@ export const legacyStart=()=>!!(S.arrived&&S.arrived[114])||ORDER.some(n=>(S.sol
 export const storyEvents=()=>(!done(1)&&legacyStart())?EVENTS.filter(e=>e!==1):EVENTS;
 /** The village stories of a surah (js/cerita.js). The first unfinished story of a finished surah; it comes before any new surah. */
 export const storyDone=id=>!!(S.cerita&&S.cerita[id]);
-export function pendingStory(){ for(const no of SURAHS){ if(!S.solved[no]||!CERITA[no]) continue; const id=CERITA[no].find(x=>!storyDone(x)); if(id) return {no,id}; } return null; }
+/** the first chapter of a new game (js/mula.js) is still going on: Al-Fatihah is learned in three pieces */
+export const babSatu=()=>S.mula===9&&!S.solved[1]&&!legacyStart();
+export function pendingStory(){ if(babSatu()) return S.bantu&&S.keliling===1&&!storyDone('1-2')?{no:1,id:'1-2'}:null; for(const no of SURAHS){ if(!S.solved[no]||!CERITA[no]) continue; const id=CERITA[no].find(x=>!storyDone(x)); if(id) return {no,id}; } return null; }
 /** The player has fetched the Buku Makna from the mushola (the opening). Players from before the opening have it already. */
 export const hasBook=()=>!!S.buku||!!S.solved[1]||legacyStart()||!!(S.arrived&&S.arrived[1]);
-/** The walk with Pak Umar to meet the neighbours (js/prolog.js keliling): right after Adik's Al-Fatihah stories, before Bima comes.
+/** The walk with Pak Umar to meet the neighbours (js/prolog.js keliling): after Adik's question about ayah 5 (a new game, S.bantu) or after the
+ *  Al-Fatihah stories (a game from before that), before Bima comes.
  *  S.keliling: .5 = on the way, 1 = done. Players who were further already do not get it. */
-export const perluKeliling=()=>!!S.solved[1]&&S.keliling!==1&&!pendingStory()&&!legacyStart();
+export const perluKeliling=()=>babSatu()?!!S.bantu&&S.keliling!==1:!!S.solved[1]&&S.keliling!==1&&!pendingStory()&&!legacyStart();
 export function activeEvent(){ if(!hasBook()||pendingStory()||perluKeliling()) return null; const ev=storyEvents(); for(let i=0;i<ev.length;i++){const e=ev[i]; if(!done(e)) return (i===0||done(ev[i-1]))?e:null;} return null; }
 export const words=no=>BY[no].ayat.flatMap(a=>a.w);

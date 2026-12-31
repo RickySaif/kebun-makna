@@ -19,7 +19,7 @@ const loadRows = async () => { rows = rows || await (await fetch(new URL('../con
 /** walk through steps {w speaker, m mood, t text} | {kartu source id}; done() once at the end; leave() when a card is closed */
 function play(L, { place, last, done, skip, leave, title }) { let i = 0, over = false; const buka = k => { let b = 0; for (let q = 0; q <= k; q++) if (L[q].pindah) b = q; return b; }, adegan = k => { const l = L[buka(k)]; return l.pindah ? { tempat: l.pindah, pemain: l.pemain, aku: l.aku, malam: l.malam, kenangan: l.kenangan } : place; }; const end = () => { if (over) return; over = true; layer.replaceChildren(); done(); };
   const go = async k => { if (over) return; if (k >= L.length) return end(); const mundur = k < i; i = k; const l = L[k]; const b = buka(k), at = adegan(k); await stage({ ...at, tears: l.tears }, { ...blok(at, L, b, k), baru: b === k && k > 0, mundur, gerak: l.gerak || [], sorot: l.sorot, dekat: l.dekat, siapa: l.w, rasa: l.m, teks: l.t }); if (i !== k || over) return; const prev = k ? () => go(k - 1) : null, next = () => go(k + 1);
-    if (l.kartu) { const pn = panel(title, '', () => {}, () => { over = true; leave(); }), f = $(`<div class="frame"><h2 style="margin:0 0 6px">${esc(L10(l.kartu.startsWith('quran') ? 'Allah berfirman' : 'Dari Rasulullah ﷺ'))}</h2><div class="cc"></div></div>`); f.querySelector('.cc').append(sourceCard({ ...rows[l.kartu], kind: l.kartu.split(':')[0] })); f.append(stepNav(fwdBtn(next), prev && backBtn(prev))); pn.querySelector('.pbody').replaceChildren(f); return; }
+    if (l.kartu) { const pn = panel(title, '', () => {}, () => { over = true; leave(); }), f = $(`<div class="frame"><h2 style="margin:0 0 6px">${esc(L10(l.kartu.startsWith('quran') ? 'Allah berfirman' : 'Dari Rasulullah ﷺ'))}</h2><div class="cc"></div></div>`); f.querySelector('.cc').append(sourceCard({ ...rows[l.kartu], kind: l.kartu.split(':')[0], mulai: l.mulai, sampai: l.sampai, ar: l.ar, en: l.en })); f.append(stepNav(fwdBtn(next), prev && backBtn(prev))); pn.querySelector('.pbody').replaceChildren(f); return; }
     layer.replaceChildren(); sayBox(l.w ? who(l.w) : null, l.t, { mood: l.m, duo: l.duo && [{ av: S.avatar }, who('adik')], surat: l.surat, kenal: l.kenal, next, prev, skip: skip && end, label: k === L.length - 1 ? last : 'Lanjut ▸' }); if (l.lukisan) gambarDi(lukisan()); };
   go(0); }
 
@@ -82,7 +82,7 @@ const JANJI = [
   { w: 'kamu', m: 'biasa', t: 'Ini Buku Makna. Tulisan Ayah dan Ibu…', gerak: [{ s: 'kamu', ke: [-1.2, -2.2], dgn: 'buku', a: 'seru' }], sorot: 'kamu' },
   { t: 'Di halaman pertamanya tertulis: "InsyaAllah Mushola ini, dan anak-anak kami {n} & Ara, jadi amal jariyah kami. Amin..."', sorot: 'kamu', dekat: 1.4 },
   { w: 'kamu', m: 'sedih', t: 'Ayah… Ibu…', tears: 1, sorot: 'kamu', dekat: 1.5 },
-  { pindah: 'mushola', pemain: { adik: [-1.6, -.9] }, aku: [-1.2, -2.2], w: 'adik', m: 'biasa', t: 'Kak {n}? Dari tadi aku mencari Kakak. Kata Pak Umar, Kakak ke sini.', gerak: [{ s: 'kamu', dgn: 'buku' }, { s: 'adik', dari: [-2.4, 1] }], sorot: 'adik' },
+  { pindah: 'mushola', pemain: { adik: [-1.6, -.9] }, aku: [-1.2, -2.2], w: 'adik', m: 'biasa', t: 'Kak? Dari tadi aku mencari Kakak. Kata Pak Umar, Kakak ke sini.', gerak: [{ s: 'kamu', dgn: 'buku' }, { s: 'adik', dari: [-2.4, 1] }], sorot: 'adik' },
   { w: 'adik', m: 'sedih', t: 'Kakak menangis? Kenapa, Kak?', gerak: [{ s: 'adik', a: 'tanya' }], dekat: 1.35 },
   { w: 'kamu', m: 'sedih', t: 'Kakak teringat Ayah, Dik. Sore itu, sebelum kita berangkat ke pesantren…', tears: 1, dekat: 1.4 },
   // the memory: the talk of father and child (Ricky's words, 2026-12-30); the portrait at home (potret above) comes back to it
@@ -109,7 +109,18 @@ const JANJI = [
   { t: 'Kalian menyapu lantai dan menyalakan satu lampu. Musholanya tidak gelap lagi.', gerak: [{ s: 'kamu', dgn: 'lampu', a: 'kilau' }, { s: 'adik', a: 'kilau', t: 300 }], dekat: 1.15 }];
 export async function janji(done, leave) { await loadRows(); play(JANJI, { place: { tempat: 'mushola', pemain: {}, aku: [-1.2, -1.2] }, last: 'Pulang ke Pak Umar ▸', done, leave, title: 'Buku Makna' }); }
 
-// The walk through the village on the first day (Ricky, 2026-12-30: "just like in Harvest Moon"): after Adik's Al-Fatihah stories Pak Umar
+// Ayah 5 and asking people for help (Ricky's words, 2027-01-01): not to worship or pray to gods made by people or to graves; helping each
+// other is what Allah tells us to do (quran:5:2, the part that is quoted; the whole ayah stays under "Lihat lengkap").
+const TOLONG = [
+  { w: 'kamu', m: 'biasa', t: 'Begini, Dik. Ayat ini melarang kita memohon kepada tuhan buatan manusia, misalnya patung. Memohon kepada kuburan leluhur juga tidak boleh.' },
+  { w: 'adik', m: 'biasa', t: 'Kalau minta tolong Pak Umar mengangkat air?', gerak: [{ s: 'adik', a: 'tanya' }] },
+  { w: 'kamu', m: 'senang', t: 'Itu boleh. Buktinya, Allah malah menyuruh kita saling menolong.' },
+  { kartu: 'quran:5:2', mulai: 'Dan tolong-menolonglah kamu', sampai: 'kebajikan dan takwa', ar: ['وَتَعَاوَنُوا۟ عَلَى ٱلْبِرِّ', 'وَٱلتَّقْوَىٰ'], en: ['And cooperate in righteousness', 'piety'] },
+  { w: 'adik', m: 'senang', t: 'Oh, begitu! Jadi kita berdoa hanya kepada Allah, dan dengan sesama manusia kita saling menolong.', gerak: [{ s: 'adik', a: 'lompat' }] },
+  { w: 'kamu', m: 'senang', t: 'Betul! Kalau warga butuh bantuan, kita juga harus mau menolong.', gerak: [{ s: 'kamu', a: 'hati' }] }];
+export async function tolong(done, leave) { await loadRows(); play(TOLONG, { place: { tempat: 'kebun', pemain: { adik: [-.4, .5] }, aku: [.7, .9] }, last: 'Selesai ▸', done, leave, title: 'Saling Menolong' }); }
+
+// The walk through the village on the first day (Ricky, 2026-12-30: "just like in Harvest Moon"): after Adik's question about asking for help Pak Umar
 // takes the two to the neighbours. Everybody shows who they are by what they do; kenal: their tag (CAST.sifat) stands under the name.
 // What troubles them later is only hinted at. No ayah, hadith or claim about religion is told here.
 const KELILING = [

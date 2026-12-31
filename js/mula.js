@@ -2,7 +2,8 @@
 // control back after every piece. S.mula = the step: 1 free to look around · 2 Pak Umar has called · 3 has the first seed · 4 planted: teach
 // Pak Umar Al-Fatihah 1–4, then water · 5 on the way to the mushola, without a guide · 9 the Buku Makna is found. Players from before have none.
 import { S, hasBook, save, surahDone } from './state.js';
-import { BY, KAKEK } from './data.js';
+import { BY, KAKEK, QUEST } from './data.js';
+import { addXP } from './progress.js';
 import { layer, closePanel } from './ui.js';
 import * as W from './world.js';
 import { dialog, dlgBusy, farm, idleDialog, umarXZ, walkTo, water } from './farm.js';
@@ -49,3 +50,13 @@ export function pesan() { const n = langkah(); if (!n || n === 3) return ''; con
   if (n === 1) return S.chest ? 'Ada peti hadiah di depan rumah! Geser atau ketuk untuk berjalan.' : di === 'kamar' && tidur() ? 'Ssst… Ara masih tidur.' : 'Kebunku sendiri! Jalan-jalan dulu, ah.';
   if (n === 2) return 'Pak Umar memanggilku.'; if (n === 4) return 'Padinya butuh air. Pak Umar menungguku.';
   return di === 'mushola' ? 'Gelap sekali di sini. Ada sesuatu di rak itu…' : di === 'desa' ? 'Ini Desa. Di mana musholanya, ya?' : 'Mushola itu ada di Desa. Lewat mana, ya?'; }
+
+/* ---- the first chapter after the Buku Makna (Ricky, 2027-01-01): Ara's question and ayah 5 → what it means (S.bantu) → the walk to the
+   neighbours → Ara is sad: ayat 6 and 7 (content/cerita/1.json 1-2) → the whole surah → Ara by the pond (1-1) → Bima ---- */
+const kata = L => L.map(l => l.k ? { t: l.t, who: { npc: S.name, av: S.avatar } } : l);
+export function adik() { const Q = QUEST[1];
+  if (!S.ay[BY[1].ayat[4].a]) return dialog(Q, kata(Q.lima), [['Kita baca ayatnya, yuk ▸', ayatLima, 'green'], ['Nanti dulu', idleDialog, 'ghost']]);
+  if (!S.bantu) return jelas();
+  dialog(Q, Q.lengkap, [['Ayo! ▸', () => import('./lesson.js').then(l => l.lessonStart(1)), 'green'], ['Nanti dulu', idleDialog, 'ghost']]); }
+const ayatLima = () => { const pulang = () => { closePanel(); farm(); }; import('./lesson.js').then(l => l.lesson(1, 4, false, { sub: 'Membantu Adik', back: pulang, after: () => { pulang(); jelas(); } })).catch(() => idleDialog()); };
+const jelas = () => import('./prolog.js').then(m => m.tolong(() => { S.bantu = S.bantu || S.day; S.at = { s: 'kebun' }; save(); farm(); addXP(10); }, farm)).catch(() => idleDialog());

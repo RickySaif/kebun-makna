@@ -19,7 +19,7 @@ import { avatarPick, eyesToggle } from './avatar.js';
 import { JADWAL, JAMAAH, SALAT, posisi, siapaDi, ucapan } from './jadwal.js';
 import * as mula from './mula.js';
 import { NAMA as HOME_NAMES, LIHAT, ALAM, IBU_SAKIT, MAKAM, RUMAH_JATI } from './rumah.js';
-import { S, activeEvent, done, fill, fresh, hasBook, lv, save, setS, storyDone, surahDone, words, isHafal, perluKeliling } from './state.js';
+import { S, activeEvent, babSatu, done, fill, fresh, hasBook, lv, save, setS, storyDone, surahDone, words, isHafal, perluKeliling } from './state.js';
 import { hafalPicker } from './hafal.js';
 import { setorAktif, setorItem } from './setor.js';
 import * as ngaji from './mengaji.js';
@@ -373,7 +373,7 @@ export function stepEvents(){
   else dialog(BOSS[e].giver,[`${S.name}! ${S.name}! Tunggu, aku datang!`]);
   const w=startWalker(evLook(e),from,evXZ(),{e,no:gn&&typeof e==='string'?gn:null},()=>{ S.arrived[e]=true; save(); sfx.coin(); placeSolid();
     if(dlgBusy) return;
-    if(e===1) dialog(QUEST[e],['Kak {n}! Sini sebentar. Ketuk aku, ya.']);
+    if(e===1) dialog(QUEST[e],['Kak! Sini sebentar. Ketuk aku, ya.']);
     else if(typeof e==='number') dialog(QUEST[e],[S.keliling?'Halo, {n}! Bisa ke sini sebentar? Ketuk aku, ya.':`Halo! Aku ${name}. Bisa ke sini sebentar? Ketuk aku, ya.`]);
     else dialog(BOSS[e].giver,[`${S.name}, cepat ke sini! Ada kejadian besar! Ketuk aku.`]); });
   if(!cam&&!me.path.length&&!calm()&&!layer.children.length){ kamera(()=>[w.x,w.z],1.15); const mine=cam; mine.ikut=1; setTimeout(()=>{ if(cam===mine) kamera(null); },2800); } // the camera shows who is coming
@@ -553,7 +553,7 @@ export function gambarDi(el){ const d=document.getElementById('dlg'); if(d&&!d.c
 /** the family's portrait on the wall at home (js/prolog.js) */
 function lihatPotret(){ const pertama=!S.potret; import('./prolog.js').then(m=>m.potret(W.uv(me.x,me.z),pertama,S.day,()=>{ S.potret=S.potret||S.day; S.at={s:'kamar',x:me.x,z:me.z}; save(); farm(); })); }
 export function interact(o){
-  if(o.type==='person'){ const p=o.p; if(p.kelas===2) return dialog(p.npc,['Kami sudah siap mengaji. Ayo mulai!']); if(p.kelas) return dialog(p.npc,["Semuanya sudah duduk rapi. Hari ini kita belajar huruf apa?"],[['Mulai mengajar ▸',()=>ngaji.mulai(),'green'],['Nanti dulu',idleDialog,'ghost']]); if(p.story){ const c=cerita.current(); if(!c||!c.c) return; if(p.mark) dialog(p.npc,[L10('{n}, untung kamu datang.')],[['Ada apa? ▸',()=>cerita.tell(c),'green'],['Nanti dulu',idleDialog,'ghost']]); else dialog(p.npc,['Sebentar, {n}. Bicara dulu dengan yang bertanda seru (!).']); return; }
+  if(o.type==='person'){ const p=o.p; if(p.kelas===2) return dialog(p.npc,['Kami sudah siap mengaji. Ayo mulai!']); if(p.kelas) return dialog(p.npc,["Semuanya sudah duduk rapi. Hari ini kita belajar huruf apa?"],[['Mulai mengajar ▸',()=>ngaji.mulai(),'green'],['Nanti dulu',idleDialog,'ghost']]); if(p.story){ const c=cerita.current(); if(!c||!c.c) return; if(p.mark) dialog(p.npc,[L10(p.npc===QUEST[1]?'Kak, untung Kakak datang.':'{n}, untung kamu datang.')],[['Ada apa? ▸',()=>cerita.tell(c),'green'],['Nanti dulu',idleDialog,'ghost']]); else dialog(p.npc,[p.npc===QUEST[1]?'Sebentar, Kak. Bicara dulu dengan yang bertanda seru (!).':'Sebentar, {n}. Bicara dulu dengan yang bertanda seru (!).']); return; }
     if(p.tidur) return dialog(null,['Ara masih tidur nyenyak. Ssst… jangan dibangunkan dulu.']); if(p.warga) return wargaTalk(p); if(p.ev) o={type:'npc'}; else if(p.no) o={type:'villager',no:p.no}; else if(p.kakek) return kakekTalk(); else if(p.adik) return dialog(QUEST[1],[S.solved[1]?QUEST[1].thanks:'Kak, ikannya bersembunyi di bawah daun teratai!']); else return; }
   if(o.type==='look') return tampak(o,o.text);
   if(o.type==='potret') return lihatPotret();
@@ -566,8 +566,9 @@ export function interact(o){
   if(o.type==='log') return dialog(KAKEK,[o.ex&&o.ex.to==='hutan'||here()==='desa'?'Jalan ke hutan tertutup batang berduri. Bantu Bima dulu. Mungkin nanti ada yang membersihkannya.':o.ex&&o.ex.to==='lahan'?'Di balik batang ini ada tanah baru yang luas. Jalannya dibuka setelah kamu ikut Lomba Gerobak Sapi.':here()==='hutan'?'Batang ini berat sekali, dan penuh duri. Belum ada yang bisa memindahkannya.':'Tanah di balik batang ini milik desa. Kalau kamu terus membantu warga, mungkin suatu hari tanah ini jadi milikmu, {n}.']);
   if(o.type==='npc'){ const e=activeEvent();
     if(typeof e==='string'){ const B=BOSS[e]; dialog(B.giver,B.ask,[['Ayo! ▸',()=>({boss1:chase,boss2:race,boss3:cartGame,boss4:pestGame})[e](),'green'],['Nanti',idleDialog,'ghost']]); return; }
-    const Q=QUEST[e]; const separuh=e===1&&S.mula===9&&BY[1].ayat.filter(a=>S.ay[a.a]).length===4, started=!separuh&&BY[e].ayat.some(a=>S.ay[a.a]);
-    dialog(Q, started?[e===1?`Kak {n}, sudah ${BY[e].ayat.filter(a=>S.ay[a.a]).length} dari ${BY[e].ayat.length} ayat Al-Fatihah yang Kakak pelajari. Lanjut, yuk!`:`Bagaimana, ${S.name}? Sudah ${BY[e].ayat.filter(a=>S.ay[a.a]).length} dari ${BY[e].ayat.length} ayat ${BY[e].name} kamu pelajari.`]:S.keliling&&Q.lagi?[Q.lagi,...Q.ask.slice(1)]:e===1&&separuh?Q.separuh:Q.ask,
+    if(e===1&&babSatu()) return mula.adik();
+    const Q=QUEST[e]; const started=BY[e].ayat.some(a=>S.ay[a.a]);
+    dialog(Q, started?[e===1?`Kak, sudah ${BY[e].ayat.filter(a=>S.ay[a.a]).length} dari ${BY[e].ayat.length} ayat Al-Fatihah yang Kakak pelajari. Lanjut, yuk!`:`Bagaimana, ${S.name}? Sudah ${BY[e].ayat.filter(a=>S.ay[a.a]).length} dari ${BY[e].ayat.length} ayat ${BY[e].name} kamu pelajari.`]:S.keliling&&Q.lagi?[Q.lagi,...Q.ask.slice(1)]:Q.ask,
       [[started?'Lanjut belajar':'Ayo bantu!',()=>lessonStart(e),'green'],['Nanti dulu',idleDialog,'ghost']]); }
   if(o.type==='villager') villagerTalk(o.no);
   if(o.type==='fruit') { if(S.picked!==S.day){ const c=pick([2,3,5]); S.picked=S.day; S.coins+=c; save(); sfx.coin(); const el=document.getElementById('coins'); if(el) el.textContent=S.coins; dialog(KAKEK,[`Pohon buah hadiah Pak Kades. Kamu memetik buahnya dan menjualnya: +${c} koin.`]); } else dialog(KAKEK,['Buahnya sudah dipetik hari ini. Besok berbuah lagi!']); }
@@ -749,7 +750,7 @@ export function onboarding(){
 }
 /** Pak Umar rests in front of the house: he says what to do next and explains how things work. */
 function kakekTalk(){ if(mula.langkah()) return mula.bicara(); const g=goal(), e=activeEvent();
-  if(perluKeliling()) return g?dialog(KAKEK,[{t:'Adikmu sudah tersenyum lagi. Bapak senang melihatnya.',mood:'senang'},'Lima tahun kamu pergi, {n}. Sekarang ayo ikut Bapak. Kita sapa para tetangga satu per satu.'],[['Ayo, Pak! ▸',keliling,'green'],['Nanti dulu',idleDialog,'ghost']]):dialog(KAKEK,['Hari sudah sore. Besok pagi Bapak antar kamu menyapa para tetangga, ya. Sekarang istirahatlah dulu.']);
+  if(perluKeliling()) return g?dialog(KAKEK,[{t:babSatu()?'Bapak dengar obrolan kalian tadi. Betul, kita memang harus saling menolong.':'Adikmu sudah tersenyum lagi. Bapak senang melihatnya.',mood:'senang'},'Lima tahun kamu pergi, {n}. Sekarang ayo ikut Bapak. Kita sapa para tetangga satu per satu.'],[['Ayo, Pak! ▸',keliling,'green'],['Nanti dulu',idleDialog,'ghost']]):dialog(KAKEK,['Hari sudah sore. Besok pagi Bapak antar kamu menyapa para tetangga, ya. Sekarang istirahatlah dulu.']);
   const next=g&&g.buku?'Buku Makna ada di mushola Desa. Ikuti jalan di kanan atas, ya.':g&&g.c&&g.c.c?L10(g.c.c.petunjuk):typeof e==='number'?`${QUEST[e].npc} menunggumu. Dengarkan masalahnya, lalu pelajari Surat ${BY[e].name}.`:typeof e==='string'?`${BOSS[e].giver.npc} butuh bantuanmu sekarang.`:'Rawat kebunmu dan ulangi ayat di sumur. Bapak bangga kepadamu.';
   dialog(KAKEK,[next],[['Terima kasih, Pak',idleDialog,'green'],['Cara bermain',()=>dialog(KAKEK,TUTOR),'ghost']]); }
 /** Pak Umar takes the player round the village; .5 while they walk, so the neighbours' houses stand there already */

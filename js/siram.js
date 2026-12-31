@@ -127,7 +127,7 @@ const EV = {
     after: (b, n) => { coins(5); talk(b, IBU, ['MasyaAllah, Ibu senang sekali mendengar bacaanmu. Ini bekalnya, dimakan ya! (+5 Koin Makna)'], 'Terima kasih, Bu ▸', n); },
   }),
   adik: no => ({
-    before: (b, n) => talk(b, ADIK, ['Kak {n}! Aku mau ikut menyiram!', `Ajari aku Surat ${BY[no].name}, ya. Kakak baca dulu, nanti aku tirukan.`], 'Baca untuk Adik ▸', n),
+    before: (b, n) => talk(b, ADIK, ['Kak! Aku mau ikut menyiram!', `Ajari aku Surat ${BY[no].name}, ya. Kakak baca dulu, nanti aku tirukan.`], 'Baca untuk Adik ▸', n),
     after: (b, n) => adikGame(b, no, n),
   }),
   tokoh: no => { const Q = QUEST[no]; return {
