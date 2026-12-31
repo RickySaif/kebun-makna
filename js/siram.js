@@ -11,7 +11,7 @@
 // Every Arabic word, meaning and audio comes from DATA; nothing here is new religious text.
 import { hooks } from './hooks.js';
 import { $, esc, panel, pick, shuffle } from './ui.js';
-import { S, save, fill, isHafal } from './state.js';
+import { S, save, fill, isHafal, hasBook, surahDone } from './state.js';
 import { BY, DATA, KAKEK, ORDER, PART_SURAHS, QUEST, SURAHS, partsOf } from './data.js';
 import { makeQ, renderQ, celebrate } from './lesson.js';
 import { practice, model } from './recite.js';
@@ -89,7 +89,7 @@ function question(body, q, title, done) {
 
 /* ---------- one reading ---------- */
 function read(body, no, done) {
-  const st = L(no), ch = chunks(no), part = st.part % ch.length, list = ch[part], lvl = st.lv, s = BY[no];
+  const st = L(no), ch = chunks(no), part = no === 1 && !surahDone(1) ? 0 : st.part % ch.length, list = ch[part], lvl = st.lv, s = BY[no];
   const words = list.flatMap(a => a.w), firsts = new Set(); { let k = 0; list.forEach(a => { firsts.add(k); k += a.w.length; }); }
   let peeks = 0, tries = 0, passed = false, best = 0;
   const mask = lvl <= 2 ? null : lvl === 3 ? (i, w) => firstLetter(w.ar) : lvl === 4 ? (i, w) => (firsts.has(i) ? null : '•••') : () => '•••';
@@ -147,7 +147,7 @@ const EV = {
   }; },
 };
 function eventFor(no) {
-  if (S.evDay === S.day) return null;
+  if (S.evDay === S.day || !hasBook()) return null; // the first watering stays short
   S.evDay = S.day; const k = EV_ORDER[(S.evN || 0) % EV_ORDER.length]; S.evN = (S.evN || 0) + 1; save();
   logActivity('siram_event', { kind: k });
   return EV[k](no);

@@ -1,10 +1,10 @@
 // Every place and picture variant: files load, exits and named spots can be reached, the way back works, a reload inside a room
 // keeps the player there, random arrow keys and taps never strand the player or raise an error. node tests/world-sweep.mjs
-import { newPage, noModel, assert, close, BASE } from './lib.mjs';
+import { newPage, noModel, assert, close, BASE, lewatiMula } from './lib.mjs';
 const p = await newPage('sweep'), missing = []; p.on('response', r => { if (r.status() >= 400 && /\/(img|js|css|content)\//.test(r.url())) missing.push(r.url()); });
 await noModel(p); await p.goto(BASE + '/#/tamu'); await p.waitForSelector('#nm, .prep .act button', { timeout: 30000 });
 if (await p.$('.prep .act button')) await p.click('.prep .act button:has-text("Main tanpa latihan baca")'); await p.waitForSelector('#nm'); await p.fill('#nm', 'Uji'); await p.click('#go');
-await p.waitForSelector('#dlg .skip', { timeout: 30000 }); await p.click('#dlg .skip'); await p.waitForTimeout(700); for (let i = 0; i < 20; i++) { const b = await p.waitForSelector('#dlg .act button:not(.nvb)'), t = await b.innerText(); await b.click(); if (/Siap/.test(t)) break; await p.waitForTimeout(250); }
+await lewatiMula(p);
 const G = (f, a) => p.evaluate(f, a);
 const check = async (name, house, solved) => { const r = await G(async ([name, house, solved]) => { const s = await import('./js/state.js'), d = await import('./js/data.js'), f = await import('./js/farm.js'), W = await import('./js/world.js'); s.S.buku = 1; s.S.house = house; s.S.solved = Object.fromEntries(solved.map(n => [n, true])); s.S.cerita = {}; solved.forEach(n => (d.CERITA[n] || []).forEach(id => { s.S.cerita[id] = 1; })); ['boss1', 'boss2', 'boss3', 'boss4'].forEach(b => { s.S.trophies[b] = 1; }); s.S.perbaikan = 9;
   await f.travel('lahan', null); await f.travel(name, null); const m = W.place.m, bad = [], from = [f.me.x, f.me.z];

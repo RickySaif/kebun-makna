@@ -24,10 +24,13 @@ let browser;
 export async function launch() { browser = browser || await chromium.launch({ channel: 'chrome' }); return browser; }
 /** Always the last line of a test: closes the browser and ends the process (an open connection must not keep it alive). */
 export async function close() { if (browser) await browser.close(); browser = null; setTimeout(() => process.exit(process.exitCode || 0), 200); }
+/** Past the first morning (js/mula.js; tests/opening.mjs plays it): on the farm, the Buku Makna not found yet, "Jalan ke sana" on screen. */
+export async function lewatiMula(page) { await page.waitForFunction(() => /Selamat pagi/.test((document.querySelector('#dlg .txt') || {}).textContent || '') || /Good morning/.test((document.querySelector('#dlg .txt') || {}).textContent || ''), null, { timeout: 60000 }); await page.waitForTimeout(600);
+  await page.evaluate(async () => { const [{ S, save }, f] = await Promise.all([import('./js/state.js'), import('./js/farm.js')]); delete S.mula; S.chest = false; save(); f.farm(); }); await page.waitForSelector('#antar', { timeout: 20000 }); await page.waitForTimeout(600); }
 /** The opening after Pak Umar's "Siap!": walk to the mushola with the guide button, find the Buku Makna, come home. */
 export async function findBook(page, there) {
   if (!there) await page.click('#antar'); await page.waitForSelector('#dlg.narr', { timeout: 30000 });
-  for (let i = 0; i < 60; i++) { const c = await page.$('.panel .stepnav .btn.green'); if (c) { await c.click(); await page.waitForTimeout(250); continue; } const b = await page.$('#dlg .act button:not(.nvb)'); if (!b) { await page.waitForTimeout(300); continue; } const t = await b.innerText(); await b.click(); if (/Mengerti/.test(t)) return true; await page.waitForTimeout(/Pulang/.test(t) ? 1500 : 200); }
+  for (let i = 0; i < 60; i++) { const c = await page.$('.panel .stepnav .btn.green'); if (c) { await c.click().catch(() => {}); await page.waitForTimeout(250); continue; } const t = await page.evaluate(() => { const b = document.querySelector('#dlg .act button:not(.nvb)'); if (!b) return ''; const t = b.innerText; b.click(); return t; }); if (!t) { await page.waitForTimeout(300); continue; } if (/Mengerti/.test(t)) return true; await page.waitForTimeout(/Pulang/.test(t) ? 1500 : 200); }
   return false; }
 /** Mark the village stories of a surah as resolved (tests/village-stories.mjs plays them for real). */
 export const finishStories = (page, no) => page.evaluate(async no => { const [{ S, save }, { CERITA }] = await Promise.all([import('./js/state.js'), import('./js/data.js')]); S.cerita = S.cerita || {}; (CERITA[no] || []).forEach(id => { S.cerita[id] = 1; }); save(); }, no);

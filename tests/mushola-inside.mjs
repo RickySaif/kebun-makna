@@ -1,9 +1,9 @@
 // The mushola can be entered: the guide leads through the door to the shelf, things inside can be looked at, the way out works.
 // Also: the sign on the empty lot in Kampung can be read, and no loose stones block the grass. node tests/mushola-inside.mjs
-import { newPage, noModel, assert, close, findBook, BASE } from './lib.mjs';
+import { newPage, noModel, assert, close, findBook, BASE, lewatiMula } from './lib.mjs';
 const p = await newPage('mushola'); await noModel(p); await p.goto(BASE + '/#/tamu'); await p.waitForSelector('#nm, .prep .act button', { timeout: 30000 });
 if (await p.$('.prep .act button')) await p.click('.prep .act button:has-text("Main tanpa latihan baca")'); await p.waitForSelector('#nm'); await p.fill('#nm', 'Uji'); await p.click('#go');
-await p.waitForSelector('#dlg .skip', { timeout: 30000 }); await p.click('#dlg .skip'); await p.waitForTimeout(700); for (let i = 0; i < 20; i++) { const b = await p.waitForSelector('#dlg .act button:not(.nvb)'), t = await b.innerText(); await b.click(); if (/Siap/.test(t)) break; await p.waitForTimeout(250); }
+await lewatiMula(p);
 const G = (f, a) => p.evaluate(f, a), place = () => G(async () => (await import('./js/world.js')).place.name), shot = async n => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/' + n + '.png' }); };
 const look = async (name, re) => { await G(async name => { const W = await import('./js/world.js'), f = await import('./js/farm.js'), o = W.place.m.objs.find(q => q[0] === name)[1]; f.interact({ type: { rak: 'shelf', mihrab: 'mihrab', ember: 'bucket', sapu: 'broom', lampu: 'lamp', gulungan: 'mats' }[name], goals: W.around(o) }); }, name); const ok = await p.waitForFunction(s => new RegExp(s).test(document.getElementById('dlg').textContent), re.source, { timeout: 5000 }).then(() => true, () => false); assert(ok, name + ' can be looked at'); };
 await p.waitForSelector('#antar'); await p.click('#antar'); await p.waitForSelector('#dlg.narr', { timeout: 40000 }); assert(await place() === 'mushola', 'the guide leads into the mushola'); await p.waitForTimeout(900); await shot('in-dark');

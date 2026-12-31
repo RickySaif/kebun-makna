@@ -1,7 +1,7 @@
 // lesson.js — split verbatim from the classic single-file game (Phase 0).
 import { hooks } from './hooks.js';
 import { play, sfx, siapkanSuara, stopAudio } from './audio.js';
-import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, FATIHAH_BENIH, HAMD_HARVEST, KAKEK, QUEST, PART_SURAHS, partsOf } from './data.js';
+import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, FATIHAH_BENIH, FATIHAH_TUMBUH, HAMD_HARVEST, KAKEK, QUEST, PART_SURAHS, partsOf } from './data.js';
 import { dialog, farm, idleDialog, shop, well } from './farm.js';
 import { addReview, addXP, checkSurahLevels, repXP } from './progress.js';
 import { SPOT, portrait, px } from './render.js';
@@ -27,7 +27,7 @@ export function questDone(no){
   if(no!==1) return dialog(QUEST[no],QUEST[no].done,[['Ke Toko Benih',shop,'green'],['Nanti',idleDialog,'ghost']]);
   dialog(QUEST[1],QUEST[1].done,[['Lanjut ▸',()=>{
     if(!(S.bought&&S.bought[1])){ S.seeds[1]=(S.seeds[1]||0)+1; S.bought=S.bought||{}; S.bought[1]=true; S.pendingPlant=S.pendingPlant||1; save(); }
-    dialog(KAKEK,FATIHAH_BENIH.map(l=>l.k?l.t:{t:l,who:{npc:S.name,av:S.avatar}}),[['Tanam benihnya ▸',idleDialog,'green']]);
+    dialog(KAKEK,(S.mula?FATIHAH_TUMBUH:FATIHAH_BENIH).map(l=>l.k?l.t:{t:l,who:{npc:S.name,av:S.avatar}}),[[S.mula?'Baik, Pak ▸':'Tanam benihnya ▸',idleDialog,'green']]);
   },'green']]);
 }
 
@@ -68,10 +68,10 @@ export function hamdHarvest(done){
 /* ---------- lesson ---------- */
 export function lessonStart(no){ if(surahDone(no)&&!S.solved[no]) return suratUtuh(no,false); // every ayah done: go on to Surat Utuh, not back to ayah 1
   const j=BY[no].ayat.findIndex(a=>!S.ay[a.a]); lesson(no,j<0?0:j,false); }
-// ctx (optional, used by the trade-route chapter in dagang.js): {sub, back, after(j)} — the lesson then reports back to
+// ctx (optional, used by the trade-route chapter in dagang.js): {sub, back, after(j), ringkas: without putting the words in order or reading aloud} — the lesson then reports back to
 // the caller instead of walking the farm story; the farm's own quests never pass it.
 export function lesson(no,j,review,ctx){
-  const s=BY[no],a=s.ayat[j]; const steps=[dengar,kenali,cocokkan,...(isHafal(no)?[]:[susun])];   // known by heart: no putting the words in order
+  const s=BY[no],a=s.ayat[j]; const steps=[dengar,kenali,cocokkan,...(isHafal(no)||ctx&&ctx.ringkas?[]:[susun])];   // known by heart: no putting the words in order
   if (window.kmScreen) window.kmScreen('pelajaran'); // anonymous step count (js/stats.js)
   siapkanSuara([AA(a.a),...a.w.map(w=>AW(w.a)),...(s.ayat[j+1]?[AA(s.ayat[j+1].a)]:[])]);
   const p=panel(`${s.name} · Ayat ${a.n} dari ${s.ayat.length}`,review?'Murajaah':ctx?ctx.sub:`Membantu ${QUEST[no].npc}`,()=>{},ctx&&ctx.back);
@@ -81,7 +81,7 @@ export function lesson(no,j,review,ctx){
   const views=[], passed=new Set(), st={cur:0,furthest:0,locked:false};
   function go(n){ stopAudio(); st.cur=n; st.furthest=Math.max(st.furthest,n);
     [...bar.children].forEach((x,k)=>x.className=k===n?'on':k<=st.furthest?'past':'');
-    const v=views[n]||(views[n]=steps[n](s,a,()=>{ passed.add(n); if(n<steps.length-1) go(n+1); else { st.locked=true; bar.classList.add('locked'); hooks.afterAyah?hooks.afterAyah({body,bar,s,a,review,next:finish}):finish(); } },mist));
+    const v=views[n]||(views[n]=steps[n](s,a,()=>{ passed.add(n); if(n<steps.length-1) go(n+1); else { st.locked=true; bar.classList.add('locked'); hooks.afterAyah&&!(ctx&&ctx.ringkas)?hooks.afterAyah({body,bar,s,a,review,next:finish}):finish(); } },mist));
     if(passed.has(n)){ const x=v.querySelector('#nx'); if(x) x.disabled=false; }     // a step passed earlier never blocks the way forward
     body.replaceChildren(v,stepNav(n>0&&backBtn(()=>go(n-1)))); p.scrollTop=0; }
   dotsNav(bar,go,st);

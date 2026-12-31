@@ -1,13 +1,13 @@
 // "Sudah hafal surat pendek?" (js/hafal.js): up to the chosen surah there is no reading aloud and no ordering, in the lesson, in
 // Surat Utuh and when watering; the next surah has all of it. The choice is asked at the start and can be changed in Pengaturan.
 // Run: serve the repo root on :8765, then  node hafal.mjs   (guest mode on localhost, no account, no model; SHOTS=folder)
-import { newPage, noModel, startGuest, driveLessonOnce, close, assert, BASE } from './lib.mjs';
+import { newPage, noModel, startGuest, driveLessonOnce, close, assert, BASE, lewatiMula } from './lib.mjs';
 const SH = process.env.SHOTS, p = await newPage('hafal'), G = (f, a) => p.evaluate(f, a), shot = n => SH && p.screenshot({ path: SH + '/' + n + '.png' });
 await noModel(p); await p.goto(BASE + '/'); await startGuest(p); const hafal = () => G(async () => (await import('./js/state.js')).S.hafal || 0);
 assert(await p.isChecked('.hafal input[value="0"]') && !await p.isVisible('#hfs'), 'the default is the full game, with reading practice');
 await p.check('.hafal input[value="1"]'); assert(await p.isVisible('#hfs'), 'choosing "Sudah" asks up to which surah');
 assert((await p.$$eval('#hfs option', o => o.map(x => x.textContent))).length === 11, 'all eleven surahs are offered'); await p.selectOption('#hfs', '114'); await shot('start'); assert(await hafal() === 114, 'the choice is kept');
-await p.fill('#nm', 'Amtar'); await p.click('#go'); await p.waitForSelector('#dlg .skip', { timeout: 30000 }); await p.click('#dlg .skip'); await p.waitForTimeout(900);
+await p.fill('#nm', 'Amtar'); await p.click('#go'); await lewatiMula(p);
 assert(await G(async () => { const s = await import('./js/state.js'); return [1, 114].every(s.isHafal) && ![113, 105, 104].some(s.isHafal) && !s.readsNext(); }), 'known: Al-Fatihah and An-Nas; not known: the surahs after them');
 const drive = async (open, arg) => { const seen = []; await G(open, arg); await p.waitForSelector('#layer .panel h2'); const dots = await p.$$eval('#layer .steps i', x => x.length); for (let i = 0; i < 14; i++) { if (await p.$('.celebrate')) break; if (await p.$('.practice')) { seen.push('baca'); break; } const t = await driveLessonOnce(p); if (t) seen.push(t.split(' ')[0]); await p.waitForTimeout(150); } return { seen: seen.join(' '), dots }; };
 const lesson = no => drive(async no => { (await import('./js/ui.js')).closePanel(); document.querySelectorAll('.celebrate').forEach(x => x.remove()); (await import('./js/lesson.js')).lesson(no, 0, false); }, no);

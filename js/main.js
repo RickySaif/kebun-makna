@@ -1,5 +1,5 @@
 // main.js — boot: route between login screen, signed-in game (cloud save), trial (nothing saved), old device save.
-import { farm, onboarding, intro, introActive, petaInti } from './farm.js';
+import { farm, onboarding, intro, petaInti } from './farm.js';
 import { pilihSuara, suaraBox } from './suasana.js';
 import { sentuh, tuasBox, tombolBox } from './tuas.js';
 import { layarPeta, sisaPeta, unduhPeta } from './peta.js';
@@ -141,9 +141,8 @@ async function bootPlayer(p) {
   addTabs('kebun');
   import('./online.js').then(o => o.joinOnline()).catch(() => {});
   root.replaceChildren($(`<div class="title"><h1>Kebun Makna</h1><p>Memuat kebunmu…</p></div>`));
-  // A newer save from another device redraws the farm. If Pak Umar's welcome is still open, redraw it too:
-  // a plain farm() would drop its "Siap!" button and leave introActive stuck, so no villager ever arrives.
-  const r = await startCloud(p.id, { onReplace: () => { if (!document.getElementById('farm')) return; if (introActive) intro(); else farm(); } });
+  // A newer save from another device redraws the farm.
+  const r = await startCloud(p.id, { onReplace: () => { if (document.getElementById('farm')) farm(); } });
   if (r.legacy) {
     const ay = Object.keys(r.legacy.ay || {}).length, solved = Object.keys(r.legacy.solved || {}).length;
     const f = $(`<div class="frame"><h2 style="margin:0 0 6px">Pakai progres lama di perangkat ini?</h2>

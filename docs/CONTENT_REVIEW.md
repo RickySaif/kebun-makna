@@ -338,6 +338,15 @@ File: `js/salat.js`. Tidak ada ayat atau hadis yang dikutip. **Mohon ustaz memer
 | uang | "rahma" · "Dulu saya menghitung uang sampai lupa makan." · "Kalau sekarang, Juragan?" · "Sekarang saya makan dulu, baru menghitung." · "Wah, itu kemajuan." · "Masalahnya, habis makan saya mengantuk. Uangnya tidak pernah selesai dihitung." · "Berarti cukup, Juragan. Yang bisa tidur nyenyak itu yang merasa cukup." |
 | meja | "rahma" · "Pak Darto, meja di rumah Bapak panjang sekali. Ujungnya masih di kampung kita, kan?" · "Dulu saya buat panjang supaya tamu kagum, Pak Kades." · "Kalau sekarang?" · "Sekarang supaya semua kebagian tempat duduk. Ternyata makannya jadi lebih enak." · "Kalau begitu, besok saya periksa mejanya. Sekitar jam makan siang." |
 
+## Urutan baru pembuka (2026-12-31, sesudah tinjauan ustaz; urutannya permintaan Ricky, kalimat barunya belum ditinjau)
+Pemain langsung berada di kebun, lalu cerita datang sedikit demi sedikit (`js/mula.js`, `js/prolog.js`). Hadis dan ayatnya tetap: `bukhari:2152` (pohon mangga), `muslim:3084` dan `quran:52:21` (mushola). Percakapan "soleh" sekarang muncul di mushola sebagai kenangan, sesudah catatan di Buku Makna. Teks Ayah tidak diubah.
+
+| tempat | kalimat | sumber / catatan |
+|---|---|---|
+| Kebun | Pak Umar: "Di kebun ini, kita menyiram sambil membaca Al-Qur'an. Bapak mau ikut. Bapak hafal bunyi Al-Fatihah, tetapi belum tahu artinya." | cerita; pemain lalu mengajarkan arti Al-Fatihah 1–4 dari data surat yang sudah ada |
+| Kebun | Pak Umar: "Alhamdulillah! Bapak membacanya setiap hari, baru sekarang tahu artinya." | cerita |
+| Mushola | Pemain: "Ternyata Ayah dan Ibu menuliskan harapan mereka di buku ini. Mereka berharap kita jadi amal jariyah." | mengulang catatan di halaman pertama. **Mohon dicek** bersama catatan tentang *anak* sebagai amal jariyah di bagian 2026-12-28 |
+
 ## Percakapan Ayah tentang "soleh", dan lukisan keluarga di rumah (2026-12-30, belum ditinjau ustaz)
 Percakapan di pembuka ditulis oleh Ricky. Lukisan keluarga tergantung di rumah pemain (`potret()` di `js/prolog.js`).
 

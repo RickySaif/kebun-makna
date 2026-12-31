@@ -5,6 +5,19 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
+## 2026-12-31 (2): the first morning, play first (branch `desa-baru-lanjut`, not live yet)
+Ricky, after the review with the ustaz: quick joy, story in small pieces, control back often. `js/mula.js` (`S.mula` = the step) replaces the long opening.
+1. Straight onto the field, Pak Umar greets, a gift chest is in sight. Ara sleeps in his bed in the house.
+2. At the way out (or after 70 s) Pak Umar calls the player back.
+3–4. He tells the past, then the happy years and the letter (`LALU`, without the talk about soleh and amal jariyah).
+4a. He gives the first rice seed. 4b. The player teaches him Al-Fatihah 1–4 (three steps an ayah: no ordering, no reading aloud), then waters with ayat 1–4.
+5. The player looks for the mushola alone: no arrow, no "Jalan ke sana". Pak Umar repeats the hint; after 2 minutes the usual guide comes back.
+6–7. The note, the tears, Ara asks why, the memory of Father, "amal jariyah itu apa?", the two cards, the promise.
+Then Ara asks about Al-Fatihah and the lesson goes on at ayah 5. The first seed is given once (`FATIHAH_TUMBUH` instead of `FATIHAH_BENIH`).
+- Players who already started keep their place; someone between the old opening and the book still gets the old guide to the mushola.
+- Fixed on the way: the farm stayed night-dark after a story that ended at night.
+- Tests: `opening` (rewritten), `bima-intro` (tapping around, reload at every step, a night before the book), `whole-path` plays it all; the others use `lewatiMula()` in `tests/lib.mjs`.
+
 ## 2026-12-31 — Homes that fit their owner; things on the wall can be reached (live on main since 2026-12-31, approved by Ricky)
 - **The player's house** is wider in all five levels: Ara has a bed, two wooden fish and a place at a small dining table. The family portrait has a clear piece of wall; the bookshelf and the desk moved to the right.
 - **Every villager's home** is wider than deep, like the houses outside, with the door on the same side (`pintuX`) and something of the owner: Pak Kades (the largest: pendopo with carved pillars and seats for guests, an office with desk, chair, records, map and guest bench, his bed behind a screen), Juragan Tono (trade book, goods), Pak Darto (bowls and mats for the children), Bima (kite workshop), Raka (congklak), Laila (loom), Pak Hasan (trade map, crates), Rina (painting table), Dodi (his own bed beside his mother's), Pak Umar (key of the mushola, stove), Nenek Sari (flower table), the warung (water jars, one more table). `room()` in `tools/scenes/inside.js` takes `size`, `pintu`, `rugAt`, `lampu`.

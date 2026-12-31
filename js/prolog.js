@@ -44,16 +44,7 @@ const LALU = [
   { w: 'kakek', m: 'biasa', t: 'Saya sudah tua. Apa masih bisa belajar membaca Al-Qur\'an?' },
   { w: 'ayah', m: 'senang', t: 'Tentu bisa, Pak Umar. Satu ayat sehari, pelan-pelan. Saya juga masih terus belajar.' },
   { w: 'ibu', m: 'senang', t: 'Artinya saya tulis di buku ini, supaya tidak ada yang lupa.', gerak: [{ s: 'ibu', dgn: 'buku' }], dekat: 1.35 },
-  // the talk of father and child (Ricky's words, 2026-12-30); the portrait at home (potret below) comes back to it
-  { pindah: 'kebun', kenangan: 1, malam: 'sore', pemain: { ayah: [-2.6, .8] }, aku: [-1.5, 1.1], t: 'Tiga tahun berlalu. Besok kamu dan Ara berangkat ke pesantren. Sore itu, Ayah mengajakmu bicara berdua.', dekat: 1.25 },
-  { w: 'ayah', m: 'biasa', t: 'Nak, kamu tahu ga arti soleh itu apa?', dekat: 1.35 },
-  { w: 'kamu', m: 'biasa', t: '"Baik", Yah?', dekat: 1.35 },
-  { w: 'ayah', m: 'senang', t: 'Betul, tapi kurang lengkap.', dekat: 1.35 },
-  { w: 'ayah', m: 'biasa', t: 'Soleh itu juga berarti terus memperbaiki. Akar kata soleh itu S-L-H, sama dengan "islah".', dekat: 1.35 },
-  { w: 'kamu', m: 'khas', t: 'Jadi anak soleh bisa salah juga, Yah?', dekat: 1.35 },
-  { w: 'ayah', m: 'senang', t: 'Soleh itu terus memperbaiki diri.', dekat: 1.35 },
-  { w: 'ayah', m: 'senang', t: 'Semoga Ayah dan kamu jadi orang soleh, ya. InsyaAllah kita bisa ketemu lagi di surga.', gerak: [{ s: 'ayah', ke: [-2.15, .9], a: 'hati' }, { s: 'kamu', a: 'hati', t: 400 }], dekat: 1.45 },
-  { pindah: 'kebun', kenangan: 1, malam: 'subuh', pemain: { ayah: [-2.6, .5], ibu: [-1.5, .4], adik: [-2.3, 1.7] }, aku: [-1.3, 1.7], t: 'Keesokan paginya, kamu dan Ara berangkat belajar ke pesantren.' },
+  { pindah: 'kebun', kenangan: 1, malam: 'subuh', pemain: { ayah: [-2.6, .5], ibu: [-1.5, .4], adik: [-2.3, 1.7] }, aku: [-1.3, 1.7], t: 'Tiga tahun berlalu. Pagi itu, kamu dan Ara berangkat belajar ke pesantren.' },
   { w: 'ibu', m: 'senang', t: 'Belajar yang rajin, ya, Nak. Kalian saling menjaga.', gerak: [{ s: 'ibu', a: 'hati' }] },
   { w: 'ayah', m: 'senang', t: 'Kalau kalian sudah pulang nanti, kita mengajar di mushola bersama-sama.' },
   { t: 'Kalian melambaikan tangan sampai Ayah dan Ibu tidak terlihat lagi.', gerak: [{ s: 'adik', ke: [1.6, 2.4], lihat: 'ayah' }, { s: 'kamu', ke: [2.3, 1.8], lihat: 'ibu' }], sorot: 'ibu' },
@@ -86,9 +77,24 @@ export async function potret(uv, pertama, hari, done) { await loadRows(); const 
 
 // The promise is a hope, never a guarantee: "semoga" (listed for the ustaz in docs/CONTENT_REVIEW.md).
 const JANJI = [
-  { t: 'Mushola itu gelap dan berdebu. Di rak kayu ada sebuah buku tua. Ara menyusulmu masuk.', gerak: [{ s: 'adik', dari: [-2.4, 1] }], sorot: 'adik' },
+  // The player is alone here (Ricky, 2026-12-31): the note, the tears, Ara asks why, and only then the memory of Father
+  { t: 'Mushola itu gelap dan berdebu. Di rak kayu ada sebuah buku tua.', sorot: 'kamu' },
   { w: 'kamu', m: 'biasa', t: 'Ini Buku Makna. Tulisan Ayah dan Ibu…', gerak: [{ s: 'kamu', ke: [-1.2, -2.2], dgn: 'buku', a: 'seru' }], sorot: 'kamu' },
   { t: 'Di halaman pertamanya tertulis: "InsyaAllah Mushola ini, dan anak-anak kami {n} & Ara, jadi amal jariyah kami. Amin..."', sorot: 'kamu', dekat: 1.4 },
+  { w: 'kamu', m: 'sedih', t: 'Ayah… Ibu…', tears: 1, sorot: 'kamu', dekat: 1.5 },
+  { pindah: 'mushola', pemain: { adik: [-1.6, -.9] }, aku: [-1.2, -2.2], w: 'adik', m: 'biasa', t: 'Kak {n}? Aku bangun, Kakak tidak ada. Kata Pak Umar, Kakak ke sini.', gerak: [{ s: 'kamu', dgn: 'buku' }, { s: 'adik', dari: [-2.4, 1] }], sorot: 'adik' },
+  { w: 'adik', m: 'sedih', t: 'Kakak menangis? Kenapa, Kak?', gerak: [{ s: 'adik', a: 'tanya' }], dekat: 1.35 },
+  { w: 'kamu', m: 'sedih', t: 'Kakak teringat Ayah, Dik. Sore itu, sebelum kita berangkat ke pesantren…', tears: 1, dekat: 1.4 },
+  // the memory: the talk of father and child (Ricky's words, 2026-12-30); the portrait at home (potret above) comes back to it
+  { pindah: 'kebun', kenangan: 1, malam: 'sore', pemain: { ayah: [-2.6, .8] }, aku: [-1.5, 1.1], t: 'Lima tahun yang lalu, sehari sebelum kalian berangkat ke pesantren. Sore itu, Ayah mengajakmu bicara berdua.', dekat: 1.25 },
+  { w: 'ayah', m: 'biasa', t: 'Nak, kamu tahu ga arti soleh itu apa?', dekat: 1.35 },
+  { w: 'kamu', m: 'biasa', t: '"Baik", Yah?', dekat: 1.35 },
+  { w: 'ayah', m: 'senang', t: 'Betul, tapi kurang lengkap.', dekat: 1.35 },
+  { w: 'ayah', m: 'biasa', t: 'Soleh itu juga berarti terus memperbaiki. Akar kata soleh itu S-L-H, sama dengan "islah".', dekat: 1.35 },
+  { w: 'kamu', m: 'khas', t: 'Jadi anak soleh bisa salah juga, Yah?', dekat: 1.35 },
+  { w: 'ayah', m: 'senang', t: 'Soleh itu terus memperbaiki diri.', dekat: 1.35 },
+  { w: 'ayah', m: 'senang', t: 'Semoga Ayah dan kamu jadi orang soleh, ya. InsyaAllah kita bisa ketemu lagi di surga.', gerak: [{ s: 'ayah', ke: [-2.15, .9], a: 'hati' }, { s: 'kamu', a: 'hati', t: 400 }], dekat: 1.45 },
+  { pindah: 'mushola', pemain: { adik: [-1.6, -.9] }, aku: [-1.2, -2.2], w: 'kamu', m: 'biasa', t: 'Ternyata Ayah dan Ibu menuliskan harapan mereka di buku ini. Mereka berharap kita jadi amal jariyah.', gerak: [{ s: 'kamu', dgn: 'buku' }], sorot: 'kamu', dekat: 1.3 },
   { w: 'adik', m: 'sedih', t: 'Kak, amal jariyah itu apa?' },
   { w: 'kamu', m: 'biasa', t: 'Amal yang pahalanya terus mengalir, walaupun orangnya sudah meninggal. Rasulullah ﷺ pernah menjelaskannya.' },
   { kartu: 'muslim:3084' },
@@ -100,7 +106,7 @@ const JANJI = [
   { w: 'kamu', m: 'senang', t: 'Aku juga akan selalu dekat dengan Ara, supaya Ara bisa mencontoh yang baik dariku.', gerak: [{ s: 'kamu', a: 'hati' }] },
   { w: 'adik', m: 'senang', t: 'Aku ikut, Kak! Kita mulai dari mushola ini, ya.', gerak: [{ s: 'adik', a: 'lompat' }] },
   { t: 'Kalian menyapu lantai dan menyalakan satu lampu. Musholanya tidak gelap lagi.', gerak: [{ s: 'kamu', dgn: 'lampu', a: 'kilau' }, { s: 'adik', a: 'kilau', t: 300 }], dekat: 1.15 }];
-export async function janji(done, leave) { await loadRows(); play(JANJI, { place: { tempat: 'mushola', pemain: { adik: [-1.6, -.9] } }, last: 'Pulang ke Pak Umar ▸', done, leave, title: 'Buku Makna' }); }
+export async function janji(done, leave) { await loadRows(); play(JANJI, { place: { tempat: 'mushola', pemain: {}, aku: [-1.2, -1.2] }, last: 'Pulang ke Pak Umar ▸', done, leave, title: 'Buku Makna' }); }
 
 // The walk through the village on the first day (Ricky, 2026-12-30: "just like in Harvest Moon"): after Adik's Al-Fatihah stories Pak Umar
 // takes the two to the neighbours. Everybody shows who they are by what they do; kenal: their tag (CAST.sifat) stands under the name.

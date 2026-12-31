@@ -1,10 +1,10 @@
 // Setor Hafalan (js/setor.js, js/lacak.js): off until a parent agrees; words turn green while they are heard; every surah can be followed.
 // Run: serve the repo root on :8765, then  node tests/setor.mjs   (guest mode, fake speech recognizer, SHOTS=folder)
-import { newPage, noModel, startGuest, close, assert, BASE } from './lib.mjs';
+import { newPage, noModel, startGuest, close, assert, BASE, lewatiMula } from './lib.mjs';
 const SH = process.env.SHOTS, p = await newPage('setor'), G = (f, a) => p.evaluate(f, a), shot = n => SH && p.screenshot({ path: SH + '/' + n + '.png' });
 await p.addInitScript(() => { window.webkitSpeechRecognition = window.SpeechRecognition = class { start() { window.R = this; setTimeout(() => this.onaudiostart && this.onaudiostart(), 5); } stop() { window.STOP = (window.STOP || 0) + 1; } abort() {} };
   window.send = t => window.R.onresult({ results: [[{ transcript: t }]] }); });
-await noModel(p); await p.goto(BASE + '/'); await startGuest(p); await p.fill('#nm', 'Amtar'); await p.click('#go'); await p.waitForSelector('#dlg .skip', { timeout: 30000 }); await p.click('#dlg .skip'); await p.waitForTimeout(900);
+await noModel(p); await p.goto(BASE + '/'); await startGuest(p); await p.fill('#nm', 'Amtar'); await p.click('#go'); await lewatiMula(p);
 // 1. the follower, on every surah: read right = all green at every step; one ayah left out = that ayah is not green
 const r = await G(async () => { const { lacak } = await import('./js/lacak.js'), { BY, SURAHS } = await import('./js/data.js'), bare = w => w.normalize('NFC').replace(/ٱ/g, 'ا').replace(/[\p{M}ـ]/gu, ''), bad = []; let slow = 0;
   for (const no of SURAHS) { const s = BY[no], W = s.ayat.flatMap(a => a.w.map(w => w.ar)), H = W.map(bare);

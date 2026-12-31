@@ -1,9 +1,9 @@
 // The player's house can be entered: tap the house, sleep in the bed, build at the desk, walk out. The mushola is repaired in
 // two steps as surahs are resolved, outside and inside. node tests/house-inside.mjs
-import { newPage, noModel, assert, close, BASE } from './lib.mjs';
+import { newPage, noModel, assert, close, BASE, lewatiMula } from './lib.mjs';
 const p = await newPage('house'); await noModel(p); await p.goto(BASE + '/#/tamu'); await p.waitForSelector('#nm, .prep .act button', { timeout: 30000 });
 if (await p.$('.prep .act button')) await p.click('.prep .act button:has-text("Main tanpa latihan baca")'); await p.waitForSelector('#nm'); await p.fill('#nm', 'Uji'); await p.click('#go');
-await p.waitForSelector('#dlg .skip', { timeout: 30000 }); await p.click('#dlg .skip'); await p.waitForTimeout(700); for (let i = 0; i < 20; i++) { const b = await p.waitForSelector('#dlg .act button:not(.nvb)'), t = await b.innerText(); await b.click(); if (/Siap/.test(t)) break; await p.waitForTimeout(250); }
+await lewatiMula(p);
 const G = (f, a) => p.evaluate(f, a), place = () => G(async () => { const q = (await import('./js/world.js')).place; return q && q.file; }), shot = async n => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/' + n + '.png' }); };
 const reach = async n => { for (let i = 0; i < 80; i++) { if (await place() === n) { await p.waitForTimeout(900); return true; } await p.waitForTimeout(250); } return false; };
 const says = re => p.waitForFunction(s => new RegExp(s).test(document.getElementById('dlg').textContent), re.source, { timeout: 6000 }).then(() => true, () => false);

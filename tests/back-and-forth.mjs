@@ -2,6 +2,7 @@
 // Plays in guest mode with instant audio and no model. Needs Playwright + Chrome, and the repo root served (python3 -m http.server 8765).
 //   BASE (default http://127.0.0.1:8765)      Run: node tests/back-and-forth.mjs
 import { chromium } from 'playwright';
+import { lewatiMula } from './lib.mjs';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8765';
 let failed = 0;
@@ -23,7 +24,7 @@ await page.addInitScript(() => {
 await page.goto(BASE + '/index.html'); await page.waitForSelector('#guest'); await page.click('#guest');
 await page.waitForSelector('#nm, .prep .act button', { timeout: 30000 });
 if (await page.$('.prep .act button')) await page.click('.prep .act button:has-text("Main tanpa latihan baca")');
-await page.waitForSelector('#nm'); await page.fill('#nm', 'Amtar'); await page.click('#go'); await page.waitForSelector('#dlg .skip', { timeout: 30000 }); await page.click('#dlg .skip'); await page.waitForTimeout(600);
+await page.waitForSelector('#nm'); await page.fill('#nm', 'Amtar'); await page.click('#go'); await lewatiMula(page);
 await page.waitForSelector('#dlg');
 await page.evaluate(async () => { const h = await import('./js/hooks.js'); h.hooks.afterAyah = null; h.hooks.afterWhole = null; });   // the reading steps are not part of this test
 

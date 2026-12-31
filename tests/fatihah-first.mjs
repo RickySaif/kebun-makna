@@ -1,8 +1,8 @@
 // Al-Fatihah is the first quest (2026-12-08). No account needed: node tests/fatihah-first.mjs
-// New player: Pak Umar's welcome → Adik comes out of the house → Al-Fatihah → Pak Umar gives the first rice seed (once) → Bima.
+// New player (the first morning itself: tests/opening.mjs): the Buku Makna → Adik comes out of the house → Al-Fatihah → Pak Umar gives the first rice seed (once) → Bima.
 // Player who started before: the story goes on with An-Nas; Al-Fatihah is an extra mission in the Jurnal.
 import fs from 'fs';
-import { newPage, noModel, assert, close, BASE, findBook, finishStories } from './lib.mjs';
+import { newPage, noModel, assert, close, BASE, findBook, finishStories, lewatiMula } from './lib.mjs';
 
 // the village copy is exactly the reviewed trade-route file
 const { FATIHAH } = await import('../js/fatihah.js');
@@ -17,8 +17,7 @@ await page.goto(BASE + '/#/tamu');
 await page.waitForSelector('#nm, .prep .act button', { timeout: 30000 });
 if (await page.$('.prep .act button')) await page.click('.prep .act button:has-text("Main tanpa latihan baca")');
 await page.waitForSelector('#nm'); await page.fill('#nm', 'Uji'); await page.click('#go');
-await page.waitForSelector('#dlg .act .skip'); await page.click('#dlg .act .skip'); await page.waitForFunction(() => /kalian sudah pulang/.test((document.querySelector('#dlg .txt') || {}).textContent || ''), null, { timeout: 20000 });
-for (let i = 0; i < 24; i++) { await page.waitForTimeout(300); const b = await page.$('#dlg .act button:not(.nvb)'); const t = await b.innerText(); await b.click(); if (/Siap/.test(t)) break; }
+await lewatiMula(page);
 assert((await S(page)).active === null, 'nobody comes before the Buku Makna is found');
 assert(await findBook(page), 'the Buku Makna is found and brought home');
 assert((await S(page)).active === 1, 'the first mission is Al-Fatihah');
