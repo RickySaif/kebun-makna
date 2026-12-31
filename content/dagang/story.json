@@ -204,7 +204,7 @@
       }
     },
     "soleh": {
-      "npc": "Pak Soleh",
+      "npc": "Pak Saleh",
       "look": {
         "hair": "#3B2A1A",
         "shirt": "#4A90D9",
@@ -1410,7 +1410,7 @@
           "done": [
             [
               "ustaz",
-              "Alhamdulillah. Pak Soleh menunggu di sana. Ceritakan padanya."
+              "Alhamdulillah. Pak Saleh menunggu di sana. Ceritakan padanya."
             ]
           ],
           "area": "simpang",
@@ -1422,7 +1422,7 @@
         {
           "id": "fatihah_t1",
           "type": "tell",
-          "name": "Pak Soleh dan Rombongan",
+          "name": "Pak Saleh dan Rombongan",
           "npc": "soleh",
           "lines": [
             [
@@ -1468,7 +1468,7 @@
           "ask": [
             [
               "ustaz",
-              "Bagian kedua Al-Fatihah adalah permohonan: kita meminta pertolongan dan petunjuk. Cocok untuk Pak Soleh."
+              "Bagian kedua Al-Fatihah adalah permohonan: kita meminta pertolongan dan petunjuk. Cocok untuk Pak Saleh."
             ],
             [
               "ustaz",
@@ -1483,7 +1483,7 @@
           "done": [
             [
               "ustaz",
-              "Alhamdulillah, kamu sudah mengulang seluruh Al-Fatihah. Sekarang sampaikan kepada Pak Soleh."
+              "Alhamdulillah, kamu sudah mengulang seluruh Al-Fatihah. Sekarang sampaikan kepada Pak Saleh."
             ]
           ],
           "area": "simpang",
@@ -1495,7 +1495,7 @@
         {
           "id": "fatihah_t2",
           "type": "tell",
-          "name": "Pak Soleh dan Rombongan",
+          "name": "Pak Saleh dan Rombongan",
           "npc": "soleh",
           "lines": [
             [
@@ -1519,7 +1519,7 @@
             },
             [
               "ustaz",
-              "Dan soal jalan ke kota, Pak Soleh: ambil jalan setapak ke kanan, lurus sampai pohon besar. Dari sana kelihatan atap-atap kota."
+              "Dan soal jalan ke kota, Pak Saleh: ambil jalan setapak ke kanan, lurus sampai pohon besar. Dari sana kelihatan atap-atap kota."
             ],
             [
               "soleh",

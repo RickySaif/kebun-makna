@@ -68,10 +68,10 @@ const POTRET = [
   { lukisan: 1, tears: 1, t: 'Matamu basah. Kamu mengusapnya, lalu mengangkat kedua tanganmu.', gerak: [{ s: 'kamu', dgn: 'doa' }], dekat: 1.4 },
   { kartu: 'quran:17:24' },
   { w: 'kamu', m: 'sedih', t: 'Ya Allah, ampunilah Ayah dan Ibu. Sayangilah mereka, seperti mereka menyayangi dan mendidikku waktu aku kecil. Aamiin.', gerak: [{ s: 'kamu', dgn: 'doa' }], dekat: 1.4 },
-  { w: 'kamu', m: 'biasa', t: 'Aku ingat kata Ayah. Soleh itu terus memperbaiki diri. Jadi hari ini aku mau lebih baik daripada kemarin. Besok juga.', gerak: [{ s: 'kamu', dgn: '' }] },
+  { w: 'kamu', m: 'biasa', t: 'Aku ingat kata Ayah. Saleh itu terus memperbaiki diri. Jadi hari ini aku mau lebih baik daripada kemarin. Besok juga.', gerak: [{ s: 'kamu', dgn: '' }] },
   { w: 'kamu', m: 'biasa', t: 'Aku ingin Allah rida. Semoga semua yang Ayah dan Ibu ajarkan kepadaku juga jadi amal jariyah untuk mereka.' },
   { w: 'kamu', m: 'senang', t: 'Semoga nanti kita berkumpul lagi di surga, ya, Yah, Bu.', gerak: [{ s: 'kamu', a: 'hati' }] }];
-const INGAT = ['Ayah selalu bilang, soleh itu terus memperbaiki diri. Hari ini aku mau memperbaiki satu hal kecil.', 'Ibu dulu menulis arti ayat-ayat di Buku Makna. Sekarang aku yang meneruskannya.', 'Kemarin aku sempat salah. Tidak apa-apa. Hari ini aku perbaiki.', 'Ara makin pandai mengaji. Ayah dan Ibu pasti senang melihatnya.', 'Kalau aku menolong orang, aku teringat Ayah dan Ibu.'];
+const INGAT = ['Ayah selalu bilang, saleh itu terus memperbaiki diri. Hari ini aku mau memperbaiki satu hal kecil.', 'Ibu dulu menulis arti ayat-ayat di Buku Makna. Sekarang aku yang meneruskannya.', 'Kemarin aku sempat salah. Tidak apa-apa. Hari ini aku perbaiki.', 'Ara makin pandai mengaji. Ayah dan Ibu pasti senang melihatnya.', 'Kalau aku menolong orang, aku teringat Ayah dan Ibu.'];
 export async function potret(uv, pertama, hari, done) { await loadRows(); const L = pertama ? POTRET : [{ lukisan: 1, t: 'Lukisan keluargamu. Ayah, Ibu, kamu, dan Ara.' }, { w: 'kamu', m: 'biasa', t: INGAT[hari % INGAT.length] }, { w: 'kamu', m: 'senang', t: 'Ya Allah, ampunilah Ayah dan Ibu, dan sayangilah mereka. Aamiin.', gerak: [{ s: 'kamu', dgn: 'doa' }], dekat: 1.35 }];
   play(L, { place: { tempat: 'kamar', pemain: {}, aku: uv }, last: 'Selesai ▸', done, leave: done, title: 'Doa untuk Ayah dan Ibu' }); }
 
@@ -87,18 +87,19 @@ const JANJI = [
   { w: 'kamu', m: 'sedih', t: 'Kakak teringat Ayah, Dik. Sore itu, sebelum kita berangkat ke pesantren…', tears: 1, dekat: 1.4 },
   // the memory: the talk of father and child (Ricky's words, 2026-12-30); the portrait at home (potret above) comes back to it
   { pindah: 'kebun', kenangan: 1, malam: 'sore', pemain: { ayah: [-2.6, .8] }, aku: [-1.5, 1.1], t: 'Lima tahun yang lalu, sehari sebelum kalian berangkat ke pesantren. Sore itu, Ayah mengajakmu bicara berdua.', dekat: 1.25 },
-  { w: 'ayah', m: 'biasa', t: 'Nak, kamu tahu ga arti soleh itu apa?', dekat: 1.35 },
+  { w: 'ayah', m: 'biasa', t: 'Nak, kamu tahu ga arti saleh itu apa?', dekat: 1.35 },
   { w: 'kamu', m: 'biasa', t: '"Baik", Yah?', dekat: 1.35 },
   { w: 'ayah', m: 'senang', t: 'Betul, tapi kurang lengkap.', dekat: 1.35 },
-  { w: 'ayah', m: 'biasa', t: 'Soleh itu juga berarti terus memperbaiki. Akar kata soleh itu S-L-H, sama dengan "islah".', dekat: 1.35 },
-  { w: 'kamu', m: 'khas', t: 'Jadi anak soleh bisa salah juga, Yah?', dekat: 1.35 },
-  { w: 'ayah', m: 'senang', t: 'Soleh itu terus memperbaiki diri.', dekat: 1.35 },
-  { w: 'ayah', m: 'senang', t: 'Semoga Ayah dan kamu jadi orang soleh, ya. InsyaAllah kita bisa ketemu lagi di surga.', gerak: [{ s: 'ayah', ke: [-2.15, .9], a: 'hati' }, { s: 'kamu', a: 'hati', t: 400 }], dekat: 1.45 },
+  { w: 'ayah', m: 'biasa', t: 'Saleh itu juga berarti terus memperbaiki. Akar kata saleh itu S-L-H, sama dengan "islah".', dekat: 1.35 },
+  { w: 'kamu', m: 'khas', t: 'Jadi anak saleh bisa salah juga, Yah?', dekat: 1.35 },
+  { w: 'ayah', m: 'senang', t: 'Namanya juga manusia. Yang penting, terus memperbaiki diri.', dekat: 1.35 },
+  { w: 'ayah', m: 'senang', t: 'Semoga Ayah dan kamu jadi orang saleh, ya. InsyaAllah kita bisa ketemu lagi di surga.', gerak: [{ s: 'ayah', ke: [-2.15, .9], a: 'hati' }, { s: 'kamu', a: 'hati', t: 400 }], dekat: 1.45 },
+  { w: 'ayah', m: 'senang', t: 'Pulang dari pesantren, Ayah akan cerita kenapa Allah suka dengan orang tua yang mendidik anak mereka jadi orang saleh.', dekat: 1.45 },
   { pindah: 'mushola', pemain: { adik: [-1.6, -.9] }, aku: [-1.2, -2.2], w: 'kamu', m: 'biasa', t: 'Ternyata Ayah dan Ibu menuliskan harapan mereka di buku ini. Mereka berharap kita jadi amal jariyah.', gerak: [{ s: 'kamu', dgn: 'buku' }], sorot: 'kamu', dekat: 1.3 },
   { w: 'adik', m: 'sedih', t: 'Kak, amal jariyah itu apa?' },
   { w: 'kamu', m: 'biasa', t: 'Amal yang pahalanya terus mengalir, walaupun orangnya sudah meninggal. Rasulullah ﷺ pernah menjelaskannya.' },
   { kartu: 'muslim:3084' },
-  { w: 'kamu', m: 'biasa', t: 'Jadi kita masih bisa berbuat sesuatu untuk Ayah dan Ibu. Kita jadi anak yang soleh, dan selalu mendoakan mereka.' },
+  { w: 'kamu', m: 'biasa', t: 'Jadi kita masih bisa berbuat sesuatu untuk Ayah dan Ibu. Kita jadi anak yang saleh, dan selalu mendoakan mereka.' },
   { w: 'adik', m: 'biasa', t: 'Apa kita bisa berkumpul lagi dengan Ayah dan Ibu, Kak?' },
   { kartu: 'quran:52:21' },
   { w: 'kamu', m: 'senang', t: 'Semoga Allah mengumpulkan kita semua di surga, Dik. Kita berusaha dan terus berdoa, ya.', gerak: [{ s: 'kamu', a: 'doa' }, { s: 'adik', a: 'doa' }] },

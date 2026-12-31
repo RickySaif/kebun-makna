@@ -61,7 +61,7 @@ Bab ini terbuka bersamaan dengan Akhlak (setelah 10 surat dan boss ke-4). Amtar 
 | Desa: Kakek Umar, Juragan Karto dan Basri | At-Takatsur (1–4, 5–8) | `quran:102:1`–`102:8`; hadis `muslim:5258` | Juragan Karto: "Yang benar-benar menjadi hartaku hanyalah yang kumakan, kukenakan, dan kusedekahkan" |
 | Lembah Timbangan: Pak Timbang, Bu Marni | Al-Qari'ah (1–5, 6–11) | `quran:101:1`–`101:11`; hadis `bukhari:6188` | Bu Marni: "Ringan di lisan, berat di timbangan" (dua kalimat tasbih) |
 | Padang Kuda: Bu Ratna, Pak Haris | Al-'Adiyat (1–5, 6–11) | `quran:100:1`–`100:11`; `quran:14:7` | Pak Haris mulai bersyukur setelah kartu ayat tentang syukur dibuka |
-| Persimpangan Tiga Jalan: Pak Ustaz, Pak Soleh | Al-Fatihah (1–4, 5–7) | `quran:1:1`–`1:7`; hadis `muslim:598` | Pak Ustaz: Rasulullah ﷺ menyampaikan firman Allah tentang pembagian salat antara Allah dan hamba-Nya (kartu hadis dibuka) |
+| Persimpangan Tiga Jalan: Pak Ustaz, Pak Saleh | Al-Fatihah (1–4, 5–7) | `quran:1:1`–`1:7`; hadis `muslim:598` | Pak Ustaz: Rasulullah ﷺ menyampaikan firman Allah tentang pembagian salat antara Allah dan hamba-Nya (kartu hadis dibuka) |
 
 Pembeli di jalan (Bu Sinta, Pak Jajang, Pak Anto, Bu Ratna) hanya menguji arti kata dan ayat dari surat yang sudah dipelajari pemain (soal yang sama dengan penyiraman dan boss), tanpa sumber baru.
 
@@ -244,7 +244,7 @@ Latar (Ricky): sebelum ada TV, radio, dan internet. Desa jauh dari kota, jadi wa
 |---|---|---|
 | Pesantren, 5 tahun lalu | Ustaz Hamid: "Innā lillāhi wa innā ilaihi rāji'ūn. Sesungguhnya kami milik Allah dan kepada-Nyalah kami kembali." | dari terjemah Kemenag `quran:2:156` |
 | Mushola, halaman pertama Buku Makna | "InsyaAllah Mushola ini, dan anak-anak kami [nama] & Ara, jadi amal jariyah kami. Amin..." | teks Ricky; kartu `muslim:3084` |
-| Mushola | "Amal yang pahalanya terus mengalir, walaupun orangnya sudah meninggal." · "Kita jadi anak yang soleh, dan selalu mendoakan mereka." | penjelasan anak-anak untuk `muslim:3084`. **Mohon dicek:** catatan itu menyebut *anak* sebagai amal jariyah, sedangkan hadis menyebut sedekah jariyah dan anak saleh sebagai dua hal terpisah |
+| Mushola | "Amal yang pahalanya terus mengalir, walaupun orangnya sudah meninggal." · "Kita jadi anak yang saleh, dan selalu mendoakan mereka." | penjelasan anak-anak untuk `muslim:3084`. **Mohon dicek:** catatan itu menyebut *anak* sebagai amal jariyah, sedangkan hadis menyebut sedekah jariyah dan anak saleh sebagai dua hal terpisah |
 | Mushola | "Apa kita bisa berkumpul lagi dengan Ayah dan Ibu?" → "Semoga Allah mengumpulkan kita semua di surga, Dik. Kita berusaha dan terus berdoa, ya." | kartu `quran:52:21`; sengaja "semoga", bukan janji pasti |
 | Mushola | Janji pemain: "berusaha jadi orang baik yang suka menolong" dan "selalu dekat dengan Ara, supaya Ara bisa mencontoh yang baik dariku" | cerita |
 
@@ -339,7 +339,7 @@ File: `js/salat.js`. Tidak ada ayat atau hadis yang dikutip. **Mohon ustaz memer
 | meja | "rahma" · "Pak Darto, meja di rumah Bapak panjang sekali. Ujungnya masih di kampung kita, kan?" · "Dulu saya buat panjang supaya tamu kagum, Pak Kades." · "Kalau sekarang?" · "Sekarang supaya semua kebagian tempat duduk. Ternyata makannya jadi lebih enak." · "Kalau begitu, besok saya periksa mejanya. Sekitar jam makan siang." |
 
 ## Urutan baru pembuka (2026-12-31, sesudah tinjauan ustaz; urutannya permintaan Ricky, kalimat barunya belum ditinjau)
-Pemain langsung berada di kebun, lalu cerita datang sedikit demi sedikit (`js/mula.js`, `js/prolog.js`). Hadis dan ayatnya tetap: `bukhari:2152` (pohon mangga), `muslim:3084` dan `quran:52:21` (mushola). Percakapan "soleh" sekarang muncul di mushola sebagai kenangan, sesudah catatan di Buku Makna. Teks Ayah tidak diubah.
+Pemain langsung berada di kebun, lalu cerita datang sedikit demi sedikit (`js/mula.js`, `js/prolog.js`). Hadis dan ayatnya tetap: `bukhari:2152` (pohon mangga), `muslim:3084` dan `quran:52:21` (mushola). Percakapan "saleh" sekarang muncul di mushola sebagai kenangan, sesudah catatan di Buku Makna. Teks Ayah tidak diubah.
 
 | tempat | kalimat | sumber / catatan |
 |---|---|---|
@@ -347,13 +347,14 @@ Pemain langsung berada di kebun, lalu cerita datang sedikit demi sedikit (`js/mu
 | Kebun | Pak Umar: "Alhamdulillah! Bapak membacanya setiap hari, baru sekarang tahu artinya." | cerita |
 | Mushola | Pemain: "Ternyata Ayah dan Ibu menuliskan harapan mereka di buku ini. Mereka berharap kita jadi amal jariyah." | mengulang catatan di halaman pertama. **Mohon dicek** bersama catatan tentang *anak* sebagai amal jariyah di bagian 2026-12-28 |
 
-## Percakapan Ayah tentang "soleh", dan lukisan keluarga di rumah (2026-12-30, belum ditinjau ustaz)
+## Percakapan Ayah tentang "saleh", dan lukisan keluarga di rumah (2026-12-30, belum ditinjau ustaz)
 Percakapan di pembuka ditulis oleh Ricky. Lukisan keluarga tergantung di rumah pemain (`potret()` di `js/prolog.js`).
 
 | tempat | kalimat | sumber / catatan |
 |---|---|---|
-| Kebun, sehari sebelum berangkat ke pesantren | Ayah: "Soleh itu juga berarti terus memperbaiki. Akar kata soleh itu S-L-H, sama dengan 'islah'." · "Soleh itu terus memperbaiki diri." | penjelasan bahasa (ص ل ح), teks Ricky, tidak ada baris di `sources`. **Mohon dicek:** cukup tepatkah penjelasan ini untuk anak? |
-| Kebun | Ayah: "Semoga Ayah dan kamu jadi orang soleh, ya. InsyaAllah kita bisa ketemu lagi di surga." | harapan, bukan janji pasti; sejalan dengan `quran:52:21` di mushola |
+| Kebun, sehari sebelum berangkat ke pesantren | Ayah: "Saleh itu juga berarti terus memperbaiki. Akar kata saleh itu S-L-H, sama dengan 'islah'." · "Namanya juga manusia. Yang penting, terus memperbaiki diri." | penjelasan bahasa (ص ل ح), teks Ricky, tidak ada baris di `sources`. **Mohon dicek:** cukup tepatkah penjelasan ini untuk anak? |
+| Kebun | Ayah: "Semoga Ayah dan kamu jadi orang saleh, ya. InsyaAllah kita bisa ketemu lagi di surga." | harapan, bukan janji pasti; sejalan dengan `quran:52:21` di mushola |
+| Kebun | Ayah: "Pulang dari pesantren, Ayah akan cerita kenapa Allah suka dengan orang tua yang mendidik anak mereka jadi orang saleh." | teks Ricky (2026-12-31). Ayah tidak sempat menceritakannya; jawabannya datang lewat kartu `muslim:3084` di mushola. **Mohon dicek:** ungkapan "Allah suka dengan orang tua yang mendidik anak…", karena belum ada baris `sources` yang menyatakannya persis |
 | Rumah, depan lukisan | "Ya Allah, ampunilah Ayah dan Ibu. Sayangilah mereka, seperti mereka menyayangi dan mendidikku waktu aku kecil. Aamiin." | kartu `quran:17:24`; doa anak dengan kata sendiri. Permohonan ampun untuk orang tua: bandingkan `quran:14:41` |
 | Rumah | "Aku ingin Allah rida. Semoga semua yang Ayah dan Ibu ajarkan kepadaku juga jadi amal jariyah untuk mereka." | bersandar pada `muslim:3084` (ilmu yang bermanfaat, anak saleh yang mendoakan), yang kartunya tampil di pembuka |
 | Rumah | "Semoga nanti kita berkumpul lagi di surga, ya, Yah, Bu." | `quran:52:21`; "semoga" |

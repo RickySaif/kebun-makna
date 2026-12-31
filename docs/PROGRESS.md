@@ -9,7 +9,7 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 Ricky, after the review with the ustaz: quick joy, story in small pieces, control back often. `js/mula.js` (`S.mula` = the step) replaces the long opening.
 1. Straight onto the field, Pak Umar greets, a gift chest is in sight. Ara sleeps in his bed in the house.
 2. At the way out (or after 70 s) Pak Umar calls the player back.
-3–4. He tells the past, then the happy years and the letter (`LALU`, without the talk about soleh and amal jariyah).
+3–4. He tells the past, then the happy years and the letter (`LALU`, without the talk about saleh and amal jariyah).
 4a. He gives the first rice seed. 4b. The player teaches him Al-Fatihah 1–4 (three steps an ayah: no ordering, no reading aloud), then waters with ayat 1–4.
 5. The player looks for the mushola alone: no arrow, no "Jalan ke sana". Pak Umar repeats the hint; after 2 minutes the usual guide comes back.
 6–7. The note, the tears, Ara asks why, the memory of Father, "amal jariyah itu apa?", the two cards, the promise.
@@ -36,7 +36,7 @@ Then Ara asks about Al-Fatihah and the lesson goes on at ayah 5. The first seed 
 - **Keyboard:** arrows or WASD walk; Shift or Space talk, use, and go on in a conversation. Explained in ⚙ on a computer.
 - **Kampung** is bigger (2640×1920) with diagonal lanes, a playground (hopscotch, see-saw; the swing was removed on 2026-12-31, Ricky) and two bale-bale where Pak Joko and Pak Darto sit in the afternoon. A place can now have its own size (`ukuran()` in `js/world.js`).
 - **Also:** the stick can be moved (hold 2 s), doors are entered only by walking into them, recitations show that they are loading and are loaded ahead for the session, the announcer speaks only in the games, a thinner bottom bar. In stories, a quick tap while the place changes no longer walks the story back.
-- **Father's talk** about being "soleh" (Ricky's words) is in the opening, the afternoon before the two leave for the pesantren.
+- **Father's talk** about being "saleh" (Ricky's words) is in the opening, the afternoon before the two leave for the pesantren.
 - **Family portrait** on the wall of the player's house, in all five houses (`potret()` in `js/prolog.js`): the first time the player misses them, prays (card `quran:17:24`) and promises to keep improving; later visits are three short lines (`S.potret`).
 - **More things to look at:** scarecrow, goats, pots, water jars, houses, fields, bamboo, rocks … (`ALAM` in `js/rumah.js`; a list = another line each time). A close-up of the thing stands above the words (`W.foto()`, cut from the village picture, nothing extra to download). `tests/potret.mjs`.
 - **Support page** (`#/dukung`, Ricky, 2026-12-31): badges and Trakteer are replaced by projects (#1 done, #2 the first promotion, contact by WhatsApp, audited by Avenew Foundation). Existing badges stay visible; the username editor is still on this page. `syarat.html` (also: one kind of account, no family code or PIN) and `privasi.html` say the same; the refund rule (none) is kept from the old terms until Ricky decides otherwise. `tests/dukung.mjs`.
