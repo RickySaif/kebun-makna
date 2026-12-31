@@ -136,8 +136,9 @@ export function kenali(s,a,next){
   v.querySelector('#all').onclick=()=>play(AA(a.a),ms=>{const i=a.t.findIndex((x,k)=>ms>=x&&ms<a.t[k+1]);[...cards.children].forEach((c,k)=>c.classList.toggle('playing',k===i));}).then(()=>[...cards.children].forEach(c=>c.classList.remove('playing')));
   nx.onclick=next; return v;
 }
+/** the words to match: the ayah's own; only an ayah of one or two words borrows from the ayat before it, up to three (Ricky, 2026-12-31) */
 export function poolFor(s,a){ let list=a.w.slice(); const m=new Set(list.map(w=>w.id)),r=new Set(list.map(w=>w.ar));
-  if(list.length<4){for(const ay of s.ayat){if(ay.n>=a.n)break;for(const w of ay.w){if(list.length>=4)break;if(!m.has(w.id)&&!r.has(w.ar)){list.push(w);m.add(w.id);r.add(w.ar);}}}}
+  if(list.length<3){for(const ay of s.ayat){if(ay.n>=a.n)break;for(const w of ay.w){if(list.length>=3)break;if(!m.has(w.id)&&!r.has(w.ar)){list.push(w);m.add(w.id);r.add(w.ar);}}}}
   const out=[],mm=new Set(),rr=new Set();for(const w of list){if(mm.has(w.id)||rr.has(w.ar))continue;mm.add(w.id);rr.add(w.ar);out.push(w);}return out; }
 export function cocokkan(s,a,next,mist){
   const items=poolFor(s,a);

@@ -5,7 +5,7 @@
 // House rule (back and forth): every step can be walked back; an answered question keeps its answer; rewards are given once.
 import { $, esc, panel, closePanel, layer } from './ui.js';
 import { S, save, fill, pendingStory, storyDone } from './state.js';
-import { AW, BY, CAST, CERITA, KAKEK, QUEST } from './data.js';
+import { AW, BY, CAST, CERITA, KAKEK, QUEST, UMAR_DULU } from './data.js';
 import { play, sfx, stopAudio } from './audio.js';
 import { addXP, note, flushNotes } from './progress.js';
 import { backBtn, celebrate, fwdBtn, stepNav } from './lesson.js';
@@ -13,12 +13,12 @@ import { sourceCard } from './social.js';
 import { portrait } from './render.js';
 import { t as L10 } from './i18n.js';
 import { blok } from './adegan.js';
-import { stage, sayBox, cari, farm, idleDialog } from './farm.js';
+import { stage, sayBox, cari, farm, idleDialog, kenang } from './farm.js';
 
 const BASE = new URL('../content/cerita/', import.meta.url).href, files = {}; let rows = null;
 async function load(no) { if (!rows) rows = await (await fetch(BASE + 'sumber.json')).json(); if (!files[no]) files[no] = (await (await fetch(BASE + no + '.json')).json()).cerita; return files[no]; }
 /** who speaks: 'kamu' is the player, a number or name is a villager */
-export const who = k => k === 'kamu' ? { npc: S.name, av: S.avatar } : k === 'kakek' ? KAKEK : CAST[k];
+export const who = k => k === 'kamu' ? { npc: S.name, av: S.avatar } : k === 'kakek' ? (kenang ? UMAR_DULU : KAKEK) : CAST[k];
 /** The story waiting now, once its file is loaded: {no, id, c}. Loads in the background; `ready` is called when it arrives. */
 export function current(ready) { const p = pendingStory(); if (!p) return null; const f = files[p.no]; if (!f) { load(p.no).then(() => ready && ready()).catch(() => {}); return { ...p, c: null }; } return { ...p, c: f.find(c => c.id === p.id) }; }
 export let playing = false;

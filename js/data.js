@@ -104,6 +104,8 @@ export const HAMD_HARVEST={
 // Pak Umar is a local who used to work for the player's parents; everybody calls him Pak Umar, he is not the player's
 // grandfather and never the one who explains the religion. The player studied it at a pesantren, and the parents' Buku
 // Makna holds the rest, so villagers with questions come to the player (Nurul, 2026-12-28). Adik's name is Ara.
+/** Pak Umar in the memories (js/prolog.js, kenangan): some black hair still, a shorter beard */
+export const UMAR_DULU={npc:'Pak Umar',look:{bust:'kakekmuda',hair:'#3A302A',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A',beardC:'#574B43',face:'old',skin:'#DBA273'}};
 export const KAKEK={npc:'Pak Umar',look:{bust:'kakek',hair:'#F2F2F2',shirt:'#7A9A3A',pants:'#5A3820',hat:'#E8C15A',beardC:'#F2F2F2',face:'old',skin:'#DBA273'}};
 /* The human stories after a surah (js/cerita.js, content/cerita/<no>.json). A surah listed here blocks the next one until
    its stories are resolved. Add a surah's ids here when its file is written. */

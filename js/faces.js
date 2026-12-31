@@ -9,7 +9,7 @@ const DIR = new URL('../img/wajah/', import.meta.url).href, W = 720, H = 756, BO
 const BASE = { skin: '#D99A68', shirt: '#C9C9C9', hair: '#8A7466', hat: '#C9C9C9' }, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 export const MOODS = ['biasa', 'senang', 'sedih', 'khas'];
 const GREETS = ['kakek', 'sari', 'tono', 'mc', 'm0', 'mp', 'mp2', 'mp3', 'b0', 'b1', 'b2', 'b0p', 'g0', 'g1', 'g4', 'ibu', 'ibu2', 'ibu3'];
-const OWN = new Set(['rafa', 'nisa', 'kakek', 'sari', 'tono', 'maling']);
+const OWN = new Set(['rafa', 'nisa', 'kakek', 'kakekmuda', 'sari', 'tono', 'maling']);
 /** which sculpture shows this look, and its colours (null = it has its own) */
 export function sculpture(L) {
   const n = raut(L); if (OWN.has(n)) return [n, null];

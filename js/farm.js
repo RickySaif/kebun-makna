@@ -93,7 +93,7 @@ const spotOf=(k,p=here())=>{ const m=W.meta(p), a=Array.isArray(k)?k:m&&m.spots[
 /** how far the villagers have repaired the mushola: 0 neglected, 1 walls, door and windows, 2 the roof and the inside too */
 export const fixed=()=>{ const n=hasBook()?lampCount():0; return n>=6?2:n>=3?1:0; };
 let senja=false, cariT=null, jejakT=null;                               // a scene late in the afternoon; the thing the player has to find in a scene
-let kenang=0;                                              // a memory on the stage (js/prolog.js): the mushola in its good years, the mango tree still small
+export let kenang=0;                                              // a memory on the stage (js/prolog.js): the mushola in its good years, the mango tree still small
 W.setFiles(n=>kenang?(n==='mushola'||n==='desa'?n+'2':n==='mataair'?n+'0':n):n==='desa'||n==='mushola'?n+(visiting||!fixed()?'':fixed()):n==='kamar'?n+(Math.min(4,S.house|0)||''):n==='rumahdodi'?n+(S.solved[112]&&!storyDone('112-1')?1:''):n==='rumahsari'?n+(storyDone('113-2')?2:storyDone('113-1')?1:''):n);
 const HOUSE={kebun:[-7.6,-5]}, houseXZ=()=>W.xz(...HOUSE.kebun), houseFr=()=>{ const [x,z]=houseXZ(),w=S.house>=3?2.3:2.1,d=S.house>=3?1.95:1.75; return [x-w,x+w,z-d,z+d]; };
 const doorXZ=()=>{ const [x,z]=houseXZ(); return [x-.7,z+2.9]; };

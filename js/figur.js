@@ -33,7 +33,7 @@ function armsAndTool(pose, up, add, arm) {
 /** p: [x right, y up, z to the front], r: radii, c: colour. g: solids of one group melt into each other over k; cone: top width of an
  *  upright cone instead of a ball; line: how far hair reaches down (js below); open: the opening of a scarf; paint: a pattern. */
 function parts(L, f) {
-  const n = raut(L), skin = kulit(L), girl = !!L.girl, hij = girl && L.hijab || null, gy = gaya(L), lb = lebar(L), [hw, hh, jw, ch, no, nk] = kepala(L), adult = !!L.face || L.hat && !L.kid || /^(m|ibu|tono|sari|kakek)/.test(n), hair = L.beard || L.beardC ? L.beardC || L.hair : L.hair || '#2B1D12', top = L.shirt || '#3A78C9';
+  const n = raut(L).replace('kakekmuda', 'kakek'), skin = kulit(L), girl = !!L.girl, hij = girl && L.hijab || null, gy = gaya(L), lb = lebar(L), [hw, hh, jw, ch, no, nk] = kepala(L), adult = !!L.face || L.hat && !L.kid || /^(m|ibu|tono|sari|kakek)/.test(n), hair = L.beard || L.beardC ? L.beardC || L.hair : L.hair || '#2B1D12', top = L.shirt || '#3A78C9';
   const [pose, st] = typeof f === 'string' ? f.split(':') : ['', f], s = +st === 1 ? 1 : +st === 3 ? -1 : 0, lari = pose === 'lari', sl = SALAT.test(pose) ? pose : '', lipat = sl === 'sujud' || sl === 'duduk', up = lari ? s ? .06 : .01 : s ? .03 : 0, o = [], add = (p, r, c, k) => o.push({ p, r, c: rgb(c), ...k });
   const shoe = sl ? skin : girl ? '#6b4430' : '#4a3222', ln = (a, b, r0, r1, c, k, m = 8) => { for (let i = 0; i < m; i++) { const t = i / (m - 1), r = r0 + (r1 - r0) * t; add(a.map((v, j) => v + (b[j] - v) * t), [r, r, r], c, k); } };
   // running (js/farm.js langkah): 1 and 3 in the air with long strides, 2 and 4 on one foot while the other knee comes through; elbows bent, leaning forward
@@ -103,7 +103,7 @@ function face(c, X, Y, z, M, ne, shut) {
     if (M.girl && !M.adult && s * dx > .75 && s * dx < 1.55 && Math.abs(dy - .35 - (s * dx - .75) * .65) < .13) c = rgb('#2b1a12'); }
   const by = ey + h * 1.36 + (M.adult ? .0 : .015) + .05 * Math.cos((ax - ex) * 7) + (.36 - ax) * .16 - (sad ? (ax - .3) * .3 : 0), bw = (M.girl ? .022 : .036) * (1 - .5 * sm(.3, .56, ax)); if (ax > .2 && ax < .57 && Math.abs(Y - by) < bw && !M.mask) c = mixc(M.hair, c, .1);
   if (!M.L.moustache && M.n !== 'mp3' && M.n !== 'kakek') { const my = -.44 + (sad ? -.8 : 1.9) * X * X, d = Math.abs(Y - my); if (ax < .2 && d < .024) c = mixc(c, rgb('#6E241C'), .9); else if (ax < .1 && Y < my && Y > my - .075) c = mixc(c, rgb('#C8574A'), .4); }
-  if (M.n === 'kakek' || M.n === 'sari') { if (Math.abs(Y - .52 - X * X * .1) < .012 && ax < .4) c = dim(c, .78); if (Math.abs(ax - .3 - (-.2 - Y) * .3) < .014 && Y < -.22 && Y > -.46) c = dim(c, .75); }
+  if (M.n === 'kakek' && M.L.bust !== 'kakekmuda' || M.n === 'sari') { if (Math.abs(Y - .52 - X * X * .1) < .012 && ax < .4) c = dim(c, .78); if (Math.abs(ax - .3 - (-.2 - Y) * .3) < .014 && Y < -.22 && Y > -.46) c = dim(c, .75); }
   return c; }
 const UV = [0, 0, 0], WS = [.28, .13, .09], WC = [.06, .06, .06], KEY = [1.34, 1.2, .98], SKY = [.62, .68, .78], BNC = [.08, .064, .04];
 const LIGHT = (() => { const v = [-.62, .62, .55], l = Math.hypot(...v); return v.map(x => x / l); })();   // screen right, up, to the viewer

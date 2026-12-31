@@ -29,7 +29,7 @@ ok(S.avatar === 1, `the girl is saved (${S.avatar})`);
 const old = await page.evaluate(async () => { const { lookOf } = await import('./js/art.js'); return [0, 1, 16384 | 2 | 5 << 5, 16384 | 1 | 7 << 8].map(a => lookOf(a).raut).join(); });
 ok(old === 'rafa,nisa,rafa,nisa', `looks from the old builder become the boy or the girl (${old})`);
 const people = await page.evaluate(async () => { const D = await import('./js/data.js'), { sculpture } = await import('./js/faces.js'), st = await (await fetch('content/dagang/story.json')).json(), { lookOf } = await import('./js/art.js');
-  const looks = [lookOf(0), lookOf(1), ...[...Object.values(D.QUEST), ...Object.values(D.CAST), ...Object.values(st.cast), D.KAKEK].filter(q => q && q.look).map(q => q.look)], names = [...new Set(looks.map(L => sculpture(L)[0]))], miss = [];
+  const looks = [lookOf(0), lookOf(1), ...[...Object.values(D.QUEST), ...Object.values(D.CAST), ...Object.values(st.cast), D.KAKEK, D.UMAR_DULU].filter(q => q && q.look).map(q => q.look)], names = [...new Set(looks.map(L => sculpture(L)[0]))], miss = [];
   for (const n of names) for (const m of ['biasa', 'senang', 'sedih', 'khas']) for (const e of ['', '_n']) if (!(await fetch(`img/wajah/${n}_${m}${e}.webp`, { method: 'HEAD' })).ok) miss.push(n + m + e);
   const kids = looks.filter(L => L.girl && !L.face && L.hijab && L.raut !== 'nisa').length; return { n: names.length, miss, kids, pemain: looks.some(L => L.raut === 'nisa' && L.hijab) }; });
 ok(!people.miss.length && people.kids === 0 && people.pemain, `every person has all portraits (${people.n} faces), the player girl wears a hijab, the village's little girls do not (${JSON.stringify(people)})`);
