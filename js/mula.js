@@ -8,7 +8,7 @@ import * as W from './world.js';
 import { dialog, dlgBusy, farm, idleDialog, umarXZ, walkTo, water } from './farm.js';
 const SEPARUH = 4, SABAR = 70, BANTU = 120000;             // half of the surah; seconds of strolling before he calls; ms before a guide is offered
 export const langkah = () => S.mula && S.mula < 9 && !hasBook() ? S.mula : 0;
-export const tidur = () => !!langkah();                    // Ara sleeps until the player finds the notes
+export const tidur = () => !!langkah() && S.min < 5 * 60;  // Ara sleeps in, until 11:00 at the latest
 const ke = n => { S.mula = n; save(); };
 let jam = 0, detik = 0, sejak5 = 0, tahu = false;
 /** the first screen of a new game: the field, a short greeting, a gift chest in sight */
@@ -46,6 +46,6 @@ export function tujuanMula() { const n = langkah(); if (!n) return undefined; if
   if (!sejak5) sejak5 = performance.now(); return { p: 'mushola', spot: 'rak', buku: 1, sendiri: performance.now() - sejak5 < BANTU }; }
 /** the player's own line while nothing else is said */
 export function pesan() { const n = langkah(); if (!n || n === 3) return ''; const di = W.place && W.place.name;
-  if (n === 1) return S.chest ? 'Ada peti hadiah di depan rumah! Geser atau ketuk untuk berjalan.' : di === 'kamar' ? 'Ssst… Ara masih tidur.' : 'Kebunku sendiri! Jalan-jalan dulu, ah.';
+  if (n === 1) return S.chest ? 'Ada peti hadiah di depan rumah! Geser atau ketuk untuk berjalan.' : di === 'kamar' && tidur() ? 'Ssst… Ara masih tidur.' : 'Kebunku sendiri! Jalan-jalan dulu, ah.';
   if (n === 2) return 'Pak Umar memanggilku.'; if (n === 4) return 'Padinya butuh air. Pak Umar menungguku.';
   return di === 'mushola' ? 'Gelap sekali di sini. Ada sesuatu di rak itu…' : di === 'desa' ? 'Ini Desa. Di mana musholanya, ya?' : 'Mushola itu ada di Desa. Lewat mana, ya?'; }

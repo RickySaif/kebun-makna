@@ -82,7 +82,7 @@ const JANJI = [
   { w: 'kamu', m: 'biasa', t: 'Ini Buku Makna. Tulisan Ayah dan Ibu…', gerak: [{ s: 'kamu', ke: [-1.2, -2.2], dgn: 'buku', a: 'seru' }], sorot: 'kamu' },
   { t: 'Di halaman pertamanya tertulis: "InsyaAllah Mushola ini, dan anak-anak kami {n} & Ara, jadi amal jariyah kami. Amin..."', sorot: 'kamu', dekat: 1.4 },
   { w: 'kamu', m: 'sedih', t: 'Ayah… Ibu…', tears: 1, sorot: 'kamu', dekat: 1.5 },
-  { pindah: 'mushola', pemain: { adik: [-1.6, -.9] }, aku: [-1.2, -2.2], w: 'adik', m: 'biasa', t: 'Kak {n}? Aku bangun, Kakak tidak ada. Kata Pak Umar, Kakak ke sini.', gerak: [{ s: 'kamu', dgn: 'buku' }, { s: 'adik', dari: [-2.4, 1] }], sorot: 'adik' },
+  { pindah: 'mushola', pemain: { adik: [-1.6, -.9] }, aku: [-1.2, -2.2], w: 'adik', m: 'biasa', t: 'Kak {n}? Dari tadi aku mencari Kakak. Kata Pak Umar, Kakak ke sini.', gerak: [{ s: 'kamu', dgn: 'buku' }, { s: 'adik', dari: [-2.4, 1] }], sorot: 'adik' },
   { w: 'adik', m: 'sedih', t: 'Kakak menangis? Kenapa, Kak?', gerak: [{ s: 'adik', a: 'tanya' }], dekat: 1.35 },
   { w: 'kamu', m: 'sedih', t: 'Kakak teringat Ayah, Dik. Sore itu, sebelum kita berangkat ke pesantren…', tears: 1, dekat: 1.4 },
   // the memory: the talk of father and child (Ricky's words, 2026-12-30); the portrait at home (potret above) comes back to it

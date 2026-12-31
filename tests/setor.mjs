@@ -19,7 +19,7 @@ assert((await p.$$('.panel .box')).length === 3 && !await p.$('.setoritem'), 'of
 const atur = () => G(async () => { (await import('./js/ui.js')).closePanel(); (await import('./js/farm.js')).parentView(); document.querySelector('[data-t="atur"]').click(); });
 await atur(); await p.waitForSelector('.setorbox'); await p.locator('.setorbox').scrollIntoViewIfNeeded(); await shot('atur');
 await p.click('#setor'); await p.waitForSelector('.cbox'); await shot('izin'); assert(!await G(async () => !!(await import('./js/state.js')).S.setor), 'ticking alone does not turn it on'); await p.click('.cbox [data-a=n]'); assert(!await p.isChecked('#setor'), 'Jangan dulu: stays off');
-await p.click('#setor'); await p.click('.cbox [data-a=y]'); assert(await p.isChecked('#setor') && await G(async () => (await import('./js/state.js')).S.setor === 1), 'the parent agrees: on');
+await p.click('#setor'); await p.click('.cbox [data-a=y]'); assert(await p.isChecked('#setor') && await G(async () => (await import('./js/state.js')).S.setor === 2), 'the parent agrees: on');
 await G(async () => { (await import('./js/ui.js')).closePanel(); (await import('./js/farm.js')).well(); }); assert((await p.$$('.setoritem')).length === 3, 'one entry for every learned surah'); await shot('sumur');
 // 3. a reading
 await p.locator('.setoritem').nth(2).click(); await p.waitForSelector('.setor .w'); const marks = () => G(() => [...document.querySelectorAll('.setor .w')].map(e => e.classList.contains('ok') ? 'g' : e.classList.contains('skip') ? 'y' : '-').join('')), send = t => G(x => window.send(x), t);

@@ -283,3 +283,11 @@ body.has-tabs{padding-bottom:calc(var(--tabs) + env(safe-area-inset-bottom,0px))
 .proyek{position:relative}.proyek h3{margin:2px 0 8px;font-size:20px;line-height:1.25}.proyek p{margin:0 0 10px}
 .proyek .stempel{position:absolute;right:14px;top:12px;transform:rotate(8deg);border:3px solid #2E8B45;color:#2E8B45;border-radius:8px;padding:1px 10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .proyek:has(.stempel) h3{padding-right:96px}
+
+/* the reader's own voice while reading, then 0–100% while it is checked (js/recite.js) */
+.practice .bacabar{position:relative;width:auto;height:8px;margin-top:8px;background:#E8DDBF;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.practice.recording .bacabar,.practice.thinking .bacabar{height:28px;border-width:3px}
+.practice.recording #lvl{transition:width .08s linear}
+.practice .persen{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--ink)}
+.practice .suaramu{display:none;margin:10px 0 0;font-weight:700}
+.practice.recording .suaramu{display:block}

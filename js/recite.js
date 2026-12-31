@@ -1,6 +1,6 @@
 // recite.js — on-device recitation recognition (Whisper, transformers.js) and the reading-practice pages in each lesson.
 // Model: tarteel-ai whisper-base-ar-quran (ONNX). Profiles and session options come from tes-whisper.html.
-import { $, esc, root, fitSoon } from './ui.js';
+import { $, esc, root, fitSoon, confirmBox } from './ui.js';
 import { S, save, isHafal } from './state.js';
 import { sfx, play, stopAudio } from './audio.js';
 import { AA, AW, USTAZ, partsOf } from './data.js';
@@ -10,6 +10,8 @@ import { check, checkWord, weight } from './match.js';
 import { RECITE, TRANSFORMERS_ESM, FLAGS } from './config.js';
 import { logActivity } from './api.js';
 import { hooks } from './hooks.js';
+import { pelacak, Pengenal } from './lacak.js';
+import { t as L10 } from './i18n.js';
 
 // One model for everyone. The model files come from RECITE (config.js).
 //
@@ -258,7 +260,7 @@ export async function record(ui = {}) {
     // noise floor: follows the quietest recent level (rises slowly, falls at once)
     floor = floor === null ? rms : Math.min(rms, floor * 1.02 + 1e-5);
     const thr = Math.max(0.0015, floor * 3);
-    ui.onLevel && ui.onLevel(Math.min(1, rms / (thr * 4)));
+    ui.onLevel && ui.onLevel(Math.max(0, Math.min(1, (20 * Math.log10(rms + 1e-6) + 58) / 46))); // loudness as the ear hears it: a whisper is a little, a normal voice about two thirds
     if (rms > thr) { loudRun++; if (loudRun >= 2) { heard = true; lastLoud = now; } } else loudRun = 0;
     if ((heard && now - lastLoud > silenceMs) || now - t0 > maxMs || (!heard && now - t0 > 8000)) stop();
   };
@@ -285,18 +287,19 @@ const speedScale = () => Math.min(8, Math.max(.2, parseFloat(lsGet(SPEED_KEY)) |
 export const estimateCheckMs = dur => (BASE_MS + PER_SEC_MS * Math.min(dur, 60)) * speedScale() + (isReady() ? 0 : (model.ms || 8000));
 /** Call with the measured time of a check that started with the model ready. */
 export function learnCheckSpeed(dur, ms) { const s = ms / (BASE_MS + PER_SEC_MS * Math.min(dur, 60)); lsSet(SPEED_KEY, String(Math.min(8, Math.max(.2, speedScale() * .5 + s * .5)))); }
-/** Fill `bar` (inner element) over the estimated time and write the seconds left in `label`. Returns a function that stops it. */
+/** Fill `bar` (inner element) from 0% to 99% over the estimated time and write the seconds left in `label`. Returns stop(done): with done the bar
+ *  first runs to 100% and stays there for a moment (await it). */
 export function checkProgress(bar, label, estMs) {
-  const t0 = performance.now(), box = bar.parentElement; let last = -1;
-  box.style.height = '14px'; bar.style.background = '#F4B400'; bar.style.transition = 'width .25s linear';
+  const t0 = performance.now(), box = bar.parentElement, pct = $('<b class="persen">0%</b>'); let last = -1; box.append(pct); bar.style.width = '0';
+  bar.style.background = '#F4B400'; bar.style.transition = 'width .25s linear';
   const tick = () => {
     const e = performance.now() - t0, p = e < estMs ? .9 * e / estMs : .9 + .09 * (1 - Math.exp(-(e - estMs) / estMs));
-    bar.style.width = Math.round(p * 100) + '%';
+    bar.style.width = pct.textContent = Math.round(p * 100) + '%';
     const left = Math.max(0, Math.ceil((estMs - e) / 1000));
     if (left !== last) { last = left; label.textContent = left > 0 ? `Pak Ustaz mendengarkan rekamanmu… kira-kira ${left} detik lagi` : 'Sebentar lagi selesai…'; }
   };
   tick(); const id = setInterval(tick, 250);
-  return () => { clearInterval(id); bar.style.transition = ''; bar.style.width = '0'; bar.style.background = '#7CD35E'; box.style.height = '8px'; };
+  return async done => { clearInterval(id); if (done) { bar.style.width = pct.textContent = '100%'; await new Promise(r => setTimeout(r, 450)); } pct.remove(); bar.style.transition = ''; bar.style.width = '0'; bar.style.background = '#7CD35E'; };
 }
 
 export async function transcribe(pcm) {
@@ -353,6 +356,14 @@ function showHeard(el, res) {
  * peek → onPeek(i)), below (an element under the text), list (the ayat these words come from, for kind 'surat'),
  * onResult({acc, pass, unsure})}.
  */
+/* ---- live green (Ricky, 2027-01-01) ----
+   S.setor = 2: a parent agreed that the phone's own recognizer listens too (1 = agreed for Setor Hafalan only, before this). Asked once,
+   at the first reading; always changeable in Pengaturan (js/setor.js). Without it the reading works as before, on the device only. */
+const hijauAktif = () => S.setor === 2 && !!Pengenal();
+const perluTanya = () => !!Pengenal() && S.setor !== 2 && !S.tanyaHijau;
+function tanyaHijau(lanjut) { const jawab = ya => { S.tanyaHijau = 1; if (ya) S.setor = 2; save(); lanjut(); };
+  confirmBox({ title: L10('Kata jadi hijau saat dibaca?'), lines: [esc(L10('Panggil ayah atau ibu dulu, ya.')), esc(L10('Untuk orang tua: suara anak bisa dikirim ke Apple atau Google untuk dikenali. Kebun Makna tidak menyimpannya. Tanpa ini, bacaan tetap bisa diperiksa di HP ini.'))],
+    ok: L10('Saya orang tua, nyalakan'), cancel: L10('Jangan dulu'), onOk: () => jawab(true), onCancel: () => jawab(false) }); }
 export function practice({ body, s, a, items, kind, next, ayat, opt = {} }) {
   let idx = 0, unsub = () => {};
   const done = () => { unsub(); stopAudio(); next(); };
@@ -368,7 +379,7 @@ export function practice({ body, s, a, items, kind, next, ayat, opt = {} }) {
       <div class="acc" style="text-align:center;font-weight:700;font-size:20px;min-height:28px;margin-top:6px"></div>
       <div class="fb" aria-live="polite"></div>
       <div class="row" style="margin-top:10px"><button class="btn blue" id="hear"${opt.hear === false ? ' hidden style="display:none"' : ''}>▶ Dengar</button><button class="btn green" id="mic" style="flex:1">🎙️ Baca</button></div>
-      <div class="minibar" style="margin-top:8px;height:8px;background:#E8DDBF;border:2px solid var(--ink);border-radius:4px;overflow:hidden"><div id="lvl" style="height:100%;width:0;background:#7CD35E"></div></div>
+      <p class="suaramu">🎙️ Suaramu</p><div class="minibar bacabar"><div id="lvl" style="height:100%;width:0;background:#7CD35E"></div></div>
       <button class="btn block" id="next" style="margin-top:14px">${isLast && opt.nextLabel ? esc(opt.nextLabel) : isLast ? 'Lanjut ▸' : (kind === 'kata' ? 'Kata berikutnya ▸' : kind === 'surat' ? 'Ayat berikutnya ▸' : 'Bagian berikutnya ▸')}</button></div>`);
     // v4 (Ricky): while listening only "Selesai" works; while checking, every button is off and Pak Ustaz thinks.
     const think = $(`<div class="ustaz-think" hidden aria-live="polite"><img class="portrait" alt="Pak Ustaz" src="${portrait(USTAZ.look)}">
@@ -405,6 +416,8 @@ export function practice({ body, s, a, items, kind, next, ayat, opt = {} }) {
       const end = kind === 'surat' && ends.has(i) ? [document.createTextNode(' '), $(`<i class="aend">${String(ends.get(i)).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])}</i>`)] : [];
       return (i ? [document.createTextNode(' '), sp] : [sp]).concat(end);
     })); };
+    /** live: the words heard so far, also the hidden ones */
+    const hijaukan = st => box.querySelectorAll('span[role=button]').forEach((sp, i) => { if (st[i] !== 'ok' || sp.dataset.hijau) return; sp.dataset.hijau = 1; sp.textContent = words[i].ar; sp.classList.remove('mask'); sp.style.background = COL.ok; sp.style.borderRadius = '4px'; sp.style.padding = '0 3px'; });
     paint(null);
     // (the word pointer was removed: Ricky, "tanda per kata bikin anak bingung")
     const hear = async () => { stopAudio(); if (kind === 'surat') { for (const x of list) { if (!v.isConnected) return; await play(AA(x.a)); } return; } if (whole) return play(AA(cur.a)); for (const w of words) { if (!v.isConnected) return; await play(AW(w.a)); } };
@@ -424,32 +437,38 @@ export function practice({ body, s, a, items, kind, next, ayat, opt = {} }) {
     ensureModel();
     mic.onclick = async () => {
       if (busy) { stopFn && stopFn(); return; }
+      if (kind !== 'kata' && perluTanya()) return tanyaHijau(() => mic.onclick());
       primeMic(); // iOS: the audio engine must start inside this tap
       stopAudio(); busy = true; stopFn = null;
       mic.textContent = '⏹️ Selesai membaca'; fb.className = 'fb'; fb.textContent = ''; accEl.textContent = ''; heardEl.hidden = true; heardEl.replaceChildren();
       lock('listen');
+      // every word turns green while it is heard (js/lacak.js, only when a parent agreed). The reading itself is still judged from the recording
+      const T = kind !== 'kata' && hijauAktif() ? pelacak(words.map(w => w.ar), { berubah: () => { if (v.isConnected && busy) hijaukan(T.st); } }) : null; if (T) { paint(null); T.mulai(); }
+      const langsung = () => T ? T.st.filter(x => x === 'ok').length / words.length : 0;
       const restore = () => { busy = false; stopFn = null; mic.textContent = '🎙️ Baca lagi'; mic.disabled = false; lock(null); };
       let rec;
       try { rec = await record({ onLevel: x => { lvl.style.width = Math.round(x * 100) + '%'; }, stopper: f => stopFn = f, // Ricky: record everything, don't stop at a pause; the child taps Selesai (a long silence still ends it)
         ...(kind === 'surat' ? { maxMs: RECITE.surahMaxMs, silenceMs: RECITE.surahSilenceMs } : { maxMs: RECITE.ayahMaxMs, silenceMs: RECITE.ayahSilenceMs }) }); }
       catch (e) {
-        restore();
+        T && T.henti(); restore();
         fb.className = 'fb bad'; fb.textContent = e && e.name === 'NotAllowedError' ? 'Mikrofon belum diizinkan. Di iPhone: Pengaturan › Safari › Mikrofon › Izinkan. Kamu tetap bisa lanjut.'
           : e && (e.name === 'NoAudio' || e.name === 'Timeout') ? e.message : 'Mikrofon tidak bisa dipakai: ' + (e.message || e);
         return;
       }
-      lvl.style.width = '0';
+      T && T.henti(); lvl.style.width = '0';
       if (!v.isConnected) return;
-      if (!rec.heard && voicedSeconds(rec.pcm) < (kind === 'kata' ? 0.25 : 0.5)) { restore(); fb.className = 'fb bad'; fb.textContent = 'Tidak ada suara yang terdengar. Dekatkan HP ke mulut dan coba lagi.'; return; }
+      if (langsung() < PASS && !rec.heard && voicedSeconds(rec.pcm) < (kind === 'kata' ? 0.25 : 0.5)) { restore(); fb.className = 'fb bad'; fb.textContent = 'Tidak ada suara yang terdengar. Dekatkan HP ke mulut dan coba lagi.'; return; }
       mic.disabled = true; mic.textContent = '⏳ Memeriksa…'; fb.textContent = ''; lock('think');
       const t0 = performance.now(), wasReady = isReady(); let text = '';
       const stopBar = checkProgress(lvl, fb, estimateCheckMs(rec.dur));
       try { text = await Promise.race([transcribe(rec.pcm), new Promise((_, no) => setTimeout(() => no(new Error('terlalu lama, coba lagi')), 45000))]); }
-      catch (e) { stopBar(); restore(); fb.className = 'fb bad'; fb.textContent = 'Gagal memeriksa: ' + String(e.message || e).slice(0, 120); return; }
-      stopBar();
+      catch (e) { if (langsung() < PASS) { stopBar(); restore(); fb.className = 'fb bad'; fb.textContent = 'Gagal memeriksa: ' + String(e.message || e).slice(0, 120); return; } }
+      await stopBar(true);
       if (!v.isConnected) return;
       const ms = Math.round(performance.now() - t0); if (wasReady) learnCheckSpeed(rec.dur, ms);
-      const r = words.length === 1 ? checkWord(words[0].ar, text) : check(words.map(w => w.ar), text), pct = Math.round(r.acc * 100);
+      let r = words.length === 1 ? checkWord(words[0].ar, text) : check(words.map(w => w.ar), text);
+      if (langsung() > r.acc) r = { ...r, acc: langsung(), res: words.map((w, i) => ({ i, word: w.ar, heard: '', st: T.st[i] === 'ok' ? 'ok' : 'miss', hard: weight(w.ar) })) }; // what turned green stays green
+      const pct = Math.round(r.acc * 100);
       tries++; restore(); v.dataset.heard = text; // what the model heard (tests and debugging)
       // A very short word read on its own (مَا, مِنْ, هُوَ …) is often not heard at all by the model, even from Alafasy.
       // Don't show a false 0%: say it can't be scored here; it is scored inside the parts and the whole ayah.

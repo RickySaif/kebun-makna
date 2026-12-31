@@ -5,7 +5,7 @@
 //   Magrib: nobody leaves. The grown-ups sit in a circle and talk, funny and sometimes wise, until Isya; then all walk out together.
 // Men stand in front, women behind a screen (props sekat, sajadah) that is only there in the prayer scenes. The prayer is shown
 // short (a two-second glimpse, no text of what is read). No ayah or hadith is quoted here; the talks are listed in docs/CONTENT_REVIEW.md.
-import { S, save, hasBook, fill } from './state.js';
+import { S, save, fill } from './state.js';
 import { t as L10 } from './i18n.js';
 import { blok } from './adegan.js';
 import { who } from './cerita.js';
@@ -42,7 +42,7 @@ async function azan(nama, atas = '') { const f = document.createElement('div'); 
 
 const POSE = ['sedekap', 'sujud', 'duduk'];
 /** make the pictures before they are needed: called shortly before a prayer */
-export function siapkan() { if (!hasBook()) return; W.siapkan(['mushola'], () => ['sekat', 'sajadah'], true); siapkanPose(['kamu', ...hadir()].flatMap(k => POSE.map(f => [lookDari(k), KIBLAT, f]))); }
+export function siapkan() { W.siapkan(['mushola'], () => ['sekat', 'sajadah'], true); siapkanPose(['kamu', ...hadir()].flatMap(k => POSE.map(f => [lookDari(k), KIBLAT, f]))); }
 
 /** everybody in the rows, one short prayer */
 async function salat(nama, atas) {

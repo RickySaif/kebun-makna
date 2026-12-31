@@ -18,6 +18,9 @@ Then Ara asks about Al-Fatihah and the lesson goes on at ayah 5. The first seed 
 - Pak Umar is younger in the memories (`UMAR_DULU`, sculpture `kakekmuda`): black hair going grey, a shorter beard, fewer lines.
 - Cocokkan arti uses the ayah's own words; only an ayah of one or two words borrows, up to three (`poolFor`).
 - Lesson order (Ricky, 2027-01-01): listen, words, **put in order, then match the meanings**. "Soleh" is now "saleh" everywhere.
+- **Reading aloud (Ricky, 2027-01-01):** words turn green while they are heard, in lessons and watering too (`hijaukan` in `js/recite.js`; `S.setor` 2 = a parent agreed, asked once before the first reading, `S.tanyaHijau`). A big bar shows the child's voice; after "Selesai membaca" a bar runs from 0% to 100%. The reading is still judged on the device; words that turned green are never taken back. **Not tested on an iPhone: the phone's recognizer and our recording use the microphone at the same time there.** `tests/hijau.mjs`.
+- عليهم in Al-Fatihah 7 (twice) is now "kepada mereka" (the ustaz).
+- Zuhur and Asar also on the first day before the Buku Makna is found (Ricky); Magrib with its talks still waits for the book. Ara gets up by 11:00.
 - Fixed on the way: the farm stayed night-dark after a story that ended at night.
 - Tests: `opening` (rewritten), `bima-intro` (tapping around, reload at every step, a night before the book), `whole-path` plays it all; the others use `lewatiMula()` in `tests/lib.mjs`.
 

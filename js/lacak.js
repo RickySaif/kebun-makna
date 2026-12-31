@@ -1,7 +1,7 @@
 // lacak.js — follow a reading word by word while it is spoken (Setor Hafalan, js/setor.js, and the test page tes-langsung.html).
 // Two parts: lacak() lays what was heard over the words of the surah (pure, no DOM), and dengarkan() runs the phone's or browser's
 // own speech recognizer (Web Speech API). That recognizer may send the voice to Apple or Google, so it only runs where the player's
-// parent agreed; the readings that count (watering, lessons) keep using the recognizer on the device (js/recite.js).
+// parent agreed. The readings that count (watering, lessons) show the green with it too, and are judged on the device (js/recite.js).
 // It tells whether a word was read, in order. It cannot judge letters or tajwid (alike letters count as the same, js/match.js).
 import { compare, letters, weight } from './match.js';
 

@@ -37,8 +37,8 @@ export function tickClock(dt){
   if(S.min>=DAY_END){ save(); dialog(KAKEK,['Sudah jam 9 malam. Waktunya tidur! Tanaman yang sudah disiram akan tumbuh besok pagi.'],[['Tidur 💤',sleep,'green']]); }
 }
 /** the hour of a prayer passes: remember it (also through a reload) and go as soon as the player is free (js/salat.js) */
-function azan(a,b){ if(visiting||!hasBook()||salat.sedangSalat()) return; for(const n in salat.WAKTU){ const w=salat.WAKTU[n]; if(a<w-14&&b>=w-14) salat.siapkan(); if(a<w&&b>=w) S.azan={d:S.day,n}; } }
-function azanKini(){ const z=S.azan; if(!z||!z.n) return; if(z.d!==S.day){ delete S.azan; return; } if(paused()||dlgBusy||stageCast||visiting||salat.sedangSalat()||pouring||!hasBook()||S.min>=DAY_END) return; held.clear(); lepasTuas(); guiding=false; me.path=[]; me.onArrive=null; me.lari=false; S.at={s:here(),x:me.x,z:me.z}; walkers=[]; salat.mulai(z.n); }
+function azan(a,b){ if(visiting||salat.sedangSalat()) return; for(const n in salat.WAKTU){ if(n==='magrib'&&!hasBook()) continue; /* the evening talks wait for the Buku Makna; Zuhur and Asar are there from the first day (Ricky) */ const w=salat.WAKTU[n]; if(a<w-14&&b>=w-14) salat.siapkan(); if(a<w&&b>=w) S.azan={d:S.day,n}; } }
+function azanKini(){ const z=S.azan; if(!z||!z.n) return; if(z.d!==S.day){ delete S.azan; return; } if(paused()||dlgBusy||stageCast||visiting||salat.sedangSalat()||pouring||S.min>=DAY_END) return; held.clear(); lepasTuas(); guiding=false; me.path=[]; me.onArrive=null; me.lari=false; S.at={s:here(),x:me.x,z:me.z}; walkers=[]; salat.mulai(z.n); }
 /** who comes to the prayers: one more with every lamp (js/jadwal.js), and only people who live here already */
 export const ikutSalat=k=>{ if(JAMAAH.indexOf(k)<0||JAMAAH.indexOf(k)>lampCount()) return false; const no=JADWAL[k].no; return !no||villagers().some(v=>v.no===no&&!v.away); };
 /** the people on the stage now */

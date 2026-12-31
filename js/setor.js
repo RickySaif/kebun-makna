@@ -1,5 +1,5 @@
 // setor.js — Setor Hafalan (Ricky, 2026-12-30): read a learned surah aloud and see every word turn green while it is heard (js/lacak.js).
-// Off until a parent turns it on in Pengaturan (S.setor), because the phone's own speech recognizer may send the voice to Apple or
+// Off until a parent turns it on in Pengaturan or at the first reading (S.setor, js/recite.js), because the phone's own speech recognizer may send the voice to Apple or
 // Google. Practice only: it gives no stars, coins or "Siap". It shows whether every word was read in order, not letters or tajwid.
 import { $, esc, panel, confirmBox } from './ui.js';
 import { S, save } from './state.js';
@@ -17,14 +17,14 @@ export function setorBox() {
   if (!setorAda()) return null;
   const b = $(`<div class="box setorbox"><h3>Setor Hafalan</h3>
     <label class="toggle"><input type="checkbox" id="setor" ${S.setor ? 'checked' : ''}> <span>Kata jadi hijau saat dibaca</span></label>
-    <p class="small" style="margin:6px 0 0">Di Sumur Murajaah, anak membaca surat yang sudah dipelajari, dan setiap kata yang terdengar menjadi hijau. Yang dicek hanya kata dan urutannya, bukan huruf atau tajwid.</p>
+    <p class="small" style="margin:6px 0 0">Saat anak membaca, setiap kata yang terdengar menjadi hijau: di latihan baca, saat menyiram, dan di Setor Hafalan (Sumur Murajaah). Yang dicek hanya kata dan urutannya, bukan huruf atau tajwid.</p>
     <p class="small" style="margin:6px 0 0"><b>Untuk orang tua:</b> fitur ini memakai pengenal suara bawaan HP dan perlu internet. Suara anak bisa dikirim ke Apple atau Google untuk dikenali. Kebun Makna tidak merekam dan tidak menyimpannya.</p></div>`);
   const c = b.querySelector('input');
   c.onchange = () => {
     if (!c.checked) { S.setor = 0; save(); return; }
     c.checked = false;
-    confirmBox({ title: L10('Nyalakan Setor Hafalan?'), lines: [esc(L10('Suara anak bisa dikirim ke Apple atau Google untuk dikenali. Latihan baca yang biasa tetap berjalan di HP ini saja.')), esc(L10('Hanya orang tua atau wali yang boleh menyetujui ini.'))],
-      ok: L10('Saya orang tua, nyalakan'), cancel: L10('Jangan dulu'), onOk: () => { S.setor = 1; save(); c.checked = true; } });
+    confirmBox({ title: L10('Nyalakan Setor Hafalan?'), lines: [esc(L10('Suara anak bisa dikirim ke Apple atau Google untuk dikenali, juga saat latihan baca dan menyiram.')), esc(L10('Hanya orang tua atau wali yang boleh menyetujui ini.'))],
+      ok: L10('Saya orang tua, nyalakan'), cancel: L10('Jangan dulu'), onOk: () => { S.setor = 2; S.tanyaHijau = 1; save(); c.checked = true; } });
   };
   return b;
 }

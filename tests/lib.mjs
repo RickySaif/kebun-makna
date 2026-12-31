@@ -26,7 +26,7 @@ export async function launch() { browser = browser || await chromium.launch({ ch
 export async function close() { if (browser) await browser.close(); browser = null; setTimeout(() => process.exit(process.exitCode || 0), 200); }
 /** Past the first morning (js/mula.js; tests/opening.mjs plays it): on the farm, the Buku Makna not found yet, "Jalan ke sana" on screen. */
 export async function lewatiMula(page) { await page.waitForFunction(() => /Selamat pagi/.test((document.querySelector('#dlg .txt') || {}).textContent || '') || /Good morning/.test((document.querySelector('#dlg .txt') || {}).textContent || ''), null, { timeout: 60000 }); await page.waitForTimeout(600);
-  await page.evaluate(async () => { const [{ S, save }, f] = await Promise.all([import('./js/state.js'), import('./js/farm.js')]); delete S.mula; S.chest = false; save(); f.farm(); }); await page.waitForSelector('#antar', { timeout: 20000 }); await page.waitForTimeout(600); }
+  await page.evaluate(async () => { const [{ S, save }, f] = await Promise.all([import('./js/state.js'), import('./js/farm.js')]); delete S.mula; S.tanyaHijau = 1; S.chest = false; save(); f.farm(); }); await page.waitForSelector('#antar', { timeout: 20000 }); await page.waitForTimeout(600); }
 /** The opening after Pak Umar's "Siap!": walk to the mushola with the guide button, find the Buku Makna, come home. */
 export async function findBook(page, there) {
   if (!there) await page.click('#antar'); await page.waitForSelector('#dlg.narr', { timeout: 30000 });
