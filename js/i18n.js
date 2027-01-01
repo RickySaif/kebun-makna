@@ -11,14 +11,24 @@ export const LANGS = {
   en: { label: 'English', short: 'EN', app: 'Garden of Meaning', beta: true },
 };
 const LS = 'hikma-lang';
-// Indonesian everywhere unless the player picks another language with the ID | EN switch (Ricky, 2026-12-08).
+// First visit: Indonesian in Indonesia, English in any other country (Ricky, 2027-01-01). The ID | EN switch always wins (LS).
+// The guess is made once per device and kept (AUTO). Devices that played before this stay Indonesian; so does an unknown country.
+const AUTO = 'hikma-lang-auto', ls = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+// Cloudflare says from which country a request comes. Both servers are used by the game anyway; only the country code is read.
+const NEGARA = ['https://vnzmvmlvicyggylgukaz.supabase.co/cdn-cgi/trace', 'https://cdn.jsdelivr.net/cdn-cgi/trace'];
+async function negara() { for (const u of NEGARA) { const c = new AbortController(), id = setTimeout(() => c.abort(), 1500);
+  try { const m = /^loc=([A-Z]{2})$/m.exec(await (await fetch(u, { signal: c.signal, cache: 'no-store', credentials: 'omit' })).text()); if (m && m[1] !== 'XX') return m[1]; } catch (e) {} finally { clearTimeout(id); } } return ''; }
+async function tebak() {
+  if (LANGS[ls(LS)] || LANGS[ls(AUTO)] || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  const lama = ls('kebun-makna-v3') || ls('kebun-makna-auth'), n = lama ? 'ID' : await negara(); if (!n) return; // no answer: Indonesian now, asked again next time
+  const v = n === 'ID' ? 'id' : 'en'; try { localStorage.setItem(AUTO, v); } catch (e) {} current = v; }
 export const PLATFORM_HOSTS = ['hikma.web.app', 'hikma.firebaseapp.com', 'hikma-c04f7.web.app', 'hikma-c04f7.firebaseapp.com'];
 /** The Hikma addresses, including Firebase preview channels (hikma--<channel>-<hash>.web.app). */
 export const isPlatformHost = (h = location.hostname) => PLATFORM_HOSTS.includes(h) || /^hikma(-c04f7)?--[a-z0-9-]+\.web\.app$/.test(h);
 let current = null;
 export function lang() {
   if (current) return current;
-  let v = null; try { v = localStorage.getItem(LS); } catch (e) {}
+  let v = ls(LS); if (!LANGS[v]) v = ls(AUTO);
   if (!LANGS[v]) v = 'id';
   return (current = v);
 }
@@ -124,6 +134,7 @@ export function quranText(id) {
 
 /** Load the player's language before the first screen. Indonesian: nothing to do. */
 export async function loadLang() {
+  await tebak();
   const L = lang();
   document.documentElement.lang = L;
   if (L === 'id') return;

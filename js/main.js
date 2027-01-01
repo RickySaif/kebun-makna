@@ -73,7 +73,7 @@ window.addEventListener('km-name', async () => {
 // Language (Bahasa / English): one switch for every Hikma game on this device
 function langBox() {
   const b = $(`<div class="box" translate="no"><h3>Bahasa · Language</h3><p class="small" style="margin:0 0 8px">Pilih bahasa permainan. Choose the game's language.</p><div class="lsw"></div><p class="small qsrc" style="margin:8px 0 0"></p></div>`);
-  b.querySelector('.lsw').append(langSwitch('big'));
+  b.querySelector('.lsw').append(langSwitch('big')); b.querySelector('.lsw').addEventListener('click', () => save(), true); // the page reloads in the new language: nothing is lost
   if (lang() !== 'id') b.querySelector('.qsrc').textContent = (LANGS[lang()].beta ? 'Beta. ' : '') + (quranSource() || '');
   if (onPlatform()) { const a = $(`<a class="btn ghost" style="margin-top:10px;display:inline-block"></a>`); a.href = hubUrl(); a.textContent = L10('Semua permainan Hikma'); b.append(a); }
   return b;

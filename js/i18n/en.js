@@ -2763,4 +2763,5 @@ export default {
   "Hari ini sudah banyak yang kamu pelajari, Nak. Besok kita lanjutkan. Sekarang bermainlah dulu, atau tidur di rumah supaya cepat pagi.": "You have learned a lot today. We will go on tomorrow. Go and play now, or sleep at home so that morning comes quickly.",
   "Padinya sudah siap dipanen!": "The rice is ready to harvest!",
   "Kita panen sesudah kamu dan Ara membaca Al-Fatihah sampai selesai, ya.": "We will harvest it once you and Ara have read Al-Fatihah to the end.",
+  "Kode: {0}": "Code: {0}",
 };

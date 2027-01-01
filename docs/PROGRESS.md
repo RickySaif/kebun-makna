@@ -5,6 +5,9 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
+## 2027-01-01: language by country (branch `desa-baru-lanjut`, not live yet)
+- First visit: Indonesian in Indonesia, English elsewhere; the ID | EN switch always wins (`js/i18n.js`, `tests/negara.mjs`, `privasi.html`). Players from before stay in Indonesian until they switch.
+
 ## 2026-12-31 (2): the first morning, play first (live on main since 2027-01-01, approved by Ricky)
 Ricky, after the review with the ustaz: quick joy, story in small pieces, control back often. `js/mula.js` (`S.mula` = the step) replaces the long opening.
 1. Straight onto the field, Pak Umar greets, a gift chest is in sight. Ara sleeps in his bed in the house.
