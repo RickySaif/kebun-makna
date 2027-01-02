@@ -61,4 +61,4 @@ export function adik() { const Q = QUEST[1];
   if (!S.bantu) return jelas();
   dialog(Q, Q.lengkap, [['Ayo! ▸', () => import('./lesson.js').then(l => l.lessonStart(1)), 'green'], ['Nanti dulu', idleDialog, 'ghost']]); }
 const ayatLima = () => { const pulang = () => { closePanel(); farm(); }; import('./lesson.js').then(l => l.lesson(1, 4, false, { sub: 'Membantu Adik', back: pulang, after: () => { pulang(); jelas(); } })).catch(() => idleDialog()); };
-const jelas = () => import('./prolog.js').then(m => m.tolong(() => { S.bantu = S.bantu || S.day; S.at = { s: 'kebun' }; save(); farm(); addXP(10); }, farm)).catch(() => idleDialog());
+const jelas = () => import('./prolog.js').then(m => m.tolong(() => { S.bantu = S.bantu || S.day; S.at = { s: 'kebun' }; save(); farm(); addXP(10); })).catch(() => idleDialog());

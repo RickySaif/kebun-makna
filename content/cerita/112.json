@@ -137,8 +137,7 @@
      "rasa": "biasa"
     },
     {
-     "kartu": "muslim:1620",
-     "mulai": "Rasulullah shallallahu 'alaihi wasallam mengajarkan"
+     "kartu": "muslim:1620"
     },
     {
      "kata": "Kalau begitu, aku berharap kepada dokter saja. Besok dokter dari kota datang. Dia pasti bisa menyembuhkan Ibu!",
@@ -195,8 +194,7 @@
      ]
     },
     {
-     "kartu": "muslim:4062",
-     "mulai": "Rasulullah shallallahu 'alaihi wasallam apabila menjenguk"
+     "kartu": "muslim:4062"
     },
     {
      "kata": "Ya Allah, sembuhkanlah Ibu. Hanya Engkau yang bisa menyembuhkannya.",
@@ -438,7 +436,7 @@
     },
     {
      "kartu": "bukhari:6827",
-     "mulai": "Nabi shallallahu 'alaihi wasallam pernah mengutus"
+     "siapa": "dodi"
     },
     {
      "kata": "Aku juga suka! Nanti kubacakan untuk teman-temanku di kota.",

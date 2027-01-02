@@ -2766,4 +2766,10 @@ export default {
   "Istirahat dulu, Nak. Bermainlah sebentar. Atau kamu mau lanjut sekarang?": "Take a break. Go and play for a while. Or would you like to go on now?",
   "Lanjut cerita ▸": "Go on with the story ▸",
   "Main dulu": "Play first",
+  "Rasulullah ﷺ bersabda:": "The Messenger of Allah ﷺ said:",
+  "Allah berfirman:": "Allah says:",
+  "Di hadis diceritakan:": "A hadith tells:",
+  "Rasulullah ﷺ berdoa:": "The Messenger of Allah ﷺ prayed:",
+  "Allah mengajarkan kita berdoa:": "Allah teaches us to pray:",
+  "Di Al-Qur'an, setan nanti berkata:": "In the Qur'an, Satan will say:",
 };

@@ -5,6 +5,9 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
+## 2027-01-02 (3): sources are one short line in the stories (branch `desa-baru-lanjut`, not live yet)
+- Ricky: a whole page for a hadith or an extra ayah is too much for children. In the opening, the village stories and at the family portrait the source is now said in the conversation: a short quote, word for word, with its reference (`js/petik.js`, `tests/petik.mjs`). The full texts stay in the library. Not changed: the feed and Perjalanan Dagang.
+
 ## 2027-01-02 (2): a breather instead of "one piece a day" (branch `desa-baru-lanjut`, not live yet)
 - Ricky: the tasks were done long before the day ended and the child had to sleep. Now the next piece of the first chapter comes by itself after 2 minutes of free play, or the next morning, or at once with "Lanjut cerita ▸" (idle box and Pak Umar). `jeda()`, `selesaiBab()`, `lanjutBab()` in `js/state.js`.
 

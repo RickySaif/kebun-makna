@@ -44,22 +44,20 @@ export function sourceCard(src) {
     ${isQ ? `<div class="ar" lang="ar" dir="rtl"></div>` : ''}
     <p class="idn"></p>
     <div class="small ref"><b></b> · <span class="attr"></span></div>
-    ${!isQ || src.mulai ? `<button class="linkbtn more">Lihat lengkap</button><div class="full" hidden><div class="ar" lang="ar" dir="rtl" style="font-size:20px"></div><p class="small fullid"></p></div>` : ''}
+    ${!isQ ? `<button class="linkbtn more">Lihat lengkap</button><div class="full" hidden><div class="ar" lang="ar" dir="rtl" style="font-size:20px"></div><p class="small fullid"></p></div>` : ''}
   </div>`);
-  /** the quoted part of a long text; the whole of it stays under "Lihat lengkap" */
-  const potong = (t, [a, b] = []) => { const i = a ? t.indexOf(a) : -1, j = i < 0 ? -1 : t.indexOf(b, i); return j < 0 ? t : (i ? '… ' : '') + t.slice(i, j + b.length) + (j + b.length < t.length ? ' …' : ''); }, petik = isQ && src.mulai;
-  if (isQ) c.querySelector('.ar').textContent = petik ? potong(src.arabic, src.ar) : src.arabic;
+  if (isQ) c.querySelector('.ar').textContent = src.arabic;
   // English: an ayah shows Saheeh International (ustaz, 2026-12-08); a hadith its English edition (sources.english,
   // matched to the Lidwa hadith by its Arabic text); anything without English keeps the library's Indonesian with a note
   const qEn = isQ && !isId() ? quranText(src.id) : null, hEn = !isQ && !isId() && src.english ? src : null;
   if (!isId() && !qEn && !hEn) c.querySelector('.ref').insertAdjacentHTML('afterend', `<p class="small srcnote">Indonesian translation from the source library. An English translation of this ${isQ ? 'ayah' : 'hadith'} is not in the game yet.</p>`);
-  c.querySelector('.idn').textContent = (qEn && petik ? potong(qEn, src.en) : qEn) || (hEn ? hEn.english : (isQ ? (petik ? potong(src.indonesian, [src.mulai, src.sampai]) : src.indonesian) : from >= 0 ? '… ' + src.indonesian.slice(from, src.sampai && src.indonesian.indexOf(src.sampai, from) > 0 ? src.indonesian.indexOf(src.sampai, from) + src.sampai.length : undefined) : (m ? `“${m}”` : src.indonesian.slice(0, 700) + (src.indonesian.length > 700 ? '…' : ''))));
+  c.querySelector('.idn').textContent = qEn || (hEn ? hEn.english : (isQ ? src.indonesian : from >= 0 ? '… ' + src.indonesian.slice(from, src.sampai && src.indonesian.indexOf(src.sampai, from) > 0 ? src.indonesian.indexOf(src.sampai, from) + src.sampai.length : undefined) : (m ? `“${m}”` : src.indonesian.slice(0, 700) + (src.indonesian.length > 700 ? '…' : ''))));
   c.querySelector('.ref b').textContent = hEn ? `${hEn.english_ref} · ${src.ref_label} (Lidwa)` : src.ref_label;
   c.querySelector('.attr').textContent = qEn ? 'Saheeh International, via Quran.com' : hEn ? (hEn.english_attribution || '') : src.attribution;
-  if (!isQ || petik) {
+  if (!isQ) {
     const more = isId() ? 'Lihat lengkap' : hEn ? 'Show the Arabic and the full Indonesian' : 'Show in full', less = isId() ? 'Tutup' : 'Close';
     c.querySelector('.more').textContent = more;
-    c.querySelector('.full .ar').textContent = src.arabic; c.querySelector('.fullid').textContent = petik && qEn || src.indonesian;
+    c.querySelector('.full .ar').textContent = src.arabic; c.querySelector('.fullid').textContent = src.indonesian;
     c.querySelector('.more').onclick = e => { const f = c.querySelector('.full'); f.hidden = !f.hidden; e.target.textContent = f.hidden ? more : less; };
   }
   return c;

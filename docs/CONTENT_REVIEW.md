@@ -338,6 +338,50 @@ File: `js/salat.js`. Tidak ada ayat atau hadis yang dikutip. **Mohon ustaz memer
 | uang | "rahma" · "Dulu saya menghitung uang sampai lupa makan." · "Kalau sekarang, Juragan?" · "Sekarang saya makan dulu, baru menghitung." · "Wah, itu kemajuan." · "Masalahnya, habis makan saya mengantuk. Uangnya tidak pernah selesai dihitung." · "Berarti cukup, Juragan. Yang bisa tidur nyenyak itu yang merasa cukup." |
 | meja | "rahma" · "Pak Darto, meja di rumah Bapak panjang sekali. Ujungnya masih di kampung kita, kan?" · "Dulu saya buat panjang supaya tamu kagum, Pak Kades." · "Kalau sekarang?" · "Sekarang supaya semua kebagian tempat duduk. Ternyata makannya jadi lebih enak." · "Kalau begitu, besok saya periksa mejanya. Sekitar jam makan siang." |
 
+## Kutipan pendek di cerita (2027-01-02, mohon ditinjau ustaz)
+Kartu sumber satu halaman diganti satu kalimat di percakapan. Setiap kutipan dipotong persis dari teks di `sources`. **Mohon dicek:** apakah potongan ini masih adil terhadap makna lengkapnya?
+
+| sumber | kutipan |
+|---|---|
+| `bukhari:12` | Tidaklah beriman seseorang dari kalian sehingga dia mencintai untuk saudaranya sebagaimana dia mencintai untuk dirinya sendiri |
+| `bukhari:194` | berwudlu dengan satu mud |
+| `bukhari:2262` | Siapa yang membantu kebutuhan saudaranya maka Allah akan membantu kebutuhannya. |
+| `bukhari:2292` | Ada seorang laki-laki yang sedang berjalan lalu menemuklan potongan duri di jalan lalu diambilnya. Kemudian dia bersyukur kepada Allah maka Allah mengampuninya |
+| `bukhari:2427` | Ya, sambunglah silaturrahim dengan ibumu |
+| `bukhari:3034` | hendaklah dia meminta perlindungan kepada Allah dan menghentikannya |
+| `bukhari:4630` | beliau menyatukan kedua telapak tangannya, lalu meniupnya |
+| `bukhari:5514` | "Wahai Rasulullah, siapakah orang yang paling berhak aku berbakti kepadanya?" beliau menjawab: "Ibumu." |
+| `bukhari:5546` | Aku dan orang yang menanggung anak yatim berada di surga seperti ini. |
+| `bukhari:5649` | orang yang kuat adalah orang yang dapat menahan nafsunya ketika ia marah. |
+| `bukhari:6827` | Beritahukanlah kepadanya bahwa Allah menyukainya. |
+| `bukhari:775` | ya Allah ampunilah aku |
+| `muslim:131` | kesombongan itu menolak kebenaran dan meremehkan manusia. |
+| `muslim:147` | Barangsiapa menipu maka dia bukan dari golongan kami. |
+| `muslim:1620` | Saya memohon kepada Allah bagi kami dan bagi kalian Al 'Afiyah (keselamatan). |
+| `muslim:1741` | Bukanlah kekayaan itu dengan banyaknya harta dunia, akan tetapi kekayaan yang hakiki itu adalah kaya akan jiwa. |
+| `muslim:3084` | Apabila salah seorang manusia meninggal dunia, maka terputuslah segala amalannya kecuali tiga perkara; sedekah jariyah, ilmu yang bermanfa'at baginya dan anak shalih yang selalu mendoakannya. |
+| `muslim:4062` | Wahai Rabb manusia, singkirkanlah penyakit ini dan sembuhkanlah ia |
+| `muslim:4084` | Setiap penyakit ada obatnya. Apabila ditemukan obat yang tepat untuk suatu penyakit, maka akan sembuhlah penyakit itu dengan izin Allah |
+| `muslim:4719` | Sesungguhnya kejujuran itu akan membimbing pada kebaikan. Dan kebaikan itu akan membimbing ke surga. |
+| `muslim:4758` | Apabila kamu memasak kuah sayur, maka perbanyaklah airnya, dan berikanlah sebagiannya kepada tetanggamu. |
+| `muslim:4760` | Janganlah kamu menganggap remeh sedikitpun terhadap kebaikan, walaupun kamu hanya bermanis muka kepada saudaramu |
+| `muslim:4816` | Orang mukmin yang kuat lebih baik dan lebih dicintai oleh Allah Subhanahu wa Ta 'ala daripada orang mukmin yang lemah. |
+| `muslim:598` | Apabila seorang hamba berkata, 'Segala puji bagi Allah Rabb semesta alam.' Maka Allah berkata, 'HambaKu memujiKu.' |
+| `muslim:81` | Sebarkanlah salam di antara kalian. |
+| `quran:14:22` | aku menyeru kamu lalu kamu mematuhi seruanku, oleh sebab itu janganlah kamu mencerca aku, tetapi cercalah dirimu sendiri. |
+| `quran:16:18` | jika kamu menghitung nikmat Allah, niscaya kamu tidak akan mampu menghitungnya. |
+| `quran:17:24` | Wahai Tuhanku! Sayangilah keduanya sebagaimana mereka berdua telah mendidik aku pada waktu kecil. |
+| `quran:28:78` | Dia (Karun) berkata, "Sesungguhnya aku diberi (harta itu), semata-mata karena ilmu yang ada padaku." |
+| `quran:31:18` | janganlah berjalan di bumi dengan angkuh. |
+| `quran:42:11` | Tidak ada sesuatu pun yang serupa dengan Dia. |
+| `quran:49:12` | Jauhilah banyak dari prasangka, sesungguhnya sebagian prasangka itu dosa |
+| `quran:4:32` | Mohonlah kepada Allah sebagian dari karunia-Nya. |
+| `quran:52:21` | orang-orang yang beriman, beserta anak cucu mereka yang mengikuti mereka dalam keimanan, Kami pertemukan mereka dengan anak cucu mereka (di dalam surga) |
+| `quran:5:2` | Dan tolong-menolonglah kamu dalam (mengerjakan) kebajikan dan takwa |
+| `quran:60:8` | Allah tidak melarang kamu berbuat baik dan berlaku adil terhadap orang-orang yang tidak memerangimu dalam urusan agama |
+| `quran:7:12` | (Iblis) menjawab, "Aku lebih baik daripada dia. Engkau ciptakan aku dari api, sedangkan dia Engkau ciptakan dari tanah." |
+| `quran:7:31` | makan dan minumlah, tetapi jangan berlebihan! |
+
 ## Terjemahan Inggris untuk 16 hadis cerita (2027-01-02)
 Sebelumnya kartu ini masih berbahasa Indonesia dalam mode Inggris. Sumber dan caranya sama dengan tabel hadis Inggris di atas: fawazahmed0/hadith-api, dicocokkan lewat teks Arab (kolom "cocok" = bagian teks Arab Lidwa yang sama).
 
