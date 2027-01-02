@@ -5,7 +5,7 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
-## 2027-01-02 (6): the goat by the rice fields, sleep only at 21:00 (branch `desa-baru-lanjut`, not live yet)
+## 2027-01-02 (6): the goat by the rice fields, sleep only at 21:00 (live on main since 2027-01-02, approved by Ricky)
 - The goat errand is in Kampung instead of Mata Air (Ricky: save Mata Air for later).
 - Ricky: "Call for sleep is only at 9 PM." No text or button asks the player to sleep before 21:00 any more; the bed still works when the child goes there. The welcome beside the mushola can happen until Magrib (was 17:00).
 
