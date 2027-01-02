@@ -5,7 +5,7 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
-## 2027-01-01: language by country (branch `desa-baru-lanjut`, not live yet)
+## 2027-01-01: language by country (live on main since 2027-01-02, approved by Ricky)
 - First visit: Indonesian in Indonesia, English elsewhere; the ID | EN switch always wins (`js/i18n.js`, `tests/negara.mjs`, `privasi.html`). Players from before stay in Indonesian until they switch.
 
 ## 2026-12-31 (2): the first morning, play first (live on main since 2027-01-01, approved by Ricky)
