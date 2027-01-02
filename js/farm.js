@@ -110,7 +110,7 @@ const kavFr=i=>{ const [x,z]=lots()[i],[a,b]=W.meta('kampung').kav[i]; return [x
 export const npcAt=()=>{ const e=activeEvent(); return e&&S.arrived&&S.arrived[e]&&!walkers.some(w=>w.e===e)&&!stageCast?e:null; };
 /** What the player should do next: {p: place, at: ground point, who} — drives the '!' marks and Pak Umar's advice. */
 export function goal(){ if(visiting) return null; const awal=mula.tujuanMula(); if(awal!==undefined) return awal; if(!hasBook()) return {p:'mushola',spot:'rak',buku:1}; const tg=misi.tujuan(); if(tg) return tg; const c=cerita.current(()=>{ if(cv&&!dlgBusy&&!paused()) idleDialog(); }); if(c) return c.c?{p:c.c.tempat,spot:c.c.pemain[c.c.temui],c}:null; if(perluKeliling()) return S.min<SORE?{p:'kebun',spot:W.uv(...umarXZ()),tur:1}:null; const e=activeEvent(); return e?{p:'kebun',spot:'tamu',e}:null; }
-const SORE=11*60;                                          // after 17:00 the walk to the neighbours waits for the morning
+const SORE=12*60;                                          // from Magrib on the welcome beside the mushola waits for the morning
 const LINKS={kebun:['desa','lahan','kamar'],kamar:['kebun'],desa:['kebun','kampung','hutan','mushola'],sungai:['kampung','mataair'],mataair:['sungai'],mushola:['desa'],kampung:['desa','sungai','rumahsari',...Object.keys(HOME_NAMES)],rumahsari:['kampung'],...Object.fromEntries(Object.keys(HOME_NAMES).map(n=>[n,['kampung']])),hutan:['desa'],lahan:['kebun','kades'],kades:['lahan']};
 /** the next place on the way from a to b */
 function hop(a,b){ const q=[[a]],seen={[a]:1}; while(q.length){ const p=q.shift(),l=p[p.length-1]; if(l===b) return p[1]; (LINKS[l]||[]).forEach(n=>{ if(!seen[n]){ seen[n]=1; q.push([...p,n]); } }); } return null; }
@@ -456,7 +456,6 @@ window.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||/^(INP
   if(e.key==='Shift'||e.key===' '){ if(visiting||paused()||!here()||e.key===' '&&e.target.matches&&e.target.matches('button:focus-visible,a:focus-visible')) return; e.preventDefault(); if(!e.repeat) aksiTuas(); return; }
   if(!ARROW[kk]||!canSteer()) return; e.preventDefault(); if(held.has(kk)) return; held.add(kk); guiding=false; steered=''; steer(); });
 window.addEventListener('keyup',e=>{ if(!held.delete(tombol(e))) return; steered=''; if(!held.size&&!me.path.length&&!visiting&&canSteer()){ S.at={s:here(),x:me.x,z:me.z}; save(); } }); window.addEventListener('blur',()=>held.clear());
-const goHome=()=>{ if(here()==='kebun') walkTo(ptGoal(...doorXZ()),house); else travel('kebun',null).then(house); };
 export const tileScreen=(u,v,y=0)=>W.toScreen(...W.xz(u,v),y); // tests: where to tap (u right, v towards the viewer)
 
 /* ---------- visits: a friend's farm, read-only (js/visit.js) ---------- */
@@ -521,7 +520,7 @@ export function idleDialog(){
     : petak?(petak.p===here()?`Benih ${QUEST[S.pendingPlant].cropName} siap ditanam. Ketuk petak kosong.`:`Benih ${QUEST[S.pendingPlant].cropName} siap ditanam. Petak kosongnya ada di ${petak.p==='kebun'?'Kebun':'Lahan Baru'}.`)
     : gl&&gl.c&&gl.c.c?gl.c.c.petunjuk
     : gl&&gl.tur?'Warga menunggu di samping mushola. Pak Umar mau mengajak kita ke sana.'
-    : perluKeliling()?'Hari sudah sore. Besok pagi warga berkumpul untuk menyambut kita.'
+    : perluKeliling()?'Hari sudah malam. Besok pagi warga berkumpul untuk menyambut kita.'
     : (!S.pendingPlant&&anyNewSeed())?`Ada benih BARU di Toko Benih: ${SURAHS.filter(isNewSeed).map(n=>QUEST[n].cropName).join(', ')}! Ketuk tokonya.`
     : ready?`${ready} tanaman siap dipanen! Ketuk petaknya.`
     : S.pendingPlant&&!petak?`Semua petak masih terisi. Benih ${QUEST[S.pendingPlant].cropName} bisa ditanam sesudah panen.`
@@ -529,7 +528,7 @@ export function idleDialog(){
     : S.chest?'Ada peti hadiah di depan rumah!'
     : typeof e==='string'?`${BOSS[e].giver.npc} memanggilmu. Ada kejadian besar!`
     : typeof e==='number'?`${QUEST[e].npc} sedang menunggumu. Cari orang dengan tanda seru (!).`
-    : wateredAll?'Semua tanaman sudah disiram. Tidur di rumah supaya besok pagi tumbuh.'
+    : wateredAll?'Semua tanaman sudah disiram. Besok pagi tumbuh!'
     : 'Rawat kebunmu, ulangi ayat di sumur, dan kumpulkan kartu di Buku Kata.');
   d.classList.add('idle'); d.classList.remove('narr');
   d.replaceChildren($(`<div style="display:contents"><img class="portrait" alt="" src="${portrait(null,S.avatar)}"><div class="body"><div class="who">${esc(S.name)}</div><div class="txt">${esc(L10(msg)+away)}</div>${(petak||gl&&!gl.sendiri)&&!visiting?'<div class="row act"><button class="btn green" type="button" id="antar">'+esc(petak?L10('Jalan ke petak kosong ▸'):gl.buku||gl.misi?L10('Jalan ke sana ▸'):L10('Temui {0} ▸',[L10(gl.tur?KAKEK.npc:gl.e?evName(gl.e):cerita.who(gl.c.c.temui).npc)]))+'</button></div>':''}</div></div>`));
@@ -593,7 +592,7 @@ export function plotAction(i){ if(mula.petak(i)) return;
   const p=S.plots[i];
   if(!p){
     if(S.pendingPlant){ const no=S.pendingPlant; S.plots[i]={no,days:(perk(8)&&QUEST[no].days>1)?1:0,watered:false}; S.seeds[no]--; S.pendingPlant=null; save(); sfx.plant(); if(mula.langkah()===3) return mula.tertanam();
-      dialog(KAKEK,[`Benih ${QUEST[no].cropName} sudah tertanam! Butuh ${QUEST[no].days} hari untuk panen.`,(hooks.water&&!isHafal(no)?`Siram setiap hari dengan membaca Surat ${BY[no].name}. Makin hari bantuannya makin sedikit, sampai kamu bisa membacanya sendiri. Tanaman yang disiram tumbuh besok pagi.`:`Siram setiap hari dengan murajaah: jawab arti kata dari ${BY[no].name}. Tanaman yang disiram tumbuh besok pagi. Tidur di rumah untuk lompat ke pagi.`)],[['Siram sekarang',()=>water(i),'blue'],['Nanti',idleDialog,'ghost']]); return; }
+      dialog(KAKEK,[`Benih ${QUEST[no].cropName} sudah tertanam! Butuh ${QUEST[no].days} hari untuk panen.`,(hooks.water&&!isHafal(no)?`Siram setiap hari dengan membaca Surat ${BY[no].name}. Makin hari bantuannya makin sedikit, sampai kamu bisa membacanya sendiri. Tanaman yang disiram tumbuh besok pagi.`:`Siram setiap hari dengan murajaah: jawab arti kata dari ${BY[no].name}. Tanaman yang disiram tumbuh besok pagi.`)],[['Siram sekarang',()=>water(i),'blue'],['Nanti',idleDialog,'ghost']]); return; }
     const owned=SURAHS.filter(n=>S.seeds[n]>0);
     if(owned.length){ dialog(KAKEK,['Petak ini kosong. Mau tanam benih apa?'],owned.map(n=>[`${QUEST[n].cropName} (${S.seeds[n]})`,()=>{S.pendingPlant=n;save();plotAction(i);},'green']).concat([['Batal',idleDialog,'ghost']])); return; }
     dialog(KAKEK,['Petak ini masih kosong. Benih dibeli di Toko Benih dengan Koin Makna.','Koin didapat dengan membantu warga: pelajari arti surat yang menjawab masalah mereka.']); return; }
@@ -604,7 +603,7 @@ export function plotAction(i){ if(mula.petak(i)) return;
   if(st===4){ const sl=S.slv[p.no]||0, gold=sl>=5, jumbo=Math.random()<(sl>=3?0.35:0.2); let coins=jumbo?30:15; if(gold) coins*=2; if(perk(4)) coins+=5; const qty=(jumbo?2:1)+(perk(4)?1:0);
     S.coins+=coins; S.basket[p.no]=(S.basket[p.no]||0)+qty; S.plots[i]=null; save(); sfx.fanfare();
     celebrate(gold?`${Q.cropName} EMAS!`:jumbo?`${Q.cropName} JUMBO!`:`Panen ${Q.cropName}!`,`+${coins} Koin Makna, ${qty} hasil panen${jumbo?' (panen jumbo!)':''}${gold?' (tanaman emas karena kamu Mahir Surat '+BY[p.no].name+')':''}. Beli benih lagi di toko untuk menanam ulang.`,ICON.crop(p.no),()=>{addXP(10);farm();}); return; }
-  if(p.watered){ dialog(KAKEK,[`${Q.cropName} sudah disiram hari ini (${p.days}/${Q.days} hari). Besok pagi tumbuh. Tidur di rumah untuk lompat ke pagi.`],[['Pulang tidur',goHome,'green'],['Oke',idleDialog,'ghost']]); return; }
+  if(p.watered){ dialog(KAKEK,[`${Q.cropName} sudah disiram hari ini (${p.days}/${Q.days} hari). Besok pagi tumbuh.`],[['Oke',idleDialog,'ghost']]); return; }
   dialog(KAKEK,[hooks.water&&!isHafal(p.no)?`${Q.cropName} (${p.days}/${Q.days} hari) belum disiram hari ini. Siram dengan membaca Surat ${BY[p.no].name}?`:`${Q.cropName} (${p.days}/${Q.days} hari) belum disiram hari ini. Siram dengan murajaah ${BY[p.no].name}?`],[['Siram',()=>water(i),'blue'],['Nanti',idleDialog,'ghost']]);
 }
 
@@ -678,7 +677,7 @@ export async function pourPlots(list){
 export function water(i){
   const p=S.plots[i], no=p.no;
   const finish=()=>{ p.watered=true; let extra=0; const more=[]; if(perk(2)) S.plots.forEach((q,k)=>{ if(q&&q!==p&&q.no===no&&!q.watered&&stageOf(q)<4){q.watered=true;extra++;more.push(k);} }); save(); closePanel(); pourPlots([i,...more]).then(()=>{ sfx.grow();
-    celebrate('Tanaman disiram!',`${QUEST[no].cropName} akan tumbuh besok pagi (${p.days}/${QUEST[no].days} hari).${extra?` Penyiram Besar ikut menyiram ${extra} petak lain!`:''} Tidur di rumah untuk lompat ke pagi.`,ICON.crop(no),()=>{closePanel();addReview(no);addXP(repXP('water'+no+'_'+i,10)||2);farm();mula.tersiram();}); }); };
+    celebrate('Tanaman disiram!',`${QUEST[no].cropName} akan tumbuh besok pagi (${p.days}/${QUEST[no].days} hari).${extra?` Penyiram Besar ikut menyiram ${extra} petak lain!`:''}`,ICON.crop(no),()=>{closePanel();addReview(no);addXP(repXP('water'+no+'_'+i,10)||2);farm();mula.tersiram();}); }); };
   if(hooks.water) return hooks.water({i,p,no,finish,quiz:()=>waterQuiz(no,finish)});
   waterQuiz(no,finish);
 }
@@ -754,12 +753,12 @@ export function onboarding(){
 }
 /** Pak Umar rests in front of the house: he says what to do next and explains how things work. */
 function kakekTalk(){ if(mula.langkah()) return mula.bicara(); if(misi.kini()) return misi.umar(); const g=goal(), e=activeEvent();
-  if(perluKeliling()) return g?dialog(KAKEK,[{t:babSatu()?'Bapak dengar obrolan kalian tadi. Betul, kita memang harus saling menolong.':'Adikmu sudah tersenyum lagi. Bapak senang melihatnya.',mood:'senang'},'Warga sudah berkumpul di samping mushola, mau menyambut kalian. Ayo ikut Bapak!'],[['Ayo, Pak! ▸',keliling,'green'],['Nanti dulu',idleDialog,'ghost']]):dialog(KAKEK,['Hari sudah sore. Besok pagi warga mau berkumpul menyambut kalian. Sekarang istirahatlah dulu.']);
+  if(perluKeliling()) return g?dialog(KAKEK,[{t:babSatu()?'Bapak dengar obrolan kalian tadi. Betul, kita memang harus saling menolong.':'Adikmu sudah tersenyum lagi. Bapak senang melihatnya.',mood:'senang'},'Warga sudah berkumpul di samping mushola, mau menyambut kalian. Ayo ikut Bapak!'],[['Ayo, Pak! ▸',keliling,'green'],['Nanti dulu',idleDialog,'ghost']]):dialog(KAKEK,['Hari sudah malam. Besok pagi warga mau berkumpul menyambut kalian.']);
   const next=g&&g.buku?'Buku Makna ada di mushola Desa. Ikuti jalan di kanan atas, ya.':g&&g.c&&g.c.c?L10(g.c.c.petunjuk):typeof e==='number'?`${QUEST[e].npc} menunggumu. Dengarkan masalahnya, lalu pelajari Surat ${BY[e].name}.`:typeof e==='string'?`${BOSS[e].giver.npc} butuh bantuanmu sekarang.`:'Rawat kebunmu dan ulangi ayat di sumur. Bapak bangga kepadamu.';
   dialog(KAKEK,[next],[['Terima kasih, Pak',idleDialog,'green'],['Cara bermain',()=>dialog(KAKEK,TUTOR),'ghost']]); }
 /** the village welcomes the two beside the mushola; .5 meanwhile, so the neighbours' houses stand there already */
 function keliling(){ S.keliling=.5; save(); import('./prolog.js').then(m=>m.keliling(()=>{ S.keliling=1; S.at={s:'kebun'}; save(); addXP(10); farm(); })).catch(()=>{ toast('Tempat ini belum bisa dimuat. Cek internet, lalu coba lagi.'); idleDialog(); }); }
-const TUTOR=['Di desa ini, benih dibeli dengan Koin Makna. Koin didapat saat kamu memahami arti ayat Al-Qur\'an untuk membantu warga.','Tanam benih, siram setiap hari dengan murajaah, lalu tidur. Besok pagi tanamanmu tumbuh!','Lihat jam di atas. Satu hari di desa sekitar 16 menit. Warga akan datang membawa masalah. Cari orang dengan tanda seru (!).'];
+const TUTOR=['Di desa ini, benih dibeli dengan Koin Makna. Koin didapat saat kamu memahami arti ayat Al-Qur\'an untuk membantu warga.','Tanam benih, lalu siram setiap hari dengan murajaah. Besok paginya tanamanmu tumbuh!','Lihat jam di atas. Satu hari di desa sekitar 16 menit. Warga akan datang membawa masalah. Cari orang dengan tanda seru (!).'];
 /** The mushola: first the notebook is found; later it shows how many lamps burn again. */
 function mushola(){
   if(!hasBook()) return import('./prolog.js').then(m=>m.janji(()=>{ const baru=!!S.mula; S.buku=S.day; if(baru){ S.mula=9; } save(); farm(); sfx.chest(); addXP(10); travel('kebun',null).then(()=>{ dialog(KAKEK,[{t:'Kamu menemukannya! Simpan buku itu baik-baik, dan ini Al-Qur\'an untukmu.',mood:'senang'},...(baru?['Kamu sudah lama belajar agama. Kalau warga bertanya, maukah kamu membantu mereka?',TUTOR[2]]:TUTOR)],[['Mengerti, Pak!',()=>{idleDialog();stepEvents();},'green']]); }); }));

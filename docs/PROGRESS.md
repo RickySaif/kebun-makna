@@ -5,6 +5,10 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
+## 2027-01-02 (6): the goat by the rice fields, sleep only at 21:00 (branch `desa-baru-lanjut`, not live yet)
+- The goat errand is in Kampung instead of Mata Air (Ricky: save Mata Air for later).
+- Ricky: "Call for sleep is only at 9 PM." No text or button asks the player to sleep before 21:00 any more; the bed still works when the child goes there. The welcome beside the mushola can happen until Magrib (was 17:00).
+
 ## 2027-01-02 (5): Pak Umar's errands between the pieces of the first chapter (live on main since 2027-01-02, approved by Ricky)
 - Ricky: help a family between the parts of Al-Fatihah, as an introduction and to recall the surah; earn coins or seeds. Nobody waits or has to sleep any more (this replaces "one piece a day" and the breather, which was never live).
 - `js/misi.js`, order and gate in `misiKini()` (`js/state.js`): goat of Pak Joko (by the rice fields in Kampung, not in Desa: the parents' graves are beside those; follows the player; Ricky: Mata Air is kept for later) · firewood of Bu Rahma · three chicks of Sekar and Nenek Sari · the goose Pak Wiryo is afraid of (Sungai) · washing of Laila's mother. Each ends with one question about an ayah that is already learned.
