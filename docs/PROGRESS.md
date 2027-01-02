@@ -5,16 +5,16 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
-## 2027-01-02 (5): Pak Umar's errands between the pieces of the first chapter (branch `desa-baru-lanjut`, not live yet)
+## 2027-01-02 (5): Pak Umar's errands between the pieces of the first chapter (live on main since 2027-01-02, approved by Ricky)
 - Ricky: help a family between the parts of Al-Fatihah, as an introduction and to recall the surah; earn coins or seeds. Nobody waits or has to sleep any more (this replaces "one piece a day" and the breather, which was never live).
 - `js/misi.js`, order and gate in `misiKini()` (`js/state.js`): goat of Pak Joko (Mata Air, follows the player home) · firewood of Bu Rahma · three chicks of Sekar and Nenek Sari · the goose Pak Wiryo is afraid of (Sungai) · washing of Laila's mother. Each ends with one question about an ayah that is already learned.
 - Animals run away a few times, then get tired, so every child can catch them. Pictures `img/world/misi*.webp` (`tools/scenes/props.js`). `tests/misi.mjs`.
 - The other families are met in their own surah stories.
 
-## 2027-01-02 (4): one gathering instead of the village tour (branch `desa-baru-lanjut`, not live yet)
+## 2027-01-02 (4): one gathering instead of the village tour (live on main since 2027-01-02, approved by Ricky)
 - Ricky: the tour (29 lines, five places) was too long, and nobody has to introduce themselves: the two lived here for three years and came home now and then. Now the whole village welcomes them beside the mushola in 10 lines (`KELILING` in `js/prolog.js`).
 
-## 2027-01-02 (3): sources are one short line in the stories (branch `desa-baru-lanjut`, not live yet)
+## 2027-01-02 (3): sources are one short line in the stories (live on main since 2027-01-02, approved by Ricky)
 - Ricky: a whole page for a hadith or an extra ayah is too much for children. In the opening, the village stories and at the family portrait the source is now said in the conversation: a short quote, word for word, with its reference (`js/petik.js`, `tests/petik.mjs`). The full texts stay in the library. Not changed: the feed and Perjalanan Dagang.
 
 ## 2027-01-02: hadith cards in English (live on main since 2027-01-02, approved by Ricky)
