@@ -5,7 +5,7 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
-## 2027-01-02: hadith cards in English (branch `desa-baru-lanjut`, not live yet)
+## 2027-01-02: hadith cards in English (live on main since 2027-01-02, approved by Ricky)
 - 16 story hadith and `quran:17:24` had no English and showed Indonesian in English mode. Added from the same public edition, matched by the Arabic text (`content/cerita/sumber.json`, CONTENT_REVIEW).
 - **Needs applying:** `supabase/migrations/20270102090000_sources_english_cerita.sql` (the game already uses the copy in `sumber.json`).
 
