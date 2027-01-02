@@ -118,41 +118,18 @@ const TOLONG = [
   { w: 'kamu', m: 'senang', t: 'Betul! Kalau warga butuh bantuan, kita juga harus mau menolong.', gerak: [{ s: 'kamu', a: 'hati' }] }];
 export async function tolong(done) { await loadRows(); play(TOLONG, { place: { tempat: 'kebun', pemain: { adik: [-.4, .5] }, aku: [.7, .9] }, last: 'Selesai ▸', done }); }
 
-// The walk through the village on the first day (Ricky, 2026-12-30: "just like in Harvest Moon"): after Adik's question about asking for help Pak Umar
-// takes the two to the neighbours. Everybody shows who they are by what they do; kenal: their tag (CAST.sifat) stands under the name.
-// What troubles them later is only hinted at. No ayah, hadith or claim about religion is told here.
+// Welcome home (Ricky, 2027-01-02): one gathering in the open place beside the mushola instead of a long walk from house to house. Nobody introduces
+// themselves: the two lived here for three years and came home now and then from the pesantren. It follows Adik's question about asking for
+// help. What troubles people later is only hinted at. No ayah, hadith or claim about religion is told here.
 const KELILING = [
-  { pindah: 'desa', pemain: { kakek: [-.9, 1.7], adik: [-1.4, 3.3], tono: [-1.9, .5], hasan: [-4.4, 3.0] }, aku: [-.4, 2.9], t: 'Kamu dan Ara mengikuti Pak Umar ke Desa. Toko sudah buka.', sorot: 'kakek' },
-  { w: 'kakek', m: 'senang', t: 'Ini Juragan Tono. Tokonya paling besar di sini. Dan ini {n}, sudah pulang dari pesantren.' },
-  { w: 'tono', m: 'khas', kenal: 1, t: 'Paling besar, dan paling lengkap! Silakan lihat-lihat. Tetapi jangan dipegang kalau tidak membeli.' },
-  { w: 'adik', m: 'khas', t: 'Aku cuma melihat, kok. Tanganku di belakang!', gerak: [{ s: 'adik', a: 'keringat' }] },
-  { w: 'hasan', m: 'senang', kenal: 1, t: '{n}! Sudah besar, ya. Bapak Hasan, baru pulang berdagang dari kota sebelah. Ceritanya banyak!', gerak: [{ s: 'hasan', ke: [-2.6, 2.6] }] },
-  { w: 'hasan', m: 'senang', t: 'Ini gula aren untuk Ara. Dimakan pelan-pelan, manis sekali.', gerak: [{ s: 'adik', a: 'lompat' }] },
-  { pindah: 'desa', pemain: { kakek: [1.4, 5.2], adik: [2.2, 5.9], sari: [2.4, 4.2], sekar: [3.3, 4.5], laila: [4.4, 3.4] }, aku: [3.1, 5.6], t: 'Di dekat pohon, seorang nenek sedang menata bunga.', sorot: 'sari' },
-  { w: 'sari', m: 'senang', kenal: 1, t: 'Ini {n}? Dulu tinggimu cuma sepinggang Nenek! Sini, satu bunga untukmu. Jangan dibayar.' },
-  { w: 'sekar', m: 'senang', kenal: 1, t: 'Aku Sekar, cucu Nenek! Aku bisa menghitung sampai seratus. Mau dengar? Satu, dua, tiga…', gerak: [{ s: 'sekar', a: 'lompat' }] },
-  { w: 'laila', m: 'biasa', kenal: 1, t: 'Halo… aku Laila. Aku suka menyulam. Kalau bicara, aku agak malu.', gerak: [{ s: 'laila', a: 'keringat' }] },
-  { w: 'kamu', m: 'senang', t: 'Sulamanmu bagus, Laila. Bunganya seperti sungguhan.' },
-  { pindah: 'kampung', pemain: { kakek: [4.9, 2.6], adik: [3.6, 2.9], kades: [6.2, .9], raka: [1.4, -.9], bima: [2.2, -1.5], dodi: [3.0, -.3] }, aku: [4.2, 1.8], t: 'Lalu kalian berjalan ke Kampung. Di dekat sumur, Pak Kades sedang menyapa warga.', sorot: 'kades' },
-  { w: 'kades', m: 'senang', kenal: 1, t: 'Selamat pulang, {n}! Bapak kepala desa di sini. Kalau ada masalah, datang saja. Bapak dengarkan.' },
-  { t: 'Bruk! Sebuah bola rotan menggelinding ke kakimu.', gerak: [{ s: 'kamu', a: 'kaget' }, { s: 'raka', ke: [3.2, .9], cepat: 1 }], sorot: 'raka' },
-  { w: 'raka', m: 'khas', kenal: 1, t: 'Maaf, tendanganku terlalu keras! Aku Raka. Mau ikut main? Siapa saja boleh ikut.' },
-  { w: 'bima', m: 'senang', kenal: 1, t: 'Aku Bima! Aku paling cepat memanjat pohon. Paling sering jatuh juga, sih.', gerak: [{ s: 'bima', ke: [2.6, .1], a: 'lompat' }] },
-  { w: 'dodi', m: 'biasa', kenal: 1, t: 'Aku Dodi. Di pesantren makannya apa? Tidurnya di mana? Bangunnya jam berapa?', gerak: [{ s: 'dodi', ke: [3.8, .4] }] },
+  { pindah: 'desa', pemain: { kakek: [3.3, 1.0], kades: [4.5, .5], sari: [4.1, 4.5], sekar: [4.8, 4.7], rahma: [5.6, 4.8], laila: [3.3, 4.9], rina: [6.3, 4.5], tono: [2.6, 1.7], hasan: [2.3, 2.5], darto: [2.6, 3.4], joko: [2.3, 4.2], wiryo: [5.9, 3.3], raka: [3.5, 2.1], bima: [4.4, 1.6], dodi: [5.4, 1.7], adik: [5.2, 2.9] }, aku: [4.4, 3.0], t: 'Di samping mushola, warga sudah berkumpul menunggu kalian.', sorot: 'kades' },
+  { w: 'kades', m: 'senang', t: 'Nah, itu mereka! Selamat pulang, {n}, Ara!' },
+  { w: 'sari', m: 'senang', t: 'Sudah tinggi sekali kalian. Waktu terakhir pulang, belum setinggi ini.' },
+  { w: 'rahma', m: 'senang', t: 'Ini pisang goreng, baru diangkat. Yang pinggirnya garing, kesukaan ibumu dulu.', gerak: [{ s: 'adik', a: 'lompat' }] },
+  { w: 'bima', m: 'biasa', t: 'Kali ini kalian tidak pergi lagi, kan?' },
+  { w: 'kamu', m: 'senang', t: 'Tidak, Bima. Sekarang kami tinggal di sini.', gerak: [{ s: 'bima', a: 'lompat', t: 500 }] },
+  { w: 'raka', m: 'senang', t: 'Asyik! Tim bola rotan kita lengkap lagi!', gerak: [{ s: 'raka', a: 'lompat' }, { s: 'dodi', a: 'lompat', t: 200 }] },
   { w: 'kades', m: 'biasa', t: 'Sejak ayah dan ibumu tiada, anak-anak ini belum punya guru mengaji lagi, {n}.' },
-  { w: 'kamu', m: 'biasa', t: 'Aku belum pandai mengajar, Pak. Tetapi yang sudah kupelajari, akan kubagikan kepada mereka.' },
-  { pindah: 'kampung', pemain: { kakek: [4.7, 3.3], adik: [5.3, 5.2], darto: [3.3, 3.8], rina: [3.9, 5.9] }, aku: [4.6, 4.6], t: 'Dari sebuah rumah tercium bau masakan yang sedap.', sorot: 'darto' },
-  { w: 'darto', m: 'khas', kenal: 1, t: 'Pak Darto. Rumah Bapak sering ada jamuan. Piringnya bagus-bagus, dan tamunya orang-orang penting!' },
-  { w: 'rina', m: 'biasa', kenal: 1, t: 'Ssst… jangan keras-keras. Ada anak burung di pohon ini. Aku Rina, yang menjaganya.' },
-  { w: 'kamu', m: 'senang', t: 'Baik, Rina. Aku berbisik saja, ya.' },
-  { pindah: 'sungai', pemain: { kakek: [-9.0, 4.2], adik: [-8.6, 5.4], joko: [-7.2, 4.0], wiryo: [-6.2, 5.2] }, aku: [-7.8, 5.0], t: 'Di jalan ke sungai, dua orang baru selesai membersihkan saluran air.', sorot: 'joko' },
-  { w: 'joko', m: 'senang', kenal: 1, t: 'Pak Joko, petani. Tanah kebunmu bagus, {n}. Kalau bingung soal padi, tanya Bapak saja.' },
-  { w: 'wiryo', m: 'khas', kenal: 1, t: 'Pak Wiryo, hansip desa! Bapak tidak takut apa-apa!' },
-  { w: 'wiryo', m: 'khas', t: 'Kecuali… angsa. Tolong jangan bilang siapa-siapa, ya.', gerak: [{ s: 'wiryo', a: 'keringat' }, { s: 'adik', a: 'kilau', t: 500 }] },
-  { pindah: 'warung', pemain: { kakek: [-1.2, .8], adik: [1.2, 1.3], rahma: [-.6, -1.6] }, aku: [.2, .6], t: 'Terakhir, Pak Umar mengajak kalian ke warung kopi.', sorot: 'rahma' },
-  { w: 'rahma', m: 'senang', kenal: 1, t: 'Akhirnya kalian datang! Duduk, duduk. Pisang gorengnya baru diangkat. Ibumu dulu paling suka yang pinggirnya garing.' },
-  { w: 'adik', m: 'senang', t: 'Kak… rasanya seperti pulang ke rumah.', gerak: [{ s: 'adik', a: 'hati' }] },
-  { w: 'kakek', m: 'biasa', t: 'Setiap orang yang kamu temui tadi punya ceritanya sendiri. Ayah dan ibumu dulu selalu mau mendengarkan.' },
-  { w: 'kakek', m: 'senang', t: 'Kalau nanti ada yang datang membawa masalah, dengarkan dulu baik-baik. Bapak percaya kepadamu.' },
-  { w: 'kamu', m: 'senang', t: 'InsyaAllah, Pak. Terima kasih sudah mengantar kami.' }];
+  { w: 'kamu', m: 'biasa', t: 'Yang sudah kupelajari, akan kubagikan kepada mereka, Pak. Tolong bantu kami juga, ya.' },
+  { w: 'kakek', m: 'senang', t: 'Tentu. Kalau ada yang datang membawa masalah, dengarkan dulu baik-baik. Di sini kita saling menolong.', gerak: [{ s: 'adik', a: 'hati' }] }];
 export const keliling = done => play(KELILING, { last: 'Pulang ke kebun ▸', done, skip: 1 });

@@ -31,7 +31,7 @@ export const QUEST={
  1:{npc:'Adik',look:{hair:'#2B1D12',shirt:'#F4C430',pants:'#3E5C8A',young:1,style:1,raut:'b1',skin:'#D9A066'},crop:'rice',cropName:'Padi',days:3,
   ask:['Kak! Tadi waktu salat Magrib bersama Pak Umar, aku membaca Al-Fatihah cepat-cepat.','Habisnya kita membacanya terus, setiap rakaat. Memangnya artinya apa sih, Kak?','Kakak kan sudah lama belajar agama. Kita baca artinya kata per kata, lalu Kakak ceritakan kepadaku. Mau, ya?'],
   // the first chapter of a new game (js/mula.js; Ricky, 2027-01-01): ayah 5 with this question, then the walk to the neighbours, then 6 and 7
-  lima:['Kak, aku bingung.',{k:1,t:'Bingung kenapa, Dik?'},'Kita kan baru di sini. Nanti kita pasti minta tolong kepada Pak Umar dan warga.','Tetapi di Al-Fatihah ayat 5, kita bilang hanya kepada Allah kita mohon pertolongan. Berarti tidak boleh minta tolong kepada orang, Kak?'],
+  lima:['Kak, aku bingung.',{k:1,t:'Bingung kenapa, Dik?'},'Kita kan baru pulang. Nanti kita pasti minta tolong kepada Pak Umar dan warga.','Tetapi di Al-Fatihah ayat 5, kita bilang hanya kepada Allah kita mohon pertolongan. Berarti tidak boleh minta tolong kepada orang, Kak?'],
   lengkap:['Kak, sekarang tujuh ayat Al-Fatihah sudah kita pelajari semua!','Kita baca dari awal sampai akhir, yuk.'],
   done:['Oh, jadi di awal kita memuji Allah: segala puji bagi Allah, Tuhan seluruh alam, Yang Maha Pengasih, Maha Penyayang, Pemilik hari pembalasan.','Lalu kita berjanji: hanya kepada-Mu kami menyembah, dan hanya kepada-Mu kami mohon pertolongan. Terakhir kita meminta ditunjukkan jalan yang lurus.','Berarti aku tidak boleh membacanya cepat-cepat lagi. Aku kan sedang berbicara kepada Allah!'],
   thanks:'Sekarang aku membaca Al-Fatihah pelan-pelan, Kak. Aku ingat artinya.'},

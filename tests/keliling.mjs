@@ -1,20 +1,20 @@
-// The first day (Ricky, 2026-12-30): after Adik's Al-Fatihah stories Pak Umar takes the player to every neighbour, before Bima comes.
-// Each person shows their tag at the first meeting; lines walk back; afterwards everybody lives in the village, their homes still closed.
+// Welcome home (Ricky, 2027-01-02): one short gathering of the whole village beside the mushola, before Bima comes. Lines walk back;
+// afterwards everybody lives in the village, their homes still closed.
 // Run: serve the repo root on :8765, then  node tests/keliling.mjs   (guest mode; SHOTS=folder)
 import { newPage, noModel, close, assert, BASE } from './lib.mjs';
 const SH = process.env.SHOTS, p = await newPage('keliling'), G = (f, a) => p.evaluate(f, a); let n = 0; const shot = async s => { if (SH) await p.screenshot({ path: SH + '/k' + String(++n).padStart(2, '0') + s + '.png' }); };
 await noModel(p); await p.goto(BASE + '/#/tamu/demo/1'); await p.waitForSelector('#farm'); await p.waitForTimeout(1500);
 const set = min => G(async min => { const { S, save } = await import('./js/state.js'), { CERITA } = await import('./js/data.js'), f = await import('./js/farm.js'); document.querySelectorAll('.celebrate').forEach(x => x.remove()); CERITA[1].forEach(i => { S.cerita[i] = 1; }); S.plots.forEach(q => { if (q) { q.days = 1; q.watered = true; } }); S.pendingPlant = null; S.leaving = null; S.arrived = { 1: true }; S.min = min; save(); f.farm(); await new Promise(r => setTimeout(r, 1200)); f.idleDialog(); }, min);
 await set(12 * 60 + 5); /* after Magrib, or the prayer starts */ const st = () => G(async () => { const s = await import('./js/state.js'); return { perlu: s.perluKeliling(), e: s.activeEvent(), k: s.S.keliling }; });
-let s = await st(); assert(s.perlu && s.e === null, 'the walk comes before Bima'); assert(/Besok pagi Pak Umar/.test(await p.textContent('#dlg')) && !await p.$('#antar'), 'in the evening it waits for the morning'); await shot('sore');
-await set(60); assert(/Pak Umar mau mengantarmu/.test(await p.textContent('#dlg')), 'in the morning Pak Umar offers it'); assert(await G(async () => (await import('./js/farm.js')).people().some(q => q.mark && q.npc && q.npc.npc === 'Pak Umar')), 'he has the ! sign'); await shot('ajak');
-await p.click('#antar'); await p.waitForFunction(() => /tersenyum lagi/.test(document.querySelector('#dlg').textContent), null, { timeout: 15000 }); await p.click('#dlg .act .btn:not(.nvb)'); await p.click('#dlg .btn.green');
-await p.waitForFunction(() => /mengikuti Pak Umar/.test(document.querySelector('#dlg').textContent), null, { timeout: 15000 });
-const tags = {}, txt = () => p.$eval('#dlg .txt', e => e.textContent); let k = 0;
+let s = await st(); assert(s.perlu && s.e === null, 'the walk comes before Bima'); assert(/Besok pagi warga berkumpul/.test(await p.textContent('#dlg')) && !await p.$('#antar'), 'in the evening it waits for the morning'); await shot('sore');
+await set(60); assert(/Warga menunggu di samping mushola/.test(await p.textContent('#dlg')), 'in the morning Pak Umar offers it'); assert(await G(async () => (await import('./js/farm.js')).people().some(q => q.mark && q.npc && q.npc.npc === 'Pak Umar')), 'he has the ! sign'); await shot('ajak');
+await p.click('#antar'); await p.waitForFunction(() => /Warga sudah berkumpul|tersenyum lagi/.test(document.querySelector('#dlg').textContent), null, { timeout: 15000 }); await p.click('#dlg .act .btn:not(.nvb)'); await p.click('#dlg .btn.green');
+await p.waitForFunction(() => /warga sudah berkumpul/.test(document.querySelector('#dlg').textContent), null, { timeout: 15000 });
+const orang = await G(async () => (await import('./js/farm.js')).pemeran().length); const tags = {}, txt = () => p.$eval('#dlg .txt', e => e.textContent); let k = 0;
 for (; k < 60; k++) { await p.waitForTimeout(SH ? 1500 : 350); await p.click('#dlg .txt'); const t = await txt(), w = await p.$eval('#dlg .who', e => e.textContent), g = await p.$('#dlg .sifat'); if (g) tags[w] = await g.textContent(); await shot('');
   if (k === 5) { await p.click('#dlg [aria-label=Kembali]'); await p.waitForTimeout(500); assert(await txt() !== t, 'a line can be walked back'); await p.click('#dlg .btn.green'); await p.waitForTimeout(500); assert(await txt() === t, 'and forward again'); }
   const b = await p.$('#dlg .btn.green'), l = await b.innerText(); await b.click(); if (/Pulang ke kebun/.test(l)) break; await p.waitForFunction(q => { const e = document.querySelector('#dlg .txt'); return e && e.textContent !== q; }, t, { timeout: 15000 }); }
-delete tags['Pak Umar']; delete tags.Adik; assert(Object.keys(tags).length === 14, 'fourteen neighbours, each with a tag: ' + Object.keys(tags).join(', '));
+assert(k >= 7 && k <= 11, 'one short gathering: ' + (k + 1) + ' lines'); assert(orang >= 15, 'everybody is there: ' + orang);
 await p.waitForTimeout(2500); s = await st(); assert(s.k === 1 && s.e === 114, 'then An-Nas is next');
 for (let i = 0; i < 40 && !await G(async () => !!(await import('./js/state.js')).S.arrived[114]); i++) await p.waitForTimeout(500); assert(await G(async () => !!(await import('./js/state.js')).S.arrived[114]), 'and Bima comes to the garden'); await shot('bima');
 await G(async () => { document.querySelectorAll('.celebrate').forEach(x => x.remove()); const f = await import('./js/farm.js'); f.idleDialog(); const q = f.people().find(q => q.ev === 114); f.interact({ type: 'person', p: q }); }); await p.waitForTimeout(300); assert(/Ini aku, Bima/i.test(await txt()), 'he does not introduce himself again: ' + await txt());

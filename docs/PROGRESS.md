@@ -5,6 +5,9 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 
 
+## 2027-01-02 (4): one gathering instead of the village tour (branch `desa-baru-lanjut`, not live yet)
+- Ricky: the tour (29 lines, five places) was too long, and nobody has to introduce themselves: the two lived here for three years and came home now and then. Now the whole village welcomes them beside the mushola in 10 lines (`KELILING` in `js/prolog.js`).
+
 ## 2027-01-02 (3): sources are one short line in the stories (branch `desa-baru-lanjut`, not live yet)
 - Ricky: a whole page for a hadith or an extra ayah is too much for children. In the opening, the village stories and at the family portrait the source is now said in the conversation: a short quote, word for word, with its reference (`js/petik.js`, `tests/petik.mjs`). The full texts stay in the library. Not changed: the feed and Perjalanan Dagang.
 
