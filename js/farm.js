@@ -19,7 +19,7 @@ import { avatarPick, eyesToggle } from './avatar.js';
 import { JADWAL, JAMAAH, SALAT, posisi, siapaDi, ucapan } from './jadwal.js';
 import * as mula from './mula.js';
 import { NAMA as HOME_NAMES, LIHAT, ALAM, IBU_SAKIT, MAKAM, RUMAH_JATI } from './rumah.js';
-import { S, activeEvent, babSatu, besok, done, fill, fresh, hasBook, lv, save, setS, storyDone, surahDone, words, isHafal, perluKeliling } from './state.js';
+import { S, activeEvent, babSatu, jeda, lanjutBab, selesaiBab, done, fill, fresh, hasBook, lv, save, setS, storyDone, surahDone, words, isHafal, perluKeliling } from './state.js';
 import { hafalPicker } from './hafal.js';
 import { setorAktif, setorItem } from './setor.js';
 import * as ngaji from './mengaji.js';
@@ -526,13 +526,14 @@ export function idleDialog(){
     : S.pendingPlant&&!petak?`Semua petak masih terisi. Benih ${QUEST[S.pendingPlant].cropName} bisa ditanam sesudah panen.`
     : thirsty?`${thirsty} tanaman belum disiram hari ini. Ketuk petaknya untuk menyiram dengan murajaah.`
     : S.chest?'Ada peti hadiah di depan rumah!'
-    : besok()?'Cukup untuk hari ini. Aku mau jalan-jalan dulu. Besok ada cerita baru!'
+    : jeda()?'Istirahat dulu, ah. Aku mau jalan-jalan sebentar.'
     : typeof e==='string'?`${BOSS[e].giver.npc} memanggilmu. Ada kejadian besar!`
     : typeof e==='number'?`${QUEST[e].npc} sedang menunggumu. Cari orang dengan tanda seru (!).`
     : wateredAll?'Semua tanaman sudah disiram. Tidur di rumah supaya besok pagi tumbuh.'
     : 'Rawat kebunmu, ulangi ayat di sumur, dan kumpulkan kartu di Buku Kata.');
   d.classList.add('idle'); d.classList.remove('narr');
   d.replaceChildren($(`<div style="display:contents"><img class="portrait" alt="" src="${portrait(null,S.avatar)}"><div class="body"><div class="who">${esc(S.name)}</div><div class="txt">${esc(L10(msg)+away)}</div>${(petak||gl&&!gl.sendiri)&&!visiting?'<div class="row act"><button class="btn green" type="button" id="antar">'+esc(petak?L10('Jalan ke petak kosong ▸'):gl.buku?L10('Jalan ke sana ▸'):L10('Temui {0} ▸',[L10(gl.tur?KAKEK.npc:gl.e?evName(gl.e):cerita.who(gl.c.c.temui).npc)]))+'</button></div>':''}</div></div>`));
+  if(jeda()&&!petak&&!visiting){ let act=d.querySelector('.act'); if(!act){ act=$('<div class="row act"></div>'); d.querySelector('.body').append(act); } const k=$('<button class="btn green" type="button" id="terus">Lanjut cerita ▸</button>'); k.onclick=terus; act.append(k); }
   const an=document.getElementById('antar'); if(an) an.onclick=()=>{ keKelas=0; guide(); };
   if(!visiting&&ngaji.adaKelas()){ let act=d.querySelector('.act'); if(!act){ act=$('<div class="row act"></div>'); d.querySelector('.body').append(act); } const k=$('<button class="btn blue" type="button" id="kelas">🕌 Mengajar di mushola ▸</button>'); k.onclick=()=>{ keKelas=1; guide(); }; act.append(k); }
   if(here()==='desa'&&fixed()>(S.perbaikan||0)) setTimeout(fixNews,60);   // the news waits until nobody is talking
@@ -755,14 +756,17 @@ export function onboarding(){
 /** Pak Umar rests in front of the house: he says what to do next and explains how things work. */
 function kakekTalk(){ if(mula.langkah()) return mula.bicara(); const g=goal(), e=activeEvent();
   if(perluKeliling()) return g?dialog(KAKEK,[{t:babSatu()?'Bapak dengar obrolan kalian tadi. Betul, kita memang harus saling menolong.':'Adikmu sudah tersenyum lagi. Bapak senang melihatnya.',mood:'senang'},'Lima tahun kamu pergi, {n}. Sekarang ayo ikut Bapak. Kita sapa para tetangga satu per satu.'],[['Ayo, Pak! ▸',keliling,'green'],['Nanti dulu',idleDialog,'ghost']]):dialog(KAKEK,['Hari sudah sore. Besok pagi Bapak antar kamu menyapa para tetangga, ya. Sekarang istirahatlah dulu.']);
-  const next=g&&g.buku?'Buku Makna ada di mushola Desa. Ikuti jalan di kanan atas, ya.':g&&g.c&&g.c.c?L10(g.c.c.petunjuk):typeof e==='number'?`${QUEST[e].npc} menunggumu. Dengarkan masalahnya, lalu pelajari Surat ${BY[e].name}.`:typeof e==='string'?`${BOSS[e].giver.npc} butuh bantuanmu sekarang.`:besok()?'Hari ini sudah banyak yang kamu pelajari, Nak. Besok kita lanjutkan. Sekarang bermainlah dulu, atau tidur di rumah supaya cepat pagi.':'Rawat kebunmu dan ulangi ayat di sumur. Bapak bangga kepadamu.';
+  const next=g&&g.buku?'Buku Makna ada di mushola Desa. Ikuti jalan di kanan atas, ya.':g&&g.c&&g.c.c?L10(g.c.c.petunjuk):typeof e==='number'?`${QUEST[e].npc} menunggumu. Dengarkan masalahnya, lalu pelajari Surat ${BY[e].name}.`:typeof e==='string'?`${BOSS[e].giver.npc} butuh bantuanmu sekarang.`:'Rawat kebunmu dan ulangi ayat di sumur. Bapak bangga kepadamu.';
+  if(jeda()&&!S.pendingPlant) return dialog(KAKEK,['Istirahat dulu, Nak. Bermainlah sebentar. Atau kamu mau lanjut sekarang?'],[['Lanjut cerita ▸',terus,'green'],['Main dulu',idleDialog,'ghost']]);
   dialog(KAKEK,[next],[['Terima kasih, Pak',idleDialog,'green'],['Cara bermain',()=>dialog(KAKEK,TUTOR),'ghost']]); }
 /** Pak Umar takes the player round the village; .5 while they walk, so the neighbours' houses stand there already */
-function keliling(){ S.keliling=.5; save(); import('./prolog.js').then(m=>m.keliling(()=>{ S.keliling=1; S.babHari=S.day; S.at={s:'kebun'}; save(); addXP(10); farm(); })).catch(()=>{ toast('Tempat ini belum bisa dimuat. Cek internet, lalu coba lagi.'); idleDialog(); }); }
+/** the player does not want to wait for the next piece of the story */
+export function terus(){ lanjutBab(); idleDialog(); stepEvents(); }
+function keliling(){ S.keliling=.5; save(); import('./prolog.js').then(m=>m.keliling(()=>{ S.keliling=1; selesaiBab(); S.at={s:'kebun'}; save(); addXP(10); farm(); })).catch(()=>{ toast('Tempat ini belum bisa dimuat. Cek internet, lalu coba lagi.'); idleDialog(); }); }
 const TUTOR=['Di desa ini, benih dibeli dengan Koin Makna. Koin didapat saat kamu memahami arti ayat Al-Qur\'an untuk membantu warga.','Tanam benih, siram setiap hari dengan murajaah, lalu tidur. Besok pagi tanamanmu tumbuh!','Lihat jam di atas. Satu hari di desa sekitar 16 menit. Warga akan datang membawa masalah. Cari orang dengan tanda seru (!).'];
 /** The mushola: first the notebook is found; later it shows how many lamps burn again. */
 function mushola(){
-  if(!hasBook()) return import('./prolog.js').then(m=>m.janji(()=>{ const baru=!!S.mula; S.buku=S.day; if(baru){ S.mula=9; S.babHari=S.day; } save(); farm(); sfx.chest(); addXP(10); travel('kebun',null).then(()=>{ dialog(KAKEK,[{t:'Kamu menemukannya! Simpan buku itu baik-baik, dan ini Al-Qur\'an untukmu.',mood:'senang'},...(baru?['Kamu sudah lama belajar agama. Kalau warga bertanya, maukah kamu membantu mereka?',TUTOR[2]]:TUTOR)],[['Mengerti, Pak!',()=>{idleDialog();stepEvents();},'green']]); }); },()=>farm()));
+  if(!hasBook()) return import('./prolog.js').then(m=>m.janji(()=>{ const baru=!!S.mula; S.buku=S.day; if(baru){ S.mula=9; selesaiBab(); } save(); farm(); sfx.chest(); addXP(10); travel('kebun',null).then(()=>{ dialog(KAKEK,[{t:'Kamu menemukannya! Simpan buku itu baik-baik, dan ini Al-Qur\'an untukmu.',mood:'senang'},...(baru?['Kamu sudah lama belajar agama. Kalau warga bertanya, maukah kamu membantu mereka?',TUTOR[2]]:TUTOR)],[['Mengerti, Pak!',()=>{idleDialog();stepEvents();},'green']]); }); },()=>farm()));
   const n=lampCount(); dialog(null,[n>=SURAHS.length?'Semua lampu mushola menyala. Setiap malam, warga salat di sini bersama-sama.':L10('{0} lampu sudah menyala di mushola. Setiap surat yang selesai dengan ceritanya menyalakan satu lampu lagi.',[n])]); }
 /** a new player: the first morning (js/mula.js) */
 export function intro(){ S.prolog||S.mula?farm():mula.mulai(); }

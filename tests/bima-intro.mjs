@@ -24,9 +24,9 @@ await page.evaluate(async () => { const { S } = await import('./js/state.js'); S
 assert(await page.evaluate(async () => { const { S } = await import('./js/state.js'); return S.day === 2 && S.mula === 5 && S.plots[0].days === 1; }), 'the next morning the rice has grown and the search goes on');
 await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); await f.travel('mushola', 'desa'); f.interact({ type: 'shelf' }); });
 assert(await findBook(page, 1), 'the Buku Makna is found and brought home');
-await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); f.sleep(); }); await page.waitForTimeout(6000); await page.evaluate(async () => { const f = await import('./js/farm.js'); f.idleDialog(); await f.travel('kebun', null); });
+const h0 = await page.evaluate(async () => { const s = await import('./js/state.js'), h = s.S.day; window.__j = s.jeda(); s.S.min = s.S.babMin + 121; return h; }); assert(await page.evaluate(() => window.__j), 'a breather after the book');
 const arrived = () => page.evaluate(async () => { const s = await import('./js/state.js'); return !!(s.S.arrived && s.S.arrived[1]); });
 for (let t = 0; t < 40 && !await arrived(); t++) await page.waitForTimeout(500);
-assert(await arrived(), 'the first villager (Adik) arrives');
+assert(await arrived() && await page.evaluate(async () => (await import('./js/state.js')).S.day) === h0, 'after the breather Adik comes by himself, no sleep needed');
 assert(!page.errors.length, 'no page errors ' + page.errors.join(' | '));
 await close();

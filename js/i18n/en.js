@@ -2759,9 +2759,11 @@ export default {
   "Pak Umar senang menerima air dari Adik. Sorenya, Adik membentangkan sajadah Ayah di mushola.": "Pak Umar was happy to get the water from Adik. In the afternoon, Adik spread out Father's prayer mat in the prayer house.",
   "Kembali ke game": "Back to the game",
   "◂ Langkah sebelumnya": "◂ Previous step",
-  "Cukup untuk hari ini. Aku mau jalan-jalan dulu. Besok ada cerita baru!": "That's enough for today. I'll have a look around. There is a new story tomorrow!",
-  "Hari ini sudah banyak yang kamu pelajari, Nak. Besok kita lanjutkan. Sekarang bermainlah dulu, atau tidur di rumah supaya cepat pagi.": "You have learned a lot today. We will go on tomorrow. Go and play now, or sleep at home so that morning comes quickly.",
   "Padinya sudah siap dipanen!": "The rice is ready to harvest!",
   "Kita panen sesudah kamu dan Ara membaca Al-Fatihah sampai selesai, ya.": "We will harvest it once you and Ara have read Al-Fatihah to the end.",
   "Kode: {0}": "Code: {0}",
+  "Istirahat dulu, ah. Aku mau jalan-jalan sebentar.": "Time for a break. I'll have a little look around.",
+  "Istirahat dulu, Nak. Bermainlah sebentar. Atau kamu mau lanjut sekarang?": "Take a break. Go and play for a while. Or would you like to go on now?",
+  "Lanjut cerita ▸": "Go on with the story ▸",
+  "Main dulu": "Play first",
 };

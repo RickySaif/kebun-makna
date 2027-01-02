@@ -4,7 +4,7 @@
 // every ayah and hadith on a card is copied word for word from the `sources` library (content/cerita/sumber.json).
 // House rule (back and forth): every step can be walked back; an answered question keeps its answer; rewards are given once.
 import { $, esc, panel, closePanel, layer } from './ui.js';
-import { S, save, fill, pendingStory, storyDone } from './state.js';
+import { S, save, fill, pendingStory, selesaiBab, storyDone } from './state.js';
 import { AW, BY, CAST, CERITA, KAKEK, QUEST, UMAR_DULU } from './data.js';
 import { play, sfx, stopAudio } from './audio.js';
 import { addXP, note, flushNotes } from './progress.js';
@@ -49,7 +49,7 @@ export function tell(cur) {
     f.querySelector('.nv').append(nav(l.jejak.every(([n]) => lihat[n]) ? next : null, prev)); body.replaceChildren(f); }
   function read(body, l, k, next, prev) { const f = $(`<div class="frame"><h2 style="margin:0 0 6px">${esc(L10('Dengar, lalu baca bersama'))}</h2><div class="list"></div><div class="nv"></div></div>`); (l.baca || l.ajar).forEach(n => { const a = s.ayat.find(x => x.n === n), b = $(`<div class="box" style="margin-bottom:8px">${ayat(a, `<div class="cwords">${a.w.map(w => `<button type="button" class="cw"><span class="ar" lang="ar">${esc(w.ar)}</span><span class="small">${esc(w.id)}</span></button>`).join('')}</div>`)}<div class="row" style="justify-content:center;margin-top:6px"><button class="btn blue" type="button">🔊 ${esc(L10('Dengar ayat'))}</button></div></div>`); b.querySelector('.btn').onclick = () => play(`audio/a/${a.a}.mp3`); b.querySelectorAll('.cw').forEach((x, j) => { x.onclick = () => play(AW(a.w[j].a)); }); f.querySelector('.list').append(b); }); f.querySelector('.nv').append(nav(next, prev)); body.replaceChildren(f); }
   function card(body, l, k, next, prev) { const r = rows[l.kartu], f = $(`<div class="frame"><h2 style="margin:0 0 6px">${esc(L10(l.kartu.startsWith('quran') ? 'Allah berfirman' : 'Dari Rasulullah ﷺ'))}</h2><div class="cc"></div><div class="nv"></div></div>`); f.querySelector('.cc').append(sourceCard({ ...r, kind: l.kartu.split(':')[0], mulai: l.mulai, sampai: l.sampai })); f.querySelector('.nv').append(nav(next, prev)); body.replaceChildren(f); }
-  function finish() { const first = !storyDone(c.id); playing = false; layer.replaceChildren(); if (first) { S.cerita = S.cerita || {}; S.cerita[c.id] = S.day; if (no === 1) S.babHari = S.day; S.coins += 15; if (c.hadiah && c.hadiah.benih) S.seeds[c.hadiah.benih] = (S.seeds[c.hadiah.benih] || 0) + 1; save(); } sfx.fanfare();
+  function finish() { const first = !storyDone(c.id); playing = false; layer.replaceChildren(); if (first) { S.cerita = S.cerita || {}; S.cerita[c.id] = S.day; if (no === 1) selesaiBab(); S.coins += 15; if (c.hadiah && c.hadiah.benih) S.seeds[c.hadiah.benih] = (S.seeds[c.hadiah.benih] || 0) + 1; save(); } sfx.fanfare();
     const lead = who(c.temui); celebrate(c.judul, `${L10(c.selesai)}${first ? ' ' + L10('+15 Koin Makna.') : ''}`, portrait(lead.look, lead.av), () => { if (first) { addXP(30); if (!CERITA[no].some(id => !storyDone(id))) note(L10('Lampu baru menyala di mushola'), L10('Semua cerita Surat {0} selesai. Warga berikutnya bisa datang.', [s.name]), null); } farm(); idleDialog(); setTimeout(flushNotes, 500); }, 0, 1); }
   go(0);
 }

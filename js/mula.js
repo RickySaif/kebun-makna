@@ -1,12 +1,12 @@
 // mula.js — the first morning (Ricky, 2026-12-31, after the review with the ustaz): play first, story in small pieces, and the player gets
 // control back after every piece. S.mula = the step: 1 free to look around · 2 Pak Umar has called · 3 has the first seed · 4 planted: teach
 // Pak Umar Al-Fatihah 1–4, then water · 5 on the way to the mushola, without a guide · 9 the Buku Makna is found. Players from before have none.
-import { S, hasBook, save, surahDone } from './state.js';
+import { S, hasBook, jeda, save, surahDone } from './state.js';
 import { BY, KAKEK, QUEST } from './data.js';
 import { addXP } from './progress.js';
 import { layer, closePanel } from './ui.js';
 import * as W from './world.js';
-import { dialog, dlgBusy, farm, idleDialog, umarXZ, walkTo, water } from './farm.js';
+import { dialog, dlgBusy, farm, idleDialog, stepEvents, umarXZ, walkTo, water } from './farm.js';
 const SEPARUH = 4, SABAR = 70, BANTU = 120000;             // half of the surah; seconds of strolling before he calls; ms before a guide is offered
 export const langkah = () => S.mula && S.mula < 9 && !hasBook() ? S.mula : 0;
 export const tidur = () => !!langkah() && S.min < 5 * 60;  // Ara sleeps in, until 11:00 at the latest
@@ -16,7 +16,9 @@ let jam = 0, detik = 0, sejak5 = 0, tahu = false;
 export function mulai() { S.prolog = 1; S.chest = true; S.at = { s: 'kebun' }; ke(1); farm();
   dialog(KAKEK, [{ t: 'Assalamu\'alaikum, {n}! Selamat pagi.', mood: 'senang' }, 'Ara masih tidur di dalam. Biarkan dulu, perjalanan kalian kemarin jauh sekali.', { t: 'Kebun ini milikmu sekarang. Jalan-jalanlah dulu. Ada peti hadiah juga di depan rumah!', mood: 'senang' }], [['Asyik! ▸', idleDialog, 'green']]); }
 /** once a second while the first screen is up: he calls by himself after a while */
-export function detak(t) { if (t - jam < 1000) return; jam = t; if (langkah() === 5 && !tahu && !dlgBusy && !layer.children.length && sejak5 && performance.now() - sejak5 > BANTU) { tahu = true; idleDialog(); } if (langkah() !== 1 || dlgBusy || layer.children.length || !W.place || W.place.name !== 'kebun') return; if (++detik >= SABAR) panggil(); }
+let istirahat = false;
+export function detak(t) { if (t - jam < 1000) return; jam = t; if (jeda()) istirahat = true; else if (istirahat && !dlgBusy && !layer.children.length) { istirahat = false; idleDialog(); stepEvents(); } // the breather is over: the story comes by itself
+  if (langkah() === 5 && !tahu && !dlgBusy && !layer.children.length && sejak5 && performance.now() - sejak5 > BANTU) { tahu = true; idleDialog(); } if (langkah() !== 1 || dlgBusy || layer.children.length || !W.place || W.place.name !== 'kebun') return; if (++detik >= SABAR) panggil(); }
 function panggil() { if (S.mula === 1) ke(2); dialog(KAKEK, [S.mula === 3 ? 'Eh, mau ke mana, Nak? Tanam dulu benihnya, ya.' : S.mula === 4 ? 'Sini dulu, Nak. Padinya belum disiram.' : 'Nak {n}! Sini sebentar, jangan jauh-jauh dulu.'],
   [S.mula === 3 ? ['Oh iya! ▸', idleDialog, 'green'] : ['Ke Pak Umar ▸', () => { idleDialog(); const [x, z] = umarXZ(); walkTo(W.around([x - .2, x + .2, z - .2, z + .2]), bicara); }, 'green']]); }
 /** the way out of the farm is closed until step 5: he calls the player back. The own house is always open */
