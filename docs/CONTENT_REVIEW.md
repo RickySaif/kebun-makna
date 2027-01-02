@@ -338,6 +338,28 @@ File: `js/salat.js`. Tidak ada ayat atau hadis yang dikutip. **Mohon ustaz memer
 | uang | "rahma" · "Dulu saya menghitung uang sampai lupa makan." · "Kalau sekarang, Juragan?" · "Sekarang saya makan dulu, baru menghitung." · "Wah, itu kemajuan." · "Masalahnya, habis makan saya mengantuk. Uangnya tidak pernah selesai dihitung." · "Berarti cukup, Juragan. Yang bisa tidur nyenyak itu yang merasa cukup." |
 | meja | "rahma" · "Pak Darto, meja di rumah Bapak panjang sekali. Ujungnya masih di kampung kita, kan?" · "Dulu saya buat panjang supaya tamu kagum, Pak Kades." · "Kalau sekarang?" · "Sekarang supaya semua kebagian tempat duduk. Ternyata makannya jadi lebih enak." · "Kalau begitu, besok saya periksa mejanya. Sekitar jam makan siang." |
 
+## Terjemahan Inggris untuk 16 hadis cerita (2027-01-02)
+Sebelumnya kartu ini masih berbahasa Indonesia dalam mode Inggris. Sumber dan caranya sama dengan tabel hadis Inggris di atas: fawazahmed0/hadith-api, dicocokkan lewat teks Arab (kolom "cocok" = bagian teks Arab Lidwa yang sama).
+
+| Lidwa | edisi Inggris | cocok | teks Inggris (awal) |
+|---|---|---|---|
+| `bukhari:12` | Sahih al-Bukhari 13 | 0.92 | Narrated Anas: The Prophet (ﷺ) said, "None of you will have faith till he wishes for his (Muslim) brother what… |
+| `bukhari:2262` | Sahih al-Bukhari 2442 | 0.95 | Narrated `Abdullah bin `Umar:Allah's Messenger (ﷺ) said, "A Muslim is a brother of another Muslim, so he shoul… |
+| `bukhari:2427` | Sahih al-Bukhari 2620 | 0.88 | Narrated Asma' bint Abu Bakr:My mother came to me during the lifetime of Allah's Messenger (ﷺ) and she was a p… |
+| `bukhari:3034` | Sahih al-Bukhari 3276 | 0.84 | Narrated Abu Huraira:Allah's Messenger (ﷺ) said, "Satan comes to one of you and says, 'Who created so-and-so?… |
+| `bukhari:4630` | Sahih al-Bukhari 5017 | 0.89 | Narrated 'Aisha: Whenever the Prophet (ﷺ) went to bed every night, he used to cup his hands together and blow… |
+| `bukhari:5546` | Sahih al-Bukhari 6005 | 0.91 | Narrated Sahl bin Sa`d:The Prophet (ﷺ) said, "I and the person who looks after an orphan and provides for him,… |
+| `bukhari:6827` | Sahih al-Bukhari 7375 | 0.9 | Narrated `Aisha:The Prophet (ﷺ) sent (an army unit) under the command of a man who used to lead his companions… |
+| `bukhari:775` | Sahih al-Bukhari 817 | 0.7 | Narrated `Aisha:The Prophet (ﷺ) used to say frequently in his bowing and prostrations "Subhanaka l-lahumma Rab… |
+| `muslim:131` | Sahih Muslim, Book 1, Hadith 171 | 0.94 | It Is narrated on the authority of Abdullah b. Mas'ud that the Messenger of Allah (ﷺ), observed:He who has in… |
+| `muslim:147` | Sahih Muslim, Book 1, Hadith 190 | 0.83 | It is narrated on the authority of Abu Huraira that the Messenger of Allah (ﷺ) happened to pass by a heap of e… |
+| `muslim:1620` | Sahih Muslim, Book 11, Hadith 133 | 0.96 | Sulaiman b. Buraida narrated on the authority of his father that the Messenger of Allah (ﷺ) used to teach them… |
+| `muslim:1741` | Sahih Muslim, Book 12, Hadith 157 | 0.91 | Abu Huraira reported that the Messenger of Allah (ﷺ) had said:Richness does not lie in the abundance of (world… |
+| `muslim:3084` | Sahih Muslim, Book 25, Hadith 20 | 0.88 | Abu Huraira (Allah be pleased with him) reported Allah's Messenger (ﷺ) as saying:When a man dies, his acts com… |
+| `muslim:4062` | Sahih Muslim, Book 39, Hadith 63 | 0.88 | A'isha reported Allah's Messenger (ﷺ) as saying:When Allah's Messenger (ﷺ) visited the sick he would say: Lord… |
+| `muslim:4084` | Sahih Muslim, Book 39, Hadith 95 | 0.93 | Jabir reported Allah's Messenger (ﷺ) as saying:There is a remedy for every malady, and when the remedy is appl… |
+| `muslim:4816` | Sahih Muslim, Book 46, Hadith 52 | 0.96 | Abu Huraira reported Allah's Messenger (ﷺ) as saying:A strong believer is better and is more lovable to Allah… |
+
 ## Pertanyaan Ara tentang ayat 5, dan urutan bab pertama (2027-01-01, isi dari Ricky, mohon ditinjau ustaz)
 Urutan: pertanyaan Ara → Al-Fatihah 5 → penjelasan → keliling kampung → Ara sedih (6–7) → surat utuh → cerita di kolam (2–3).
 
