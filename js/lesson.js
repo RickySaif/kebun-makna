@@ -5,7 +5,7 @@ import { AA, AW, BY, COIN_PER_AYAH, DATA, EXPLAIN, FATIHAH_BENIH, FATIHAH_TUMBUH
 import { dialog, farm, idleDialog, shop, well } from './farm.js';
 import { addReview, addXP, checkSurahLevels, repXP } from './progress.js';
 import { SPOT, portrait, px } from './render.js';
-import { S, bump, fill, isHafal, lv, save, surahDone, selesaiBab } from './state.js';
+import { S, bump, fill, isHafal, lv, save, surahDone } from './state.js';
 import { $, closePanel, esc, panel, pick, praiseLine, shuffle } from './ui.js';
 import { lang } from './i18n.js';
 
@@ -97,7 +97,7 @@ export function lesson(no,j,review,ctx){
       if(review){closePanel();well();return;}
       if(!lastAyah){lesson(no,j+1,false);return;}
       if(surahDone(no)&&!S.solved[no]&&!S.whole[no]){ closePanel(); suratUtuh(no,false); return; }
-      if(surahDone(no)&&!S.solved[no]){ S.solved[no]=true; if(no===1) selesaiBab(); S.leaving={no,from:SPOT[no]}; save(); closePanel(); farm();
+      if(surahDone(no)&&!S.solved[no]){ S.solved[no]=true; S.leaving={no,from:SPOT[no]}; save(); closePanel(); farm();
         setTimeout(()=>questDone(no),50); }
       else {closePanel();farm();}
     },stars);
@@ -290,7 +290,7 @@ export function suratUtuh(no,review,ctx){
       addXP(xp); checkSurahLevels();
       if(ctx){ ctx.after(first); return; }
       if(review||S.solved[no]){ closePanel(); farm(); return; }
-      S.solved[no]=true; if(no===1) selesaiBab(); S.leaving={no,from:SPOT[no]}; save(); closePanel(); farm();
+      S.solved[no]=true; S.leaving={no,from:SPOT[no]}; save(); closePanel(); farm();
       setTimeout(()=>questDone(no),50);
     },stars);
   }

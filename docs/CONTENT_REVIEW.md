@@ -338,6 +338,17 @@ File: `js/salat.js`. Tidak ada ayat atau hadis yang dikutip. **Mohon ustaz memer
 | uang | "rahma" · "Dulu saya menghitung uang sampai lupa makan." · "Kalau sekarang, Juragan?" · "Sekarang saya makan dulu, baru menghitung." · "Wah, itu kemajuan." · "Masalahnya, habis makan saya mengantuk. Uangnya tidak pernah selesai dihitung." · "Berarti cukup, Juragan. Yang bisa tidur nyenyak itu yang merasa cukup." |
 | meja | "rahma" · "Pak Darto, meja di rumah Bapak panjang sekali. Ujungnya masih di kampung kita, kan?" · "Dulu saya buat panjang supaya tamu kagum, Pak Kades." · "Kalau sekarang?" · "Sekarang supaya semua kebagian tempat duduk. Ternyata makannya jadi lebih enak." · "Kalau begitu, besok saya periksa mejanya. Sekitar jam makan siang." |
 
+## Tugas dari Pak Umar di antara bagian Al-Fatihah (2027-01-02, mohon ditinjau ustaz)
+Setiap tugas ditutup satu pertanyaan tentang ayat yang sudah dipelajari.
+
+| tugas | pertanyaan | jawaban |
+|---|---|---|
+| Kambing Pak Joko | "Tadi Bapak langsung bilang alhamdulillah. Di Al-Fatihah, ayat mana yang memuji Allah seperti itu?" | ayat 2 |
+| Kayu bakar Bu Rahma | "Tadi Ibu bingung sekali, lalu Ibu berdoa minta tolong kepada Allah. Di Al-Fatihah, ayat mana yang berisi itu?" | ayat 5 |
+| Anak ayam Sekar | "Kalau kita, minta ditunjukkan jalan yang lurus di ayat mana, Kak?" | ayat 6 |
+| Angsa di saluran air | "Air, sawah, angsa, semuanya dirawat Allah. Di Al-Fatihah, ayat mana yang menyebut Allah Tuhan seluruh alam?" | ayat 2 |
+| Jemuran ibunya Laila | "Ayat yang paling kusuka di Al-Fatihah menyebut Allah Maha Pengasih, Maha Penyayang." | ayat 3 |
+
 ## Kutipan pendek di cerita (2027-01-02, mohon ditinjau ustaz)
 Kartu sumber satu halaman diganti satu kalimat di percakapan. Setiap kutipan dipotong persis dari teks di `sources`. **Mohon dicek:** apakah potongan ini masih adil terhadap makna lengkapnya?
 
