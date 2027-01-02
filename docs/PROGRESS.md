@@ -7,7 +7,7 @@ Live: https://km.generasimerdeka.com/ · (old address https://rickysaif.github.i
 
 ## 2027-01-02 (5): Pak Umar's errands between the pieces of the first chapter (live on main since 2027-01-02, approved by Ricky)
 - Ricky: help a family between the parts of Al-Fatihah, as an introduction and to recall the surah; earn coins or seeds. Nobody waits or has to sleep any more (this replaces "one piece a day" and the breather, which was never live).
-- `js/misi.js`, order and gate in `misiKini()` (`js/state.js`): goat of Pak Joko (Mata Air, follows the player home) · firewood of Bu Rahma · three chicks of Sekar and Nenek Sari · the goose Pak Wiryo is afraid of (Sungai) · washing of Laila's mother. Each ends with one question about an ayah that is already learned.
+- `js/misi.js`, order and gate in `misiKini()` (`js/state.js`): goat of Pak Joko (by the rice fields in Kampung, not in Desa: the parents' graves are beside those; follows the player; Ricky: Mata Air is kept for later) · firewood of Bu Rahma · three chicks of Sekar and Nenek Sari · the goose Pak Wiryo is afraid of (Sungai) · washing of Laila's mother. Each ends with one question about an ayah that is already learned.
 - Animals run away a few times, then get tired, so every child can catch them. Pictures `img/world/misi*.webp` (`tools/scenes/props.js`). `tests/misi.mjs`.
 - The other families are met in their own surah stories.
 
